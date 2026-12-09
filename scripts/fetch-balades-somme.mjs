@@ -19,10 +19,11 @@ const CAT = {
   MEMOIRE: 'Lieu de mémoire & mémorial',
   BELVEDERE: 'Belvédère & point de vue',
   SENTIER: 'Sentier & randonnée',
-  VELO: 'Itinéraire vélo & voie verte',
+  VELO: 'Itinéraire vélo, VTT & voie verte',
+  EAU: "Balade nautique & sur l'eau",
   NATURE: 'Site naturel & réserve',
 };
-const BALADE_CATS = new Set([CAT.SENTIER, CAT.VELO, CAT.NATURE]);
+const BALADE_CATS = new Set([CAT.SENTIER, CAT.VELO, CAT.EAU, CAT.NATURE]);
 const CAT_ORDER = Object.values(CAT);
 
 /* Grands sites mémoriels majeurs de la Somme (noms français soignés) */
@@ -134,14 +135,14 @@ const GRANDS_MEMORIAUX_SOMME = [
   },
 ];
 
-/* Grands espaces & balades nature emblématiques de la Somme (recoupés et dédoublonnés) */
+/* Grands espaces, itinéraires à pied, vélo/VTT, sur l'eau & nature de la Somme */
 const GRANDES_BALADES_NATURE_SOMME = [
   {
     titre: 'Baie de Somme — Sentiers du littoral',
     cat: CAT.SENTIER,
     lat: 50.215,
     lon: 1.625,
-    desc: 'Balades et promenades entre estuaire, prés-salés, digues et points de vue maritimes.',
+    desc: 'Balades et randonnées pédestres entre estuaire, prés-salés, digues et points de vue maritimes.',
   },
   {
     titre: 'Parc du Marquenterre',
@@ -158,11 +159,18 @@ const GRANDES_BALADES_NATURE_SOMME = [
     desc: 'Espace naturel protégé majeur abritant phoques, oiseaux migrateurs et vasières.',
   },
   {
-    titre: 'Hortillonnages d’Amiens — Rives et chemins',
-    cat: CAT.NATURE,
+    titre: 'Hortillonnages d’Amiens — Barques & rives',
+    cat: CAT.EAU,
     lat: 49.9035,
     lon: 2.318,
-    desc: 'Réseau de marais, étangs et chemins de promenade au fil de l’eau dans la vallée de la Somme.',
+    desc: 'Balades en barque ou à pied le long des rieux, marais et jardins flottants de la Somme.',
+  },
+  {
+    titre: 'Canal et vallée de la Somme — Navigation & halage',
+    cat: CAT.EAU,
+    lat: 49.955,
+    lon: 2.485,
+    desc: 'Parcours nautiques, bateaux promenades et chemins de halage au fil de l’eau dans la Somme.',
   },
   {
     titre: 'Réserve naturelle nationale des Étangs de Saint-Ladre',
@@ -176,7 +184,7 @@ const GRANDES_BALADES_NATURE_SOMME = [
     cat: CAT.VELO,
     lat: 49.96,
     lon: 2.52,
-    desc: 'Itinéraire cyclable le long du canal et des paysages de la vallée de la Somme.',
+    desc: 'Itinéraire cyclable et voie verte le long du canal et des paysages de la vallée de la Somme.',
   },
   {
     titre: 'Sentier de grande randonnée GR 800 — Vallée de la Somme',
@@ -197,7 +205,7 @@ const GRANDES_BALADES_NATURE_SOMME = [
     cat: CAT.NATURE,
     lat: 50.268,
     lon: 1.835,
-    desc: 'Massif forestier propice aux randonnées pédestres et balades en pleine nature.',
+    desc: 'Massif forestier propice aux randonnées pédestres, VTT et balades en pleine nature.',
   },
   {
     titre: 'Marais de Camon et de la vallée de l’Avre',
@@ -235,7 +243,12 @@ const haversine = (a, b, c, d) => {
   return 2 * R * Math.asin(Math.sqrt(x));
 };
 const norm = (s) =>
-  s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
 const slug = (s) => norm(s).replace(/ /g, '-').slice(0, 60);
 const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const de = (nom) => (/^[aeiouyàâéèêîôûh]/i.test(nom) ? `d'${nom}` : `de ${nom}`);
@@ -288,7 +301,7 @@ async function pool(items, size, fn) {
 const NOISE = /\b(calvaire|croix|plaque|st[èe]le|borne|lavoir|puits|transformateur|bo[iî]te|cabine|abri|monument aux morts|poteau|panneau|mémorial de régiment|mémorial de bataillon|mémorial de division)\b/i;
 const GENERIC = /^(l[’']?)?(église|eglise|chapelle|château|chateau|maison|ferme|hôtel|hotel|manoir|moulin|usine|immeuble|cimetière|monument|mémorial|memorial|musée|musee|site|sentier|chemin|parc|bois|marais|pont|ancien(ne)?s?|vestiges?|ruines?)( [a-zé]+)?$/i;
 const EN_ONLY = /\b(the|of|and|cemetery|war|hill|road|trail|farm|wood|church|memorial park|trench|crater|south|north|british|canadian|australian|battalion|regiment|division)\b/i;
-const FR_MARK = /\b(de|du|des|la|le|les|d['’]|saint|sainte|notre|mémorial|cimetière|château|abbaye|musée|baie|marais|parc|réserve|voie|sentier|vallée|belvédère|nécropole)\b/i;
+const FR_MARK = /\b(de|du|des|la|le|les|d['’]|saint|sainte|notre|mémorial|cimetière|château|abbaye|musée|baie|marais|parc|réserve|voie|sentier|vallée|belvédère|nécropole|canal|barque)\b/i;
 const isFrenchTitle = (t) => /[a-zà-ÿ]/i.test(t) && !(EN_ONLY.test(t) && !FR_MARK.test(t));
 const GENERIC_DESC = /homonymie|page d.aide|^$/i;
 
@@ -297,7 +310,10 @@ function categorize({ text, unesco, museum, base }) {
   if (museum || /\bmus[ée]e\b|écomusée|ecomusee|\bmaison de\b.*(jules verne|picardie)/i.test(text)) return CAT.MUSEE;
   if (/m[ée]morial|n[ée]cropole|cimeti[èe]re militaire|monument commémoratif|tranch[ée]e|champ de bataille|ossuaire|newfoundland|thiepval|lochnagar|pozi[èe]res|beaumont-hamel|villers-bretonneux|nolette/i.test(text)) return CAT.MEMOIRE;
   if (/belv[ée]d[èe]re|point de vue|panorama|observatoire/i.test(text)) return CAT.BELVEDERE;
-  if (/r[ée]serve|marais|baie|parc naturel|étang|etang|tourbi|hortillonnage|forêt|foret|natura|espace naturel|dune|falaise|estuaire|vall[ée]e/i.test(text) && base === 'nature') return CAT.NATURE;
+  if (/canal|barque|cano[ëe]|kayak|fluvial|nautique|port de plaisance|navigation|estuaire/i.test(text) && base === 'eau') return CAT.EAU;
+  if (/vtt|vélo|velo|cyclable|voie verte|eurovelo/i.test(text) && base === 'velo') return CAT.VELO;
+  if (/sentier|randonn[ée]e|\bgr\b|\bpr\b|pédestre|balade/i.test(text) && base === 'sentier') return CAT.SENTIER;
+  if (/r[ée]serve|marais|baie|parc naturel|étang|etang|tourbi|hortillonnage|forêt|foret|natura|espace naturel|dune|falaise|vall[ée]e/i.test(text) && base === 'nature') return CAT.NATURE;
   return CAT.CHATEAU;
 }
 
@@ -316,7 +332,7 @@ const WD_QUERIES = {
     { ?item wdt:P757 ?unesco } UNION { ?item wdt:P380 ?mer } UNION { ?item wdt:P539 ?muse } ${TAIL} }`,
   classes: `SELECT ?item ?titre ?desc ?loc ?wp ?clsLabel WHERE { ${BOX}
     VALUES ?k { wd:Q9259 wd:Q23413 wd:Q16560 wd:Q160742 wd:Q2977 wd:Q33506 wd:Q5003624 wd:Q575759 wd:Q4989906
-                wd:Q179049 wd:Q46169 wd:Q22698 wd:Q39715 wd:Q473972 wd:Q40080 wd:Q46831 wd:Q2143825 }
+                wd:Q179049 wd:Q46169 wd:Q22698 wd:Q39715 wd:Q473972 wd:Q40080 wd:Q46831 wd:Q2143825 wd:Q12284 }
     ?item wdt:P31 ?k . ${TAIL} }`,
 };
 const sparql = (q) => request(`${WD}?format=json&query=${encodeURIComponent(q)}`, { headers: { Accept: 'application/sparql-results+json' }, timeout: 90000, retries: 4 });
@@ -342,9 +358,15 @@ async function fetchWikidata() {
   }
   return [...byItem.values()].map((e) => {
     const clsText = [...e.cls].join(' ');
-    const natural = /réserve naturelle|parc national|parc naturel|parc|baie|estuaire|marais|forêt|larris|falaise/i.test(clsText);
-    const cat = categorize({ text: `${e.titre} ${clsText}`, unesco: e.unesco, museum: e.muse || /musée/i.test(clsText), base: natural ? 'nature' : '' });
-    return { titre: e.titre, lat: e.lat, lon: e.lon, cat: natural && cat === CAT.CHATEAU ? CAT.NATURE : cat, desc: e.desc, src: 'Wikidata', prio: 1, wiki: e.wiki, major: e.unesco || e.wiki || e.muse };
+    const isWater = /canal|rivière|fleuve|baie|estuaire/i.test(clsText);
+    const natural = /réserve naturelle|parc national|parc naturel|parc|marais|forêt|larris|falaise/i.test(clsText);
+    const cat = categorize({
+      text: `${e.titre} ${clsText}`,
+      unesco: e.unesco,
+      museum: e.muse || /musée/i.test(clsText),
+      base: isWater ? 'eau' : natural ? 'nature' : '',
+    });
+    return { titre: e.titre, lat: e.lat, lon: e.lon, cat, desc: e.desc, src: 'Wikidata', prio: 1, wiki: e.wiki, major: e.unesco || e.wiki || e.muse };
   });
 }
 
@@ -404,7 +426,7 @@ async function fetchMuseofile() {
 const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 const OP_QUERY = `[out:json][timeout:120];
 area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${DEPT}"]->.s;
-( relation["route"~"^(hiking|foot|bicycle)$"]["name"](area.s);
+( relation["route"~"^(hiking|foot|bicycle|mtb|canoe)$"]["name"](area.s);
   nwr["leisure"="nature_reserve"]["name"](area.s);
   nwr["boundary"="protected_area"]["name"]["protect_class"~"^(1|2|4|5)$"](area.s);
   nwr["tourism"="viewpoint"]["name"](area.s);
@@ -425,7 +447,8 @@ async function fetchOverpass() {
     const ll = el.center ?? (el.lat ? { lat: el.lat, lon: el.lon } : null);
     if (!titre || !ll || !inBbox(ll.lat, ll.lon) || !isFrenchTitle(titre) || NOISE.test(titre)) continue;
     let cat;
-    if (t.route === 'bicycle') cat = CAT.VELO;
+    if (t.route === 'canoe') cat = CAT.EAU;
+    else if (t.route === 'bicycle' || t.route === 'mtb') cat = CAT.VELO;
     else if (t.route) cat = CAT.SENTIER;
     else if (t.tourism === 'viewpoint') cat = CAT.BELVEDERE;
     else cat = CAT.NATURE;
@@ -495,12 +518,17 @@ async function resolveCommune(lat, lon) {
 }
 
 /* ------------------------------- dédoublon ------------------------------- */
-const tokens = (s) => new Set(norm(s).split(' ').filter((w) => w.length > 2 && !['de', 'du', 'des', 'les', 'la', 'le'].includes(w)));
+const STOP_WORDS = new Set([
+  'de', 'du', 'des', 'les', 'la', 'le', 'd', 'l', 'au', 'aux', 'et', 'a', 'en', 'sur',
+  'memorial', 'cimetiere', 'musee', 'chateau', 'abbaye', 'reserve', 'naturelle', 'parc',
+  'monument', 'site', 'sentier', 'chemin', 'voie', 'vallee', 'baie', 'foret', 'militaire',
+]);
+const tokens = (s) => new Set(norm(s).split(' ').filter((w) => w.length > 2 && !STOP_WORDS.has(w)));
 function similar(a, b) {
   const A = tokens(a), B = tokens(b);
   if (!A.size || !B.size) return false;
   const inter = [...A].filter((x) => B.has(x)).length;
-  return inter / Math.min(A.size, B.size) >= 0.65;
+  return inter / Math.min(A.size, B.size) >= 0.6;
 }
 function dedupe(list) {
   const sorted = [...list].sort((a, b) => a.prio - b.prio || (b.wiki ? 1 : 0) - (a.wiki ? 1 : 0));
@@ -508,7 +536,7 @@ function dedupe(list) {
   for (const c of sorted) {
     const twin = kept.find((k) => {
       const d = haversine(k.lat, k.lon, c.lat, c.lon) * 1000;
-      return d < 50 || (d < 800 && similar(k.titre, c.titre)) || (d < 2500 && norm(k.titre) === norm(c.titre));
+      return d < 50 || (d < 1500 && similar(k.titre, c.titre)) || (d < 5000 && norm(k.titre) === norm(c.titre));
     });
     if (!twin) { kept.push({ ...c, srcs: new Set([c.src]) }); continue; }
     twin.srcs.add(c.src);
@@ -564,8 +592,18 @@ const resolved = await pool(unique, 8, async (c) => {
 });
 await writeJsonAtomic(path.join(CACHE_DIR, 'communes.json'), communeCache);
 
-const seen = new Set();
-const items = resolved.filter(Boolean).filter((i) => !seen.has(i.id) && seen.add(i.id))
+const seenIds = new Set();
+const seenTitleCommune = new Set();
+const items = resolved
+  .filter(Boolean)
+  .filter((i) => {
+    if (seenIds.has(i.id)) return false;
+    const key = `${norm(i.titre)}|${norm(i.commune)}`;
+    if (seenTitleCommune.has(key)) return false;
+    seenIds.add(i.id);
+    seenTitleCommune.add(key);
+    return true;
+  })
   .sort((a, b) => CAT_ORDER.indexOf(a.categorie) - CAT_ORDER.indexOf(b.categorie) || a.titre.localeCompare(b.titre, 'fr'));
 
 if (items.length < MIN_ITEMS) {
