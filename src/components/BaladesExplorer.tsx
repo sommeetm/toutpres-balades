@@ -36,6 +36,12 @@ const ProposerLieuModal = dynamic(
   { ssr: false }
 );
 
+function capFirst(str = ""): string {
+  const s = str.trim();
+  if (!s) return "";
+  return s.charAt(0).toLocaleUpperCase("fr") + s.slice(1);
+}
+
 function distanceHaversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const R = 6371;
   const dLat = ((lat2 - lat1) * Math.PI) / 180;
@@ -85,7 +91,7 @@ export default function BaladesExplorer({
         setCommunityItems(
           data.map((row) => ({
             id: `sb-${row.id}`,
-            titre: row.titre,
+            titre: capFirst(row.titre),
             type: row.type as TypeEntite,
             categorie: row.categorie,
             commune: row.commune,
@@ -118,11 +124,12 @@ export default function BaladesExplorer({
     const q = query.trim().toLowerCase();
     const list = allItems
       .map((item) => {
-        if (!userCoords) return item;
+        const titre = capFirst(item.titre);
+        if (!userCoords) return { ...item, titre };
         const dist = Number(
           distanceHaversineKm(userCoords.lat, userCoords.lon, item.lat, item.lon).toFixed(1)
         );
-        return { ...item, distanceKm: dist };
+        return { ...item, titre, distanceKm: dist };
       })
       .filter((item) => {
         if (typeFiltre !== "tous" && item.type !== typeFiltre) return false;
@@ -437,7 +444,7 @@ export default function BaladesExplorer({
                     </div>
 
                     <h2 className="mt-3 font-display text-card font-extrabold text-ink">
-                      {item.titre}
+                      {capFirst(item.titre)}
                     </h2>
                     <p className="mt-1 flex items-center gap-1.5 text-small font-medium text-ink-soft">
                       <MapPin size={16} aria-hidden className="flex-none text-primary" />
