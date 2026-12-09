@@ -21,6 +21,12 @@ const QUERY = `
 out center tags 400;
 `.trim();
 
+const communeCache = new Map();
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 function getCoords(el) {
   if (typeof el.lat === "number" && typeof el.lon === "number") {
     return { lat: el.lat, lon: el.lon };
@@ -56,6 +62,45 @@ function classifyItem(tags = {}) {
   return { type: "patrimoine", categorie: "Curiosité & patrimoine" };
 }
 
+async function resolveCommuneFromCoords(lat, lon, fallbackTags = {}) {
+  const cacheKey = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+  if (communeCache.has(cacheKey)) {
+    return communeCache.get(cacheKey);
+  }
+
+  const osmFallback = (
+    fallbackTags["addr:city"] ||
+    fallbackTags["is_in:city"] ||
+    "Somme"
+  ).trim();
+
+  try {
+    const url = `https://geo.api.gouv.fr/communes?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&fields=nom,codesPostaux,codeDepartement&format=json`;
+    const res = await fetch(url, {
+      headers: {
+        Accept: "application/json",
+        "User-Agent": "ToutPresBaladesSomme/0.1 (balades.toutpres.org)",
+      },
+    });
+
+    if (res.ok) {
+      const list = await res.json();
+      if (Array.isArray(list) && list.length > 0) {
+        const commune80 = list.find((c) => c.codeDepartement === "80") || list[0];
+        if (commune80?.nom) {
+          communeCache.set(cacheKey, commune80.nom);
+          return commune80.nom;
+        }
+      }
+    }
+  } catch {
+    // Repli silencieux sur les tags OSM puis "Somme"
+  }
+
+  communeCache.set(cacheKey, osmFallback);
+  return osmFallback;
+}
+
 async function fetchOverpass() {
   for (const endpoint of OVERPASS_ENDPOINTS) {
     try {
@@ -82,7 +127,7 @@ async function fetchOverpass() {
 async function main() {
   const elements = await fetchOverpass();
   const seen = new Set();
-  const items = [];
+  const candidates = [];
 
   for (const el of elements) {
     const tags = el.tags || {};
@@ -97,21 +142,38 @@ async function main() {
     seen.add(key);
 
     const { type, categorie } = classifyItem(tags);
-    const commune = (tags["addr:city"] || tags["is_in:city"] || "Somme").trim();
-    const distanceKm = tags.distance ? Number.parseFloat(String(tags.distance).replace(",", ".")) : undefined;
+    const distanceKm = tags.distance
+      ? Number.parseFloat(String(tags.distance).replace(",", "."))
+      : undefined;
 
-    items.push({
+    candidates.push({
       id: `osm-${el.type}-${el.id}`,
       titre,
       type,
       categorie,
-      commune,
+      tags,
       lat: Number(coords.lat.toFixed(6)),
       lon: Number(coords.lon.toFixed(6)),
       ...(Number.isFinite(distanceKm) && distanceKm > 0 ? { distanceKm } : {}),
       ...(tags.description ? { description: String(tags.description).trim() } : {}),
       source: "OpenStreetMap",
     });
+  }
+
+  const items = [];
+  for (let i = 0; i < candidates.length; i++) {
+    const c = candidates[i];
+    const commune = await resolveCommuneFromCoords(c.lat, c.lon, c.tags);
+    const { tags: _ignored, ...cleanItem } = c;
+    items.push({
+      ...cleanItem,
+      commune,
+    });
+
+    // Petite pause périodique pour rester courtois envers geo.api.gouv.fr
+    if ((i + 1) % 15 === 0) {
+      await sleep(120);
+    }
   }
 
   items.sort((a, b) => a.titre.localeCompare(b.titre, "fr"));
