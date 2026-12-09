@@ -1,0 +1,2619 @@
+{
+  "departement": "Somme (80)",
+  "misAJourLe": "2026-12-09T16:44:47.788Z",
+  "total": 261,
+  "items": [
+    {
+      "id": "osm-node-1352158813",
+      "titre": "'Crucifix Corner' Memorial",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.026874,
+      "lon": 2.666091,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1363997778",
+      "titre": "'the Dying Horse' Memorial to the 58th (London) Division",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 49.909065,
+      "lon": 2.64953,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1363982114",
+      "titre": "12th Battalion Gloucestershire Regiment Memorial",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.025222,
+      "lon": 2.797182,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1411771188",
+      "titre": "14th battalion Royal Welsh Fusiliers Memorial Bench",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.00014,
+      "lon": 2.743619,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1354495677",
+      "titre": "18th (Eastern) Division Memorial, Trones Wood",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.006753,
+      "lon": 2.808295,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1363982115",
+      "titre": "20th (Light) Division Memorial",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.014338,
+      "lon": 2.834392,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1332844106",
+      "titre": "2nd Australian Division Memorial (The Windmill)",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.044947,
+      "lon": 2.736051,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1352426812",
+      "titre": "41st English Division Memorial",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.049676,
+      "lon": 2.821665,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1339189851",
+      "titre": "47th (London) Division Memorial",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.036908,
+      "lon": 2.785878,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1363982172",
+      "titre": "7th Battalion East Yorkshire Regiment (Green Howards) Memorial",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 49.995407,
+      "lon": 2.711441,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1037461111",
+      "titre": "Abbaye du Gard",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.961494,
+      "lon": 2.109299,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1376042863",
+      "titre": "AIF Memorial - Mouquet Farm Plaque",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.049507,
+      "lon": 2.708199,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1307520810",
+      "titre": "Bateau \"Le Benoît Champy\"",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.184792,
+      "lon": 1.495105,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-510346847",
+      "titre": "Beffroi",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Douai",
+      "lat": 50.367867,
+      "lon": 3.080604,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1411766006",
+      "titre": "Bell's Redoubt Memorial",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.020135,
+      "lon": 2.730734,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1363997780",
+      "titre": "Borne Vauthier № 10",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 49.870581,
+      "lon": 2.52641,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1356788861",
+      "titre": "Borne Vauthier № 21",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.121214,
+      "lon": 2.668669,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-638296084",
+      "titre": "Boucher de Perthes",
+      "type": "patrimoine",
+      "categorie": "Musée & lieu culturel",
+      "commune": "Somme",
+      "lat": 50.107174,
+      "lon": 1.833389,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1363982167",
+      "titre": "British 19th (Western) Division Memorial",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.020694,
+      "lon": 2.695426,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1411766096",
+      "titre": "British 34th Division Memorial",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.021843,
+      "lon": 2.696848,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1363982140",
+      "titre": "British 34th Division Memorial Bench",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.018564,
+      "lon": 2.687401,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-997741799",
+      "titre": "Calvaierr",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.915215,
+      "lon": 1.760408,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-964852344",
+      "titre": "calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.084704,
+      "lon": 1.516493,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-445005794",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.61925,
+      "lon": 3.124425,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-445006030",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.625333,
+      "lon": 3.15747,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-476002291",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.633378,
+      "lon": 3.059124,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-620903004",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Belvédère & point de vue",
+      "commune": "Somme",
+      "lat": 50.099731,
+      "lon": 1.442834,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-622139675",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.067449,
+      "lon": 1.387428,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-622576184",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.074813,
+      "lon": 1.45826,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-622583117",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.068956,
+      "lon": 1.460026,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-623710746",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.183465,
+      "lon": 1.494608,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-633481019",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.215647,
+      "lon": 1.711191,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-633506962",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.211632,
+      "lon": 1.687439,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-633660098",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.221351,
+      "lon": 1.696747,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-635119052",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.216598,
+      "lon": 1.765217,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-640346921",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.09875,
+      "lon": 1.840789,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-640396009",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.096685,
+      "lon": 1.837182,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-643509815",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.111231,
+      "lon": 1.769095,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-653705120",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.085732,
+      "lon": 1.719198,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-653732750",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.07389,
+      "lon": 1.755316,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-655135185",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.064734,
+      "lon": 1.753167,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-655197336",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.089672,
+      "lon": 1.789216,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-655197368",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.096004,
+      "lon": 1.792082,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-655295734",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.062098,
+      "lon": 1.638012,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-656094735",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.094555,
+      "lon": 1.643432,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-656278720",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.099631,
+      "lon": 1.670353,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-656278804",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.102246,
+      "lon": 1.672546,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-656353598",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.078369,
+      "lon": 1.675095,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-656405994",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.057107,
+      "lon": 1.67301,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-656410211",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.074594,
+      "lon": 1.666686,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-670579917",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.728398,
+      "lon": 1.869212,
+      "description": "Calvaire : Socle : Rivet en fer scellé - Point vu en place en 2005",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-720592575",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.32568,
+      "lon": 1.599771,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-724406226",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.332376,
+      "lon": 1.578892,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-724450759",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.351277,
+      "lon": 1.568767,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-725297770",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.302049,
+      "lon": 1.653586,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-726558536",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.275406,
+      "lon": 1.698072,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-726558544",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.280168,
+      "lon": 1.695072,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-727378019",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.273979,
+      "lon": 1.661342,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-727446049",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.290145,
+      "lon": 1.5949,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-727463588",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.282392,
+      "lon": 1.595274,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-727535047",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.274434,
+      "lon": 1.597105,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-963205049",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.088287,
+      "lon": 1.481452,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-964796164",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.106146,
+      "lon": 1.528053,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-964810166",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.09792,
+      "lon": 1.507386,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-965110558",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.119385,
+      "lon": 1.549084,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-965932887",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.103805,
+      "lon": 1.587638,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-965952541",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.091635,
+      "lon": 1.581296,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-970128235",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.155928,
+      "lon": 1.617309,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-971860676",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.123622,
+      "lon": 1.657567,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-971983207",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.070664,
+      "lon": 1.57762,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-973641032",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.05843,
+      "lon": 1.501645,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-973654716",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.063016,
+      "lon": 1.535823,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-973660020",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.067388,
+      "lon": 1.534706,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-973867196",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.989263,
+      "lon": 1.552974,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-973867285",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.988353,
+      "lon": 1.558993,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-979085893",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.059731,
+      "lon": 1.841528,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-979099582",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.058286,
+      "lon": 1.824828,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-980686716",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.986598,
+      "lon": 1.607497,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-980881440",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.011302,
+      "lon": 1.600817,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-980881837",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.008585,
+      "lon": 1.60102,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-980959635",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.020238,
+      "lon": 1.624356,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-981354645",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.961797,
+      "lon": 1.62837,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-981355082",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.95787,
+      "lon": 1.626431,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-983100346",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.949213,
+      "lon": 1.596297,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-983406059",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.972574,
+      "lon": 1.65181,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-985755716",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.235189,
+      "lon": 1.664721,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-985755755",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.237263,
+      "lon": 1.67016,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-985755819",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.23777,
+      "lon": 1.662969,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-986401974",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.246089,
+      "lon": 1.738032,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-986404958",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.241949,
+      "lon": 1.747318,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-986679099",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.077333,
+      "lon": 1.877009,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-986825271",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.97233,
+      "lon": 1.689341,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-987608508",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.009965,
+      "lon": 1.665656,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-987615750",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.012698,
+      "lon": 1.6796,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-987625122",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.990255,
+      "lon": 1.677189,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-993893315",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.037571,
+      "lon": 1.681866,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-993907216",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.052208,
+      "lon": 1.68599,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-995038262",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.057173,
+      "lon": 1.711644,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-995055852",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.064979,
+      "lon": 1.710005,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-995067212",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.066854,
+      "lon": 1.71552,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-996065198",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.04024,
+      "lon": 1.762404,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-996387067",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.913919,
+      "lon": 1.732915,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-996387072",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.914899,
+      "lon": 1.728906,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-996387080",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.907017,
+      "lon": 1.733383,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-996423385",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.920953,
+      "lon": 1.749772,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-997628538",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.913726,
+      "lon": 1.71645,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-997628609",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.915503,
+      "lon": 1.723909,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-997642258",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.915634,
+      "lon": 1.7711,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-997741805",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.921523,
+      "lon": 1.768351,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1005674072",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.049335,
+      "lon": 1.928318,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1007542307",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.992428,
+      "lon": 1.880735,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1007590993",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.989953,
+      "lon": 1.87193,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1008156960",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.97253,
+      "lon": 1.845109,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1010751544",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.983107,
+      "lon": 1.767391,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1010804253",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.043448,
+      "lon": 1.952156,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1010804276",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.044655,
+      "lon": 1.94951,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1013603095",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.01609,
+      "lon": 1.995141,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1013679879",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.009393,
+      "lon": 1.997509,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1013765276",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.009411,
+      "lon": 1.987825,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1020284436",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.980004,
+      "lon": 2.065032,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1020284519",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.979726,
+      "lon": 2.06015,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1020441989",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.976705,
+      "lon": 2.060452,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1024749266",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.003434,
+      "lon": 1.739618,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1024749327",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.003892,
+      "lon": 1.727239,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1024758679",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.002143,
+      "lon": 1.734793,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1024758680",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.000819,
+      "lon": 1.735344,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1024918824",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.02565,
+      "lon": 1.725218,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1025294670",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.02988,
+      "lon": 1.86494,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1031370049",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.016793,
+      "lon": 1.818994,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1036140764",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.925525,
+      "lon": 2.202901,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1036982287",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.907415,
+      "lon": 2.159036,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1037025749",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.93481,
+      "lon": 2.175937,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1037281016",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.967616,
+      "lon": 2.13271,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1039591695",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.97752,
+      "lon": 2.636167,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1041541287",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.001911,
+      "lon": 2.590548,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1043353983",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.965879,
+      "lon": 2.620798,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1043405067",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.962432,
+      "lon": 2.616141,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1048630352",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.955576,
+      "lon": 2.540854,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1052008021",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.907561,
+      "lon": 2.433496,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1052166338",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.937638,
+      "lon": 2.42972,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1054488621",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.941655,
+      "lon": 2.44413,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1070567200",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.21206,
+      "lon": 2.338938,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1071232559",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.200705,
+      "lon": 2.400217,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1072757807",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.19806,
+      "lon": 2.415237,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1072910038",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.208208,
+      "lon": 2.455142,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1073071125",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.115508,
+      "lon": 2.341229,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1073495357",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.108844,
+      "lon": 2.256576,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1074984507",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.106768,
+      "lon": 2.255016,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1075301734",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.115644,
+      "lon": 2.236647,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1075764244",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.060892,
+      "lon": 2.216996,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1075794773",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.056152,
+      "lon": 2.219516,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1075858516",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.052909,
+      "lon": 2.222021,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1076699520",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.038148,
+      "lon": 2.274977,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1076749512",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.037201,
+      "lon": 2.27089,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1076902900",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.033958,
+      "lon": 2.269401,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1077074510",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.036211,
+      "lon": 2.2357,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1079040609",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.018225,
+      "lon": 2.179206,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1079076138",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.017309,
+      "lon": 2.201132,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1082508264",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.04788,
+      "lon": 2.163221,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1082592642",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.054369,
+      "lon": 2.188604,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1082636610",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.05448,
+      "lon": 2.179407,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1086864528",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.134458,
+      "lon": 1.882788,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1088985464",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.138632,
+      "lon": 1.945162,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1089169054",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.129908,
+      "lon": 1.947254,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1089206383",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.133844,
+      "lon": 1.954121,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1089303084",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.129668,
+      "lon": 1.927881,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1091018371",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.128323,
+      "lon": 1.908278,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1091135464",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.151683,
+      "lon": 1.900345,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1091135640",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.153443,
+      "lon": 1.897194,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1091174802",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.149364,
+      "lon": 1.906246,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1091678401",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.155768,
+      "lon": 1.848878,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1091703054",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.169823,
+      "lon": 1.882667,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1092047928",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.249127,
+      "lon": 1.876118,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1096680950",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.220309,
+      "lon": 1.895704,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1104378779",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.27775,
+      "lon": 1.721994,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1104536782",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.302933,
+      "lon": 1.774265,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1104590786",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.316185,
+      "lon": 1.755206,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1106436236",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.294224,
+      "lon": 1.834243,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1107803009",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.298795,
+      "lon": 1.701398,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1107855376",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.265077,
+      "lon": 1.825218,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1109265714",
+      "titre": "Calvaire",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.274114,
+      "lon": 1.790293,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-450150060",
+      "titre": "Calvaire de Caumont",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.628518,
+      "lon": 3.183768,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-445006021",
+      "titre": "calvaire de Crépigny",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.613328,
+      "lon": 3.117864,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-445999127",
+      "titre": "Calvaire de Neuflieux",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.620131,
+      "lon": 3.16357,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-624188528",
+      "titre": "Calvaire des marins",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.185992,
+      "lon": 1.638521,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-981354546",
+      "titre": "Château d'Ansennes",
+      "type": "patrimoine",
+      "categorie": "Château & édifice ancien",
+      "commune": "Somme",
+      "lat": 49.957573,
+      "lon": 1.606918,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-970458226",
+      "titre": "Château d'Arrest",
+      "type": "patrimoine",
+      "categorie": "Château & édifice ancien",
+      "commune": "Somme",
+      "lat": 50.121875,
+      "lon": 1.617882,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1037301440",
+      "titre": "Château d'En-Bas",
+      "type": "patrimoine",
+      "categorie": "Château & édifice ancien",
+      "commune": "Somme",
+      "lat": 49.961974,
+      "lon": 2.13163,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1075888645",
+      "titre": "Château de Canaples",
+      "type": "patrimoine",
+      "categorie": "Château & édifice ancien",
+      "commune": "Somme",
+      "lat": 50.051743,
+      "lon": 2.214971,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1018810689",
+      "titre": "Château de Flixecourt",
+      "type": "patrimoine",
+      "categorie": "Château & édifice ancien",
+      "commune": "Somme",
+      "lat": 50.017729,
+      "lon": 2.072313,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-995038114",
+      "titre": "Château de Rogeant",
+      "type": "patrimoine",
+      "categorie": "Château & édifice ancien",
+      "commune": "Somme",
+      "lat": 50.059745,
+      "lon": 1.711107,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-995055943",
+      "titre": "Château de Toeufles",
+      "type": "patrimoine",
+      "categorie": "Château & édifice ancien",
+      "commune": "Somme",
+      "lat": 50.064363,
+      "lon": 1.707833,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-348992488",
+      "titre": "Corbie brickworks (Red Baron)",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.933639,
+      "lon": 2.544257,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1313833196",
+      "titre": "Couvent des Carmelles",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.109318,
+      "lon": 1.832861,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-930712155",
+      "titre": "Cristal Fontaine",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.621523,
+      "lon": 1.515216,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-979333317",
+      "titre": "Croix de Mission",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.992156,
+      "lon": 1.610526,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-348993735",
+      "titre": "Franco Australian Museum",
+      "type": "patrimoine",
+      "categorie": "Musée & lieu culturel",
+      "commune": "Villers-Bretonneux",
+      "lat": 49.866135,
+      "lon": 2.517171,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1357936744",
+      "titre": "Grévillers New Zealand Memorial",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.109018,
+      "lon": 2.819668,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-631678949",
+      "titre": "Jeanne d'Arc",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.214538,
+      "lon": 1.628451,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-640446324",
+      "titre": "La Barre",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.103573,
+      "lon": 1.825935,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1089303031",
+      "titre": "La Ferme de Drugy",
+      "type": "patrimoine",
+      "categorie": "Château & édifice ancien",
+      "commune": "Somme",
+      "lat": 50.129834,
+      "lon": 1.935008,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-415545125",
+      "titre": "Les Jardins de Valloires",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 50.346983,
+      "lon": 1.820987,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1364000392",
+      "titre": "Liverpool & Manchester Pals Memorial",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.00626,
+      "lon": 2.783076,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1352158763",
+      "titre": "Mémorial à la 18e Division britannique (Première Guerre mondiale)",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.052701,
+      "lon": 2.685574,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1352426483",
+      "titre": "Mémorial à la 363e Régiment d'Infanterie - Août-Sept 1916",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 49.961339,
+      "lon": 2.857622,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1363985449",
+      "titre": "Mémorial de la 29ᵉ Division britannique",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.072941,
+      "lon": 2.648102,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1411766004",
+      "titre": "Memorial to the 12th Battalion, Manchester Regiment",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.018995,
+      "lon": 2.733788,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1352995889",
+      "titre": "Memorial to the Guards Division",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.031742,
+      "lon": 2.842473,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-985572677",
+      "titre": "Monuement",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.152167,
+      "lon": 1.748185,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-475330799",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 49.654991,
+      "lon": 3.050149,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-489356839",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 49.61004,
+      "lon": 3.195381,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-963473638",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.142576,
+      "lon": 1.52611,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-970824410",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.119468,
+      "lon": 1.653909,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-973723444",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.042168,
+      "lon": 1.525612,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-980686709",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 49.989548,
+      "lon": 1.611386,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-981185068",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.033422,
+      "lon": 1.617422,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-985779144",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.239155,
+      "lon": 1.66534,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-996362549",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 49.911447,
+      "lon": 1.737107,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-997642207",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 49.917836,
+      "lon": 1.767103,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1005662848",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 49.945443,
+      "lon": 1.806164,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1008409493",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 49.964966,
+      "lon": 1.79865,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1010751512",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 49.985815,
+      "lon": 1.76873,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1012627964",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.011046,
+      "lon": 1.907393,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1024808991",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.000171,
+      "lon": 1.706898,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1024989448",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.026995,
+      "lon": 1.767418,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1037032348",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 49.933934,
+      "lon": 2.179058,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1052108583",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 49.937945,
+      "lon": 2.428386,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1054724307",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 49.97506,
+      "lon": 2.450732,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1054795565",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 49.969,
+      "lon": 2.206071,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1070574314",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.211212,
+      "lon": 2.336969,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1070932531",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.20774,
+      "lon": 2.320036,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1074984544",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.106651,
+      "lon": 2.25908,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1075466939",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.08237,
+      "lon": 2.249167,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1080786083",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.048236,
+      "lon": 2.15812,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1092009469",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.205478,
+      "lon": 1.823758,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1104849162",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.34866,
+      "lon": 1.74637,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1106364289",
+      "titre": "Monument",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.28594,
+      "lon": 1.827849,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1338819903",
+      "titre": "Monument à la 37e division britannique (1917)",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.269773,
+      "lon": 2.891643,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-638384066",
+      "titre": "Monument aux Déportés",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.107626,
+      "lon": 1.83556,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-996133950",
+      "titre": "Monument aux Morts",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.042382,
+      "lon": 1.721127,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1252189627",
+      "titre": "Monument aux morts de Beaumont",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.08271,
+      "lon": 2.657904,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-268807343",
+      "titre": "Monument aux picards martyrs de la résistance'",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 49.891139,
+      "lon": 2.303886,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1139758136",
+      "titre": "Monument Bouriat - Trintignant",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 49.877474,
+      "lon": 2.978129,
+      "description": "Le 21 mai 1933, Guy Bouriat se tue pendant le Grand Prix de Picardie tandis que Louis Trintignant s'était tué pendant les essais. L'architecte Daniel Roguet dessine le monument à leur mémoire.",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-638296086",
+      "titre": "Monument de l'Amiral Courbet",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.107832,
+      "lon": 1.832269,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1352158738",
+      "titre": "Monument de la Grand Guerre",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.023767,
+      "lon": 2.657734,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-268807351",
+      "titre": "Monument du maréchal Leclerc de Hauteclocque",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 49.891362,
+      "lon": 2.302701,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1382730169",
+      "titre": "Monument to the 1st Black Watch & 1st Cameron Highlanders",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.038754,
+      "lon": 2.788816,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-441905169",
+      "titre": "Musée Agricole",
+      "type": "patrimoine",
+      "categorie": "Musée & lieu culturel",
+      "commune": "Somme",
+      "lat": 49.627682,
+      "lon": 2.030957,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1382276736",
+      "titre": "Musée de l'Abeille",
+      "type": "patrimoine",
+      "categorie": "Musée & lieu culturel",
+      "commune": "Somme",
+      "lat": 50.381841,
+      "lon": 1.989979,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-972189944",
+      "titre": "Musée Louis-Philippe",
+      "type": "patrimoine",
+      "categorie": "Musée & lieu culturel",
+      "commune": "Somme",
+      "lat": 50.049365,
+      "lon": 1.417119,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1374219612",
+      "titre": "Notre-Dame de la Falaise",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.073287,
+      "lon": 1.391425,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-413504867",
+      "titre": "Petit Train de la Haute Somme",
+      "type": "patrimoine",
+      "categorie": "Musée & lieu culturel",
+      "commune": "La Neuville-lès-Bray",
+      "lat": 49.923063,
+      "lon": 2.72924,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1352427019",
+      "titre": "Pipers Memorial",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.02622,
+      "lon": 2.803469,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-298637404",
+      "titre": "Quai des Hortillonages",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.896488,
+      "lon": 2.311623,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1037085997",
+      "titre": "Ruines du château",
+      "type": "patrimoine",
+      "categorie": "Château & édifice ancien",
+      "commune": "Somme",
+      "lat": 49.943107,
+      "lon": 2.141441,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1323104774",
+      "titre": "Scottish Divisions Memorial at the Sunken Lane",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.085769,
+      "lon": 2.648279,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-987620376",
+      "titre": "Seigneurie de Plouy",
+      "type": "patrimoine",
+      "categorie": "Château & édifice ancien",
+      "commune": "Somme",
+      "lat": 50.013371,
+      "lon": 1.692881,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-925662407",
+      "titre": "Source de la Chevrette",
+      "type": "patrimoine",
+      "categorie": "Curiosité & patrimoine",
+      "commune": "Somme",
+      "lat": 49.614506,
+      "lon": 1.519877,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-724502442",
+      "titre": "Stèle",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.335686,
+      "lon": 1.548917,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-1356011402",
+      "titre": "The 'Accrington Pals' (11th Bataillon East Lancashire Regiment) Memorial",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Somme",
+      "lat": 50.105744,
+      "lon": 2.656473,
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "osm-node-410325634",
+      "titre": "Tranchées de première ligne des Britanniques",
+      "type": "patrimoine",
+      "categorie": "Belvédère & point de vue",
+      "commune": "Somme",
+      "lat": 50.074679,
+      "lon": 2.648707,
+      "source": "OpenStreetMap"
+    }
+  ]
+}
