@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useMemo, useState } from "react";
 import {
   Compass,
@@ -11,10 +12,18 @@ import {
   PlusCircle,
   Info,
 } from "lucide-react";
-import CarteBalades from "@/components/CarteBalades";
 import { FicheDetailModal, ProposerLieuModal } from "@/components/BaladeModals";
 import { supabase } from "@/lib/supabase";
 import type { LieuOuBalade, TypeEntite } from "@/types/balade";
+
+const CarteBalades = dynamic(() => import("@/components/CarteBalades"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-[340px] w-full items-center justify-center rounded-card border border-line bg-surface text-small text-ink-soft shadow-card sm:h-[400px]">
+      Chargement de la carte...
+    </div>
+  ),
+});
 
 function distanceHaversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const R = 6371;
