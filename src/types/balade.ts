@@ -10,6 +10,8 @@ export interface LieuOuBalade {
   lon: number;
   distanceKm?: number;
   description?: string;
+  descriptionDetaillee?: string;
+  image?: string;
   source: string;
 }
 
@@ -18,18 +20,4 @@ export interface DonneesBaladesSomme {
   misAJourLe: string;
   total: number;
   items: LieuOuBalade[];
-}
-
-export interface LieuOuBalade {
-  id: string;
-  titre: string;
-  type: TypeEntite;
-  categorie: string;
-  commune: string;
-  lat: number;
-  lon: number;
-  distanceKm?: number;
-  description?: string;
-  image?: string;
-  source: string;
 }
