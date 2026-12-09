@@ -27,194 +27,6 @@ const CAT = {
 const BALADE_CATS = new Set([CAT.SENTIER, CAT.VELO, CAT.EAU, CAT.NATURE]);
 const CAT_ORDER = Object.values(CAT);
 
-const GRANDS_MEMORIAUX_SOMME = [
-  {
-    titre: 'Mémorial terre-neuvien de Beaumont-Hamel',
-    cat: CAT.MEMOIRE,
-    lat: 50.0747,
-    lon: 2.6486,
-    desc: 'Site mémoriel majeur de la bataille de la Somme (1916), tranchées préservées et parc paysager.',
-  },
-  {
-    titre: "Mémorial d'Auchonvillers",
-    cat: CAT.MEMOIRE,
-    lat: 50.0725,
-    lon: 2.6164,
-    desc: 'Site commémoratif de la Première Guerre mondiale dans le secteur de l’Ancre.',
-  },
-  {
-    titre: 'Mémorial franco-britannique de Thiepval',
-    cat: CAT.MEMOIRE,
-    lat: 50.0511,
-    lon: 2.6869,
-    desc: 'Monument aux disparus de la Somme et centre d’interprétation historique.',
-  },
-  {
-    titre: 'Cimetière militaire du Commonwealth de Thiepval et Authuile',
-    cat: CAT.MEMOIRE,
-    lat: 50.0442,
-    lon: 2.6778,
-    desc: 'Cimetière militaire de la Première Guerre mondiale aux abords de Thiepval et Authuile.',
-  },
-  {
-    titre: 'Cimetière britannique de Pozières',
-    cat: CAT.MEMOIRE,
-    lat: 50.0314,
-    lon: 2.7178,
-    desc: 'Cimetière militaire du Commonwealth sur le plateau de Pozières, secteur d’Ovillers-La Boisselle.',
-  },
-  {
-    titre: 'Mémorial aux disparus de Pozières',
-    cat: CAT.MEMOIRE,
-    lat: 50.0316,
-    lon: 2.7183,
-    desc: 'Mémorial dédié aux soldats britanniques sans sépulture connue de la bataille de Pozières.',
-  },
-  {
-    titre: 'Mémorial national sud-africain de Delville Wood à Longueval',
-    cat: CAT.MEMOIRE,
-    lat: 50.0258,
-    lon: 2.8136,
-    desc: 'Mémorial et bois commémoratif dédiés à la brigade d’infanterie sud-africaine en 1916.',
-  },
-  {
-    titre: 'Cimetière du Commonwealth de Longueval',
-    cat: CAT.MEMOIRE,
-    lat: 50.0225,
-    lon: 2.8069,
-    desc: 'Site funéraire de la Première Guerre mondiale à proximité de Longueval.',
-  },
-  {
-    titre: 'Nécropole nationale et chapelle du Souvenir français de Rancourt',
-    cat: CAT.MEMOIRE,
-    lat: 49.9636,
-    lon: 2.9481,
-    desc: 'Nécropole nationale française et chapelle commémorative de la bataille de la Somme.',
-  },
-  {
-    titre: 'Cimetière allemand de Rancourt',
-    cat: CAT.MEMOIRE,
-    lat: 49.9653,
-    lon: 2.9497,
-    desc: 'Cimetière militaire allemand rassemblant des combattants tombés dans le secteur de Rancourt.',
-  },
-  {
-    titre: 'Cimetière militaire du Commonwealth de Bouchavesnes-Bergen',
-    cat: CAT.MEMOIRE,
-    lat: 49.9742,
-    lon: 2.9311,
-    desc: 'Cimetière militaire de la Première Guerre mondiale en Haute-Somme.',
-  },
-  {
-    titre: 'Mémorial national australien de Villers-Bretonneux',
-    cat: CAT.MEMOIRE,
-    lat: 49.8861,
-    lon: 2.5131,
-    desc: 'Mémorial majeur dédié aux soldats australiens tombés en France et en Belgique.',
-  },
-  {
-    titre: 'Cimetière militaire du Commonwealth de Villers-Bretonneux et Fouilloy',
-    cat: CAT.MEMOIRE,
-    lat: 49.8856,
-    lon: 2.5119,
-    desc: 'Cimetière militaire de la Première Guerre mondiale entre Villers-Bretonneux et Fouilloy.',
-  },
-  {
-    titre: 'Cimetière chinois de Nolette à Noyelles-sur-Mer',
-    cat: CAT.MEMOIRE,
-    lat: 50.1758,
-    lon: 1.6889,
-    desc: 'Lieu de mémoire unique dédié aux travailleurs du Corps de travailleurs chinois durant la Grande Guerre.',
-  },
-  {
-    titre: 'Cimetière militaire du Commonwealth de Louvencourt',
-    cat: CAT.MEMOIRE,
-    lat: 50.1231,
-    lon: 2.5114,
-    desc: 'Cimetière militaire du Commonwealth situé dans le nord de la Somme.',
-  },
-];
-
-const GRANDES_BALADES_NATURE_SOMME = [
-  {
-    titre: 'Baie de Somme — Sentiers du littoral',
-    cat: CAT.SENTIER,
-    lat: 50.215,
-    lon: 1.625,
-    desc: 'Balades et randonnées pédestres entre estuaire, prés-salés, digues et points de vue maritimes.',
-  },
-  {
-    titre: 'Parc du Marquenterre',
-    cat: CAT.NATURE,
-    lat: 50.2339,
-    lon: 1.6136,
-    desc: 'Réserve ornithologique et sentiers d’observation de la faune sauvage en baie de Somme.',
-  },
-  {
-    titre: 'Réserve naturelle nationale de la Baie de Somme',
-    cat: CAT.NATURE,
-    lat: 50.205,
-    lon: 1.595,
-    desc: 'Espace naturel protégé majeur abritant phoques, oiseaux migrateurs et vasières.',
-  },
-  {
-    titre: 'Hortillonnages d’Amiens — Barques & rives',
-    cat: CAT.EAU,
-    lat: 49.9035,
-    lon: 2.318,
-    desc: 'Balades en barque ou à pied le long des rieux, marais et jardins flottants de la Somme.',
-  },
-  {
-    titre: 'Canal et vallée de la Somme — Navigation & halage',
-    cat: CAT.EAU,
-    lat: 49.955,
-    lon: 2.485,
-    desc: 'Parcours nautiques, bateaux promenades et chemins de halage au fil de l’eau dans la Somme.',
-  },
-  {
-    titre: 'Réserve naturelle nationale des Étangs de Saint-Ladre',
-    cat: CAT.NATURE,
-    lat: 49.914,
-    lon: 2.337,
-    desc: 'Zone humide protégée et espace de découverte naturaliste aux portes d’Amiens.',
-  },
-  {
-    titre: 'Véloroute de la Vallée de la Somme (V30)',
-    cat: CAT.VELO,
-    lat: 49.96,
-    lon: 2.52,
-    desc: 'Itinéraire cyclable et voie verte le long du canal et des paysages de la vallée de la Somme.',
-  },
-  {
-    titre: 'Sentier de grande randonnée GR 800 — Vallée de la Somme',
-    cat: CAT.SENTIER,
-    lat: 49.95,
-    lon: 2.45,
-    desc: 'Itinéraire pédestre reliant la vallée de la Somme jusqu’au littoral.',
-  },
-  {
-    titre: 'Falaises et larris de la vallée de la Somme',
-    cat: CAT.BELVEDERE,
-    lat: 49.943,
-    lon: 2.509,
-    desc: 'Coteaux calcaires, pelouses sèches et points de vue dominant la vallée.',
-  },
-  {
-    titre: 'Forêt domaniale de Crécy',
-    cat: CAT.NATURE,
-    lat: 50.268,
-    lon: 1.835,
-    desc: 'Massif forestier propice aux randonnées pédestres, VTT et balades en pleine nature.',
-  },
-  {
-    titre: 'Marais de Camon et de la vallée de l’Avre',
-    cat: CAT.NATURE,
-    lat: 49.888,
-    lon: 2.338,
-    desc: 'Espaces humides et sentiers paisibles à proximité d’Amiens et de la vallée de l’Avre.',
-  },
-];
-
 /* ------------------------------ utilitaires ------------------------------ */
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = (...a) => console.log('[balades]', ...a);
@@ -358,7 +170,6 @@ async function fetchDatatourisme() {
 
   const pageSize = 250;
   const maxPages = 16;
-  const typeFilter = 'Tour,CulturalHeritage,NaturalHeritage';
   const deptFilter = `isLocatedAt.schema:address.hasAddressCity.isPartOfDepartment.insee=${DEPT}`;
   const rawObjects = [];
 
@@ -366,7 +177,7 @@ async function fetchDatatourisme() {
     const url =
       `https://api.datatourisme.fr/v1/catalog` +
       `?page_size=${pageSize}&page=${page}` +
-      `&filters=${encodeURIComponent(`${deptFilter};rdf:type=${typeFilter}`)}`;
+      `&filters=${encodeURIComponent(deptFilter)}`;
 
     const json = await request(url, {
       headers: {
@@ -606,33 +417,6 @@ async function fetchOverpass() {
   return out;
 }
 
-/* --------------------- Socles de référence Somme (80) -------------------- */
-function fetchGrandsMemoriaux() {
-  return GRANDS_MEMORIAUX_SOMME.map((m) => ({
-    titre: cap1(m.titre),
-    lat: m.lat,
-    lon: m.lon,
-    cat: m.cat,
-    desc: m.desc,
-    src: 'Patrimoine & Mémoire Somme (80)',
-    prio: 2,
-    major: true,
-  }));
-}
-
-function fetchGrandesBaladesNature() {
-  return GRANDES_BALADES_NATURE_SOMME.map((b) => ({
-    titre: cap1(b.titre),
-    lat: b.lat,
-    lon: b.lon,
-    cat: b.cat,
-    desc: b.desc,
-    src: 'Balades & Nature Somme (80)',
-    prio: 2,
-    major: true,
-  }));
-}
-
 /* ----------------------- cache + repli sur sources ----------------------- */
 const prev = await readJson(OUT, { items: [] });
 async function source(key, matchSrc, fn) {
@@ -705,8 +489,6 @@ const jobs = [
   source('wikidata', /Wikidata/, fetchWikidata),
   source('merimee', /Mérimée/, fetchMerimee),
   source('museofile', /Muséofile/, fetchMuseofile),
-  source('grands-memoriaux', /Patrimoine & Mémoire Somme/, fetchGrandsMemoriaux),
-  source('grandes-balades', /Balades & Nature Somme/, fetchGrandesBaladesNature),
   process.env.NO_OVERPASS ? [] : source('osm', /OpenStreetMap/, fetchOverpass),
 ];
 const all = (await Promise.all(jobs)).flat();
