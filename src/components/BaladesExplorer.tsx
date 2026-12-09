@@ -1,8 +1,19 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Compass, Landmark, MapPin, Navigation, Search, CalendarDays, PlusCircle } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import {
+  Compass,
+  Landmark,
+  MapPin,
+  Navigation,
+  Search,
+  CalendarDays,
+  PlusCircle,
+  Info,
+} from "lucide-react";
 import CarteBalades from "@/components/CarteBalades";
+import { FicheDetailModal, ProposerLieuModal } from "@/components/BaladeModals";
+import { supabase } from "@/lib/supabase";
 import type { LieuOuBalade, TypeEntite } from "@/types/balade";
 
 function distanceHaversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
@@ -25,27 +36,59 @@ export default function BaladesExplorer({
   initialItems: LieuOuBalade[];
   misAJourLe: string;
 }) {
+  const [communityItems, setCommunityItems] = useState<LieuOuBalade[]>([]);
   const [query, setQuery] = useState("");
   const [typeFiltre, setTypeFiltre] = useState<"tous" | TypeEntite>("tous");
   const [categorieFiltre, setCategorieFiltre] = useState<string>("toutes");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [detailItem, setDetailItem] = useState<LieuOuBalade | null>(null);
+  const [openSuggest, setOpenSuggest] = useState(false);
   const [userCoords, setUserCoords] = useState<{ lat: number; lon: number } | null>(null);
   const [geoStatus, setGeoStatus] = useState<string | null>(null);
-  const [showSuggestNotice, setShowSuggestNotice] = useState(false);
+
+  useEffect(() => {
+    if (!supabase) return;
+    supabase
+      .from("balades_patrimoine_somme")
+      .select("id, titre, type, categorie, commune, lat, lon, distance_km, description")
+      .eq("statut", "publie")
+      .then(({ data }) => {
+        if (!Array.isArray(data)) return;
+        setCommunityItems(
+          data.map((row) => ({
+            id: `sb-${row.id}`,
+            titre: row.titre,
+            type: row.type as TypeEntite,
+            categorie: row.categorie,
+            commune: row.commune,
+            lat: row.lat,
+            lon: row.lon,
+            ...(typeof row.distance_km === "number" ? { distanceKm: row.distance_km } : {}),
+            ...(row.description ? { description: row.description } : {}),
+            source: "Contribution locale",
+          }))
+        );
+      });
+  }, []);
+
+  const allItems = useMemo(
+    () => [...communityItems, ...initialItems],
+    [communityItems, initialItems]
+  );
 
   const categories = useMemo(() => {
     const set = new Set<string>();
-    for (const item of initialItems) {
+    for (const item of allItems) {
       if (typeFiltre === "tous" || item.type === typeFiltre) {
         set.add(item.categorie);
       }
     }
     return ["toutes", ...Array.from(set).sort((a, b) => a.localeCompare(b, "fr"))];
-  }, [initialItems, typeFiltre]);
+  }, [allItems, typeFiltre]);
 
   const enrichedItems = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = initialItems
+    const list = allItems
       .filter((item) => {
         if (typeFiltre !== "tous" && item.type !== typeFiltre) return false;
         if (categorieFiltre !== "toutes" && item.categorie !== categorieFiltre) return false;
@@ -59,7 +102,9 @@ export default function BaladesExplorer({
       })
       .map((item) => {
         if (!userCoords) return item;
-        const dist = Number(distanceHaversineKm(userCoords.lat, userCoords.lon, item.lat, item.lon).toFixed(1));
+        const dist = Number(
+          distanceHaversineKm(userCoords.lat, userCoords.lon, item.lat, item.lon).toFixed(1)
+        );
         return { ...item, distanceKm: dist };
       });
 
@@ -67,7 +112,7 @@ export default function BaladesExplorer({
       return [...list].sort((a, b) => (a.distanceKm ?? 999) - (b.distanceKm ?? 999));
     }
     return list;
-  }, [initialItems, query, typeFiltre, categorieFiltre, userCoords]);
+  }, [allItems, query, typeFiltre, categorieFiltre, userCoords]);
 
   const handleGeoloc = () => {
     if (!navigator.geolocation) {
@@ -84,6 +129,12 @@ export default function BaladesExplorer({
         setGeoStatus("Position non autorisée.");
       }
     );
+  };
+
+  const handleSelectFromMap = (id: string) => {
+    setSelectedId(id);
+    const found = enrichedItems.find((it) => it.id === id);
+    if (found) setDetailItem(found);
   };
 
   return (
@@ -131,7 +182,7 @@ export default function BaladesExplorer({
               typeFiltre === "tous" ? "bg-primary text-white" : "bg-sable text-ink hover:bg-line/50"
             }`}
           >
-            Tout ({initialItems.length})
+            Tout ({allItems.length})
           </button>
           <button
             type="button"
@@ -140,7 +191,9 @@ export default function BaladesExplorer({
               setCategorieFiltre("toutes");
             }}
             className={`flex min-h-11 items-center gap-1.5 rounded-control px-4 text-small font-bold ${
-              typeFiltre === "balade" ? "bg-territoire text-white" : "bg-territoire-tint text-territoire"
+              typeFiltre === "balade"
+                ? "bg-territoire text-white"
+                : "bg-territoire-tint text-territoire"
             }`}
           >
             <Compass size={16} aria-hidden />
@@ -182,21 +235,26 @@ export default function BaladesExplorer({
 
       {/* Carte interactive */}
       <section aria-label="Carte des lieux">
-        <CarteBalades items={enrichedItems} selectedId={selectedId} onSelect={setSelectedId} />
+        <CarteBalades
+          items={enrichedItems}
+          selectedId={selectedId}
+          onSelect={handleSelectFromMap}
+        />
       </section>
 
       {/* Bandeau séparation agenda / contribution */}
       <section className="flex flex-col justify-between gap-3 rounded-card border border-line bg-surface p-4 shadow-card sm:flex-row sm:items-center">
         <div className="text-small text-ink-soft">
-          <span className="font-bold text-ink">Lieux &amp; itinéraires permanents</span> (hors événements datés) •{" "}
-          {enrichedItems.length} résultat{enrichedItems.length > 1 ? "s" : ""} • Mis à jour le{" "}
+          <span className="font-bold text-ink">Lieux &amp; itinéraires permanents</span> (hors
+          événements datés) • {enrichedItems.length} résultat
+          {enrichedItems.length > 1 ? "s" : ""} • Mis à jour le{" "}
           {new Date(misAJourLe).toLocaleDateString("fr-FR")}
         </div>
 
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => setShowSuggestNotice((v) => !v)}
+            onClick={() => setOpenSuggest(true)}
             className="flex min-h-11 items-center gap-1.5 rounded-control bg-balades-tint px-3.5 text-small font-bold text-balades"
           >
             <PlusCircle size={16} aria-hidden />
@@ -212,15 +270,6 @@ export default function BaladesExplorer({
         </div>
       </section>
 
-      {showSuggestNotice && (
-        <div className="rounded-card bg-balades-tint p-4 text-small text-ink">
-          <p className="font-bold text-balades">Contribution citoyenne (Supabase)</p>
-          <p className="mt-1">
-            Le formulaire d&apos;ajout de lieu ou sentier permanent sera connecté à votre table Supabase dédiée aux balades &amp; patrimoine.
-          </p>
-        </div>
-      )}
-
       {/* Liste des fiches */}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {enrichedItems.map((item) => {
@@ -231,7 +280,10 @@ export default function BaladesExplorer({
           return (
             <article
               key={item.id}
-              onClick={() => setSelectedId(item.id)}
+              onClick={() => {
+                setSelectedId(item.id);
+                setDetailItem(item);
+              }}
               className={`flex cursor-pointer flex-col justify-between rounded-card bg-surface p-4 shadow-card transition ${
                 isSelected ? "ring-2 ring-primary" : "hover:translate-y-[-1px]"
               }`}
@@ -240,7 +292,9 @@ export default function BaladesExplorer({
                 <div className="flex items-center justify-between gap-2">
                   <span
                     className={`rounded-[14px] px-3 py-1 text-xs font-bold ${
-                      isBalade ? "bg-territoire-tint text-territoire" : "bg-balades-tint text-balades"
+                      isBalade
+                        ? "bg-territoire-tint text-territoire"
+                        : "bg-balades-tint text-balades"
                     }`}
                   >
                     {item.categorie}
@@ -252,7 +306,9 @@ export default function BaladesExplorer({
                   )}
                 </div>
 
-                <h2 className="mt-3 font-display text-card font-extrabold text-ink">{item.titre}</h2>
+                <h2 className="mt-3 font-display text-card font-extrabold text-ink">
+                  {item.titre}
+                </h2>
                 <p className="mt-1 flex items-center gap-1.5 text-small text-ink-soft">
                   <MapPin size={16} aria-hidden />
                   {item.commune}
@@ -263,8 +319,19 @@ export default function BaladesExplorer({
                 )}
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-line pt-3">
-                <span className="text-xs text-ink-soft">{item.source}</span>
+              <div className="mt-4 flex items-center justify-between gap-2 border-t border-line pt-3">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedId(item.id);
+                    setDetailItem(item);
+                  }}
+                  className="flex min-h-10 items-center gap-1.5 rounded-control bg-sable px-3 text-small font-bold text-ink hover:bg-line/50"
+                >
+                  <Info size={15} aria-hidden />
+                  Détails
+                </button>
                 <a
                   href={routeUrl}
                   target="_blank"
@@ -280,6 +347,9 @@ export default function BaladesExplorer({
           );
         })}
       </section>
+
+      <FicheDetailModal item={detailItem} onClose={() => setDetailItem(null)} />
+      <ProposerLieuModal open={openSuggest} onClose={() => setOpenSuggest(false)} />
     </div>
   );
 }
