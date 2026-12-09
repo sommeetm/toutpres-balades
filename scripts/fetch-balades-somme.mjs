@@ -65,6 +65,18 @@ const cap1 = (s = '') => {
   const t = String(s).trim();
   return t ? t.charAt(0).toLocaleUpperCase('fr') + t.slice(1) : '';
 };
+const cleanRichText = (raw = '') =>
+  String(raw)
+    .replace(/\r\n/g, '\n')
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim();
+const truncateText = (txt = '', maxLen = 220) => {
+  const s = cleanRichText(txt).replace(/\n+/g, ' ');
+  if (s.length <= maxLen) return s;
+  return `${s.slice(0, maxLen - 1).trimEnd()}…`;
+};
 const de = (nom) => (/^[aeiouyàâéèêîôûh]/i.test(nom) ? `d'${nom}` : `de ${nom}`);
 
 function toThumbUrl(raw = '') {
@@ -149,19 +161,46 @@ function extractFrLabel(val) {
   if (!val) return '';
   if (typeof val === 'string') return val.trim();
   if (Array.isArray(val)) {
+    const parts = [];
     for (const item of val) {
       const found = extractFrLabel(item);
-      if (found) return found;
+      if (found && !parts.includes(found)) parts.push(found);
     }
-    return '';
+    return parts.join('\n\n');
   }
   if (typeof val === 'object') {
-    if (Array.isArray(val.fr) && val.fr[0]) return String(val.fr[0]).trim();
+    if (Array.isArray(val.fr) && val.fr.length) {
+      return val.fr.map((x) => String(x).trim()).filter(Boolean).join('\n\n');
+    }
     if (typeof val.fr === 'string') return val.fr.trim();
     if (val['@language'] === 'fr' && val['@value']) return String(val['@value']).trim();
     if (val['@value']) return String(val['@value']).trim();
   }
   return '';
+}
+
+function extractDatatourismeDescription(props = {}) {
+  const descBlocks = Array.isArray(props?.hasDescription)
+    ? props.hasDescription
+    : props?.hasDescription
+      ? [props.hasDescription]
+      : [];
+  const collected = [];
+  for (const b of descBlocks) {
+    for (const key of ['dc:description', 'shortDescription', 'rdfs:comment', 'description']) {
+      const txt = extractFrLabel(b?.[key]);
+      if (txt && !collected.some((existing) => existing.includes(txt) || txt.includes(existing))) {
+        collected.push(txt);
+      }
+    }
+  }
+  for (const key of ['rdfs:comment', 'description']) {
+    const txt = extractFrLabel(props?.[key]);
+    if (txt && !collected.some((existing) => existing.includes(txt) || txt.includes(existing))) {
+      collected.push(txt);
+    }
+  }
+  return cap1(cleanRichText(collected.join('\n\n')));
 }
 
 async function fetchDatatourisme() {
@@ -216,15 +255,7 @@ async function fetchDatatourisme() {
     const lon = num(geo?.['schema:longitude'] ?? geo?.longitude ?? geo?.lon);
     if (!Number.isFinite(lat) || !Number.isFinite(lon) || !inBbox(lat, lon)) continue;
 
-    const descBlock = Array.isArray(props?.hasDescription) ? props.hasDescription[0] : props?.hasDescription;
-    const desc = cap1(
-      extractFrLabel(
-        descBlock?.shortDescription ??
-          descBlock?.['dc:description'] ??
-          props?.['rdfs:comment'] ??
-          props?.description
-      )
-    );
+    const desc = extractDatatourismeDescription(props);
 
     const rep = Array.isArray(props?.hasMainRepresentation)
       ? props.hasMainRepresentation[0]
@@ -393,7 +424,7 @@ function osmTagToThumb(t = {}) {
 
 function buildOsmDescription(t = {}) {
   const rawDesc = t['description:fr'] || (t.description && isFrenchTitle(t.description) ? t.description : '');
-  if (rawDesc) return cap1(rawDesc);
+  if (rawDesc) return cap1(cleanRichText(rawDesc));
 
   const parts = [];
   if (t.from && t.to) parts.push(`Parcours reliant ${t.from} à ${t.to}`);
@@ -436,6 +467,43 @@ async function fetchOverpass() {
   return out;
 }
 
+/* ------------- Enrichissement description via Wikipédia FR ------------- */
+const wikiExtractCache = await readJson(path.join(CACHE_DIR, 'wiki-extracts.json'), {});
+
+async function resolveWikiExtract(titre, commune) {
+  const key = `${norm(titre)}|${norm(commune)}`;
+  if (key in wikiExtractCache) return wikiExtractCache[key] || undefined;
+
+  try {
+    const query = `${titre} ${commune}`.trim();
+    const srchUrl =
+      `https://fr.wikipedia.org/w/api.php` +
+      `?action=query&format=json&origin=*&list=search&srlimit=2&srsearch=${encodeURIComponent(query)}`;
+    const srchJson = await request(srchUrl, { retries: 2, timeout: 20000 });
+    const pageTitle = srchJson?.query?.search?.[0]?.title;
+    if (!pageTitle) {
+      wikiExtractCache[key] = '';
+      return undefined;
+    }
+
+    const extUrl =
+      `https://fr.wikipedia.org/w/api.php` +
+      `?action=query&format=json&origin=*&prop=extracts&exintro=1&explaintext=1&titles=${encodeURIComponent(pageTitle)}`;
+    const extJson = await request(extUrl, { retries: 2, timeout: 20000 });
+    const page = Object.values(extJson?.query?.pages ?? {})[0];
+    const extract = cap1(cleanRichText(page?.extract || ''));
+    if (!extract || GENERIC_DESC.test(extract) || extract.length < 70) {
+      wikiExtractCache[key] = '';
+      return undefined;
+    }
+    const trimmed = extract.length > 950 ? `${extract.slice(0, 947).trimEnd()}…` : extract;
+    wikiExtractCache[key] = trimmed;
+    return trimmed;
+  } catch {
+    return undefined;
+  }
+}
+
 /* ---------------- Enrichissement vignette Wikimedia Commons -------------- */
 const commonsMatchCache = await readJson(path.join(CACHE_DIR, 'commons-match-v2.json'), {});
 const BAD_COMMONS_FILE = /(map|carte|plan|logo|blason|coat of arms|flag|drapeau|diagram|schema|locator|grave|tomb|headstone|plaque|panneau|sign|certificate|document|stamp|dscn|img_|p\d{6,}|capture)/i;
@@ -464,7 +532,6 @@ async function resolveCommonsThumb(titre, commune, lat, lon, isBalade = false) {
   if (key in commonsMatchCache) return commonsMatchCache[key] || undefined;
 
   try {
-    // 1. Recherche géolocalisée proche, mais uniquement si le fichier correspond au lieu
     const radius = isBalade ? 3000 : 1200;
     const geoUrl =
       `https://commons.wikimedia.org/w/api.php` +
@@ -490,7 +557,6 @@ async function resolveCommonsThumb(titre, commune, lat, lon, isBalade = false) {
       }
     }
 
-    // 2. Recherche textuelle ciblée sur le titre du lieu (sans mot générique)
     const keys = significantTokens(titre);
     if (keys.length) {
       const searchQuery = `${keys.slice(0, 3).join(' ')} ${significantTokens(commune)[0] || 'Somme'}`.trim();
@@ -621,14 +687,27 @@ const resolved = await pool(unique, 6, async (c) => {
     if (!c.mh && !c.wiki && !c.major) return null;
     titre = cap1(`${titre} ${de(com.nom)}`);
   }
-  let desc = c.desc && !GENERIC_DESC.test(c.desc) && isFrenchTitle(c.desc) ? cap1(c.desc) : '';
-  if (!desc) {
-    if (c.mh) desc = `${c.classe ? 'Monument historique classé' : 'Monument historique'}${c.siecle ? ` (${c.siecle})` : ''} à ${com.nom}.`;
-    else desc = `${c.cat} à ${com.nom}.`;
+
+  let rawDesc = c.desc && !GENERIC_DESC.test(c.desc) && isFrenchTitle(c.desc)
+    ? cap1(cleanRichText(c.desc))
+    : '';
+  if (!rawDesc) {
+    if (c.mh) rawDesc = `${c.classe ? 'Monument historique classé' : 'Monument historique'}${c.siecle ? ` (${c.siecle})` : ''} à ${com.nom}.`;
+    else rawDesc = `${c.cat} à ${com.nom}.`;
   }
+
+  let detailedDesc = rawDesc;
+  if (detailedDesc.length < 110 && (c.wiki || c.major || c.mh || BALADE_CATS.has(c.cat))) {
+    const wikiExtract = await resolveWikiExtract(titre, com.nom);
+    if (wikiExtract && wikiExtract.length > detailedDesc.length) {
+      detailedDesc = wikiExtract;
+    }
+  }
+
   const lat = +c.lat.toFixed(5), lon = +c.lon.toFixed(5);
   const isBalade = BALADE_CATS.has(c.cat);
   const image = c.image || (await resolveCommonsThumb(titre, com.nom, lat, lon, isBalade));
+
   return {
     id: `${slug(titre)}-${createHash('sha1').update(`${norm(titre)}|${lat.toFixed(3)}|${lon.toFixed(3)}`).digest('hex').slice(0, 6)}`,
     titre,
@@ -637,13 +716,15 @@ const resolved = await pool(unique, 6, async (c) => {
     commune: `${com.nom} (${com.cp})`,
     lat, lon,
     distanceKm: +haversine(REF.lat, REF.lon, lat, lon).toFixed(1),
-    description: desc.length > 220 ? `${desc.slice(0, 217).trimEnd()}…` : desc,
+    description: truncateText(rawDesc, 220),
+    ...(detailedDesc !== truncateText(rawDesc, 220) ? { descriptionDetaillee: detailedDesc } : {}),
     ...(image ? { image } : {}),
     source: [...c.srcs].join(' + '),
   };
 });
 await writeJsonAtomic(path.join(CACHE_DIR, 'communes.json'), communeCache);
 await writeJsonAtomic(path.join(CACHE_DIR, 'commons-match-v2.json'), commonsMatchCache);
+await writeJsonAtomic(path.join(CACHE_DIR, 'wiki-extracts.json'), wikiExtractCache);
 
 const seenIds = new Set();
 const seenTitleCommune = new Set();
