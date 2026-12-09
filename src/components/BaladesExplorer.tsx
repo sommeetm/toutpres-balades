@@ -49,6 +49,9 @@ function distanceHaversineKm(lat1: number, lon1: number, lat2: number, lon2: num
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
+const RAYONS_OPTIONS = [10, 25, 50, 0] as const; // 0 = tout le département
+const PAGE_SIZE = 24;
+
 export default function BaladesExplorer({
   initialItems,
   misAJourLe,
@@ -65,6 +68,8 @@ export default function BaladesExplorer({
   const [openSuggest, setOpenSuggest] = useState(false);
   const [userCoords, setUserCoords] = useState<{ lat: number; lon: number } | null>(null);
   const [userAddress, setUserAddress] = useState<string | null>(null);
+  const [rayonKm, setRayonKm] = useState<number>(25);
+  const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
   const [geoLoading, setGeoLoading] = useState(false);
   const [geoError, setGeoError] = useState<string | null>(null);
   const mapSectionRef = useRef<HTMLElement | null>(null);
@@ -112,9 +117,19 @@ export default function BaladesExplorer({
   const enrichedItems = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = allItems
+      .map((item) => {
+        if (!userCoords) return item;
+        const dist = Number(
+          distanceHaversineKm(userCoords.lat, userCoords.lon, item.lat, item.lon).toFixed(1)
+        );
+        return { ...item, distanceKm: dist };
+      })
       .filter((item) => {
         if (typeFiltre !== "tous" && item.type !== typeFiltre) return false;
         if (categorieFiltre !== "toutes" && item.categorie !== categorieFiltre) return false;
+        if (userCoords && rayonKm > 0 && typeof item.distanceKm === "number") {
+          if (item.distanceKm > rayonKm) return false;
+        }
         if (!q) return true;
         return (
           item.titre.toLowerCase().includes(q) ||
@@ -122,20 +137,17 @@ export default function BaladesExplorer({
           item.categorie.toLowerCase().includes(q) ||
           (item.description && item.description.toLowerCase().includes(q))
         );
-      })
-      .map((item) => {
-        if (!userCoords) return item;
-        const dist = Number(
-          distanceHaversineKm(userCoords.lat, userCoords.lon, item.lat, item.lon).toFixed(1)
-        );
-        return { ...item, distanceKm: dist };
       });
 
     if (userCoords) {
       return [...list].sort((a, b) => (a.distanceKm ?? 999) - (b.distanceKm ?? 999));
     }
     return list;
-  }, [allItems, query, typeFiltre, categorieFiltre, userCoords]);
+  }, [allItems, query, typeFiltre, categorieFiltre, userCoords, rayonKm]);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [query, typeFiltre, categorieFiltre, userCoords, rayonKm]);
 
   const handleGeoloc = () => {
     if (!navigator.geolocation) {
@@ -150,6 +162,7 @@ export default function BaladesExplorer({
         const lat = pos.coords.latitude;
         const lon = pos.coords.longitude;
         setUserCoords({ lat, lon });
+        setRayonKm(25);
 
         try {
           const res = await fetch(
@@ -186,6 +199,8 @@ export default function BaladesExplorer({
     if (found) setDetailItem(found);
   };
 
+  const displayedItems = enrichedItems.slice(0, visibleCount);
+
   return (
     <div className="space-y-6">
       {/* Barre de recherche & filtres principaux */}
@@ -202,7 +217,7 @@ export default function BaladesExplorer({
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Rechercher un sentier, un site, une commune..."
+              placeholder="Rechercher un sentier, un site UNESCO, une commune..."
               className="min-h-12 w-full rounded-control border border-line bg-sable pl-11 pr-4 text-body text-ink placeholder:text-ink-soft focus:border-primary focus:outline-none"
             />
           </label>
@@ -218,25 +233,43 @@ export default function BaladesExplorer({
           </button>
         </div>
 
-        {/* Confirmation visible de l'adresse géolocalisée */}
+        {/* Confirmation visible de l'adresse géolocalisée + choix du rayon */}
         {userCoords && (
-          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-control bg-primary-tint px-3.5 py-2.5 text-small text-primary">
+          <div className="mt-3 flex flex-col justify-between gap-2.5 rounded-control bg-primary-tint px-3.5 py-2.5 text-small text-primary sm:flex-row sm:items-center">
             <span className="flex items-center gap-2 font-semibold">
-              <CheckCircle2 size={16} aria-hidden />
-              Position détectée :{" "}
-              <strong className="font-extrabold">{userAddress ?? "Position GPS active"}</strong>{" "}
-              (résultats triés du plus proche au plus éloigné)
+              <CheckCircle2 size={16} aria-hidden className="flex-none" />
+              <span>
+                Position détectée :{" "}
+                <strong className="font-extrabold">{userAddress ?? "Position GPS active"}</strong>
+              </span>
             </span>
-            <button
-              type="button"
-              onClick={() => {
-                setUserCoords(null);
-                setUserAddress(null);
-              }}
-              className="text-xs font-bold underline"
-            >
-              Effacer
-            </button>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              {RAYONS_OPTIONS.map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => setRayonKm(r)}
+                  className={`rounded-[12px] px-2.5 py-1 text-xs font-bold ${
+                    rayonKm === r
+                      ? "bg-primary text-white"
+                      : "bg-surface text-primary hover:bg-white"
+                  }`}
+                >
+                  {r === 0 ? "Toute la Somme" : `≤ ${r} km`}
+                </button>
+              ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setUserCoords(null);
+                  setUserAddress(null);
+                }}
+                className="ml-1 text-xs font-bold underline"
+              >
+                Effacer
+              </button>
+            </div>
           </div>
         )}
 
@@ -315,8 +348,9 @@ export default function BaladesExplorer({
           <span className="font-bold text-ink">
             {enrichedItems.length} lieu{enrichedItems.length > 1 ? "x" : ""} &amp; itinéraire
             {enrichedItems.length > 1 ? "s" : ""}
-          </span>{" "}
-          (hors événements datés) • Mis à jour le {new Date(misAJourLe).toLocaleDateString("fr-FR")}
+          </span>
+          {userCoords && rayonKm > 0 ? ` dans un rayon de ${rayonKm} km` : ""} • Mis à jour le{" "}
+          {new Date(misAJourLe).toLocaleDateString("fr-FR")}
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -346,85 +380,119 @@ export default function BaladesExplorer({
         </div>
       </section>
 
-      {/* Liste des fiches (placée avant la carte) */}
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {enrichedItems.map((item) => {
-          const isBalade = item.type === "balade";
-          const routeUrl = `https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lon}`;
-          const isSelected = item.id === selectedId;
-
-          return (
-            <article
-              key={item.id}
-              onClick={() => {
-                setSelectedId(item.id);
-                setDetailItem(item);
-              }}
-              className={`flex cursor-pointer flex-col justify-between rounded-card bg-surface p-4 shadow-card transition ${
-                isSelected ? "ring-2 ring-primary" : "hover:translate-y-[-1px]"
-              }`}
+      {/* Liste des fiches */}
+      {displayedItems.length === 0 ? (
+        <section className="rounded-card bg-surface p-6 text-center shadow-card">
+          <p className="font-display text-card font-extrabold text-ink">
+            Aucun lieu trouvé dans ce périmètre
+          </p>
+          <p className="mt-1 text-small text-ink-soft">
+            Essayez d&apos;élargir le rayon de recherche ou de réinitialiser les filtres.
+          </p>
+          {userCoords && rayonKm > 0 && (
+            <button
+              type="button"
+              onClick={() => setRayonKm(0)}
+              className="mt-4 min-h-11 rounded-control bg-primary px-4 text-small font-bold text-white"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className={`rounded-[14px] px-3 py-1 text-xs font-bold ${
-                      isBalade
-                        ? "bg-territoire-tint text-territoire"
-                        : "bg-balades-tint text-balades"
-                    }`}
-                  >
-                    {item.categorie}
-                  </span>
-                  {typeof item.distanceKm === "number" && (
-                    <span className="rounded-[14px] bg-primary-tint px-2.5 py-1 font-display text-xs font-extrabold text-primary">
-                      {item.distanceKm.toString().replace(".", ",")} km
-                    </span>
-                  )}
-                </div>
+              Afficher dans toute la Somme
+            </button>
+          )}
+        </section>
+      ) : (
+        <section className="space-y-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {displayedItems.map((item) => {
+              const isBalade = item.type === "balade";
+              const routeUrl = `https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lon}`;
+              const isSelected = item.id === selectedId;
 
-                <h2 className="mt-3 font-display text-card font-extrabold text-ink">
-                  {item.titre}
-                </h2>
-                <p className="mt-1 flex items-center gap-1.5 text-small text-ink-soft">
-                  <MapPin size={16} aria-hidden />
-                  {item.commune}
-                </p>
-
-                {item.description && (
-                  <p className="mt-2 line-clamp-3 text-small text-ink-soft">{item.description}</p>
-                )}
-              </div>
-
-              <div className="mt-4 flex items-center justify-between gap-2 border-t border-line pt-3">
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
+              return (
+                <article
+                  key={item.id}
+                  onClick={() => {
                     setSelectedId(item.id);
                     setDetailItem(item);
                   }}
-                  className="flex min-h-10 items-center gap-1.5 rounded-control bg-sable px-3 text-small font-bold text-ink hover:bg-line/50"
+                  className={`flex cursor-pointer flex-col justify-between rounded-card bg-surface p-4 shadow-card transition ${
+                    isSelected ? "ring-2 ring-primary" : "hover:translate-y-[-1px]"
+                  }`}
                 >
-                  <Info size={15} aria-hidden />
-                  Détails
-                </button>
-                <a
-                  href={routeUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  className="flex min-h-10 items-center gap-1.5 rounded-control bg-primary px-3.5 text-small font-bold text-white"
-                >
-                  <Navigation size={15} aria-hidden />
-                  Y aller
-                </a>
-              </div>
-            </article>
-          );
-        })}
-      </section>
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`rounded-[14px] px-3 py-1 text-xs font-bold ${
+                          isBalade
+                            ? "bg-territoire-tint text-territoire"
+                            : "bg-balades-tint text-balades"
+                        }`}
+                      >
+                        {item.categorie}
+                      </span>
+                      {typeof item.distanceKm === "number" && (
+                        <span className="rounded-[14px] bg-primary-tint px-2.5 py-1 font-display text-xs font-extrabold text-primary">
+                          {item.distanceKm.toString().replace(".", ",")} km
+                        </span>
+                      )}
+                    </div>
 
-      {/* Carte interactive (placée après les résultats) */}
+                    <h2 className="mt-3 font-display text-card font-extrabold text-ink">
+                      {item.titre}
+                    </h2>
+                    <p className="mt-1 flex items-center gap-1.5 text-small font-medium text-ink-soft">
+                      <MapPin size={16} aria-hidden className="flex-none text-primary" />
+                      {item.commune}
+                    </p>
+
+                    {item.description && (
+                      <p className="mt-2 line-clamp-3 text-small text-ink-soft">{item.description}</p>
+                    )}
+                  </div>
+
+                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-line pt-3">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setSelectedId(item.id);
+                        setDetailItem(item);
+                      }}
+                      className="flex min-h-10 items-center gap-1.5 rounded-control bg-sable px-3 text-small font-bold text-ink hover:bg-line/50"
+                    >
+                      <Info size={15} aria-hidden />
+                      Détails
+                    </button>
+                    <a
+                      href={routeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="flex min-h-10 items-center gap-1.5 rounded-control bg-primary px-3.5 text-small font-bold text-white"
+                    >
+                      <Navigation size={15} aria-hidden />
+                      Y aller
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {visibleCount < enrichedItems.length && (
+            <div className="flex justify-center pt-2">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                className="min-h-11 rounded-control bg-surface px-5 text-small font-bold text-primary shadow-card ring-1 ring-line hover:bg-primary-tint"
+              >
+                Afficher plus de résultats ({enrichedItems.length - visibleCount} restants)
+              </button>
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Carte interactive */}
       <section ref={mapSectionRef} aria-label="Carte des lieux" className="scroll-mt-6">
         <h2 className="mb-3 font-display text-h2 font-extrabold text-ink">
           Carte des lieux &amp; parcours
