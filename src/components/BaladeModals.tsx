@@ -29,6 +29,7 @@ export function FicheDetailModal({
   const isBalade = item.type === "balade";
   const titre = capFirst(item.titre);
   const showImage = Boolean(item.image && !imgError);
+  const texteDetail = (item.descriptionDetaillee || item.description || "").trim();
   const routeUrl = `https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lon}`;
   const agendaCommuneUrl =
     item.commune && item.commune !== "Somme"
@@ -98,8 +99,14 @@ export function FicheDetailModal({
         </p>
 
         <div className="mt-4 rounded-control bg-sable p-4 text-body text-ink">
-          {item.description ? (
-            <p className="leading-relaxed">{item.description}</p>
+          {texteDetail ? (
+            <div className="space-y-2.5 leading-relaxed">
+              {texteDetail.split(/\n{2,}/).map((paragraphe, idx) => (
+                <p key={idx} className="whitespace-pre-line">
+                  {paragraphe}
+                </p>
+              ))}
+            </div>
           ) : (
             <p className="text-ink-soft">
               Site référencé dans la Somme ({item.categorie.toLowerCase()}). Accessible en visite libre toute l&apos;année.
