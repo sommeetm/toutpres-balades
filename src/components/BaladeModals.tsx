@@ -23,7 +23,7 @@ export function FicheDetailModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/50 p-0 sm:items-center sm:p-4"
+      className="fixed inset-0 z-[1200] flex items-end justify-center bg-ink/50 p-0 sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="fiche-detail-titre"
@@ -78,7 +78,11 @@ export function FicheDetailModal({
             </p>
           )}
           <p className="mt-3 text-small text-ink-soft">
-            Coordonnées GPS : <span className="font-mono text-ink">{item.lat.toFixed(5)}, {item.lon.toFixed(5)}</span> • Source : {item.source}
+            Coordonnées GPS :{" "}
+            <span className="font-mono text-ink">
+              {item.lat.toFixed(5)}, {item.lon.toFixed(5)}
+            </span>{" "}
+            • Source : {item.source}
           </p>
         </div>
 
@@ -218,7 +222,7 @@ export function ProposerLieuModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-ink/50 p-0 sm:items-center sm:p-4"
+      className="fixed inset-0 z-[1200] flex items-end justify-center bg-ink/50 p-0 sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="proposer-lieu-titre"
