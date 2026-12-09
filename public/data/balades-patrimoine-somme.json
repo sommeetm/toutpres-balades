@@ -1,7 +1,7 @@
 {
   "departement": "Somme (80)",
-  "misAJourLe": "2026-12-09T22:59:47.353Z",
-  "total": 596,
+  "misAJourLe": "2026-12-09T23:09:12.701Z",
+  "total": 597,
   "items": [
     {
       "id": "abbaye-royale-de-saint-riquier-90d72e",
@@ -14,19 +14,6 @@
       "distanceKm": 36.4,
       "description": "Abbaye située dans la Somme, en France",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Saint-Riquier%2023-09-2008%2012-25-38.JPG?width=640",
-      "source": "Wikidata"
-    },
-    {
-      "id": "beffroi-d-abbeville-744917",
-      "titre": "Beffroi d'Abbeville",
-      "type": "patrimoine",
-      "categorie": "Site UNESCO & patrimoine majeur",
-      "commune": "Abbeville (80100)",
-      "lat": 50.10723,
-      "lon": 1.83296,
-      "distanceKm": 40.7,
-      "description": "Beffroi à Abbeville (Somme)",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abbeville%20Beffroi%202005-09-29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -108,6 +95,19 @@
       "source": "Wikidata"
     },
     {
+      "id": "musee-boucher-de-perthes-89187b",
+      "titre": "Musée Boucher-de-Perthes",
+      "type": "patrimoine",
+      "categorie": "Site UNESCO & patrimoine majeur",
+      "commune": "Abbeville (80100)",
+      "lat": 50.1072,
+      "lon": 1.83278,
+      "distanceKm": 40.7,
+      "description": "Beffroi à Abbeville (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mus%C3%A9e%20Boucher-de-Perthes.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "abbatiale-de-berteaucourt-les-dames-51069c",
       "titre": "Abbatiale de Berteaucourt-les-Dames",
       "type": "patrimoine",
@@ -183,19 +183,6 @@
       "distanceKm": 21.4,
       "description": "Abbaye située dans la Somme, en France",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/L%27abbaye%20de%20Moreaucourt%20en%202016.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
-      "id": "abbaye-de-saint-fuscien-8ae0f7",
-      "titre": "Abbaye de Saint-Fuscien",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Saint-Fuscien (80680)",
-      "lat": 49.83833,
-      "lon": 2.31556,
-      "distanceKm": 6.4,
-      "description": "Église détruite située dans la Somme, en France",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abbaye%20saint%20fuscien%202.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -329,6 +316,19 @@
       "source": "Wikidata"
     },
     {
+      "id": "ancien-couvent-de-la-visitation-sainte-marie-d-amiens-b7f8ff",
+      "titre": "Ancien couvent de la Visitation-Sainte-Marie d'Amiens",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Amiens (80000)",
+      "lat": 49.88386,
+      "lon": 2.30422,
+      "distanceKm": 1.3,
+      "description": "Structure architecturale à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Chapelle%20de%20l%27ancien%20couvent%20Sainte-Philom%C3%A8ne%20%28oct%202026%29.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "ancien-siege-du-courrier-picard-193274",
       "titre": "Ancien siège du Courrier picard",
       "type": "patrimoine",
@@ -377,6 +377,7 @@
       "lon": 2.62153,
       "distanceKm": 32.4,
       "description": "Église à Becquigny (Somme)",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/a/af/Eglise_%28ancienne%29_-_Portail_-_Becquigny_-_M%C3%A9diath%C3%A8que_de_l%27architecture_et_du_patrimoine_-_APMH00024906.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
       "source": "Wikidata"
     },
     {
@@ -402,7 +403,7 @@
       "lon": 2.39926,
       "distanceKm": 11.2,
       "description": "Station située à Fouencamps, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Cotinchy_%28Sonme%29-%C3%A9glise.JPG/960px-Cotinchy_%28Sonme%29-%C3%A9glise.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Monumint-Flencamp_%28Fouencamps%29.jpg/960px-Monumint-Flencamp_%28Fouencamps%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -454,7 +455,6 @@
       "lon": 2.76865,
       "distanceKm": 37.2,
       "description": "Fortin militaire à La Chavatte (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/N%C3%A9cropole_nationale_d%27Hattencourt_4.jpg/960px-N%C3%A9cropole_nationale_d%27Hattencourt_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -480,7 +480,7 @@
       "lon": 2.01249,
       "distanceKm": 25.1,
       "description": "Camp militaire à L'Étoile (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/%C3%89glise_Saint-Jacques_de_L%27%C3%89toile_%28Somme%29_en_ruine_05.jpg/960px-%C3%89glise_Saint-Jacques_de_L%27%C3%89toile_%28Somme%29_en_ruine_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Jules_Cesar_%28IA_julescesar00shakrich%29.pdf/page1-500px-Jules_Cesar_%28IA_julescesar00shakrich%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -497,15 +497,15 @@
       "source": "Wikidata"
     },
     {
-      "id": "camp-romain-de-liercourt-erondelle-e4dd16",
+      "id": "camp-romain-de-liercourt-erondelle-a23b65",
       "titre": "Camp romain de Liercourt-Érondelle",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "commune": "Érondelle (80580)",
-      "lat": 50.04069,
-      "lon": 1.88441,
-      "distanceKm": 33.6,
-      "description": "Camp romain à Érondelle (Somme)",
+      "commune": "Liercourt (80580)",
+      "lat": 50.04004,
+      "lon": 1.88877,
+      "distanceKm": 33.3,
+      "description": "Camp romain à Liercourt (Somme)",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Liercourt%20oppidum%20%28extr%C3%A9mit%C3%A9%20du%20talus%29%201.jpg?width=640",
       "source": "Wikidata"
     },
@@ -559,19 +559,6 @@
       "distanceKm": 2.3,
       "description": "Centre aquatique située à Amiens, en France",
       "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Amiens%2C_lyc%C3%A9e_La_Providence_%28%C3%A9cole_et_lyc%C3%A9e%29_%2802%29_aile_gauche.jpg/960px-Amiens%2C_lyc%C3%A9e_La_Providence_%28%C3%A9cole_et_lyc%C3%A9e%29_%2802%29_aile_gauche.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "source": "Wikidata"
-    },
-    {
-      "id": "chapelle-de-l-ancien-couvent-sainte-philomene-d-amiens-8aa02d",
-      "titre": "Chapelle de l'ancien couvent Sainte-Philomène d'Amiens",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.89444,
-      "lon": 2.3053,
-      "distanceKm": 0.7,
-      "description": "Structure architecturale à Amiens (Somme)",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Chapelle%20de%20l%27ancien%20couvent%20Sainte-Philom%C3%A8ne%20%28oct%202026%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -740,7 +727,7 @@
       "lon": 2.2252,
       "distanceKm": 6.4,
       "description": "Château à Argœuves (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/FC_Ailly_sur_Somme_%288683771573%29.jpg/960px-FC_Ailly_sur_Somme_%288683771573%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/UVES_beam_splitter_%28uves-beam-splitter2-07-02%29.jpg/960px-UVES_beam_splitter_%28uves-beam-splitter2-07-02%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -870,6 +857,7 @@
       "lon": 2.2326,
       "distanceKm": 16,
       "description": "Château à Havernas (Somme)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Havernas_mairie_1.jpg/960px-Havernas_mairie_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -920,6 +908,7 @@
       "lon": 1.5185,
       "distanceKm": 58.5,
       "description": "Château à Yzengremer, France",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Yzengremer%2C_Fr-80%2C_la_place.jpg/960px-Yzengremer%2C_Fr-80%2C_la_place.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -1222,19 +1211,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "chateau-de-ham-b96aec",
-      "titre": "Château de Ham",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Ham (80400)",
-      "lat": 49.7434,
-      "lon": 3.0731,
-      "distanceKm": 58.2,
-      "description": "Église située dans la Somme, en France",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/111-SC-26479%20-%20NARA%20-%2055212469%20%28cropped%29.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "chateau-de-hedauville-387a6f",
       "titre": "Château de Hédauville",
       "type": "patrimoine",
@@ -1244,7 +1220,7 @@
       "lon": 2.56828,
       "distanceKm": 25.7,
       "description": "Château à Hédauville (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Warloy-Baillon%2C_calvaire_02.jpg/960px-Warloy-Baillon%2C_calvaire_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/H%C3%A9dauville_80-Fr_mairie-%C3%A9cole_%282%29.jpg/960px-H%C3%A9dauville_80-Fr_mairie-%C3%A9cole_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -1296,7 +1272,7 @@
       "lon": 1.70738,
       "distanceKm": 43.7,
       "description": "Château français situé à Martainneville",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/ISS030-E-160429_-_View_of_Earth.jpg/960px-ISS030-E-160429_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Martainneville_%289%29.JPG/960px-Martainneville_%289%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -1349,19 +1325,6 @@
       "distanceKm": 15.8,
       "description": "Château à Namps-Maisnil (Somme)",
       "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Gare_de_Namps_-_Quevauvillers_-_WP_20190420_11_56_54_Rich.jpg/960px-Gare_de_Namps_-_Quevauvillers_-_WP_20190420_11_56_54_Rich.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "source": "Wikidata"
-    },
-    {
-      "id": "chateau-de-picquigny-a3e632",
-      "titre": "Château de Picquigny",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Picquigny (80310)",
-      "lat": 49.9432,
-      "lon": 2.14162,
-      "distanceKm": 12.3,
-      "description": "Collégiale située dans la Somme, en France",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Picquigny%2026-09-2008%2010-47-47.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -1430,6 +1393,19 @@
       "source": "Wikidata"
     },
     {
+      "id": "chateau-de-querrieu-daf5c2",
+      "titre": "Château de Querrieu",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Querrieu (80115)",
+      "lat": 49.93973,
+      "lon": 2.43514,
+      "distanceKm": 11.2,
+      "description": "Château à Querrieu et à Pont-Noyelles (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Querrieu%20parc%20du%20ch%C3%A2teau%202.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "chateau-de-quesnoy-sur-airaines-13ab4b",
       "titre": "Château de Quesnoy-sur-Airaines",
       "type": "patrimoine",
@@ -1482,19 +1458,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "chateau-de-regniere-ecluse-ef793d",
-      "titre": "Château de Regnière-Écluse",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Regnière-Écluse (80120)",
-      "lat": 50.2818,
-      "lon": 1.77362,
-      "distanceKm": 57,
-      "description": "Église située dans la Somme, en France",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Regniere-Ecluse%2C%20Somme%2C%20France.jpg?width=640",
-      "source": "Wikidata + OpenStreetMap"
-    },
-    {
       "id": "chateau-de-remaisnil-426ee0",
       "titre": "Château de Remaisnil",
       "type": "patrimoine",
@@ -1530,19 +1493,6 @@
       "lon": 1.71119,
       "distanceKm": 45.7,
       "description": "Château à Tœufles (Somme)",
-      "source": "Wikidata"
-    },
-    {
-      "id": "chateau-de-saint-gratien-6ceac4",
-      "titre": "Château de Saint-Gratien",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Saint-Gratien (80260)",
-      "lat": 49.96341,
-      "lon": 2.4094,
-      "distanceKm": 11.2,
-      "description": "Église située dans la Somme, en France",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20de%20Saint-Gratien%20%28Somme%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -1582,19 +1532,6 @@
       "distanceKm": 25.8,
       "description": "Château à Tailly (Somme)",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tailly%20ch%C3%A2teau%201.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
-      "id": "chateau-de-tilloloy-aa1435",
-      "titre": "Château de Tilloloy",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Tilloloy (80700)",
-      "lat": 49.6456,
-      "lon": 2.74484,
-      "distanceKm": 42.5,
-      "description": "Château fort français situé à Tilloloy",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20de%20Tilloloy%20by%20CH.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -1819,6 +1756,19 @@
       "source": "Wikidata"
     },
     {
+      "id": "collegiale-saint-martin-de-picquigny-0d2a8d",
+      "titre": "Collégiale Saint-Martin de Picquigny",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Picquigny (80310)",
+      "lat": 49.94292,
+      "lon": 2.1423,
+      "distanceKm": 12.2,
+      "description": "Collégiale située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chateau%20de%20Picquigny.JPG?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "colonne-faidherbe-3265fe",
       "titre": "Colonne Faidherbe",
       "type": "patrimoine",
@@ -1867,7 +1817,6 @@
       "lon": 2.64743,
       "distanceKm": 27.1,
       "description": "Domaine à Albert et à Méaulte (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Cimeti%C3%A8re_communale_de_Dernancourt%2C_carr%C3%A9_militaire_britannique_1.jpg/960px-Cimeti%C3%A8re_communale_de_Dernancourt%2C_carr%C3%A9_militaire_britannique_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -2001,6 +1950,19 @@
       "source": "Wikidata"
     },
     {
+      "id": "eglise-notre-dame-de-ham-e7c148",
+      "titre": "Église Notre-Dame de Ham",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Ham (80400)",
+      "lat": 49.74991,
+      "lon": 3.07202,
+      "distanceKm": 58,
+      "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ham%20%2818%20avril%202010%29%20%C3%A9glise%20Notre-Dame%201.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "eglise-notre-dame-de-l-heure-781a5a",
       "titre": "Église Notre-Dame de l'Heure",
       "type": "patrimoine",
@@ -2040,6 +2002,19 @@
       "source": "Wikidata"
     },
     {
+      "id": "eglise-notre-dame-de-lorette-de-tilloloy-891322",
+      "titre": "Église Notre-Dame de Lorette de Tilloloy",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Tilloloy (80700)",
+      "lat": 49.64613,
+      "lon": 2.7461,
+      "distanceKm": 42.5,
+      "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tilloloy%20-%20%C3%A9glise%207252.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "eglise-notre-dame-de-riviere-459d61",
       "titre": "Église Notre-Dame de Rivière",
       "type": "patrimoine",
@@ -2063,6 +2038,19 @@
       "distanceKm": 29.5,
       "description": "Église à Ailly-le-Haut-Clocher (Somme)",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ailly-le-Haut-Clocher%20centre%201.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "eglise-notre-dame-de-l-assomption-d-assevillers-cf2a3e",
+      "titre": "Église Notre-Dame-de-l'Assomption d'Assevillers",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Assevillers (80200)",
+      "lat": 49.8971,
+      "lon": 2.83467,
+      "distanceKm": 38.6,
+      "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/AssevillersChurch1.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2495,6 +2483,19 @@
       "source": "Wikidata"
     },
     {
+      "id": "eglise-saint-fuscien-de-saint-fuscien-422b07",
+      "titre": "Église Saint-Fuscien de Saint-Fuscien",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Saint-Fuscien (80680)",
+      "lat": 49.83715,
+      "lon": 2.31355,
+      "distanceKm": 6.5,
+      "description": "Église détruite située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Saint-Fuscien%20-%20%C3%A9glise%20restaur%C3%A9e%20en%202010.JPG?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "eglise-saint-fuscien-de-saleux-7ef90b",
       "titre": "Église Saint-Fuscien de Saleux",
       "type": "patrimoine",
@@ -2560,19 +2561,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "eglise-saint-gervais-et-saint-protais-de-querrieu-574e85",
-      "titre": "Église Saint-Gervais-et-Saint-Protais de Querrieu",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Querrieu (80115)",
-      "lat": 49.93758,
-      "lon": 2.43012,
-      "distanceKm": 10.8,
-      "description": "Château à Querrieu et à Pont-Noyelles (Somme)",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Querrieu%20%C3%A9glise%20001.JPG?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "eglise-saint-gervais-et-saint-protais-de-riencourt-f4747d",
       "titre": "Église Saint-Gervais-et-Saint-Protais de Riencourt",
       "type": "patrimoine",
@@ -2609,6 +2597,19 @@
       "distanceKm": 13,
       "description": "Église située dans la Somme, en France",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20de%20Fr%C3%A9chencourt.JPG?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "eglise-saint-gratien-de-saint-gratien-6ff250",
+      "titre": "Église Saint-Gratien de Saint-Gratien",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Saint-Gratien (80260)",
+      "lat": 49.96541,
+      "lon": 2.40908,
+      "distanceKm": 11.3,
+      "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20de%20Saint-Gratien.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -3054,6 +3055,19 @@
       "source": "Wikidata"
     },
     {
+      "id": "eglise-saint-martin-de-regniere-ecluse-933e82",
+      "titre": "Église Saint-Martin de Regnière-Écluse",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Regnière-Écluse (80120)",
+      "lat": 50.27917,
+      "lon": 1.76866,
+      "distanceKm": 57,
+      "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Regni%C3%A8re-%C3%A9glise.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "eglise-saint-martin-de-roisel-a7d080",
       "titre": "Église Saint-Martin de Roisel",
       "type": "patrimoine",
@@ -3077,6 +3091,19 @@
       "distanceKm": 43.1,
       "description": "Église à Vitz-sur-Authie (Somme)",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vitz%202.JPG?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "eglise-saint-maxent-de-saint-maxent-928cfa",
+      "titre": "Église Saint-Maxent de Saint-Maxent",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Saint-Maxent (80140)",
+      "lat": 50.00594,
+      "lon": 1.72999,
+      "distanceKm": 42.3,
+      "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Saint-Maxent-Somme-%C3%A9glise-06.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -3908,7 +3935,7 @@
       "lon": 2.30271,
       "distanceKm": 0.7,
       "description": "Bâtiment de l'entre-deux-guerres à Amiens",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Square_Saint-Denis_d%27Amiens%2C_%22Le_Ring%22_d%27Albert_Hirsch_02.jpg/960px-Square_Saint-Denis_d%27Amiens%2C_%22Le_Ring%22_d%27Albert_Hirsch_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Square_boulevard_de_Belfort_%28Amiens%29_14.jpg/960px-Square_boulevard_de_Belfort_%28Amiens%29_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -3934,7 +3961,6 @@
       "lon": 2.2362,
       "distanceKm": 4.4,
       "description": "Site archéologique à Amiens (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Saveuse_%C3%A9glise_1a.jpg/960px-Saveuse_%C3%A9glise_1a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -3974,19 +4000,6 @@
       "distanceKm": 56.5,
       "description": "Grenier à sel à Saint-Valery-sur-Somme (Somme)",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Entrep%C3%B4t%20aux%20sels%20de%20Saint-Valery-sur-Somme%203.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
-      "id": "gres-de-saint-martin-445082",
-      "titre": "Grès de Saint-Martin",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Assevillers (80200)",
-      "lat": 49.897,
-      "lon": 2.8349,
-      "distanceKm": 38.6,
-      "description": "Église située dans la Somme, en France",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Assevillers%2C%20Polissoir%20Saint%20Martin.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4051,7 +4064,7 @@
       "lon": 1.83418,
       "distanceKm": 40.7,
       "description": "Hôtel particulier à Abbeville (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Pilori2.jpg/960px-Pilori2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Abbeville_place_du_pilori.jpg/960px-Abbeville_place_du_pilori.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4077,7 +4090,7 @@
       "lon": 1.83637,
       "distanceKm": 40.3,
       "description": "Hôtel particulier à Abbeville (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Maison_patrimoine_de_France.JPG/960px-Maison_patrimoine_de_France.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/%C3%89glise_Saint-Vulfran_d%27Abbeville-3342.jpg/960px-%C3%89glise_Saint-Vulfran_d%27Abbeville-3342.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4207,7 +4220,6 @@
       "lon": 1.76687,
       "distanceKm": 38.5,
       "description": "Immeuble à Oisemont (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Oisemont%2C_80-Fr%2C_peuplier_parasit%C3%A9.jpg/960px-Oisemont%2C_80-Fr%2C_peuplier_parasit%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4285,7 +4297,7 @@
       "lon": 1.6281,
       "distanceKm": 57.8,
       "description": "Jardin d'agrément situé à Saint-Valery-sur-Somme, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/War_Memorial_%2828102689785%29.jpg/960px-War_Memorial_%2828102689785%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Plage_Baie_Somme_Chauss%C3%A9e_Cap_Hornu_-_Saint-Valery-sur-Somme_%28FR80%29_-_2021-05-29_-_4.jpg/960px-Plage_Baie_Somme_Chauss%C3%A9e_Cap_Hornu_-_Saint-Valery-sur-Somme_%28FR80%29_-_2021-05-29_-_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4311,7 +4323,7 @@
       "lon": 2.57702,
       "distanceKm": 20.8,
       "description": "Jardin d'agrément situé à Marcelcave, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Ancienne_usine_de_bonneterie_Fournier-Tonnel_de_Marcelcave_1.jpg/960px-Ancienne_usine_de_bonneterie_Fournier-Tonnel_de_Marcelcave_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Salle_des_f%C3%AAtes_de_Marcelcave_1.jpg/960px-Salle_des_f%C3%AAtes_de_Marcelcave_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4324,7 +4336,6 @@
       "lon": 2.29639,
       "distanceKm": 0.8,
       "description": "Jardin situé en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Quatre_Danseuses_2.jpg/960px-Quatre_Danseuses_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4337,7 +4348,6 @@
       "lon": 1.6359,
       "distanceKm": 49.6,
       "description": "Jardin d'agrément situé à Aigneville, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Ch%C3%A2teau_d%27Aigneville_fa%C3%A7ade_nord_.jpg/960px-Ch%C3%A2teau_d%27Aigneville_fa%C3%A7ade_nord_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4363,7 +4373,7 @@
       "lon": 1.63436,
       "distanceKm": 57.4,
       "description": "Jardin d'agrément situé à Saint-Valery-sur-Somme, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Mobeye-%C3%89t%C3%A9DesVilles-Le_Crotoy-736.jpg/960px-Mobeye-%C3%89t%C3%A9DesVilles-Le_Crotoy-736.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Saint-Valery-sur-Somme%2C_oriel%2C_quai_Blavet_3.jpg/960px-Saint-Valery-sur-Somme%2C_oriel%2C_quai_Blavet_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4402,7 +4412,7 @@
       "lon": 1.94814,
       "distanceKm": 36,
       "description": "Jardin d'agrément situé à Saint-Riquier, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Ancien_quai_et_ruines_du_b%C3%A2timent_voyageurs.jpg/960px-Ancien_quai_et_ruines_du_b%C3%A2timent_voyageurs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Somme_Saint-Riquier_Monastere_Eglise_-_panoramio.jpg/960px-Somme_Saint-Riquier_Monastere_Eglise_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4484,19 +4494,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "mairie-de-roisel-d85bf2",
-      "titre": "Mairie de Roisel",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Roisel (80240)",
-      "lat": 49.94663,
-      "lon": 3.0979,
-      "distanceKm": 57.7,
-      "description": "Siège municipal de Roisel, dans la Somme, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Gare_de_Roisel_OCT_2026_02.jpg/960px-Gare_de_Roisel_OCT_2026_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "source": "Wikidata"
-    },
-    {
       "id": "maison-de-l-atlante-d483a1",
       "titre": "Maison de l'Atlante",
       "type": "patrimoine",
@@ -4532,7 +4529,7 @@
       "lon": 1.8353,
       "distanceKm": 40.6,
       "description": "Maison à Abbeville (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Pilori2.jpg/960px-Pilori2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Abbeville_place_du_pilori.jpg/960px-Abbeville_place_du_pilori.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4597,7 +4594,7 @@
       "lon": 2.3256,
       "distanceKm": 2.7,
       "description": "Maison située à Amiens, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/France_Rail_071_Longueau.jpg/960px-France_Rail_071_Longueau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Saint-Acheul_3_2017-06-11.jpg/960px-Saint-Acheul_3_2017-06-11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4662,7 +4659,7 @@
       "lon": 2.3234,
       "distanceKm": 2.5,
       "description": "Maison à Amiens (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Le_Lys_bris%C3%A9_d%27Auguqte_Rodin_2.jpg/960px-Le_Lys_bris%C3%A9_d%27Auguqte_Rodin_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Amiens%2C_chauss%C3%A9e_Jules_Ferry%2C_oriels_2.jpg/960px-Amiens%2C_chauss%C3%A9e_Jules_Ferry%2C_oriels_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4714,7 +4711,7 @@
       "lon": 1.88104,
       "distanceKm": 29.8,
       "description": "Manoir à Heucourt-Croquoison (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Etrejust_church_-_2011-06-24.jpg/960px-Etrejust_church_-_2011-06-24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Heucourt-Croquoison%2C_Somme%2C_Fr%2C_chateau_%C3%A0_Croquoison%282%29.jpg/960px-Heucourt-Croquoison%2C_Somme%2C_Fr%2C_chateau_%C3%A0_Croquoison%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4816,7 +4813,7 @@
       "lon": 2.31263,
       "distanceKm": 2.3,
       "description": "Structure architecturale située à Amiens, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/N%C3%A9cropole_nationale_de_Saint-Acheul_6.jpg/960px-N%C3%A9cropole_nationale_de_Saint-Acheul_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Rue_de_la_3e_D.I._%28Amiens%29_01.jpg/960px-Rue_de_la_3e_D.I._%28Amiens%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4976,19 +4973,6 @@
       "source": "Wikidata + OpenStreetMap"
     },
     {
-      "id": "moulin-a-vent-de-saint-maxent-ce9936",
-      "titre": "Moulin à vent de Saint-Maxent",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Saint-Maxent (80140)",
-      "lat": 50.01124,
-      "lon": 1.73425,
-      "distanceKm": 42.2,
-      "description": "Église située dans la Somme, en France",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Moulin%20de%20Saint-Maxent%20ext%C3%A9rieur.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "moulin-d-yonville-00c2eb",
       "titre": "Moulin d'Yonville",
       "type": "patrimoine",
@@ -5053,16 +5037,16 @@
       "source": "Wikidata"
     },
     {
-      "id": "palais-de-justice-d-amiens-e41ba9",
-      "titre": "Palais de justice d'Amiens",
+      "id": "palais-de-l-eveche-d-amiens-479d83",
+      "titre": "Palais de l'Évêché d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
-      "lat": 49.89275,
-      "lon": 2.3015,
-      "distanceKm": 0.4,
+      "lat": 49.8951,
+      "lon": 2.30246,
+      "distanceKm": 0.5,
       "description": "Palais épiscopal situé à Amiens, dans la Somme, en France",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/P7210050%20Palais%20de%20justice%20Amiens.JPG?width=640",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Palais%20%C3%A9piscopal%20d%27Amiens%2C%20%C3%89cole%20sup%C3%A9rieure%20de%20commerce%20d%27Amiens-3383.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5079,19 +5063,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "parc-de-l-eveche-d-amiens-c481a8",
-      "titre": "Parc de l'Evéché d'Amiens",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.89482,
-      "lon": 2.30371,
-      "distanceKm": 0.6,
-      "description": "Château, abbaye & monument à Amiens.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Palais%20%C3%A9piscopal%20d%27Amiens%2C%20%C3%89cole%20sup%C3%A9rieure%20de%20commerce%20d%27Amiens-3383.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "parc-de-la-hotoie-70a5bf",
       "titre": "Parc de la Hotoie",
       "type": "patrimoine",
@@ -5102,6 +5073,19 @@
       "distanceKm": 1.2,
       "description": "Château, abbaye & monument à Amiens.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Parc%20de%20la%20Hotoie%205.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "parc-delicourt-de-ham-6a76bd",
+      "titre": "Parc Delicourt de Ham",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Ham (80400)",
+      "lat": 49.7472,
+      "lon": 3.07361,
+      "distanceKm": 58.2,
+      "description": "Château, abbaye & monument à Ham.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Peltier%20Monument%20in%20Ham.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5153,7 +5137,7 @@
       "lon": 2.3054,
       "distanceKm": 1.2,
       "description": "Octroi à Amiens (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Parc_Jean_Rostand_d%27Amiens_13.jpg/960px-Parc_Jean_Rostand_d%27Amiens_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Parc_Jean_Rostand_d%27Amiens_7.jpg/960px-Parc_Jean_Rostand_d%27Amiens_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -5283,7 +5267,7 @@
       "lon": 1.83996,
       "distanceKm": 40.5,
       "description": "Château, abbaye & monument à Abbeville.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Parc_de_la_Bouvaque.jpg/960px-Parc_de_la_Bouvaque.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Source_bleue_du_Parc_de_la_Bouvaque_%C3%A0_Abbeville.jpg/960px-Source_bleue_du_Parc_de_la_Bouvaque_%C3%A0_Abbeville.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -5388,6 +5372,19 @@
       "distanceKm": 20.5,
       "description": "Salle des fêtes à Saint-Léger-lès-Domart",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Salle%20des%20f%C3%AAtes%20de%20Saint-L%C3%A9ger-l%C3%A8s-Domart%201.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "salle-des-fetes-et-cinema-de-roisel-94266d",
+      "titre": "Salle des fêtes et cinéma de Roisel",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Roisel (80240)",
+      "lat": 49.94694,
+      "lon": 3.09797,
+      "distanceKm": 57.7,
+      "description": "Siège municipal de Roisel, dans la Somme, en France",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Gare_de_Roisel_OCT_2026_02.jpg/960px-Gare_de_Roisel_OCT_2026_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -5543,7 +5540,7 @@
       "lon": 2.07881,
       "distanceKm": 20.8,
       "description": "Usine à Flixecourt et Ville-le-Marclet (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Ch%C3%A2teau_blanc_%C3%A0_Flixecourt_4.jpg/960px-Ch%C3%A2teau_blanc_%C3%A0_Flixecourt_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Flixecourt%2C_usine_Saint_Fr%C3%A8res_2.jpg/960px-Flixecourt%2C_usine_Saint_Fr%C3%A8res_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -5560,19 +5557,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "historial-de-la-grande-guerre-776710",
-      "titre": "Historial de la Grande Guerre",
-      "type": "patrimoine",
-      "categorie": "Musée & lieu culturel",
-      "commune": "Péronne (80200)",
-      "lat": 49.92917,
-      "lon": 2.93083,
-      "distanceKm": 45.6,
-      "description": "Musée d'Histoire comparée (Somme)",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/P%C3%A9ronne%20foss%C3%A9%20du%20ch%C3%A2teau%20avec%20vue%20vers%20%C3%A9glise.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "maison-de-jules-verne-c0d808",
       "titre": "Maison de Jules Verne",
       "type": "patrimoine",
@@ -5583,6 +5567,19 @@
       "distanceKm": 0.8,
       "description": "Cirque d'hiver à Amiens (Somme)",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20Maison%20Jules%20Verne%201.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "musee-alfred-danicourt-5ef018",
+      "titre": "Musée Alfred-Danicourt",
+      "type": "patrimoine",
+      "categorie": "Musée & lieu culturel",
+      "commune": "Péronne (80200)",
+      "lat": 49.92917,
+      "lon": 2.93083,
+      "distanceKm": 45.6,
+      "description": "Musée d'Histoire comparée (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/P%C3%A9ronne%20H%C3%B4tel-de-ville%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5829,7 +5826,6 @@
       "lon": 3.15938,
       "distanceKm": 62.1,
       "description": "Monument commémoratif à Hesbécourt (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/AQPS2573.JPG/960px-AQPS2573.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -5894,7 +5890,7 @@
       "lon": 2.0564,
       "distanceKm": 19.9,
       "description": "Balisage / gestion : Conseil Départemental de la Somme.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/X_76574_-_2011-04-07_-_Hangest.jpg/960px-X_76574_-_2011-04-07_-_Hangest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Hangest-sur-Somme_-_parking_de_la_mairie_-_bo%C3%AEte_%C3%A0_livres.jpg/960px-Hangest-sur-Somme_-_parking_de_la_mairie_-_bo%C3%AEte_%C3%A0_livres.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -5907,7 +5903,7 @@
       "lon": 2.80367,
       "distanceKm": 36.6,
       "description": "Belvédère & point de vue à Frise.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Cimeti%C3%A8re_militaire_britannique_n%C2%B0_3_de_Suzanne_%28Somme%29_3.jpg/960px-Cimeti%C3%A8re_militaire_britannique_n%C2%B0_3_de_Suzanne_%28Somme%29_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Frise_somme_tim_tub%C3%A9e.jpg/960px-Frise_somme_tim_tub%C3%A9e.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -5958,7 +5954,7 @@
       "lon": 1.97611,
       "distanceKm": 27.2,
       "description": "Belvédère & point de vue à Long.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Vieulaines_cimeti%C3%A8re_fer_forg%C3%A9_%28abri_pour_couronnes%29_1.jpg/960px-Vieulaines_cimeti%C3%A8re_fer_forg%C3%A9_%28abri_pour_couronnes%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Centrale_hydro%C3%A9lectrique_de_Long.jpg/960px-Centrale_hydro%C3%A9lectrique_de_Long.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -5971,7 +5967,7 @@
       "lon": 2.72204,
       "distanceKm": 34.4,
       "description": "Belvédère & point de vue à Pozières.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Pozi%C3%A8res%2C_monument_%C3%A0_la_1%C3%A8re_division_australienne_9.jpg/960px-Pozi%C3%A8res%2C_monument_%C3%A0_la_1%C3%A8re_division_australienne_9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Pozi%C3%A8res%2C_monument_%C3%A0_la_1%C3%A8re_division_australienne_4.jpg/960px-Pozi%C3%A8res%2C_monument_%C3%A0_la_1%C3%A8re_division_australienne_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -5984,7 +5980,7 @@
       "lon": 2.52077,
       "distanceKm": 16.4,
       "description": "Belvédère & point de vue à Corbie.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/%C3%89tangs_de_La_Barette_%283%29.jpg/960px-%C3%89tangs_de_La_Barette_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Point_de_vue_Sainte-Colette_4.jpg/960px-Point_de_vue_Sainte-Colette_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6036,7 +6032,7 @@
       "lon": 2.4207,
       "distanceKm": 9.2,
       "description": "Parcours reliant Ailly-sur-Noye à Pommera.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Glisy_a%C3%A9rodrome_%28alignement_pour_atterrissage%29_2.jpg/960px-Glisy_a%C3%A9rodrome_%28alignement_pour_atterrissage%29_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Monument_aux_morts_de_Blangy-Tronville_2.jpg/960px-Monument_aux_morts_de_Blangy-Tronville_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6049,7 +6045,6 @@
       "lon": 2.18751,
       "distanceKm": 16.6,
       "description": "Parcours reliant Amiens à La Houssoye.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Tilloy-l%C3%A8s-Conty_-_Vieilles_maisons%2C_pl_de_l%27%C3%A9glise_-_IMG_20250321_171628.jpg/960px-Tilloy-l%C3%A8s-Conty_-_Vieilles_maisons%2C_pl_de_l%27%C3%A9glise_-_IMG_20250321_171628.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6062,7 +6057,7 @@
       "lon": 1.97117,
       "distanceKm": 28.4,
       "description": "Parcours reliant Amiens à Saint-Valéry-sur-Somme.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/80510_Long%2C_France_-_panoramio.jpg/960px-80510_Long%2C_France_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/%C3%89glise_Saint-Jean-Baptiste_de_Long_2.jpg/960px-%C3%89glise_Saint-Jean-Baptiste_de_Long_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6075,7 +6070,6 @@
       "lon": 1.90563,
       "distanceKm": 35.2,
       "description": "Parcours reliant Cocquerel à Rouvroy.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/ISS050-E-19183_-_View_of_Earth.jpg/960px-ISS050-E-19183_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6088,7 +6082,7 @@
       "lon": 1.56259,
       "distanceKm": 53.3,
       "description": "Un fleuve, la Bresle. Une rivière, la Vimeuse. Un canal, le Doliger. Des étangs. L’eau sillonne Gamaches de part en part, offrant des visages et ambiances multiples. Marcher à son rythme permet une découverte original…",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Bresle.jpg/960px-Bresle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Gamaches_Somme%2C_en_2021_%282%29.jpg/960px-Gamaches_Somme%2C_en_2021_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6101,7 +6095,7 @@
       "lon": 1.666,
       "distanceKm": 61.6,
       "description": "Sentier & randonnée à Rue.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Rue_Eglise_Saint-Wulphy_R01.jpg/960px-Rue_Eglise_Saint-Wulphy_R01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Histoire_de_France%2C_depuis_les_temps_les_plus_recul%C3%A9s_jusqu%27en_1789_%28IA_histoiredefrance05mart%29.pdf/page1-500px-Histoire_de_France%2C_depuis_les_temps_les_plus_recul%C3%A9s_jusqu%27en_1789_%28IA_histoiredefrance05mart%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6166,7 +6160,7 @@
       "lon": 1.94547,
       "distanceKm": 36.3,
       "description": "Sentier & randonnée à Saint-Riquier.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Ancien_quai_et_ruines_du_b%C3%A2timent_voyageurs.jpg/960px-Ancien_quai_et_ruines_du_b%C3%A2timent_voyageurs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Saint-Riquier%2C_house_10_Place_de_l%27%C3%A9glise.JPG/960px-Saint-Riquier%2C_house_10_Place_de_l%27%C3%A9glise.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6179,7 +6173,7 @@
       "lon": 2.9005,
       "distanceKm": 44.1,
       "description": "Sentier & randonnée à Cléry-sur-Somme.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/P%C3%A9ronne%2C_Somme-red_poppies-2016.jpg/960px-P%C3%A9ronne%2C_Somme-red_poppies-2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Eglise_Saint-Martin_de_Cl%C3%A9ry-sur-Somme_11.jpg/960px-Eglise_Saint-Martin_de_Cl%C3%A9ry-sur-Somme_11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6192,7 +6186,20 @@
       "lon": 1.82559,
       "distanceKm": 49.9,
       "description": "Balisage / gestion : ONF;Conseil départemental de la Somme.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/ISS050-E-18717_-_View_of_Earth.jpg/960px-ISS050-E-18717_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/For%C3%AAt_de_Cr%C3%A9cy_%2880-Fr%29%2C_parking_de_la_clairi%C3%A8re_du_muguet.jpg/960px-For%C3%AAt_de_Cr%C3%A9cy_%2880-Fr%29%2C_parking_de_la_clairi%C3%A8re_du_muguet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "chateau-de-regniere-ecluse-daa73b",
+      "titre": "Château de Régnière-Ecluse",
+      "type": "balade",
+      "categorie": "Sentier & randonnée",
+      "commune": "Machy (80150)",
+      "lat": 50.26816,
+      "lon": 1.79657,
+      "distanceKm": 54.7,
+      "description": "Sentier & randonnée à Machy.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/R%C3%A9gni%C3%A8re-Ecluse_-_panoramio.jpg/960px-R%C3%A9gni%C3%A8re-Ecluse_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6205,7 +6212,7 @@
       "lon": 2.33806,
       "distanceKm": 4.3,
       "description": "Parcours reliant Amiens à Compiègne.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Eglise_Saint-Honor%C3%A9_de_Cagny_3.jpg/960px-Eglise_Saint-Honor%C3%A9_de_Cagny_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Amiens_-_Val-d%27Avre%2C_Amiens%2C_France_-_panoramio.jpg/960px-Amiens_-_Val-d%27Avre%2C_Amiens%2C_France_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6218,7 +6225,6 @@
       "lon": 1.81624,
       "distanceKm": 38.3,
       "description": "Sentier & randonnée à Huchenneville.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Bailleul%2C_Somme%2C_Fr%2C_potatoes_in_the_Somme_department%288991428216%29.jpg/960px-Bailleul%2C_Somme%2C_Fr%2C_potatoes_in_the_Somme_department%288991428216%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6231,7 +6237,7 @@
       "lon": 2.3814,
       "distanceKm": 30.9,
       "description": "Balisage / gestion : CC Nord Picardie.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Grouches-Luchuel_clocher_1.jpg/960px-Grouches-Luchuel_clocher_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Doullens%2C_cimeti%C3%A8re_communal_%28carr%C3%A9_militaire_britannique_A%29.jpg/960px-Doullens%2C_cimeti%C3%A8re_communal_%28carr%C3%A9_militaire_britannique_A%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6244,7 +6250,6 @@
       "lon": 1.63452,
       "distanceKm": 55.7,
       "description": "Sentier & randonnée à Estrébœuf.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Pont_sur_le_canal_de_la_Somme.jpg/960px-Pont_sur_le_canal_de_la_Somme.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6283,7 +6288,6 @@
       "lon": 2.41188,
       "distanceKm": 18,
       "description": "Sentier & randonnée à Hérissart.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Motte_castrale_de_Toutencourt_4.jpg/960px-Motte_castrale_de_Toutencourt_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6296,7 +6300,7 @@
       "lon": 1.44406,
       "distanceKm": 64.5,
       "description": "Sentier & randonnée à Ault.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Picardy_countryside_%288930216616%29.jpg/960px-Picardy_countryside_%288930216616%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Ault_.-_Maison_dite_Le_Chat_noir%2C_puis_Fanfreluche%2C_actuellement_Le_Manoir_%282%29.jpg/960px-Ault_.-_Maison_dite_Le_Chat_noir%2C_puis_Fanfreluche%2C_actuellement_Le_Manoir_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6309,7 +6313,6 @@
       "lon": 1.67933,
       "distanceKm": 57.3,
       "description": "Balisage / gestion : Dept de la Somme.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/BB_67511_-_2011-04-07_-_Ponthoile-Romaine.jpg/960px-BB_67511_-_2011-04-07_-_Ponthoile-Romaine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6334,7 +6337,6 @@
       "lon": 1.92583,
       "distanceKm": 29.7,
       "description": "Sentier & randonnée à Sorel-en-Vimeu.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/%C3%89glise_Saint-Riquier_de_Fontaine-sur-Somme_et_son_cimeti%C3%A8re.jpg/960px-%C3%89glise_Saint-Riquier_de_Fontaine-sur-Somme_et_son_cimeti%C3%A8re.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6347,7 +6349,6 @@
       "lon": 1.58609,
       "distanceKm": 51.8,
       "description": "Sentier & randonnée à Tilloy-Floriville.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/ISS022-E-47571_-_View_of_Earth.jpg/960px-ISS022-E-47571_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6373,7 +6374,7 @@
       "lon": 2.4762,
       "distanceKm": 20.2,
       "description": "Sentier & randonnée à Toutencourt.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/France_Rail_059_Beaumont-Hamel.jpg/960px-France_Rail_059_Beaumont-Hamel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Motte_castrale_de_Toutencourt_19.jpg/960px-Motte_castrale_de_Toutencourt_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6386,7 +6387,7 @@
       "lon": 2.486,
       "distanceKm": 26,
       "description": "Sentier & randonnée à Louvencourt.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/VauchellesAuthieEglise.JPG/960px-VauchellesAuthieEglise.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Wrestling_on_horseback%2C_Louvencourt%2C_22_May_1918_%284939596772%29.jpg/960px-Wrestling_on_horseback%2C_Louvencourt%2C_22_May_1918_%284939596772%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6399,7 +6400,6 @@
       "lon": 2.26698,
       "distanceKm": 15.5,
       "description": "Sentier & randonnée à Naours.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Moulin_de_Westolen.jpg/960px-Moulin_de_Westolen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6425,7 +6425,6 @@
       "lon": 1.9127,
       "distanceKm": 27.7,
       "description": "Sentier & randonnée à Métigny.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Sherman_%22Mohrane%22.jpg/960px-Sherman_%22Mohrane%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6438,7 +6437,7 @@
       "lon": 1.55009,
       "distanceKm": 54.4,
       "description": "Un fleuve, la Bresle. Une rivière, la Vimeuse. Un canal, le Doliger. Des étangs. L’eau sillonne Gamaches de part en part, offrant des visages et ambiances multiples. Marcher à son rythme permet une découverte original…",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Bresle.jpg/960px-Bresle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Gamaches_Somme%2C_en_2021_%282%29.jpg/960px-Gamaches_Somme%2C_en_2021_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6503,7 +6502,6 @@
       "lon": 1.78763,
       "distanceKm": 36.5,
       "description": "Sentier & randonnée à Saint-Aubin-Rivière.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Liomer_-_Monument_aux_morts_-_WP_20190511_12_02_55_Rich.jpg/960px-Liomer_-_Monument_aux_morts_-_WP_20190511_12_02_55_Rich.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6516,7 +6514,7 @@
       "lon": 2.96996,
       "distanceKm": 50.3,
       "description": "Sentier & randonnée à Voyennes.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Canaldunord-d930.JPG/960px-Canaldunord-d930.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/%C3%89glise_Saint-%C3%89tienne_de_Voyennes%2C_Fr-80.jpg/960px-%C3%89glise_Saint-%C3%89tienne_de_Voyennes%2C_Fr-80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6542,7 +6540,6 @@
       "lon": 2.58796,
       "distanceKm": 30.9,
       "description": "Sentier & randonnée à Fignières.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Quai_Branly_juin_2016_-_Edit-a-thon_011.jpg/960px-Quai_Branly_juin_2016_-_Edit-a-thon_011.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6555,7 +6552,7 @@
       "lon": 1.99958,
       "distanceKm": 27.3,
       "description": "Sentier & randonnée à Guizancourt.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Guizancourt_-_Les_Evoissons_-_IMG_20210314_112842.jpg/960px-Guizancourt_-_Les_Evoissons_-_IMG_20210314_112842.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Guizancourt_-_Balisage_-_IMG_20210314_112809.jpg/960px-Guizancourt_-_Balisage_-_IMG_20210314_112809.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6568,7 +6565,6 @@
       "lon": 2.01863,
       "distanceKm": 20.5,
       "description": "Sentier & randonnée à Saint-Aubin-Montenoy.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Eglise_Saint-Martin_de_Moyencourt-les-Poix-_WP_20190302_11_18_45_Rich.jpg/960px-Eglise_Saint-Martin_de_Moyencourt-les-Poix-_WP_20190302_11_18_45_Rich.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6594,7 +6590,6 @@
       "lon": 2.46904,
       "distanceKm": 23.5,
       "description": "Balisage / gestion : CC Pays du Coquelicot • Is this route signposted?.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/VauchellesAuthieEglise.JPG/960px-VauchellesAuthieEglise.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6646,7 +6641,7 @@
       "lon": 1.82167,
       "distanceKm": 38.5,
       "description": "Sentier & randonnée à Mareuil-Caubert.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Bailleul%2C_Somme%2C_Fr%2C_potatoes_in_the_Somme_department%288991428216%29.jpg/960px-Bailleul%2C_Somme%2C_Fr%2C_potatoes_in_the_Somme_department%288991428216%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Bray-l%C3%A8s-Mareuil_-_bo%C3%AEte_%C3%A0_livres.jpg/960px-Bray-l%C3%A8s-Mareuil_-_bo%C3%AEte_%C3%A0_livres.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6659,7 +6654,7 @@
       "lon": 2.05912,
       "distanceKm": 24.3,
       "description": "Sentier & randonnée à Contre.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/St%C3%A8le_de_Fr%C3%A9montiers_WP_20180630_14_58_18_Rich.jpg/960px-St%C3%A8le_de_Fr%C3%A9montiers_WP_20180630_14_58_18_Rich.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Catalogue_alphab%C3%A9tique_des_ouvrages_condamn%C3%A9s%2C_ou_relev%C3%A9_de_toutes_les_publications_officielles_faites_au_Moniteur%2C_en_ex%C3%A9cution_de_la_loi_du_26_mai_1819%2C_suivi_d%27un_m%C3%A9mento_des_parquets_%28IA_b29299652%29.pdf/page1-960px-thumbnail.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6672,7 +6667,7 @@
       "lon": 1.82331,
       "distanceKm": 34.3,
       "description": "Sentier & randonnée à Fontaine-le-Sec.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Frettecuisse_eglise-1.jpg/960px-Frettecuisse_eglise-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Fontaine-le-Sec_%C3%A9glise_1.jpg/960px-Fontaine-le-Sec_%C3%A9glise_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6685,7 +6680,6 @@
       "lon": 2.18161,
       "distanceKm": 14,
       "description": "Sentier & randonnée à Ô-de-Selle.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Rumaisnil_-_L%27%C3%A9glise_Notre-Dame_-_WP_20190413_11_02_38_Pro.jpg/960px-Rumaisnil_-_L%27%C3%A9glise_Notre-Dame_-_WP_20190413_11_02_38_Pro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6711,7 +6705,7 @@
       "lon": 1.51166,
       "distanceKm": 60.6,
       "description": "Sentier & randonnée à Bourseville.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/ISS053-E-117809_-_View_of_Earth.jpg/960px-ISS053-E-117809_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/%C3%89glise_Notre-Dame-de-l%27Assomption_de_Bourseville_Krieg.jpg/960px-%C3%89glise_Notre-Dame-de-l%27Assomption_de_Bourseville_Krieg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6737,7 +6731,6 @@
       "lon": 1.60745,
       "distanceKm": 67.2,
       "description": "Sentier & randonnée à Quend.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/ISS053-E-63226_-_View_of_Earth.jpg/960px-ISS053-E-63226_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6750,7 +6743,7 @@
       "lon": 1.99291,
       "distanceKm": 35.8,
       "description": "Sentier & randonnée à Oneux.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Abbatiale_de_Saint-Riquier%2C_Antoine_Paillet%2C_Oblation_de_saint_Maur_et_de_sainte_Placide_enfants_entre_les_mains_de_saint_Beno%C3%AEt.jpg/960px-Abbatiale_de_Saint-Riquier%2C_Antoine_Paillet%2C_Oblation_de_saint_Maur_et_de_sainte_Placide_enfants_entre_les_mains_de_saint_Beno%C3%AEt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/80609-Oneux-Hydro.jpeg/960px-80609-Oneux-Hydro.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6775,7 +6768,7 @@
       "lon": 2.42836,
       "distanceKm": 9.6,
       "description": "Distance estimée : 1,6 km • balisage / gestion : Conservatoire des sites naturels de Picardie.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Glisy_a%C3%A9rodrome_%28alignement_pour_atterrissage%29_2.jpg/960px-Glisy_a%C3%A9rodrome_%28alignement_pour_atterrissage%29_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Monument_aux_morts_de_Blangy-Tronville_2.jpg/960px-Monument_aux_morts_de_Blangy-Tronville_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6788,7 +6781,7 @@
       "lon": 1.83794,
       "distanceKm": 48.2,
       "description": "Sentier & randonnée à Crécy-en-Ponthieu.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/ISS050-E-18717_-_View_of_Earth.jpg/960px-ISS050-E-18717_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/For%C3%AAt_de_Cr%C3%A9cy_%2880-Fr%29%2C_parking_de_la_clairi%C3%A8re_du_muguet.jpg/960px-For%C3%AAt_de_Cr%C3%A9cy_%2880-Fr%29%2C_parking_de_la_clairi%C3%A8re_du_muguet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6866,7 +6859,6 @@
       "lon": 2.255,
       "distanceKm": 33.9,
       "description": "Sentier & randonnée à Barly.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/ISS042-E-260464_-_View_of_Earth.jpg/960px-ISS042-E-260464_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6879,7 +6871,6 @@
       "lon": 1.71892,
       "distanceKm": 46.1,
       "description": "Sentier & randonnée à Moyenneville.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Stro_-_panoramio.jpg/960px-Stro_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6892,7 +6883,6 @@
       "lon": 2.36854,
       "distanceKm": 24,
       "description": "Sentier & randonnée à Doullens.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/ISS051-E-29565_-_View_of_Earth.jpg/960px-ISS051-E-29565_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6905,7 +6895,6 @@
       "lon": 1.72077,
       "distanceKm": 53.7,
       "description": "Balisage / gestion : Dept de la Somme.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/ISS043-E-89923_-_View_of_Earth.jpg/960px-ISS043-E-89923_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6918,7 +6907,7 @@
       "lon": 1.70778,
       "distanceKm": 47.2,
       "description": "Sentier & randonnée à Miannay.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Stro_-_panoramio.jpg/960px-Stro_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Miannay_-_Rue_des_Ecoles_-_bo%C3%AEte_%C3%A0_livres.jpg/960px-Miannay_-_Rue_des_Ecoles_-_bo%C3%AEte_%C3%A0_livres.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6931,7 +6920,7 @@
       "lon": 1.64634,
       "distanceKm": 63.3,
       "description": "Sentier & randonnée à Rue.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Station_Lavage_%C3%89l%C3%A9phant_Bleu_Rue_Moulin_-_Rue_%28FR80%29_-_2021-05-29_-_1.jpg/960px-Station_Lavage_%C3%89l%C3%A9phant_Bleu_Rue_Moulin_-_Rue_%28FR80%29_-_2021-05-29_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/2019-07-09_-_Champs_en_baie_de_Somme.jpg/960px-2019-07-09_-_Champs_en_baie_de_Somme.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6944,7 +6933,6 @@
       "lon": 1.96432,
       "distanceKm": 28.5,
       "description": "Sentier & randonnée à Fontaine-sur-Somme.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/80510_Long%2C_France_-_panoramio.jpg/960px-80510_Long%2C_France_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6957,7 +6945,7 @@
       "lon": 1.56873,
       "distanceKm": 66.8,
       "description": "Sentier & randonnée à Saint-Quentin-en-Tourmont.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Taking_down_the_moon_%283466249530%29.jpg/960px-Taking_down_the_moon_%283466249530%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Saint-Quentin-en-Tourmont%2C_Bout_des_Crocs%2C_Somme%2C_Fr%2C_abribus.jpg/960px-Saint-Quentin-en-Tourmont%2C_Bout_des_Crocs%2C_Somme%2C_Fr%2C_abribus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6996,7 +6984,7 @@
       "lon": 1.83719,
       "distanceKm": 38.2,
       "description": "Sentier & randonnée à Mareuil-Caubert.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Bailleul%2C_Somme%2C_Fr%2C_potatoes_in_the_Somme_department%288991428216%29.jpg/960px-Bailleul%2C_Somme%2C_Fr%2C_potatoes_in_the_Somme_department%288991428216%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Bray-l%C3%A8s-Mareuil_-_bo%C3%AEte_%C3%A0_livres.jpg/960px-Bray-l%C3%A8s-Mareuil_-_bo%C3%AEte_%C3%A0_livres.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7009,7 +6997,7 @@
       "lon": 1.96456,
       "distanceKm": 29.2,
       "description": "Sentier & randonnée à Cocquerel.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/%C3%89glise_Saint-Jean-Baptiste_de_Long_3.jpg/960px-%C3%89glise_Saint-Jean-Baptiste_de_Long_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/%C3%89glise_Saint-Jean-Baptiste_de_Long_2.jpg/960px-%C3%89glise_Saint-Jean-Baptiste_de_Long_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7022,7 +7010,7 @@
       "lon": 1.98811,
       "distanceKm": 25.9,
       "description": "Sentier & randonnée à Poix-de-Picardie.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Croixrault_-_Eglise_et_monument_aux_Morts_WP_20190302_11_35_06_Pro.jpg/960px-Croixrault_-_Eglise_et_monument_aux_Morts_WP_20190302_11_35_06_Pro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Poix-de-Picardie%2C_view_to_the_church_Saint-Denis.JPG/960px-Poix-de-Picardie%2C_view_to_the_church_Saint-Denis.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7035,7 +7023,7 @@
       "lon": 1.92745,
       "distanceKm": 31.7,
       "description": "Sentier & randonnée à Pont-Remy.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Somme_Valley_%288990366753%29.jpg/960px-Somme_Valley_%288990366753%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Sons_et_lumi%C3%A8res%2C_Ch%C3%A2teau_de_Pont-Remy%2C_2025.jpg/960px-Sons_et_lumi%C3%A8res%2C_Ch%C3%A2teau_de_Pont-Remy%2C_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7048,7 +7036,7 @@
       "lon": 1.4659,
       "distanceKm": 64.4,
       "description": "Sentier & randonnée à Woignarue.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/D463_between_Hautebut_%26_Onival_-_View_NNW.jpg/960px-D463_between_Hautebut_%26_Onival_-_View_NNW.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Woignarue%2C_entr%C3%A9e_du_H%C3%A2ble_d%27Ault%2C_par_la_rue_de_Saint-Val%C3%A9ry.jpg/960px-Woignarue%2C_entr%C3%A9e_du_H%C3%A2ble_d%27Ault%2C_par_la_rue_de_Saint-Val%C3%A9ry.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7074,7 +7062,7 @@
       "lon": 1.78462,
       "distanceKm": 36.7,
       "description": "Sentier & randonnée à Saint-Aubin-Rivière.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Liomer_-_Monument_aux_morts_-_WP_20190511_12_02_55_Rich.jpg/960px-Liomer_-_Monument_aux_morts_-_WP_20190511_12_02_55_Rich.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Saint-Aubin-en-Bray_les_larris_1.JPG/960px-Saint-Aubin-en-Bray_les_larris_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7100,7 +7088,7 @@
       "lon": 2.6866,
       "distanceKm": 28.1,
       "description": "Sentier & randonnée à Étinehem-Méricourt.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Monument_aux_morts_d%27%C3%89tinehem_03.jpg/960px-Monument_aux_morts_d%27%C3%89tinehem_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Monument_aux_morts_d%27%C3%89tinehem_02.jpg/960px-Monument_aux_morts_d%27%C3%89tinehem_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7113,7 +7101,7 @@
       "lon": 2.13872,
       "distanceKm": 18.7,
       "description": "Sentier & randonnée à Conty.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Sortie_en_Stand_Up_Paddle_.jpg/960px-Sortie_en_Stand_Up_Paddle_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Conty_-_Ch%C3%A2teau_de_Wailly_-_Le_ch%C3%A2teau_fa%C3%A7ade_sud_-_IMG_20250405_151811.jpg/960px-Conty_-_Ch%C3%A2teau_de_Wailly_-_Le_ch%C3%A2teau_fa%C3%A7ade_sud_-_IMG_20250405_151811.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7139,7 +7127,6 @@
       "lon": 1.79962,
       "distanceKm": 41.2,
       "description": "Sentier & randonnée à Moyenneville.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Abbeville_station2.jpg/960px-Abbeville_station2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7217,7 +7204,6 @@
       "lon": 2.43728,
       "distanceKm": 22.9,
       "description": "Parcours reliant Pommera à Molliens-au-Bois.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Cimeti%C3%A8re_militaire_britannique_de_Louvencourt_1.jpg/960px-Cimeti%C3%A8re_militaire_britannique_de_Louvencourt_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7256,7 +7242,7 @@
       "lon": 2.42134,
       "distanceKm": 9.1,
       "description": "Sentier & randonnée à Blangy-Tronville.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Glisy_a%C3%A9rodrome_%28alignement_pour_atterrissage%29_2.jpg/960px-Glisy_a%C3%A9rodrome_%28alignement_pour_atterrissage%29_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Monument_aux_morts_de_Blangy-Tronville_2.jpg/960px-Monument_aux_morts_de_Blangy-Tronville_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7281,7 +7267,7 @@
       "lon": 1.81886,
       "distanceKm": 60.5,
       "description": "Sentier & randonnée à Argoules.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Fagus_sylvatica_cristata.jpg/960px-Fagus_sylvatica_cristata.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Valloires_Abbey%2C_botanical_garden%2C_Echinacea.JPG/960px-Valloires_Abbey%2C_botanical_garden%2C_Echinacea.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7294,7 +7280,7 @@
       "lon": 1.59349,
       "distanceKm": 51.5,
       "description": "Sentier & randonnée à Maisnières.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/ISS022-E-47571_-_View_of_Earth.jpg/960px-ISS022-E-47571_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Maisni%C3%A8res_rivi%C3%A8re_%28Vimeuse%29_1a.jpg/960px-Maisni%C3%A8res_rivi%C3%A8re_%28Vimeuse%29_1a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7320,7 +7306,6 @@
       "lon": 1.65401,
       "distanceKm": 53.2,
       "description": "Parcours reliant Saint-Valery-sur-somme à Saint-Valery-sur-somme • distance estimée : 28 km • 788C1.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Arrest_ch%C3%A2teau_1.jpg/960px-Arrest_ch%C3%A2teau_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7346,7 +7331,6 @@
       "lon": 1.60672,
       "distanceKm": 67.9,
       "description": "Parcours reliant Le Crotoy à Berck.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Moineaux_DSCF1186.jpg/960px-Moineaux_DSCF1186.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7359,7 +7343,7 @@
       "lon": 1.59803,
       "distanceKm": 65.5,
       "description": "Distance estimée : 8 km • 727C1.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Restaurant_la_Garini%C3%A8re_-_panoramio.jpg/960px-Restaurant_la_Garini%C3%A8re_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Mairie_de_Saint-Quentin_en_Tourmont.jpg/960px-Mairie_de_Saint-Quentin_en_Tourmont.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7372,7 +7356,6 @@
       "lon": 1.64174,
       "distanceKm": 61.5,
       "description": "Distance estimée : 19 km • 727C2.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Baie_Somme_Hourdel_-_Cayeux-sur-Mer_%28FR80%29_-_2021-05-29_-_93.jpg/960px-Baie_Somme_Hourdel_-_Cayeux-sur-Mer_%28FR80%29_-_2021-05-29_-_93.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7385,7 +7368,6 @@
       "lon": 2.05425,
       "distanceKm": 36.5,
       "description": "Distance estimée : 26 km • Le tracé n'est pas adapté pour un vélo de route.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Bern%C3%A2tre_%C3%A9glise_1.jpg/960px-Bern%C3%A2tre_%C3%A9glise_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7398,7 +7380,6 @@
       "lon": 2.283,
       "distanceKm": 32.5,
       "description": "Distance estimée : 65 km • balisage / gestion : Conseil départemental de la Somme.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/ISS042-E-260464_-_View_of_Earth.jpg/960px-ISS042-E-260464_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7424,7 +7405,7 @@
       "lon": 1.83347,
       "distanceKm": 51.2,
       "description": "Distance estimée : 17 km • 830C2.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Caumartin_2.jpg/960px-Caumartin_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Silene_dioica%2C_for%C3%AAt_de_Cr%C3%A9cy-2_80-Fr.jpg/960px-Silene_dioica%2C_for%C3%AAt_de_Cr%C3%A9cy-2_80-Fr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7437,7 +7418,7 @@
       "lon": 1.53916,
       "distanceKm": 63,
       "description": "Distance estimée : 28 km • 789C1.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/80410_Cayeux-sur-Mer%2C_France_-_panoramio_%2817%29.jpg/960px-80410_Cayeux-sur-Mer%2C_France_-_panoramio_%2817%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/80410_Cayeux-sur-Mer%2C_France_-_panoramio_%289%29.jpg/960px-80410_Cayeux-sur-Mer%2C_France_-_panoramio_%289%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7450,7 +7431,7 @@
       "lon": 1.61504,
       "distanceKm": 57.3,
       "description": "Distance estimée : 13 km.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Bi%C3%A8re_Spatule_blanche.JPG/960px-Bi%C3%A8re_Spatule_blanche.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/80230_Saint-Valery-sur-Somme%2C_France_-_panoramio.jpg/960px-80230_Saint-Valery-sur-Somme%2C_France_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7463,7 +7444,7 @@
       "lon": 1.69463,
       "distanceKm": 55.6,
       "description": "Distance estimée : 17 km.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Lestes_barbarus%2C_Leste_barbare_%282%29_-_Baie_de_Somme.jpg/960px-Lestes_barbarus%2C_Leste_barbare_%282%29_-_Baie_de_Somme.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Ponthoile%2C_80-Fr%2C_Fresque_communale.jpg/960px-Ponthoile%2C_80-Fr%2C_Fresque_communale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7476,7 +7457,6 @@
       "lon": 1.65068,
       "distanceKm": 59.1,
       "description": "Distance estimée : 16 km • 829C2.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/LE_CROTOY_-_panoramio_-_jean_melis_%282%29.jpg/960px-LE_CROTOY_-_panoramio_-_jean_melis_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7502,7 +7482,6 @@
       "lon": 1.52452,
       "distanceKm": 61.4,
       "description": "Distance estimée : 28 km • 781C1.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Eglise_de_la_Nativit%C3%A9_de_la_Sainte-Vierge_de_Lanch%C3%A8res-2418.jpg/960px-Eglise_de_la_Nativit%C3%A9_de_la_Sainte-Vierge_de_Lanch%C3%A8res-2418.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7515,7 +7494,6 @@
       "lon": 2.0279,
       "distanceKm": 32.1,
       "description": "Distance estimée : 55 km.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Pont_romain_de_Domqueur_01_09.jpg/960px-Pont_romain_de_Domqueur_01_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7528,7 +7506,6 @@
       "lon": 1.85027,
       "distanceKm": 53.6,
       "description": "Distance estimée : 51 km • 750C1.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Caumartin_2.jpg/960px-Caumartin_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7541,7 +7518,7 @@
       "lon": 2.64544,
       "distanceKm": 27.1,
       "description": "Balisage / gestion : CD80.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Cimeti%C3%A8re_militaire_britannique_de_Dernancourt_3.jpg/960px-Cimeti%C3%A8re_militaire_britannique_de_Dernancourt_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Albert%2C_cimeti%C3%A8re_militaire_britannique_Bouzincourt_Ridge_1.jpg/960px-Albert%2C_cimeti%C3%A8re_militaire_britannique_Bouzincourt_Ridge_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7554,7 +7531,7 @@
       "lon": 1.73427,
       "distanceKm": 49.3,
       "description": "Balisage / gestion : CD80.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Aire_de_la_Baie_de_Somme_-_panoramio.jpg/960px-Aire_de_la_Baie_de_Somme_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Port_le_Grand%2C_station.jpg/960px-Port_le_Grand%2C_station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7580,7 +7557,6 @@
       "lon": 3.01785,
       "distanceKm": 53.7,
       "description": "Parcours reliant Saint-Valéry-sur-Somme à Condé-sur-Marne.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/%C3%89glise_Saint-%C3%89tienne_de_Voyennes%2C_Fr-80.jpg/960px-%C3%89glise_Saint-%C3%89tienne_de_Voyennes%2C_Fr-80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7593,7 +7569,6 @@
       "lon": 1.88598,
       "distanceKm": 31.2,
       "description": "Distance estimée : 20 km • balisage / gestion : Syndicat Mixte d'Aménagement de l'Ancienne Voie Ferrée.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/ISS047-E-100094_-_View_of_Earth.jpg/960px-ISS047-E-100094_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7619,7 +7594,6 @@
       "lon": 1.5813,
       "distanceKm": 68,
       "description": "Distance estimée : 11 km.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/ISS056-E-84656_-_View_of_Earth.jpg/960px-ISS056-E-84656_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7736,7 +7710,7 @@
       "lon": 1.82116,
       "distanceKm": 51.2,
       "description": "Site naturel & réserve à Crécy-en-Ponthieu.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Caumartin_2.jpg/960px-Caumartin_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Silene_dioica%2C_for%C3%AAt_de_Cr%C3%A9cy-2_80-Fr.jpg/960px-Silene_dioica%2C_for%C3%AAt_de_Cr%C3%A9cy-2_80-Fr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     }
   ]
