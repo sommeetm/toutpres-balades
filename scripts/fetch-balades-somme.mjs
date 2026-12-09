@@ -11,6 +11,7 @@ const BBOX = { s: 49.55, w: 1.37, n: 50.4, e: 3.25 };
 const REF = { lat: Number(process.env.REF_LAT ?? 49.8942), lon: Number(process.env.REF_LON ?? 2.2957) };
 const MIN_ITEMS = Number(process.env.MIN_ITEMS ?? 40);
 const UA = `territoire-tout-pres/1.0 (${process.env.CONTACT || 'https://toutpres.org'})`;
+const DATATOURISME_URL = (process.env.DATATOURISME_URL || '').trim();
 
 const CAT = {
   UNESCO: 'Site UNESCO & patrimoine majeur',
@@ -315,9 +316,94 @@ function categorize({ text, unesco, museum, base }) {
   if (/belv[ée]d[èe]re|point de vue|panorama|observatoire/i.test(text)) return CAT.BELVEDERE;
   if (/canal|barque|cano[ëe]|kayak|fluvial|nautique|port de plaisance|navigation|estuaire/i.test(text) && base === 'eau') return CAT.EAU;
   if (/vtt|vélo|velo|cyclable|voie verte|eurovelo/i.test(text) && base === 'velo') return CAT.VELO;
-  if (/sentier|randonn[ée]e|\bgr\b|\bpr\b|pédestre|balade/i.test(text) && base === 'sentier') return CAT.SENTIER;
+  if (/sentier|randonn[ée]e|circuit|\bgr\b|\bpr\b|pédestre|balade/i.test(text) && base === 'sentier') return CAT.SENTIER;
   if (/r[ée]serve|marais|baie|parc naturel|étang|etang|tourbi|hortillonnage|forêt|foret|natura|espace naturel|dune|falaise|vall[ée]e/i.test(text) && base === 'nature') return CAT.NATURE;
   return CAT.CHATEAU;
+}
+
+/* --------------------- DATAtourisme (flux ouvert) ------------------------ */
+function extractFrLabel(val) {
+  if (!val) return '';
+  if (typeof val === 'string') return val.trim();
+  if (Array.isArray(val)) {
+    for (const item of val) {
+      const found = extractFrLabel(item);
+      if (found) return found;
+    }
+    return '';
+  }
+  if (typeof val === 'object') {
+    if (Array.isArray(val.fr) && val.fr[0]) return String(val.fr[0]).trim();
+    if (typeof val.fr === 'string') return val.fr.trim();
+    if (val['@language'] === 'fr' && val['@value']) return String(val['@value']).trim();
+    if (val['@value']) return String(val['@value']).trim();
+  }
+  return '';
+}
+
+async function fetchDatatourisme() {
+  if (!DATATOURISME_URL) return [];
+  const raw = await request(DATATOURISME_URL, { timeout: 90000, retries: 2 });
+  const list = Array.isArray(raw)
+    ? raw
+    : Array.isArray(raw?.['@graph'])
+      ? raw['@graph']
+      : Array.isArray(raw?.features)
+        ? raw.features
+        : Array.isArray(raw?.results)
+          ? raw.results
+          : [];
+
+  const out = [];
+  for (const entry of list) {
+    const props = entry?.properties ?? entry;
+    const geom = entry?.geometry;
+    const titre = cap1(
+      extractFrLabel(props?.['rdfs:label'] ?? props?.label ?? props?.nom ?? props?.title ?? props?.name)
+    );
+    if (!titre || NOISE.test(titre)) continue;
+
+    let ll = null;
+    if (Array.isArray(geom?.coordinates) && geom.coordinates.length >= 2) {
+      ll = { lon: Number(geom.coordinates[0]), lat: Number(geom.coordinates[1]) };
+    } else {
+      const loc = Array.isArray(props?.isLocatedAt) ? props.isLocatedAt[0] : props?.isLocatedAt;
+      const geo = loc?.['schema:geo'] ?? props?.geo ?? props;
+      const lat = num(geo?.['schema:latitude'] ?? geo?.latitude ?? geo?.lat);
+      const lon = num(geo?.['schema:longitude'] ?? geo?.longitude ?? geo?.lon);
+      if (Number.isFinite(lat) && Number.isFinite(lon)) ll = { lat, lon };
+    }
+    if (!ll || !inBbox(ll.lat, ll.lon)) continue;
+
+    const desc = cap1(
+      extractFrLabel(
+        props?.hasDescription?.[0]?.shortDescription ??
+          props?.['rdfs:comment'] ??
+          props?.description ??
+          props?.resume
+      )
+    );
+    const types = asText(props?.['@type'] ?? props?.type ?? '').toLowerCase();
+    const text = `${titre} ${types} ${desc}`;
+    let base = '';
+    if (/nautical|river|canoe|kayak|eau|barque|navigation/i.test(text)) base = 'eau';
+    else if (/cycling|bicycle|mtb|velo|vtt|voie verte/i.test(text)) base = 'velo';
+    else if (/tour|walking|hiking|sentier|circuit|randonnee|pedestre/i.test(text)) base = 'sentier';
+    else if (/natural|reserve|parc|marais|baie|foret/i.test(text)) base = 'nature';
+
+    out.push({
+      titre,
+      lat: ll.lat,
+      lon: ll.lon,
+      cat: categorize({ text, base }),
+      desc: desc || undefined,
+      src: 'DATAtourisme / Offices de Tourisme',
+      prio: 0,
+      major: true,
+    });
+  }
+  log(`DATAtourisme : ${out.length} fiches retenues`);
+  return out;
 }
 
 /* ------------------------------- Wikidata -------------------------------- */
@@ -436,6 +522,18 @@ area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${DEPT}"]->.s;
 );
 out center tags 800;`;
 
+function buildOsmDescription(t = {}) {
+  const rawDesc = t['description:fr'] || (t.description && isFrenchTitle(t.description) ? t.description : '');
+  if (rawDesc) return cap1(rawDesc);
+
+  const parts = [];
+  if (t.from && t.to) parts.push(`Parcours reliant ${t.from} à ${t.to}`);
+  if (t.distance) parts.push(`distance estimée : ${String(t.distance).replace('.', ',')} km`);
+  if (t.operator) parts.push(`balisage / gestion : ${t.operator}`);
+  if (t.note && isFrenchTitle(t.note)) parts.push(t.note);
+  return parts.length ? cap1(parts.join(' • ')) + '.' : undefined;
+}
+
 async function fetchOverpass() {
   let json, lastErr;
   for (const url of OVERPASS) {
@@ -455,7 +553,7 @@ async function fetchOverpass() {
     else if (t.route) cat = CAT.SENTIER;
     else if (t.tourism === 'viewpoint') cat = CAT.BELVEDERE;
     else cat = CAT.NATURE;
-    out.push({ titre, lat: ll.lat, lon: ll.lon, cat, desc: t['description:fr'] || (t.description && isFrenchTitle(t.description) ? cap1(t.description) : undefined), src: 'OpenStreetMap', prio: 3 });
+    out.push({ titre, lat: ll.lat, lon: ll.lon, cat, desc: buildOsmDescription(t), src: 'OpenStreetMap', prio: 3 });
   }
   return out;
 }
@@ -525,6 +623,7 @@ const STOP_WORDS = new Set([
   'de', 'du', 'des', 'les', 'la', 'le', 'd', 'l', 'au', 'aux', 'et', 'a', 'en', 'sur',
   'memorial', 'cimetiere', 'musee', 'chateau', 'abbaye', 'reserve', 'naturelle', 'parc',
   'monument', 'site', 'sentier', 'chemin', 'voie', 'vallee', 'baie', 'foret', 'militaire',
+  'circuit', 'decouverte', 'balade', 'randonnee',
 ]);
 const tokens = (s) => new Set(norm(s).split(' ').filter((w) => w.length > 2 && !STOP_WORDS.has(w)));
 function similar(a, b) {
@@ -543,7 +642,9 @@ function dedupe(list) {
     });
     if (!twin) { kept.push({ ...c, srcs: new Set([c.src]) }); continue; }
     twin.srcs.add(c.src);
-    if (!twin.desc && c.desc) twin.desc = c.desc;
+    // Si une source apporte un titre éditorial plus complet (ex. DATAtourisme) ou une meilleure description, on les privilégie
+    if (c.prio < twin.prio && c.titre.length > twin.titre.length) twin.titre = c.titre;
+    if ((!twin.desc || (c.desc && c.desc.length > twin.desc.length)) && c.desc) twin.desc = c.desc;
     if (c.cat === CAT.UNESCO) twin.cat = CAT.UNESCO;
     twin.mh ||= c.mh; twin.siecle ||= c.siecle; twin.classe ||= c.classe;
   }
@@ -552,6 +653,7 @@ function dedupe(list) {
 
 /* --------------------------------- main ---------------------------------- */
 const jobs = [
+  source('datatourisme', /DATAtourisme/, fetchDatatourisme),
   source('wikidata', /Wikidata/, fetchWikidata),
   source('merimee', /Mérimée/, fetchMerimee),
   source('museofile', /Muséofile/, fetchMuseofile),
