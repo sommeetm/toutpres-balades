@@ -1,11 +1,23 @@
 {
   "departement": "Somme (80)",
-  "misAJourLe": "2026-12-09T19:10:51.078Z",
-  "total": 612,
+  "misAJourLe": "2026-12-09T20:10:38.747Z",
+  "total": 609,
   "items": [
     {
+      "id": "abbaye-royale-de-saint-riquier-90d72e",
+      "titre": "Abbaye royale de Saint-Riquier",
+      "type": "patrimoine",
+      "categorie": "Site UNESCO & patrimoine majeur",
+      "commune": "Saint-Riquier (80135)",
+      "lat": 50.13417,
+      "lon": 1.94861,
+      "distanceKm": 36.4,
+      "description": "Abbaye située dans la Somme, en France",
+      "source": "Wikidata"
+    },
+    {
       "id": "beffroi-d-abbeville-744917",
-      "titre": "beffroi d'Abbeville",
+      "titre": "Beffroi d'Abbeville",
       "type": "patrimoine",
       "categorie": "Site UNESCO & patrimoine majeur",
       "commune": "Abbeville (80100)",
@@ -17,7 +29,7 @@
     },
     {
       "id": "beffroi-d-amiens-f0f7e0",
-      "titre": "beffroi d'Amiens",
+      "titre": "Beffroi d'Amiens",
       "type": "patrimoine",
       "categorie": "Site UNESCO & patrimoine majeur",
       "commune": "Amiens (80000)",
@@ -29,7 +41,7 @@
     },
     {
       "id": "beffroi-de-doullens-f53cd6",
-      "titre": "beffroi de Doullens",
+      "titre": "Beffroi de Doullens",
       "type": "patrimoine",
       "categorie": "Site UNESCO & patrimoine majeur",
       "commune": "Doullens (80600)",
@@ -41,7 +53,7 @@
     },
     {
       "id": "beffroi-de-lucheux-81772f",
-      "titre": "beffroi de Lucheux",
+      "titre": "Beffroi de Lucheux",
       "type": "patrimoine",
       "categorie": "Site UNESCO & patrimoine majeur",
       "commune": "Lucheux (80600)",
@@ -53,7 +65,7 @@
     },
     {
       "id": "beffroi-de-rue-f247f1",
-      "titre": "beffroi de Rue",
+      "titre": "Beffroi de Rue",
       "type": "patrimoine",
       "categorie": "Site UNESCO & patrimoine majeur",
       "commune": "Rue (80120)",
@@ -65,7 +77,7 @@
     },
     {
       "id": "cathedrale-notre-dame-d-amiens-3e1b11",
-      "titre": "cathédrale Notre-Dame d'Amiens",
+      "titre": "Cathédrale Notre-Dame d'Amiens",
       "type": "patrimoine",
       "categorie": "Site UNESCO & patrimoine majeur",
       "commune": "Amiens (80000)",
@@ -76,32 +88,32 @@
       "source": "Wikidata"
     },
     {
-      "id": "chateau-de-folleville-fa60a9",
-      "titre": "château de Folleville",
+      "id": "eglise-saint-jacques-le-majeur-et-saint-jean-baptiste-de-fol-34e20d",
+      "titre": "Église Saint-Jacques-le-Majeur-et-Saint-Jean-Baptiste de Folleville",
       "type": "patrimoine",
       "categorie": "Site UNESCO & patrimoine majeur",
       "commune": "Folleville (80250)",
-      "lat": 49.6771,
-      "lon": 2.36253,
-      "distanceKm": 24.6,
-      "description": "Château à Folleville (Somme)",
+      "lat": 49.67666,
+      "lon": 2.36352,
+      "distanceKm": 24.7,
+      "description": "Église située dans la Somme, en France",
       "source": "Wikidata"
     },
     {
-      "id": "hospice-de-saint-riquier-fa9cb8",
-      "titre": "hospice de Saint-Riquier",
+      "id": "abbatiale-de-berteaucourt-les-dames-51069c",
+      "titre": "Abbatiale de Berteaucourt-les-Dames",
       "type": "patrimoine",
-      "categorie": "Site UNESCO & patrimoine majeur",
-      "commune": "Saint-Riquier (80135)",
-      "lat": 50.13548,
-      "lon": 1.94593,
-      "distanceKm": 36.7,
-      "description": "Hôpital à Saint-Riquier (Somme)",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Berteaucourt-les-Dames (80850)",
+      "lat": 50.04862,
+      "lon": 2.15871,
+      "distanceKm": 19.8,
+      "description": "Abbatiale située dans la Somme, en France",
       "source": "Wikidata"
     },
     {
       "id": "abbatiale-saint-pierre-de-corbie-7b16c2",
-      "titre": "abbatiale Saint-Pierre de Corbie",
+      "titre": "Abbatiale Saint-Pierre de Corbie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Corbie (80800)",
@@ -113,7 +125,7 @@
     },
     {
       "id": "abbaye-d-epagne-acdc65",
-      "titre": "abbaye d'Épagne",
+      "titre": "Abbaye d'Épagne",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Épagne-Épagnette (80580)",
@@ -125,7 +137,7 @@
     },
     {
       "id": "abbaye-de-clairfay-6a88d6",
-      "titre": "abbaye de Clairfay",
+      "titre": "Abbaye de Clairfay",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Varennes (80560)",
@@ -137,7 +149,7 @@
     },
     {
       "id": "abbaye-de-forest-montiers-0cd953",
-      "titre": "abbaye de Forest-Montiers",
+      "titre": "Abbaye de Forest-Montiers",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Forest-Montiers (80120)",
@@ -149,7 +161,7 @@
     },
     {
       "id": "abbaye-de-moreaucourt-14f4ea",
-      "titre": "abbaye de Moreaucourt",
+      "titre": "Abbaye de Moreaucourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "L'Étoile (80830)",
@@ -161,19 +173,31 @@
     },
     {
       "id": "abbaye-de-saint-fuscien-8ae0f7",
-      "titre": "abbaye de Saint-Fuscien",
+      "titre": "Abbaye de Saint-Fuscien",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Saint-Fuscien (80680)",
       "lat": 49.83833,
       "lon": 2.31556,
       "distanceKm": 6.4,
-      "description": "Abbaye située dans la Somme, en France",
+      "description": "Église détruite située dans la Somme, en France",
       "source": "Wikidata"
     },
     {
+      "id": "abbaye-de-saint-valery-c12825",
+      "titre": "Abbaye de Saint-Valery",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Saint-Valery-sur-Somme (80230)",
+      "lat": 50.18756,
+      "lon": 1.62304,
+      "distanceKm": 58.1,
+      "description": "Abbaye française",
+      "source": "Wikidata + OpenStreetMap"
+    },
+    {
       "id": "abbaye-de-selincourt-b0f251",
-      "titre": "abbaye de Selincourt",
+      "titre": "Abbaye de Selincourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Hornoy-le-Bourg (80640)",
@@ -185,7 +209,7 @@
     },
     {
       "id": "abbaye-de-valloires-01e671",
-      "titre": "abbaye de Valloires",
+      "titre": "Abbaye de Valloires",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Argoules (80120)",
@@ -197,19 +221,19 @@
     },
     {
       "id": "abbaye-du-gard-f31032",
-      "titre": "abbaye du Gard",
+      "titre": "Abbaye du Gard",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Crouy-Saint-Pierre (80310)",
       "lat": 49.96361,
       "lon": 2.10333,
       "distanceKm": 15.8,
-      "description": "Abbaye située dans la Somme, en France",
+      "description": "Ancien monastère de moniales chartreuses dans la Somme",
       "source": "Wikidata"
     },
     {
       "id": "abbaye-du-lieu-dieu-c768b6",
-      "titre": "abbaye du Lieu-Dieu",
+      "titre": "Abbaye du Lieu-Dieu",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Beauchamps (80770)",
@@ -221,7 +245,7 @@
     },
     {
       "id": "abbaye-du-paraclet-des-champs-c19114",
-      "titre": "abbaye du Paraclet des Champs",
+      "titre": "Abbaye du Paraclet des Champs",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Cottenchy (80440)",
@@ -233,7 +257,7 @@
     },
     {
       "id": "abbaye-notre-dame-de-biaches-25c48f",
-      "titre": "abbaye Notre-Dame de Biaches",
+      "titre": "Abbaye Notre-Dame de Biaches",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Biaches (80200)",
@@ -245,19 +269,19 @@
     },
     {
       "id": "abbaye-notre-dame-de-sery-d3dfd8",
-      "titre": "abbaye Notre-Dame de Séry",
+      "titre": "Abbaye Notre-Dame de Séry",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Bouttencourt (80220)",
       "lat": 49.9361,
       "lon": 1.63139,
       "distanceKm": 47.8,
-      "description": "Abbaye située dans la Somme, en France",
+      "description": "Église située en Seine-Maritime, en France",
       "source": "Wikidata"
     },
     {
       "id": "abbaye-saint-jean-des-premontres-d-amiens-dababf",
-      "titre": "abbaye Saint-Jean-des-Prémontrés d'Amiens",
+      "titre": "Abbaye Saint-Jean-des-Prémontrés d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -268,20 +292,8 @@
       "source": "Wikidata"
     },
     {
-      "id": "abbaye-saint-martin-aux-jumeaux-079798",
-      "titre": "abbaye Saint-Martin-aux-Jumeaux",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.88333,
-      "lon": 2.32442,
-      "distanceKm": 2.4,
-      "description": "Abbaye située dans la Somme, en France",
-      "source": "Wikidata"
-    },
-    {
       "id": "abbaye-saint-vaast-de-moreuil-9b943e",
-      "titre": "abbaye Saint-Vaast de Moreuil",
+      "titre": "Abbaye Saint-Vaast de Moreuil",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Moreuil (80110)",
@@ -292,20 +304,8 @@
       "source": "Wikidata"
     },
     {
-      "id": "abbaye-sainte-marie-de-berteaucourt-1d0471",
-      "titre": "abbaye Sainte-Marie de Berteaucourt",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Berteaucourt-les-Dames (80850)",
-      "lat": 50.0485,
-      "lon": 2.15854,
-      "distanceKm": 19.8,
-      "description": "Abbaye française",
-      "source": "Wikidata"
-    },
-    {
       "id": "ancien-couvent-de-la-visitation-sainte-marie-d-amiens-b7f8ff",
-      "titre": "ancien couvent de la Visitation-Sainte-Marie d'Amiens",
+      "titre": "Ancien couvent de la Visitation-Sainte-Marie d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -317,7 +317,7 @@
     },
     {
       "id": "ancien-siege-du-courrier-picard-193274",
-      "titre": "ancien siège du Courrier picard",
+      "titre": "Ancien siège du Courrier picard",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -329,7 +329,7 @@
     },
     {
       "id": "ancienne-caserne-stengel-f5cb5a",
-      "titre": "ancienne caserne Stengel",
+      "titre": "Ancienne caserne Stengel",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -341,7 +341,7 @@
     },
     {
       "id": "ancienne-collegiale-saint-vulfran-86de2b",
-      "titre": "ancienne collégiale Saint-Vulfran",
+      "titre": "Ancienne collégiale Saint-Vulfran",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -353,7 +353,7 @@
     },
     {
       "id": "ancienne-eglise-de-becquigny-ec39e6",
-      "titre": "ancienne église de Becquigny",
+      "titre": "Ancienne église de Becquigny",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Becquigny (80500)",
@@ -365,7 +365,7 @@
     },
     {
       "id": "ancienne-piscine-leon-pille-780bed",
-      "titre": "ancienne piscine Léon-Pille",
+      "titre": "Ancienne piscine Léon-Pille",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -377,7 +377,7 @@
     },
     {
       "id": "ancienne-station-d-hydrobiologie-d708c6",
-      "titre": "ancienne station d'hydrobiologie",
+      "titre": "Ancienne station d'hydrobiologie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Fouencamps (80440)",
@@ -389,7 +389,7 @@
     },
     {
       "id": "bains-douches-d-abbeville-797aa2",
-      "titre": "bains-douches d'Abbeville",
+      "titre": "Bains-douches d'Abbeville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -401,7 +401,7 @@
     },
     {
       "id": "basilique-notre-dame-de-brebieres-154d51",
-      "titre": "basilique Notre-Dame de Brebières",
+      "titre": "Basilique Notre-Dame de Brebières",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Albert (80300)",
@@ -413,7 +413,7 @@
     },
     {
       "id": "bibliotheque-municipale-d-amiens-ae1e8b",
-      "titre": "bibliothèque municipale d'Amiens",
+      "titre": "Bibliothèque municipale d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -425,7 +425,7 @@
     },
     {
       "id": "blockhaus-allemand-de-la-chavatte-05cf37",
-      "titre": "blockhaus allemand de La Chavatte",
+      "titre": "Blockhaus allemand de La Chavatte",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "La Chavatte (80700)",
@@ -449,7 +449,7 @@
     },
     {
       "id": "camp-de-cesar-4c8df2",
-      "titre": "camp de César",
+      "titre": "Camp de César",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "L'Étoile (80830)",
@@ -461,7 +461,7 @@
     },
     {
       "id": "camp-de-cesar-154172",
-      "titre": "camp de César",
+      "titre": "Camp de César",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "La Chaussée-Tirancourt (80310)",
@@ -472,20 +472,20 @@
       "source": "Wikidata"
     },
     {
-      "id": "camp-romain-de-liercourt-erondelle-e4dd16",
-      "titre": "camp romain de Liercourt-Érondelle",
+      "id": "camp-romain-de-liercourt-erondelle-a23b65",
+      "titre": "Camp romain de Liercourt-Érondelle",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "commune": "Érondelle (80580)",
-      "lat": 50.04069,
-      "lon": 1.88441,
-      "distanceKm": 33.6,
-      "description": "Camp romain à Érondelle (Somme)",
+      "commune": "Liercourt (80580)",
+      "lat": 50.04004,
+      "lon": 1.88877,
+      "distanceKm": 33.3,
+      "description": "Camp romain à Liercourt (Somme)",
       "source": "Wikidata"
     },
     {
       "id": "carmel-d-abbeville-1bb6e9",
-      "titre": "carmel d'Abbeville",
+      "titre": "Carmel d'Abbeville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -497,7 +497,7 @@
     },
     {
       "id": "carriere-carpentier-d18d71",
-      "titre": "carrière Carpentier",
+      "titre": "Carrière Carpentier",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -509,7 +509,7 @@
     },
     {
       "id": "carriere-de-menchecourt-84525a",
-      "titre": "carrière de Menchecourt",
+      "titre": "Carrière de Menchecourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -521,7 +521,7 @@
     },
     {
       "id": "centre-aquatique-aquapole-aca6a8",
-      "titre": "centre aquatique Aquapôle",
+      "titre": "Centre aquatique Aquapôle",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -532,20 +532,8 @@
       "source": "Wikidata"
     },
     {
-      "id": "chapelle-de-l-hospice-de-rue-0c6a01",
-      "titre": "chapelle de l'Hospice de Rue",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Rue (80120)",
-      "lat": 50.27225,
-      "lon": 1.66941,
-      "distanceKm": 61.4,
-      "description": "Chapelle à Rue (Somme)",
-      "source": "Wikidata"
-    },
-    {
       "id": "chapelle-des-templiers-d-ecoreau-c7bfef",
-      "titre": "chapelle des Templiers d'Écoreau",
+      "titre": "Chapelle des Templiers d'Écoreau",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Frettecuisse (80140)",
@@ -556,8 +544,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "chapelle-du-saint-esprit-de-rue-3098e1",
+      "titre": "Chapelle du Saint-Esprit de Rue",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Rue (80120)",
+      "lat": 50.27303,
+      "lon": 1.66754,
+      "distanceKm": 61.5,
+      "description": "Chapelle située dans la Somme, en France",
+      "source": "Wikidata"
+    },
+    {
       "id": "chapelle-funeraire-gourdin-bouquet-8b1519",
-      "titre": "chapelle funéraire Gourdin-Bouquet",
+      "titre": "Chapelle funéraire Gourdin-Bouquet",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Bavelincourt (80260)",
@@ -569,7 +569,7 @@
     },
     {
       "id": "chapelle-funeraire-maille-lansorne-0e3b2d",
-      "titre": "chapelle funéraire Maille-Lansorne",
+      "titre": "Chapelle funéraire Maille-Lansorne",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Doullens (80600)",
@@ -581,19 +581,19 @@
     },
     {
       "id": "chapelle-notre-dame-de-la-nativite-de-briost-0f085f",
-      "titre": "chapelle Notre-Dame-de-la-Nativité de Briost",
+      "titre": "Chapelle Notre-Dame-de-la-Nativité de Briost",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Saint-Christ-Briost (80200)",
       "lat": 49.85797,
       "lon": 2.92174,
       "distanceKm": 45,
-      "description": "Chapelle à Saint-Christ-Briost (Somme)",
+      "description": "Cimetière à Saint-Christ-Briost (Somme)",
       "source": "Wikidata"
     },
     {
       "id": "chapelle-notre-dame-de-liesse-de-goyencourt-7b4082",
-      "titre": "chapelle Notre-Dame-de-Liesse de Goyencourt",
+      "titre": "Chapelle Notre-Dame-de-Liesse de Goyencourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Goyencourt (80700)",
@@ -605,7 +605,7 @@
     },
     {
       "id": "chapelle-notre-dame-de-monflieres-0907ec",
-      "titre": "chapelle Notre-Dame-de-Monflières",
+      "titre": "Chapelle Notre-Dame-de-Monflières",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Bellancourt (80132)",
@@ -617,7 +617,7 @@
     },
     {
       "id": "chapelle-notre-dame-des-vertus-de-nampty-7c233c",
-      "titre": "chapelle Notre-Dame-des-Vertus de Nampty",
+      "titre": "Chapelle Notre-Dame-des-Vertus de Nampty",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Nampty (80160)",
@@ -629,7 +629,7 @@
     },
     {
       "id": "chapelle-notre-dame-o-pie-592b53",
-      "titre": "chapelle Notre-Dame-Ô-Pie",
+      "titre": "Chapelle Notre-Dame-Ô-Pie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Pierregot (80260)",
@@ -641,7 +641,7 @@
     },
     {
       "id": "chapelle-saint-lambert-de-sentelie-0c7090",
-      "titre": "chapelle Saint-Lambert de Sentelie",
+      "titre": "Chapelle Saint-Lambert de Sentelie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Sentelie (80160)",
@@ -653,7 +653,7 @@
     },
     {
       "id": "chapelle-saint-pierre-et-saint-paul-d-abbeville-ff237b",
-      "titre": "chapelle Saint-Pierre-et-Saint-Paul d'Abbeville",
+      "titre": "Chapelle Saint-Pierre-et-Saint-Paul d'Abbeville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -665,7 +665,7 @@
     },
     {
       "id": "chapelle-sepulcrale-des-mailly-8fd3a9",
-      "titre": "chapelle sépulcrale des Mailly",
+      "titre": "Chapelle sépulcrale des Mailly",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Mailly-Maillet (80560)",
@@ -677,7 +677,7 @@
     },
     {
       "id": "chateau-d-arg-uves-13fafb",
-      "titre": "château d'Argœuves",
+      "titre": "Château d'Argœuves",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Argœuves (80470)",
@@ -689,7 +689,7 @@
     },
     {
       "id": "chateau-d-argoules-e216b3",
-      "titre": "château d'Argoules",
+      "titre": "Château d'Argoules",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Argoules (80120)",
@@ -701,7 +701,7 @@
     },
     {
       "id": "chateau-d-arry-41094a",
-      "titre": "château d'Arry",
+      "titre": "Château d'Arry",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Arry (80120)",
@@ -713,7 +713,7 @@
     },
     {
       "id": "chateau-d-avesnes-0c0975",
-      "titre": "château d'Avesnes",
+      "titre": "Château d'Avesnes",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Avesnes-Chaussoy (80140)",
@@ -725,7 +725,7 @@
     },
     {
       "id": "chateau-d-eau-du-port-d-aval-9b933b",
-      "titre": "château d'eau du port d'Aval",
+      "titre": "Château d'eau du port d'Aval",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -737,7 +737,7 @@
     },
     {
       "id": "chateau-d-eaucourt-sur-somme-e0b21b",
-      "titre": "château d'Eaucourt-sur-Somme",
+      "titre": "Château d'Eaucourt-sur-Somme",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Eaucourt-sur-Somme (80580)",
@@ -749,7 +749,7 @@
     },
     {
       "id": "chateau-d-en-bas-de-belloy-sur-somme-e485de",
-      "titre": "château d'En-Bas de Belloy-sur-Somme",
+      "titre": "Château d'En-Bas de Belloy-sur-Somme",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Belloy-sur-Somme (80310)",
@@ -760,8 +760,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "chateau-d-essertaux-61cf70",
+      "titre": "Château d'Essertaux",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Essertaux (80160)",
+      "lat": 49.7408,
+      "lon": 2.23972,
+      "distanceKm": 17.5,
+      "description": "Église à Essertaux (Somme)",
+      "source": "Wikidata"
+    },
+    {
       "id": "chateau-d-etrejust-4862c0",
-      "titre": "château d'Étréjust",
+      "titre": "Château d'Étréjust",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Étréjust (80140)",
@@ -773,7 +785,7 @@
     },
     {
       "id": "chateau-d-happlaincourt-99cc64",
-      "titre": "château d'Happlaincourt",
+      "titre": "Château d'Happlaincourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Villers-Carbonnel (80200)",
@@ -785,7 +797,7 @@
     },
     {
       "id": "chateau-d-havernas-9e6fec",
-      "titre": "château d'Havernas",
+      "titre": "Château d'Havernas",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Havernas (80670)",
@@ -797,7 +809,7 @@
     },
     {
       "id": "chateau-d-heilly-cb0b1f",
-      "titre": "château d'Heilly",
+      "titre": "Château d'Heilly",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Heilly (80800)",
@@ -809,7 +821,7 @@
     },
     {
       "id": "chateau-d-henencourt-206001",
-      "titre": "château d'Hénencourt",
+      "titre": "Château d'Hénencourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Hénencourt (80300)",
@@ -821,7 +833,7 @@
     },
     {
       "id": "chateau-d-oissy-729b0f",
-      "titre": "château d'Oissy",
+      "titre": "Château d'Oissy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Oissy (80540)",
@@ -833,7 +845,7 @@
     },
     {
       "id": "chateau-d-orval-9e68de",
-      "titre": "château d'Orval",
+      "titre": "Château d'Orval",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Port-le-Grand (80132)",
@@ -845,7 +857,7 @@
     },
     {
       "id": "chateau-d-yzengremer-1c1faa",
-      "titre": "château d'Yzengremer",
+      "titre": "Château d'Yzengremer",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Yzengremer (80520)",
@@ -857,7 +869,7 @@
     },
     {
       "id": "chateau-de-bagatelle-04a24e",
-      "titre": "château de Bagatelle",
+      "titre": "Château de Bagatelle",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -869,7 +881,7 @@
     },
     {
       "id": "chateau-de-beaucamps-le-jeune-ce2bf0",
-      "titre": "château de Beaucamps-le-Jeune",
+      "titre": "Château de Beaucamps-le-Jeune",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Beaucamps-le-Jeune (80430)",
@@ -881,7 +893,7 @@
     },
     {
       "id": "chateau-de-belloy-saint-leonard-684b6c",
-      "titre": "château de Belloy-Saint-Léonard",
+      "titre": "Château de Belloy-Saint-Léonard",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Belloy-Saint-Léonard (80270)",
@@ -893,7 +905,7 @@
     },
     {
       "id": "chateau-de-bernatre-7ba69d",
-      "titre": "château de Bernâtre",
+      "titre": "Château de Bernâtre",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Bernâtre (80370)",
@@ -904,8 +916,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "chateau-de-bertangles-aaa8be",
+      "titre": "Château de Bertangles",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Poulainville (80260)",
+      "lat": 49.96541,
+      "lon": 2.31,
+      "distanceKm": 8,
+      "description": "Château français situé à Poulainville",
+      "source": "Wikidata"
+    },
+    {
       "id": "chateau-de-boufflers-86cc9d",
-      "titre": "château de Boufflers",
+      "titre": "Château de Boufflers",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Remiencourt (80250)",
@@ -917,7 +941,7 @@
     },
     {
       "id": "chateau-de-bouillancourt-en-sery-29f959",
-      "titre": "château de Bouillancourt-en-Séry",
+      "titre": "Château de Bouillancourt-en-Séry",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Bouillancourt-en-Séry (80220)",
@@ -929,7 +953,7 @@
     },
     {
       "id": "chateau-de-bovelles-78bfb2",
-      "titre": "château de Bovelles",
+      "titre": "Château de Bovelles",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Bovelles (80540)",
@@ -941,19 +965,19 @@
     },
     {
       "id": "chateau-de-boves-ee5bdb",
-      "titre": "château de Boves",
+      "titre": "Château de Boves",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Boves (80440)",
       "lat": 49.8433,
       "lon": 2.38083,
       "distanceKm": 8.3,
-      "description": "Château fort français",
+      "description": "Église située dans la Somme, en France",
       "source": "Wikidata"
     },
     {
       "id": "chateau-de-brailly-cornehotte-4932d2",
-      "titre": "château de Brailly-Cornehotte",
+      "titre": "Château de Brailly-Cornehotte",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Brailly-Cornehotte (80150)",
@@ -965,7 +989,7 @@
     },
     {
       "id": "chateau-de-buigny-saint-maclou-16c8aa",
-      "titre": "château de Buigny-Saint-Maclou",
+      "titre": "Château de Buigny-Saint-Maclou",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Buigny-Saint-Maclou (80132)",
@@ -977,7 +1001,7 @@
     },
     {
       "id": "chateau-de-busmenard-ca927d",
-      "titre": "château de Busménard",
+      "titre": "Château de Busménard",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Le Translay (80140)",
@@ -989,7 +1013,7 @@
     },
     {
       "id": "chateau-de-canaples-668d97",
-      "titre": "château de Canaples",
+      "titre": "Château de Canaples",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Canaples (80670)",
@@ -1000,8 +1024,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "chateau-de-chaulnes-826394",
+      "titre": "Château de Chaulnes",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Chaulnes (80320)",
+      "lat": 49.817,
+      "lon": 2.7967,
+      "distanceKm": 36.9,
+      "description": "Siège municipal de Chaulnes, dans la Somme, en France",
+      "source": "Wikidata"
+    },
+    {
       "id": "chateau-de-contay-2bedf4",
-      "titre": "château de Contay",
+      "titre": "Château de Contay",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Contay (80560)",
@@ -1013,7 +1049,7 @@
     },
     {
       "id": "chateau-de-courcelles-sous-moyencourt-afbb1e",
-      "titre": "château de Courcelles-sous-Moyencourt",
+      "titre": "Château de Courcelles-sous-Moyencourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Courcelles-sous-Moyencourt (80290)",
@@ -1025,7 +1061,7 @@
     },
     {
       "id": "chateau-de-creuse-7c23dc",
-      "titre": "château de Creuse",
+      "titre": "Château de Creuse",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Creuse (80480)",
@@ -1036,20 +1072,8 @@
       "source": "Wikidata"
     },
     {
-      "id": "chateau-de-digeon-71286a",
-      "titre": "château de Digeon",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Morvillers-Saint-Saturnin (80290)",
-      "lat": 49.7642,
-      "lon": 1.79447,
-      "distanceKm": 38.7,
-      "description": "Château à Morvillers-Saint-Saturnin (Somme)",
-      "source": "Wikidata"
-    },
-    {
       "id": "chateau-de-dompierre-sur-authie-f21664",
-      "titre": "château de Dompierre-sur-Authie",
+      "titre": "Château de Dompierre-sur-Authie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Dompierre-sur-Authie (80150)",
@@ -1061,7 +1085,7 @@
     },
     {
       "id": "chateau-de-dromesnil-c73608",
-      "titre": "château de Dromesnil",
+      "titre": "Château de Dromesnil",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Dromesnil (80640)",
@@ -1073,7 +1097,7 @@
     },
     {
       "id": "chateau-de-ferrieres-bfdf27",
-      "titre": "château de Ferrières",
+      "titre": "Château de Ferrières",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Ferrières (80470)",
@@ -1085,7 +1109,7 @@
     },
     {
       "id": "chateau-de-flixecourt-992386",
-      "titre": "château de Flixecourt",
+      "titre": "Château de Flixecourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Flixecourt (80420)",
@@ -1097,7 +1121,7 @@
     },
     {
       "id": "chateau-de-foucaucourt-db95b5",
-      "titre": "château de Foucaucourt",
+      "titre": "Château de Foucaucourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Foucaucourt-Hors-Nesle (80140)",
@@ -1109,7 +1133,7 @@
     },
     {
       "id": "chateau-de-fransu-68a935",
-      "titre": "château de Fransu",
+      "titre": "Château de Fransu",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Fransu (80620)",
@@ -1121,7 +1145,7 @@
     },
     {
       "id": "chateau-de-guyencourt-sur-noye-dad068",
-      "titre": "château de Guyencourt-sur-Noye",
+      "titre": "Château de Guyencourt-sur-Noye",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Guyencourt-sur-Noye (80250)",
@@ -1133,19 +1157,19 @@
     },
     {
       "id": "chateau-de-ham-b96aec",
-      "titre": "château de Ham",
+      "titre": "Château de Ham",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Ham (80400)",
       "lat": 49.7434,
       "lon": 3.0731,
       "distanceKm": 58.2,
-      "description": "Château fort français",
+      "description": "Église située dans la Somme, en France",
       "source": "Wikidata"
     },
     {
       "id": "chateau-de-hedauville-387a6f",
-      "titre": "château de Hédauville",
+      "titre": "Château de Hédauville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Hédauville (80560)",
@@ -1157,7 +1181,7 @@
     },
     {
       "id": "chateau-de-la-tour-9f5ddb",
-      "titre": "château de la Tour",
+      "titre": "Château de la Tour",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Dompierre-sur-Authie (80150)",
@@ -1169,7 +1193,7 @@
     },
     {
       "id": "chateau-de-l-uilly-1e4b52",
-      "titre": "château de Lœuilly",
+      "titre": "Château de Lœuilly",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Ô-de-Selle (80160)",
@@ -1180,20 +1204,8 @@
       "source": "Wikidata"
     },
     {
-      "id": "chateau-de-long-14d9d6",
-      "titre": "château de Long",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Long (80510)",
-      "lat": 50.03865,
-      "lon": 1.98112,
-      "distanceKm": 27.6,
-      "description": "Château à Long (Somme)",
-      "source": "Wikidata"
-    },
-    {
       "id": "chateau-de-marieux-90631d",
-      "titre": "château de Marieux",
+      "titre": "Château de Marieux",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Marieux (80560)",
@@ -1205,7 +1217,7 @@
     },
     {
       "id": "chateau-de-martainneville-0e3837",
-      "titre": "château de Martainneville",
+      "titre": "Château de Martainneville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Martainneville (80140)",
@@ -1217,7 +1229,7 @@
     },
     {
       "id": "chateau-de-merelessart-f1d153",
-      "titre": "château de Mérélessart",
+      "titre": "Château de Mérélessart",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Mérélessart (80490)",
@@ -1229,7 +1241,7 @@
     },
     {
       "id": "chateau-de-mericourt-sur-somme-b06d45",
-      "titre": "château de Méricourt-sur-Somme",
+      "titre": "Château de Méricourt-sur-Somme",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Étinehem-Méricourt (80340)",
@@ -1241,7 +1253,7 @@
     },
     {
       "id": "chateau-de-monsures-ffcbed",
-      "titre": "château de Monsures",
+      "titre": "Château de Monsures",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Monsures (80160)",
@@ -1253,7 +1265,7 @@
     },
     {
       "id": "chateau-de-namps-au-mont-084cb1",
-      "titre": "château de Namps-au-Mont",
+      "titre": "Château de Namps-au-Mont",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Namps-Maisnil (80290)",
@@ -1265,19 +1277,19 @@
     },
     {
       "id": "chateau-de-picquigny-a3e632",
-      "titre": "château de Picquigny",
+      "titre": "Château de Picquigny",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Picquigny (80310)",
       "lat": 49.9432,
       "lon": 2.14162,
       "distanceKm": 12.3,
-      "description": "Château à Picquigny (Somme)",
+      "description": "Collégiale située dans la Somme, en France",
       "source": "Wikidata"
     },
     {
       "id": "chateau-de-pissy-b879c4",
-      "titre": "château de Pissy",
+      "titre": "Château de Pissy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Pissy (80540)",
@@ -1289,7 +1301,7 @@
     },
     {
       "id": "chateau-de-poireauville-78cb88",
-      "titre": "château de Poireauville",
+      "titre": "Château de Poireauville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Vaudricourt (80230)",
@@ -1301,7 +1313,7 @@
     },
     {
       "id": "chateau-de-pont-remy-6db608",
-      "titre": "château de Pont-Remy",
+      "titre": "Château de Pont-Remy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Pont-Remy (80580)",
@@ -1313,7 +1325,7 @@
     },
     {
       "id": "chateau-de-poutrincourt-a46552",
-      "titre": "château de Poutrincourt",
+      "titre": "Château de Poutrincourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Lanchères (80230)",
@@ -1325,7 +1337,7 @@
     },
     {
       "id": "chateau-de-prouzel-f12d84",
-      "titre": "château de Prouzel",
+      "titre": "Château de Prouzel",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Prouzel (80160)",
@@ -1337,7 +1349,7 @@
     },
     {
       "id": "chateau-de-quesnoy-sur-airaines-13ab4b",
-      "titre": "château de Quesnoy-sur-Airaines",
+      "titre": "Château de Quesnoy-sur-Airaines",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Quesnoy-sur-Airaines (80270)",
@@ -1349,7 +1361,7 @@
     },
     {
       "id": "chateau-de-quevauvillers-df2438",
-      "titre": "château de Quevauvillers",
+      "titre": "Château de Quevauvillers",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Quevauvillers (80710)",
@@ -1361,43 +1373,31 @@
     },
     {
       "id": "chateau-de-raincheval-594211",
-      "titre": "château de Raincheval",
+      "titre": "Château de Raincheval",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Raincheval (80600)",
       "lat": 50.0739,
       "lon": 2.43595,
       "distanceKm": 22.4,
-      "description": "Château à Raincheval (Somme)",
+      "description": "Balisage / gestion : CC Pays du Coquelicot.",
       "source": "Wikidata + OpenStreetMap"
     },
     {
       "id": "chateau-de-rambures-7d0b2b",
-      "titre": "château de Rambures",
+      "titre": "Château de Rambures",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Rambures (80140)",
       "lat": 49.9444,
       "lon": 1.7074,
       "distanceKm": 42.5,
-      "description": "Château fort français",
+      "description": "Jardin botanique en France",
       "source": "Wikidata"
     },
     {
-      "id": "chateau-de-regniere-ecluse-ef793d",
-      "titre": "château de Regnière-Écluse",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Regnière-Écluse (80120)",
-      "lat": 50.2818,
-      "lon": 1.77362,
-      "distanceKm": 57,
-      "description": "Château à Regnière-Écluse (Somme)",
-      "source": "Wikidata + OpenStreetMap"
-    },
-    {
       "id": "chateau-de-remaisnil-426ee0",
-      "titre": "château de Remaisnil",
+      "titre": "Château de Remaisnil",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Remaisnil (80600)",
@@ -1409,7 +1409,7 @@
     },
     {
       "id": "chateau-de-ribeaucourt-3b71ca",
-      "titre": "château de Ribeaucourt",
+      "titre": "Château de Ribeaucourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Ribeaucourt (80620)",
@@ -1421,7 +1421,7 @@
     },
     {
       "id": "chateau-de-rogeant-e1315e",
-      "titre": "château de Rogeant",
+      "titre": "Château de Rogeant",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Tœufles (80870)",
@@ -1433,7 +1433,7 @@
     },
     {
       "id": "chateau-de-selincourt-988936",
-      "titre": "château de Selincourt",
+      "titre": "Château de Selincourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Hornoy-le-Bourg (80640)",
@@ -1445,7 +1445,7 @@
     },
     {
       "id": "chateau-de-suzanne-31687c",
-      "titre": "château de Suzanne",
+      "titre": "Château de Suzanne",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Suzanne (80340)",
@@ -1457,7 +1457,7 @@
     },
     {
       "id": "chateau-de-tailly-l-arbre-a-mouches-8e1c53",
-      "titre": "château de Tailly-l'Arbre-à-Mouches",
+      "titre": "Château de Tailly-l'Arbre-à-Mouches",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Tailly (80270)",
@@ -1469,7 +1469,7 @@
     },
     {
       "id": "chateau-de-tilloloy-aa1435",
-      "titre": "château de Tilloloy",
+      "titre": "Château de Tilloloy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Tilloloy (80700)",
@@ -1481,7 +1481,7 @@
     },
     {
       "id": "chateau-de-tilloy-les-conty-7b21df",
-      "titre": "château de Tilloy-lès-Conty",
+      "titre": "Château de Tilloy-lès-Conty",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Ô-de-Selle (80160)",
@@ -1493,7 +1493,7 @@
     },
     {
       "id": "chateau-de-tirancourt-f35411",
-      "titre": "château de Tirancourt",
+      "titre": "Château de Tirancourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "La Chaussée-Tirancourt (80310)",
@@ -1505,19 +1505,19 @@
     },
     {
       "id": "chateau-de-vadencourt-3535dc",
-      "titre": "château de Vadencourt",
+      "titre": "Château de Vadencourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Vadencourt (80560)",
       "lat": 50.0056,
       "lon": 2.4888,
       "distanceKm": 18.6,
-      "description": "Château français situé à Vadencourt",
+      "description": "Église située dans la Somme, en France",
       "source": "Wikidata"
     },
     {
       "id": "chateau-de-vauchelles-les-domart-3f3a40",
-      "titre": "château de Vauchelles-lès-Domart",
+      "titre": "Château de Vauchelles-lès-Domart",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Vauchelles-lès-Domart (80620)",
@@ -1529,7 +1529,7 @@
     },
     {
       "id": "chateau-de-vieulaines-1d4379",
-      "titre": "château de Vieulaines",
+      "titre": "Château de Vieulaines",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Fontaine-sur-Somme (80510)",
@@ -1541,7 +1541,7 @@
     },
     {
       "id": "chateau-des-ducs-de-luynes-be15cf",
-      "titre": "château des ducs de Luynes",
+      "titre": "Château des ducs de Luynes",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Airaines (80270)",
@@ -1553,7 +1553,7 @@
     },
     {
       "id": "chateau-du-broutel-2759e6",
-      "titre": "château du Broutel",
+      "titre": "Château du Broutel",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Rue (80120)",
@@ -1565,7 +1565,7 @@
     },
     {
       "id": "chateau-du-saulchoix-f18055",
-      "titre": "château du Saulchoix",
+      "titre": "Château du Saulchoix",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Clairy-Saulchoix (80540)",
@@ -1577,7 +1577,7 @@
     },
     {
       "id": "cimetiere-communal-d-albert-extension-ad1d45",
-      "titre": "cimetière communal d'Albert, extension",
+      "titre": "Cimetière communal d'Albert, extension",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Albert (80300)",
@@ -1589,7 +1589,7 @@
     },
     {
       "id": "cimetiere-de-la-madeleine-73984f",
-      "titre": "cimetière de La Madeleine",
+      "titre": "Cimetière de La Madeleine",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -1601,7 +1601,7 @@
     },
     {
       "id": "cimetiere-de-mill-road-70c705",
-      "titre": "cimetière de Mill Road",
+      "titre": "Cimetière de Mill Road",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Thiepval (80300)",
@@ -1613,7 +1613,7 @@
     },
     {
       "id": "citadelle-d-amiens-4bb45e",
-      "titre": "citadelle d'Amiens",
+      "titre": "Citadelle d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -1625,7 +1625,7 @@
     },
     {
       "id": "citadelle-de-doullens-7a0890",
-      "titre": "citadelle de Doullens",
+      "titre": "Citadelle de Doullens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Doullens (80600)",
@@ -1637,7 +1637,7 @@
     },
     {
       "id": "cite-jardin-du-chateau-tourtier-f8d2a9",
-      "titre": "cité-jardin du Château Tourtier",
+      "titre": "Cité-jardin du Château Tourtier",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Longueau (80330)",
@@ -1649,7 +1649,7 @@
     },
     {
       "id": "college-saint-stanislas-16f0d1",
-      "titre": "collège Saint-Stanislas",
+      "titre": "Collège Saint-Stanislas",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -1673,7 +1673,7 @@
     },
     {
       "id": "collegiale-saint-etienne-de-corbie-6df8f5",
-      "titre": "collégiale Saint-Étienne de Corbie",
+      "titre": "Collégiale Saint-Étienne de Corbie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Corbie (80800)",
@@ -1685,7 +1685,7 @@
     },
     {
       "id": "colonne-faidherbe-3265fe",
-      "titre": "colonne Faidherbe",
+      "titre": "Colonne Faidherbe",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Pont-Noyelles (80115)",
@@ -1697,7 +1697,7 @@
     },
     {
       "id": "couvent-des-s-urs-grises-d-amiens-3044cc",
-      "titre": "couvent des sœurs grises d'Amiens",
+      "titre": "Couvent des sœurs grises d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -1709,7 +1709,7 @@
     },
     {
       "id": "depot-de-longueau-add8e5",
-      "titre": "dépôt de Longueau",
+      "titre": "Dépôt de Longueau",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Longueau (80330)",
@@ -1721,7 +1721,7 @@
     },
     {
       "id": "domaine-du-vivier-dd5121",
-      "titre": "domaine du Vivier",
+      "titre": "Domaine du Vivier",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Albert (80300)",
@@ -1745,7 +1745,7 @@
     },
     {
       "id": "eglise-de-l-assomption-de-mons-bealcourt-9b50f0",
-      "titre": "église de l'Assomption de Mons-Béalcourt",
+      "titre": "Église de l'Assomption de Mons-Béalcourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Béalcourt (80370)",
@@ -1757,7 +1757,7 @@
     },
     {
       "id": "eglise-de-l-assomption-de-la-sainte-vierge-de-villers-sur-au-1919fa",
-      "titre": "église de l'Assomption-de-la-Sainte-Vierge de Villers-sur-Authie",
+      "titre": "Église de l'Assomption-de-la-Sainte-Vierge de Villers-sur-Authie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Villers-sur-Authie (80120)",
@@ -1769,7 +1769,7 @@
     },
     {
       "id": "eglise-de-la-nativite-de-la-sainte-vierge-de-coisy-945ad0",
-      "titre": "église de la Nativité-de-la-Sainte-Vierge de Coisy",
+      "titre": "Église de la Nativité-de-la-Sainte-Vierge de Coisy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Coisy (80260)",
@@ -1781,7 +1781,7 @@
     },
     {
       "id": "eglise-de-la-nativite-de-la-vierge-de-forest-l-abbaye-d356f9",
-      "titre": "église de la Nativité-de-la-Vierge de Forest-l'Abbaye",
+      "titre": "Église de la Nativité-de-la-Vierge de Forest-l'Abbaye",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Forest-l'Abbaye (80150)",
@@ -1793,7 +1793,7 @@
     },
     {
       "id": "eglise-de-la-nativite-de-la-vierge-de-villers-campsart-513240",
-      "titre": "église de la Nativité-de-la-Vierge de Villers-Campsart",
+      "titre": "Église de la Nativité-de-la-Vierge de Villers-Campsart",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Villers-Campsart (80140)",
@@ -1805,7 +1805,7 @@
     },
     {
       "id": "eglise-de-la-nativite-de-notre-dame-de-montigny-sur-l-hallue-47a5a5",
-      "titre": "église de la Nativité-de-Notre-Dame de Montigny-sur-l'Hallue",
+      "titre": "Église de la Nativité-de-Notre-Dame de Montigny-sur-l'Hallue",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Montigny-sur-l'Hallue (80260)",
@@ -1817,7 +1817,7 @@
     },
     {
       "id": "eglise-de-la-trinite-d-allery-c44ad3",
-      "titre": "église de la Trinité d'Allery",
+      "titre": "Église de la Trinité d'Allery",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Allery (80270)",
@@ -1829,7 +1829,7 @@
     },
     {
       "id": "eglise-du-c-ur-immacule-de-marie-d-amiens-4b76c9",
-      "titre": "église du Cœur-Immaculé-de-Marie d'Amiens",
+      "titre": "Église du Cœur-Immaculé-de-Marie d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -1840,20 +1840,8 @@
       "source": "Wikidata"
     },
     {
-      "id": "eglise-du-sacre-c-ur-d-amiens-6a600c",
-      "titre": "église du Sacré-Cœur d'Amiens",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.89306,
-      "lon": 2.31222,
-      "distanceKm": 1.2,
-      "description": "Église située dans la Somme, en France",
-      "source": "Wikidata"
-    },
-    {
       "id": "eglise-notre-dame-d-aumatre-b9d813",
-      "titre": "église Notre-Dame d'Aumâtre",
+      "titre": "Église Notre-Dame d'Aumâtre",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Aumâtre (80140)",
@@ -1865,7 +1853,7 @@
     },
     {
       "id": "eglise-notre-dame-de-l-heure-781a5a",
-      "titre": "église Notre-Dame de l'Heure",
+      "titre": "Église Notre-Dame de l'Heure",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Caours (80132)",
@@ -1877,19 +1865,19 @@
     },
     {
       "id": "eglise-notre-dame-de-la-chapelle-1583bf",
-      "titre": "église Notre-Dame de la Chapelle",
+      "titre": "Église Notre-Dame de la Chapelle",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
       "lat": 50.11719,
       "lon": 1.83202,
       "distanceKm": 41.4,
-      "description": "Église située dans la Somme, en France",
+      "description": "Abbaye située dans le Pas-de-Calais, en France",
       "source": "Wikidata"
     },
     {
       "id": "eglise-notre-dame-de-la-neuville-de-corbie-21efab",
-      "titre": "église Notre-Dame de La Neuville de Corbie",
+      "titre": "Église Notre-Dame de La Neuville de Corbie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Corbie (80800)",
@@ -1901,7 +1889,7 @@
     },
     {
       "id": "eglise-notre-dame-de-riviere-459d61",
-      "titre": "église Notre-Dame de Rivière",
+      "titre": "Église Notre-Dame de Rivière",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Bettencourt-Rivière (80270)",
@@ -1913,7 +1901,7 @@
     },
     {
       "id": "eglise-notre-dame-de-l-assomption-d-ailly-le-haut-clocher-d6ead2",
-      "titre": "église Notre-Dame-de-l'Assomption d'Ailly-le-Haut-Clocher",
+      "titre": "Église Notre-Dame-de-l'Assomption d'Ailly-le-Haut-Clocher",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Ailly-le-Haut-Clocher (80690)",
@@ -1924,8 +1912,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "eglise-notre-dame-de-l-assomption-d-assevillers-cf2a3e",
+      "titre": "Église Notre-Dame-de-l'Assomption d'Assevillers",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Assevillers (80200)",
+      "lat": 49.8971,
+      "lon": 2.83467,
+      "distanceKm": 38.6,
+      "description": "Église située dans la Somme, en France",
+      "source": "Wikidata"
+    },
+    {
       "id": "eglise-notre-dame-de-l-assomption-d-athies-7c59a4",
-      "titre": "église Notre-Dame-de-l'Assomption d'Athies",
+      "titre": "Église Notre-Dame-de-l'Assomption d'Athies",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Athies (80200)",
@@ -1937,7 +1937,7 @@
     },
     {
       "id": "eglise-notre-dame-de-l-assomption-d-estrees-les-crecy-8b7931",
-      "titre": "église Notre-Dame-de-l'Assomption d'Estrées-lès-Crécy",
+      "titre": "Église Notre-Dame-de-l'Assomption d'Estrées-lès-Crécy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Estrées-lès-Crécy (80150)",
@@ -1949,7 +1949,7 @@
     },
     {
       "id": "eglise-notre-dame-de-l-assomption-de-beaufort-en-santerre-8b29d6",
-      "titre": "église Notre-Dame-de-l'Assomption de Beaufort-en-Santerre",
+      "titre": "Église Notre-Dame-de-l'Assomption de Beaufort-en-Santerre",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Beaufort-en-Santerre (80170)",
@@ -1961,7 +1961,7 @@
     },
     {
       "id": "eglise-notre-dame-de-l-assomption-de-doudelainville-07b213",
-      "titre": "église Notre-Dame-de-l'Assomption de Doudelainville",
+      "titre": "Église Notre-Dame-de-l'Assomption de Doudelainville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Doudelainville (80140)",
@@ -1973,7 +1973,7 @@
     },
     {
       "id": "eglise-notre-dame-de-l-assomption-de-feuquieres-en-vimeu-c3d839",
-      "titre": "église Notre-Dame-de-l'Assomption de Feuquières-en-Vimeu",
+      "titre": "Église Notre-Dame-de-l'Assomption de Feuquières-en-Vimeu",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Feuquières-en-Vimeu (80210)",
@@ -1985,7 +1985,7 @@
     },
     {
       "id": "eglise-notre-dame-de-l-assomption-de-fort-mahon-plage-718939",
-      "titre": "église Notre-Dame-de-l'Assomption de Fort-Mahon-Plage",
+      "titre": "Église Notre-Dame-de-l'Assomption de Fort-Mahon-Plage",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Fort-Mahon-Plage (80120)",
@@ -1997,7 +1997,7 @@
     },
     {
       "id": "eglise-notre-dame-de-l-assomption-de-vieulaine-dde92b",
-      "titre": "église Notre-Dame-de-l'Assomption de Vieulaine",
+      "titre": "Église Notre-Dame-de-l'Assomption de Vieulaine",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Fontaine-sur-Somme (80510)",
@@ -2009,7 +2009,7 @@
     },
     {
       "id": "eglise-notre-dame-de-la-nativite-d-epecamps-a97377",
-      "titre": "église Notre-Dame-de-la-Nativité d'Épécamps",
+      "titre": "Église Notre-Dame-de-la-Nativité d'Épécamps",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Épécamps (80370)",
@@ -2021,7 +2021,7 @@
     },
     {
       "id": "eglise-notre-dame-de-la-nativite-de-bazentin-70cec3",
-      "titre": "église Notre-Dame-de-la-Nativité de Bazentin",
+      "titre": "Église Notre-Dame-de-la-Nativité de Bazentin",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Bazentin (80300)",
@@ -2033,7 +2033,7 @@
     },
     {
       "id": "eglise-notre-dame-de-la-nativite-de-vismes-a968a4",
-      "titre": "église Notre-Dame-de-la-Nativité de Vismes",
+      "titre": "Église Notre-Dame-de-la-Nativité de Vismes",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Vismes (80140)",
@@ -2044,8 +2044,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "eglise-saint-acheul-d-amiens-1a13f2",
+      "titre": "Église Saint-Acheul d'Amiens",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Amiens (80000)",
+      "lat": 49.88333,
+      "lon": 2.32442,
+      "distanceKm": 2.4,
+      "description": "Église située dans la Somme, en France",
+      "source": "Wikidata"
+    },
+    {
       "id": "eglise-saint-aignan-de-grivesnes-6180cd",
-      "titre": "église Saint-Aignan de Grivesnes",
+      "titre": "Église Saint-Aignan de Grivesnes",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Grivesnes (80250)",
@@ -2057,7 +2069,7 @@
     },
     {
       "id": "eglise-saint-antoine-de-conty-638bc3",
-      "titre": "église Saint-Antoine de Conty",
+      "titre": "Église Saint-Antoine de Conty",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Conty (80160)",
@@ -2069,7 +2081,7 @@
     },
     {
       "id": "eglise-saint-antoine-de-montonvillers-3465ec",
-      "titre": "église Saint-Antoine de Montonvillers",
+      "titre": "Église Saint-Antoine de Montonvillers",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Montonvillers (80260)",
@@ -2081,7 +2093,7 @@
     },
     {
       "id": "eglise-saint-apre-de-warlus-da33f3",
-      "titre": "église Saint-Apré de Warlus",
+      "titre": "Église Saint-Apré de Warlus",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Warlus (80270)",
@@ -2093,7 +2105,7 @@
     },
     {
       "id": "eglise-saint-aubin-de-boencourt-56acf5",
-      "titre": "église Saint-Aubin de Boëncourt",
+      "titre": "Église Saint-Aubin de Boëncourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Béhen (80870)",
@@ -2105,7 +2117,7 @@
     },
     {
       "id": "eglise-saint-aubin-de-talmas-8df17b",
-      "titre": "église Saint-Aubin de Talmas",
+      "titre": "Église Saint-Aubin de Talmas",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Talmas (80260)",
@@ -2117,7 +2129,7 @@
     },
     {
       "id": "eglise-saint-christophe-de-mareuil-caubert-1d12e4",
-      "titre": "église Saint-Christophe de Mareuil-Caubert",
+      "titre": "Église Saint-Christophe de Mareuil-Caubert",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Mareuil-Caubert (80132)",
@@ -2129,7 +2141,7 @@
     },
     {
       "id": "eglise-saint-denis-d-airaines-65ca4e",
-      "titre": "église Saint-Denis d'Airaines",
+      "titre": "Église Saint-Denis d'Airaines",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Airaines (80270)",
@@ -2141,7 +2153,7 @@
     },
     {
       "id": "eglise-saint-denis-d-hallencourt-0c4f6f",
-      "titre": "église Saint-Denis d'Hallencourt",
+      "titre": "Église Saint-Denis d'Hallencourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Hallencourt (80490)",
@@ -2153,19 +2165,19 @@
     },
     {
       "id": "eglise-saint-denis-de-chaussoy-epagny-28fcbb",
-      "titre": "église Saint-Denis de Chaussoy-Epagny",
+      "titre": "Église Saint-Denis de Chaussoy-Epagny",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Chaussoy-Epagny (80250)",
       "lat": 49.72314,
       "lon": 2.34249,
       "distanceKm": 19.3,
-      "description": "Église à Chaussoy-Epagny (Somme)",
+      "description": "Château à Chaussoy-Epagny (Somme)",
       "source": "Wikidata"
     },
     {
       "id": "eglise-saint-denis-de-poix-de-picardie-2ab4eb",
-      "titre": "église Saint-Denis de Poix-de-Picardie",
+      "titre": "Église Saint-Denis de Poix-de-Picardie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Poix-de-Picardie (80290)",
@@ -2177,31 +2189,19 @@
     },
     {
       "id": "eglise-saint-denis-de-senarpont-52548c",
-      "titre": "église Saint-Denis de Senarpont",
+      "titre": "Église Saint-Denis de Senarpont",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Senarpont (80140)",
       "lat": 49.88864,
       "lon": 1.71628,
       "distanceKm": 41.5,
-      "description": "Église à Senarpont (Somme)",
-      "source": "Wikidata"
-    },
-    {
-      "id": "eglise-saint-didier-de-chaulnes-a26a6b",
-      "titre": "église Saint-Didier de Chaulnes",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Chaulnes (80320)",
-      "lat": 49.81861,
-      "lon": 2.80083,
-      "distanceKm": 37.2,
-      "description": "Église située dans la Somme, en France",
+      "description": "Château à Senarpont (Somme)",
       "source": "Wikidata"
     },
     {
       "id": "eglise-saint-eloi-de-beaucourt-sur-l-hallue-723c75",
-      "titre": "église Saint-Éloi de Beaucourt-sur-l'Hallue",
+      "titre": "Église Saint-Éloi de Beaucourt-sur-l'Hallue",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Beaucourt-sur-l'Hallue (80260)",
@@ -2213,7 +2213,7 @@
     },
     {
       "id": "eglise-saint-eloi-de-rainneville-b812eb",
-      "titre": "église Saint-Éloi de Rainneville",
+      "titre": "Église Saint-Éloi de Rainneville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Rainneville (80260)",
@@ -2225,7 +2225,7 @@
     },
     {
       "id": "eglise-saint-eloi-de-vauvillers-2f4254",
-      "titre": "église Saint-Éloi de Vauvillers",
+      "titre": "Église Saint-Éloi de Vauvillers",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Vauvillers (80131)",
@@ -2237,7 +2237,7 @@
     },
     {
       "id": "eglise-saint-etienne-de-bouttencourt-bcd92c",
-      "titre": "église Saint-Étienne de Bouttencourt",
+      "titre": "Église Saint-Étienne de Bouttencourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Bouttencourt (80220)",
@@ -2249,7 +2249,7 @@
     },
     {
       "id": "eglise-saint-etienne-de-friville-098d22",
-      "titre": "église Saint-Étienne de Friville",
+      "titre": "Église Saint-Étienne de Friville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Friville-Escarbotin (80130)",
@@ -2261,7 +2261,7 @@
     },
     {
       "id": "eglise-saint-eustache-de-flesselles-de0517",
-      "titre": "église Saint-Eustache de Flesselles",
+      "titre": "Église Saint-Eustache de Flesselles",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Flesselles (80260)",
@@ -2273,7 +2273,7 @@
     },
     {
       "id": "eglise-saint-firmin-de-croquoison-241d35",
-      "titre": "église Saint-Firmin de Croquoison",
+      "titre": "Église Saint-Firmin de Croquoison",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Heucourt-Croquoison (80270)",
@@ -2285,7 +2285,7 @@
     },
     {
       "id": "eglise-saint-firmin-de-vaux-en-amienois-469b8b",
-      "titre": "église Saint-Firmin de Vaux-en-Amiénois",
+      "titre": "Église Saint-Firmin de Vaux-en-Amiénois",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Vaux-en-Amiénois (80260)",
@@ -2297,7 +2297,7 @@
     },
     {
       "id": "eglise-saint-fursy-de-pys-bbaa73",
-      "titre": "église Saint-Fursy de Pys",
+      "titre": "Église Saint-Fursy de Pys",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Pys (80300)",
@@ -2309,19 +2309,19 @@
     },
     {
       "id": "eglise-saint-fuscien-de-saleux-7ef90b",
-      "titre": "église Saint-Fuscien de Saleux",
+      "titre": "Église Saint-Fuscien de Saleux",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Saleux (80480)",
       "lat": 49.8596,
       "lon": 2.23827,
       "distanceKm": 5.6,
-      "description": "Église située dans la Somme, en France",
+      "description": "Église détruite située dans la Somme, en France",
       "source": "Wikidata"
     },
     {
       "id": "eglise-saint-geoffroy-de-rivery-abc7eb",
-      "titre": "église Saint-Geoffroy de Rivery",
+      "titre": "Église Saint-Geoffroy de Rivery",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Rivery (80136)",
@@ -2333,7 +2333,7 @@
     },
     {
       "id": "eglise-saint-georges-de-cerisy-1ea125",
-      "titre": "église Saint-Georges de Cerisy",
+      "titre": "Église Saint-Georges de Cerisy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Cerisy (80800)",
@@ -2345,7 +2345,7 @@
     },
     {
       "id": "eglise-saint-georges-de-villers-bocage-f2f7dd",
-      "titre": "église Saint-Georges de Villers-Bocage",
+      "titre": "Église Saint-Georges de Villers-Bocage",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Villers-Bocage (80260)",
@@ -2356,20 +2356,32 @@
       "source": "Wikidata"
     },
     {
+      "id": "eglise-saint-germain-l-ecossais-d-amiens-aa579d",
+      "titre": "Église Saint-Germain-l'Écossais d'Amiens",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Amiens (80000)",
+      "lat": 49.8964,
+      "lon": 2.29639,
+      "distanceKm": 0.2,
+      "description": "Église détruite située dans la Somme, en France",
+      "source": "Wikidata"
+    },
+    {
       "id": "eglise-saint-gervais-et-saint-protais-de-querrieu-574e85",
-      "titre": "église Saint-Gervais-et-Saint-Protais de Querrieu",
+      "titre": "Église Saint-Gervais-et-Saint-Protais de Querrieu",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Querrieu (80115)",
       "lat": 49.93758,
       "lon": 2.43012,
       "distanceKm": 10.8,
-      "description": "Église française située à Querrieu",
+      "description": "Château à Querrieu et à Pont-Noyelles (Somme)",
       "source": "Wikidata"
     },
     {
       "id": "eglise-saint-gervais-et-saint-protais-de-riencourt-f4747d",
-      "titre": "église Saint-Gervais-et-Saint-Protais de Riencourt",
+      "titre": "Église Saint-Gervais-et-Saint-Protais de Riencourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Riencourt (80310)",
@@ -2381,7 +2393,7 @@
     },
     {
       "id": "eglise-saint-gery-de-brie-78dcfe",
-      "titre": "église Saint-Géry de Brie",
+      "titre": "Église Saint-Géry de Brie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Brie (80200)",
@@ -2392,20 +2404,8 @@
       "source": "Wikidata"
     },
     {
-      "id": "eglise-saint-gilles-d-abbeville-466427",
-      "titre": "église Saint-Gilles d'Abbeville",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Abbeville (80100)",
-      "lat": 50.10116,
-      "lon": 1.83988,
-      "distanceKm": 39.9,
-      "description": "Église située dans la Somme, en France",
-      "source": "Wikidata"
-    },
-    {
       "id": "eglise-saint-gilles-de-frechencourt-f59ad3",
-      "titre": "église Saint-Gilles de Fréchencourt",
+      "titre": "Église Saint-Gilles de Fréchencourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Fréchencourt (80260)",
@@ -2417,7 +2417,7 @@
     },
     {
       "id": "eglise-saint-gratien-de-saint-gratien-6ff250",
-      "titre": "église Saint-Gratien de Saint-Gratien",
+      "titre": "Église Saint-Gratien de Saint-Gratien",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Saint-Gratien (80260)",
@@ -2428,32 +2428,8 @@
       "source": "Wikidata"
     },
     {
-      "id": "eglise-saint-honore-d-amiens-521538",
-      "titre": "église Saint-Honoré d'Amiens",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.89021,
-      "lon": 2.28961,
-      "distanceKm": 0.6,
-      "description": "Église située dans la Somme, en France",
-      "source": "Wikidata"
-    },
-    {
-      "id": "eglise-saint-jacques-d-essertaux-1d630e",
-      "titre": "église Saint-Jacques d'Essertaux",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Essertaux (80160)",
-      "lat": 49.74016,
-      "lon": 2.24127,
-      "distanceKm": 17.6,
-      "description": "Église à Essertaux (Somme)",
-      "source": "Wikidata"
-    },
-    {
       "id": "eglise-saint-jean-baptiste-d-amiens-ec5040",
-      "titre": "église Saint-Jean-Baptiste d'Amiens",
+      "titre": "Église Saint-Jean-Baptiste d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -2465,7 +2441,7 @@
     },
     {
       "id": "eglise-saint-jean-baptiste-de-beauquesne-7fe2bd",
-      "titre": "église Saint-Jean-Baptiste de Beauquesne",
+      "titre": "Église Saint-Jean-Baptiste de Beauquesne",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Beauquesne (80600)",
@@ -2477,7 +2453,7 @@
     },
     {
       "id": "eglise-saint-jean-baptiste-de-clery-sur-somme-fbf7a1",
-      "titre": "église Saint-Jean-Baptiste de Cléry-sur-Somme",
+      "titre": "Église Saint-Jean-Baptiste de Cléry-sur-Somme",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Cléry-sur-Somme (80200)",
@@ -2489,7 +2465,7 @@
     },
     {
       "id": "eglise-saint-jean-baptiste-de-fourdrinoy-968107",
-      "titre": "église Saint-Jean-Baptiste de Fourdrinoy",
+      "titre": "Église Saint-Jean-Baptiste de Fourdrinoy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Fourdrinoy (80310)",
@@ -2500,8 +2476,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "eglise-saint-jean-baptiste-de-long-7dba4e",
+      "titre": "Église Saint-Jean-Baptiste de Long",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Long (80510)",
+      "lat": 50.0399,
+      "lon": 1.9818,
+      "distanceKm": 27.7,
+      "description": "Église située dans la Somme, en France",
+      "source": "Wikidata"
+    },
+    {
       "id": "eglise-saint-jean-baptiste-de-mirvaux-1ea2ce",
-      "titre": "église Saint-Jean-Baptiste de Mirvaux",
+      "titre": "Église Saint-Jean-Baptiste de Mirvaux",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Mirvaux (80260)",
@@ -2513,7 +2501,7 @@
     },
     {
       "id": "eglise-saint-jean-baptiste-de-peronne-03a908",
-      "titre": "église Saint-Jean-Baptiste de Péronne",
+      "titre": "Église Saint-Jean-Baptiste de Péronne",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Péronne (80200)",
@@ -2525,7 +2513,7 @@
     },
     {
       "id": "eglise-saint-josse-de-behen-6b28a4",
-      "titre": "église Saint-Josse de Béhen",
+      "titre": "Église Saint-Josse de Béhen",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Béhen (80870)",
@@ -2537,19 +2525,19 @@
     },
     {
       "id": "eglise-saint-leger-de-glisy-f85af0",
-      "titre": "église Saint-Léger de Glisy",
+      "titre": "Église Saint-Léger de Glisy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Glisy (80440)",
       "lat": 49.87868,
       "lon": 2.39883,
       "distanceKm": 7.6,
-      "description": "Église située dans la Somme, en France",
+      "description": "Église détruite située dans la Somme, en France",
       "source": "Wikidata"
     },
     {
       "id": "eglise-saint-leger-de-longpre-bd553a",
-      "titre": "église Saint-Léger de Longpré",
+      "titre": "Église Saint-Léger de Longpré",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -2561,7 +2549,7 @@
     },
     {
       "id": "eglise-saint-leger-de-lucheux-bfca1d",
-      "titre": "église Saint-Léger de Lucheux",
+      "titre": "Église Saint-Léger de Lucheux",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Lucheux (80600)",
@@ -2573,7 +2561,7 @@
     },
     {
       "id": "eglise-saint-leger-de-molliens-au-bois-92e1db",
-      "titre": "église Saint-Léger de Molliens-au-Bois",
+      "titre": "Église Saint-Léger de Molliens-au-Bois",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Molliens-au-Bois (80260)",
@@ -2585,7 +2573,7 @@
     },
     {
       "id": "eglise-saint-leonard-de-rubempre-c63000",
-      "titre": "église Saint-Léonard de Rubempré",
+      "titre": "Église Saint-Léonard de Rubempré",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Rubempré (80260)",
@@ -2597,7 +2585,7 @@
     },
     {
       "id": "eglise-saint-martin-d-hangest-en-santerre-d462bc",
-      "titre": "église Saint-Martin d'Hangest-en-Santerre",
+      "titre": "Église Saint-Martin d'Hangest-en-Santerre",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Hangest-en-Santerre (80134)",
@@ -2609,7 +2597,7 @@
     },
     {
       "id": "eglise-saint-martin-d-harbonnieres-360045",
-      "titre": "église Saint-Martin d'Harbonnières",
+      "titre": "Église Saint-Martin d'Harbonnières",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Harbonnières (80131)",
@@ -2621,7 +2609,7 @@
     },
     {
       "id": "eglise-saint-martin-d-hardecourt-aux-bois-027774",
-      "titre": "église Saint-Martin d'Hardecourt-aux-Bois",
+      "titre": "Église Saint-Martin d'Hardecourt-aux-Bois",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Hardecourt-aux-Bois (80360)",
@@ -2633,7 +2621,7 @@
     },
     {
       "id": "eglise-saint-martin-d-irles-00d47b",
-      "titre": "église Saint-Martin d'Irles",
+      "titre": "Église Saint-Martin d'Irles",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Irles (80300)",
@@ -2645,7 +2633,7 @@
     },
     {
       "id": "eglise-saint-martin-d-yvrench-9c3d5d",
-      "titre": "église Saint-Martin d'Yvrench",
+      "titre": "Église Saint-Martin d'Yvrench",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Yvrench (80150)",
@@ -2657,7 +2645,7 @@
     },
     {
       "id": "eglise-saint-martin-de-behencourt-778f16",
-      "titre": "église Saint-Martin de Béhencourt",
+      "titre": "Église Saint-Martin de Béhencourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Béhencourt (80260)",
@@ -2669,7 +2657,7 @@
     },
     {
       "id": "eglise-saint-martin-de-beuvraignes-0f0ca2",
-      "titre": "église Saint-Martin de Beuvraignes",
+      "titre": "Église Saint-Martin de Beuvraignes",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Beuvraignes (80700)",
@@ -2681,7 +2669,7 @@
     },
     {
       "id": "eglise-saint-martin-de-bourdon-669e4d",
-      "titre": "église Saint-Martin de Bourdon",
+      "titre": "Église Saint-Martin de Bourdon",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Bourdon (80310)",
@@ -2693,7 +2681,7 @@
     },
     {
       "id": "eglise-saint-martin-de-cambron-ce12a1",
-      "titre": "église Saint-Martin de Cambron",
+      "titre": "Église Saint-Martin de Cambron",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Cambron (80132)",
@@ -2705,7 +2693,7 @@
     },
     {
       "id": "eglise-saint-martin-de-cocquerel-c04d82",
-      "titre": "église Saint-Martin de Cocquerel",
+      "titre": "Église Saint-Martin de Cocquerel",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Cocquerel (80510)",
@@ -2717,19 +2705,19 @@
     },
     {
       "id": "eglise-saint-martin-de-davenescourt-16b5fb",
-      "titre": "église Saint-Martin de Davenescourt",
+      "titre": "Église Saint-Martin de Davenescourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Davenescourt (80500)",
       "lat": 49.7089,
       "lon": 2.5958,
       "distanceKm": 29.8,
-      "description": "Église à Davenescourt (Somme)",
+      "description": "Château à Davenescourt (Somme)",
       "source": "Wikidata"
     },
     {
       "id": "eglise-saint-martin-de-franleu-45911b",
-      "titre": "église Saint-Martin de Franleu",
+      "titre": "Église Saint-Martin de Franleu",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Franleu (80210)",
@@ -2741,7 +2729,7 @@
     },
     {
       "id": "eglise-saint-martin-de-frettemolle-ca70cd",
-      "titre": "église Saint-Martin de Frettemolle",
+      "titre": "Église Saint-Martin de Frettemolle",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Hescamps (80290)",
@@ -2753,7 +2741,7 @@
     },
     {
       "id": "eglise-saint-martin-de-longavesnes-a89397",
-      "titre": "église Saint-Martin de Longavesnes",
+      "titre": "Église Saint-Martin de Longavesnes",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Longavesnes (80240)",
@@ -2765,7 +2753,7 @@
     },
     {
       "id": "eglise-saint-martin-de-louvrechy-9a4c6f",
-      "titre": "église Saint-Martin de Louvrechy",
+      "titre": "Église Saint-Martin de Louvrechy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Louvrechy (80250)",
@@ -2777,7 +2765,7 @@
     },
     {
       "id": "eglise-saint-martin-de-mers-les-bains-5f3953",
-      "titre": "église Saint-Martin de Mers-les-Bains",
+      "titre": "Église Saint-Martin de Mers-les-Bains",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Mers-les-Bains (80350)",
@@ -2789,7 +2777,7 @@
     },
     {
       "id": "eglise-saint-martin-de-millencourt-en-ponthieu-f7a64b",
-      "titre": "église Saint-Martin de Millencourt-en-Ponthieu",
+      "titre": "Église Saint-Martin de Millencourt-en-Ponthieu",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Millencourt-en-Ponthieu (80135)",
@@ -2801,7 +2789,7 @@
     },
     {
       "id": "eglise-saint-martin-de-namps-au-val-91ef87",
-      "titre": "église Saint-Martin de Namps-au-Val",
+      "titre": "Église Saint-Martin de Namps-au-Val",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Namps-Maisnil (80290)",
@@ -2813,7 +2801,7 @@
     },
     {
       "id": "eglise-saint-martin-de-pende-d849bf",
-      "titre": "église Saint-Martin de Pendé",
+      "titre": "Église Saint-Martin de Pendé",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Pendé (80230)",
@@ -2825,7 +2813,7 @@
     },
     {
       "id": "eglise-saint-martin-de-piennes-6829bb",
-      "titre": "église Saint-Martin de Piennes",
+      "titre": "Église Saint-Martin de Piennes",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Piennes-Onvillers (80500)",
@@ -2837,7 +2825,7 @@
     },
     {
       "id": "eglise-saint-martin-de-pont-noyelles-a49084",
-      "titre": "église Saint-Martin de Pont-Noyelles",
+      "titre": "Église Saint-Martin de Pont-Noyelles",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Pont-Noyelles (80115)",
@@ -2848,8 +2836,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "eglise-saint-martin-de-regniere-ecluse-933e82",
+      "titre": "Église Saint-Martin de Regnière-Écluse",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Regnière-Écluse (80120)",
+      "lat": 50.27917,
+      "lon": 1.76866,
+      "distanceKm": 57,
+      "description": "Église située dans la Somme, en France",
+      "source": "Wikidata"
+    },
+    {
       "id": "eglise-saint-martin-de-roisel-a7d080",
-      "titre": "église Saint-Martin de Roisel",
+      "titre": "Église Saint-Martin de Roisel",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Roisel (80240)",
@@ -2860,20 +2860,8 @@
       "source": "Wikidata"
     },
     {
-      "id": "eglise-saint-martin-de-saint-valery-sur-somme-0413bd",
-      "titre": "église Saint-Martin de Saint-Valery-sur-Somme",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Saint-Valery-sur-Somme (80230)",
-      "lat": 50.1885,
-      "lon": 1.63044,
-      "distanceKm": 57.7,
-      "description": "Église à Saint-Valery-sur-Somme (Somme)",
-      "source": "Wikidata + OpenStreetMap"
-    },
-    {
       "id": "eglise-saint-martin-de-vitz-sur-authie-8c4813",
-      "titre": "église Saint-Martin de Vitz-sur-Authie",
+      "titre": "Église Saint-Martin de Vitz-sur-Authie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Vitz-sur-Authie (80150)",
@@ -2884,20 +2872,20 @@
       "source": "Wikidata"
     },
     {
-      "id": "eglise-saint-maurice-d-amiens-eb349a",
-      "titre": "église Saint-Maurice d'Amiens",
+      "id": "eglise-saint-maxent-de-saint-maxent-928cfa",
+      "titre": "Église Saint-Maxent de Saint-Maxent",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.90369,
-      "lon": 2.28815,
-      "distanceKm": 1.2,
+      "commune": "Saint-Maxent (80140)",
+      "lat": 50.00594,
+      "lon": 1.72999,
+      "distanceKm": 42.3,
       "description": "Église située dans la Somme, en France",
       "source": "Wikidata"
     },
     {
       "id": "eglise-saint-medard-d-omiecourt-193b5d",
-      "titre": "église Saint-Médard d'Omiécourt",
+      "titre": "Église Saint-Médard d'Omiécourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Hypercourt (80320)",
@@ -2909,7 +2897,7 @@
     },
     {
       "id": "eglise-saint-medard-de-blangy-sous-poix-b64b0f",
-      "titre": "église Saint-Médard de Blangy-sous-Poix",
+      "titre": "Église Saint-Médard de Blangy-sous-Poix",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Blangy-sous-Poix (80290)",
@@ -2921,7 +2909,7 @@
     },
     {
       "id": "eglise-saint-medard-de-blangy-tronville-6653b1",
-      "titre": "église Saint-Médard de Blangy-Tronville",
+      "titre": "Église Saint-Médard de Blangy-Tronville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Blangy-Tronville (80440)",
@@ -2933,7 +2921,7 @@
     },
     {
       "id": "eglise-saint-medard-de-domart-en-ponthieu-50d38f",
-      "titre": "église Saint-Médard de Domart-en-Ponthieu",
+      "titre": "Église Saint-Médard de Domart-en-Ponthieu",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Domart-en-Ponthieu (80620)",
@@ -2945,7 +2933,7 @@
     },
     {
       "id": "eglise-saint-medard-de-fresnes-mazancourt-ca7fbb",
-      "titre": "église Saint-Médard de Fresnes-Mazancourt",
+      "titre": "Église Saint-Médard de Fresnes-Mazancourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Fresnes-Mazancourt (80320)",
@@ -2957,19 +2945,19 @@
     },
     {
       "id": "eglise-saint-medard-de-longueau-fa0f67",
-      "titre": "église Saint-Médard de Longueau",
+      "titre": "Église Saint-Médard de Longueau",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Longueau (80330)",
       "lat": 49.86983,
       "lon": 2.35289,
       "distanceKm": 4.9,
-      "description": "Église située dans la Somme, en France",
+      "description": "Église détruite située dans la Somme, en France",
       "source": "Wikidata"
     },
     {
       "id": "eglise-saint-mende-de-saint-maulvis-27970d",
-      "titre": "église Saint-Mendé de Saint-Maulvis",
+      "titre": "Église Saint-Mendé de Saint-Maulvis",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Saint-Maulvis (80140)",
@@ -2981,7 +2969,7 @@
     },
     {
       "id": "eglise-saint-nicolas-de-bray-sur-somme-62f039",
-      "titre": "église Saint-Nicolas de Bray-sur-Somme",
+      "titre": "Église Saint-Nicolas de Bray-sur-Somme",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Bray-sur-Somme (80340)",
@@ -2993,7 +2981,7 @@
     },
     {
       "id": "eglise-saint-nicolas-de-camps-en-amienois-c35c53",
-      "titre": "église Saint-Nicolas de Camps-en-Amiénois",
+      "titre": "Église Saint-Nicolas de Camps-en-Amiénois",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Camps-en-Amiénois (80540)",
@@ -3005,7 +2993,7 @@
     },
     {
       "id": "eglise-saint-nicolas-de-cappy-dd081a",
-      "titre": "église Saint-Nicolas de Cappy",
+      "titre": "Église Saint-Nicolas de Cappy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Cappy (80340)",
@@ -3017,7 +3005,7 @@
     },
     {
       "id": "eglise-saint-nicolas-de-coullemelle-9282bb",
-      "titre": "église Saint-Nicolas de Coullemelle",
+      "titre": "Église Saint-Nicolas de Coullemelle",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Coullemelle (80250)",
@@ -3029,7 +3017,7 @@
     },
     {
       "id": "eglise-saint-nicolas-de-dury-a629cf",
-      "titre": "église Saint-Nicolas de Dury",
+      "titre": "Église Saint-Nicolas de Dury",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Dury (80480)",
@@ -3041,7 +3029,7 @@
     },
     {
       "id": "eglise-saint-paul-d-allaines-80de3c",
-      "titre": "église Saint-Paul d'Allaines",
+      "titre": "Église Saint-Paul d'Allaines",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Allaines (80200)",
@@ -3053,7 +3041,7 @@
     },
     {
       "id": "eglise-saint-paul-d-amiens-e8e4f0",
-      "titre": "église Saint-Paul d'Amiens",
+      "titre": "Église Saint-Paul d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -3065,7 +3053,7 @@
     },
     {
       "id": "eglise-saint-pierre-d-ault-e80a03",
-      "titre": "église Saint-Pierre d'Ault",
+      "titre": "Église Saint-Pierre d'Ault",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Ault (80460)",
@@ -3077,7 +3065,7 @@
     },
     {
       "id": "eglise-saint-pierre-d-estrees-mons-7d5695",
-      "titre": "église Saint-Pierre d'Estrées-Mons",
+      "titre": "Église Saint-Pierre d'Estrées-Mons",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Estrées-Mons (80200)",
@@ -3089,7 +3077,7 @@
     },
     {
       "id": "eglise-saint-pierre-de-berneuil-e99bd2",
-      "titre": "église Saint-Pierre de Berneuil",
+      "titre": "Église Saint-Pierre de Berneuil",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Berneuil (80620)",
@@ -3101,7 +3089,7 @@
     },
     {
       "id": "eglise-saint-pierre-de-bouchon-d45367",
-      "titre": "église Saint-Pierre de Bouchon",
+      "titre": "Église Saint-Pierre de Bouchon",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Bouchon (80830)",
@@ -3113,7 +3101,7 @@
     },
     {
       "id": "eglise-saint-pierre-de-cayeux-sur-mer-9aff32",
-      "titre": "église Saint-Pierre de Cayeux-sur-Mer",
+      "titre": "Église Saint-Pierre de Cayeux-sur-Mer",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Cayeux-sur-Mer (80410)",
@@ -3125,19 +3113,19 @@
     },
     {
       "id": "eglise-saint-pierre-de-doullens-46236e",
-      "titre": "église Saint-Pierre de Doullens",
+      "titre": "Église Saint-Pierre de Doullens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Doullens (80600)",
       "lat": 50.15551,
       "lon": 2.34329,
       "distanceKm": 29.3,
-      "description": "Église à Doullens (Somme)",
+      "description": "Abbaye située dans la Somme, en France",
       "source": "Wikidata"
     },
     {
       "id": "eglise-saint-pierre-de-fieffes-2b755a",
-      "titre": "église Saint-Pierre de Fieffes",
+      "titre": "Église Saint-Pierre de Fieffes",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Fieffes-Montrelet (80670)",
@@ -3149,7 +3137,7 @@
     },
     {
       "id": "eglise-saint-pierre-de-fremontiers-21acf6",
-      "titre": "église Saint-Pierre de Frémontiers",
+      "titre": "Église Saint-Pierre de Frémontiers",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Frémontiers (80160)",
@@ -3161,7 +3149,7 @@
     },
     {
       "id": "eglise-saint-pierre-de-frohen-le-petit-06513c",
-      "titre": "église Saint-Pierre de Frohen-le-Petit",
+      "titre": "Église Saint-Pierre de Frohen-le-Petit",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Frohen-sur-Authie (80370)",
@@ -3173,7 +3161,7 @@
     },
     {
       "id": "eglise-saint-pierre-de-guerbigny-f167d4",
-      "titre": "église Saint-Pierre de Guerbigny",
+      "titre": "Église Saint-Pierre de Guerbigny",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Guerbigny (80500)",
@@ -3185,7 +3173,7 @@
     },
     {
       "id": "eglise-saint-pierre-de-lamotte-en-santerre-b376e3",
-      "titre": "église Saint-Pierre de Lamotte-en-Santerre",
+      "titre": "Église Saint-Pierre de Lamotte-en-Santerre",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Lamotte-Warfusée (80800)",
@@ -3197,7 +3185,7 @@
     },
     {
       "id": "eglise-saint-pierre-de-mailly-maillet-580373",
-      "titre": "église Saint-Pierre de Mailly-Maillet",
+      "titre": "Église Saint-Pierre de Mailly-Maillet",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Mailly-Maillet (80560)",
@@ -3209,7 +3197,7 @@
     },
     {
       "id": "eglise-saint-pierre-de-moislains-0e8ecb",
-      "titre": "église Saint-Pierre de Moislains",
+      "titre": "Église Saint-Pierre de Moislains",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Moislains (80200)",
@@ -3221,7 +3209,7 @@
     },
     {
       "id": "eglise-saint-pierre-de-monchy-lagache-c2feb2",
-      "titre": "église Saint-Pierre de Monchy-Lagache",
+      "titre": "Église Saint-Pierre de Monchy-Lagache",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Monchy-Lagache (80200)",
@@ -3232,20 +3220,32 @@
       "source": "Wikidata"
     },
     {
+      "id": "eglise-saint-pierre-de-montdidier-b29dc2",
+      "titre": "Église Saint-Pierre de Montdidier",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Montdidier (80500)",
+      "lat": 49.64945,
+      "lon": 2.56728,
+      "distanceKm": 33.5,
+      "description": "Église située dans la Somme, en France",
+      "source": "Wikidata"
+    },
+    {
       "id": "eglise-saint-pierre-de-poulainville-71d7d5",
-      "titre": "église Saint-Pierre de Poulainville",
+      "titre": "Église Saint-Pierre de Poulainville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Poulainville (80260)",
       "lat": 49.94621,
       "lon": 2.31349,
       "distanceKm": 5.9,
-      "description": "Église située dans la Somme, en France",
+      "description": "Église détruite située dans la Somme, en France",
       "source": "Wikidata"
     },
     {
       "id": "eglise-saint-pierre-de-roye-df09a2",
-      "titre": "église Saint-Pierre de Roye",
+      "titre": "Église Saint-Pierre de Roye",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Roye (80700)",
@@ -3257,31 +3257,31 @@
     },
     {
       "id": "eglise-saint-pierre-du-crotoy-a81062",
-      "titre": "église Saint-Pierre du Crotoy",
+      "titre": "Église Saint-Pierre du Crotoy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Le Crotoy (80550)",
       "lat": 50.21494,
       "lon": 1.62498,
       "distanceKm": 59.7,
-      "description": "Église située dans la Somme, en France",
+      "description": "Balades et randonnées pédestres entre estuaire, prés-salés, digues et points de vue maritimes.",
       "source": "Wikidata + Balades & Nature Somme (80)"
     },
     {
       "id": "eglise-saint-pierre-et-saint-paul-de-gamaches-7ce5db",
-      "titre": "église Saint-Pierre-et-Saint-Paul de Gamaches",
+      "titre": "Église Saint-Pierre-et-Saint-Paul de Gamaches",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Gamaches (80220)",
       "lat": 49.98594,
       "lon": 1.55561,
       "distanceKm": 53.9,
-      "description": "Église à Gamaches (Somme)",
+      "description": "Château à Gamaches (Somme)",
       "source": "Wikidata"
     },
     {
       "id": "eglise-saint-remy-de-devise-a003c3",
-      "titre": "église Saint-Rémy de Devise",
+      "titre": "Église Saint-Rémy de Devise",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Devise (80200)",
@@ -3293,7 +3293,7 @@
     },
     {
       "id": "eglise-saint-riquier-de-fontaine-sur-somme-c129de",
-      "titre": "église Saint-Riquier de Fontaine-sur-Somme",
+      "titre": "Église Saint-Riquier de Fontaine-sur-Somme",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Fontaine-sur-Somme (80510)",
@@ -3305,7 +3305,7 @@
     },
     {
       "id": "eglise-saint-riquier-de-liercourt-5e0ab4",
-      "titre": "église Saint-Riquier de Liercourt",
+      "titre": "Église Saint-Riquier de Liercourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Liercourt (80580)",
@@ -3317,7 +3317,7 @@
     },
     {
       "id": "eglise-saint-samson-de-bouillancourt-sous-miannay-0dcbf8",
-      "titre": "église Saint-Samson de Bouillancourt-sous-Miannay",
+      "titre": "Église Saint-Samson de Bouillancourt-sous-Miannay",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Moyenneville (80870)",
@@ -3329,7 +3329,7 @@
     },
     {
       "id": "eglise-saint-samson-de-moyenneville-35edc6",
-      "titre": "église Saint-Samson de Moyenneville",
+      "titre": "Église Saint-Samson de Moyenneville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Moyenneville (80870)",
@@ -3340,20 +3340,20 @@
       "source": "Wikidata"
     },
     {
-      "id": "eglise-saint-sepulcre-de-montdidier-bdcfa0",
-      "titre": "église Saint-Sépulcre de Montdidier",
+      "id": "eglise-saint-sepulcre-d-abbeville-01d274",
+      "titre": "Église Saint-Sépulcre d'Abbeville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "commune": "Montdidier (80500)",
-      "lat": 49.6463,
-      "lon": 2.56815,
-      "distanceKm": 33.8,
-      "description": "Église à Montdidier (Somme)",
+      "commune": "Abbeville (80100)",
+      "lat": 50.10909,
+      "lon": 1.83752,
+      "distanceKm": 40.5,
+      "description": "Église située dans la Somme, en France",
       "source": "Wikidata"
     },
     {
       "id": "eglise-saint-severin-de-crecy-en-ponthieu-940ce3",
-      "titre": "église Saint-Séverin de Crécy-en-Ponthieu",
+      "titre": "Église Saint-Séverin de Crécy-en-Ponthieu",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Crécy-en-Ponthieu (80150)",
@@ -3365,19 +3365,19 @@
     },
     {
       "id": "eglise-saint-sulpice-d-huppy-54c161",
-      "titre": "église Saint-Sulpice d'Huppy",
+      "titre": "Église Saint-Sulpice d'Huppy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Huppy (80140)",
       "lat": 50.02712,
       "lon": 1.76784,
       "distanceKm": 40.5,
-      "description": "Église à Huppy (Somme)",
+      "description": "Château à Huppy (Somme)",
       "source": "Wikidata"
     },
     {
       "id": "eglise-saint-sulpice-de-bavelincourt-31d1f8",
-      "titre": "église Saint-Sulpice de Bavelincourt",
+      "titre": "Église Saint-Sulpice de Bavelincourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Bavelincourt (80260)",
@@ -3389,7 +3389,7 @@
     },
     {
       "id": "eglise-saint-vaast-de-becordel-becourt-c82e0e",
-      "titre": "église Saint-Vaast de Bécordel-Bécourt",
+      "titre": "Église Saint-Vaast de Bécordel-Bécourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Bécordel-Bécourt (80300)",
@@ -3401,7 +3401,7 @@
     },
     {
       "id": "eglise-saint-vaast-de-cardonnette-defbca",
-      "titre": "église Saint-Vaast de Cardonnette",
+      "titre": "Église Saint-Vaast de Cardonnette",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Cardonnette (80260)",
@@ -3413,7 +3413,7 @@
     },
     {
       "id": "eglise-saint-vaast-de-proyart-41905d",
-      "titre": "église Saint-Vaast de Proyart",
+      "titre": "Église Saint-Vaast de Proyart",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Proyart (80340)",
@@ -3425,7 +3425,7 @@
     },
     {
       "id": "eglise-saint-vaast-de-saint-vaast-en-chaussee-eae469",
-      "titre": "église Saint-Vaast de Saint-Vaast-en-Chaussée",
+      "titre": "Église Saint-Vaast de Saint-Vaast-en-Chaussée",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Saint-Vaast-en-Chaussée (80310)",
@@ -3437,19 +3437,19 @@
     },
     {
       "id": "eglise-saint-vaast-de-wailly-642efc",
-      "titre": "église Saint-Vaast de Wailly",
+      "titre": "Église Saint-Vaast de Wailly",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Conty (80160)",
       "lat": 49.76793,
       "lon": 2.15518,
       "distanceKm": 17.3,
-      "description": "Église à Conty (Somme)",
+      "description": "Château à Conty (Somme)",
       "source": "Wikidata"
     },
     {
       "id": "eglise-saint-valery-de-boismont-368a5f",
-      "titre": "église Saint-Valéry de Boismont",
+      "titre": "Église Saint-Valéry de Boismont",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Boismont (80230)",
@@ -3461,7 +3461,7 @@
     },
     {
       "id": "eglise-saint-valery-de-t-ufles-8965f8",
-      "titre": "église Saint-Valéry de Tœufles",
+      "titre": "Église Saint-Valéry de Tœufles",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Tœufles (80870)",
@@ -3473,7 +3473,7 @@
     },
     {
       "id": "eglise-saint-vast-d-agnieres-dc6bce",
-      "titre": "église Saint-Vast d'Agnières",
+      "titre": "Église Saint-Vast d'Agnières",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Hescamps (80290)",
@@ -3484,20 +3484,20 @@
       "source": "Wikidata"
     },
     {
-      "id": "eglise-saint-vincent-de-bertangles-c0d9d0",
-      "titre": "église Saint-Vincent de Bertangles",
+      "id": "eglise-sainte-anne-d-amiens-8f38b0",
+      "titre": "Église Sainte-Anne d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "commune": "Bertangles (80260)",
-      "lat": 49.97184,
-      "lon": 2.30043,
-      "distanceKm": 8.6,
-      "description": "Église à Bertangles (Somme)",
+      "commune": "Amiens (80000)",
+      "lat": 49.88742,
+      "lon": 2.30783,
+      "distanceKm": 1.2,
+      "description": "Église située dans la Somme, en France",
       "source": "Wikidata"
     },
     {
       "id": "eglise-sainte-benoite-d-origny-de-falvy-ae552a",
-      "titre": "église Sainte-Benoîte-d'Origny de Falvy",
+      "titre": "Église Sainte-Benoîte-d'Origny de Falvy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Falvy (80190)",
@@ -3509,7 +3509,7 @@
     },
     {
       "id": "eglise-sainte-jeanne-d-arc-d-amiens-c03a21",
-      "titre": "église Sainte-Jeanne-d'Arc d'Amiens",
+      "titre": "Église Sainte-Jeanne-d'Arc d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -3521,7 +3521,7 @@
     },
     {
       "id": "eglise-sainte-marguerite-d-hangest-sur-somme-ec1bc8",
-      "titre": "église Sainte-Marguerite d'Hangest-sur-Somme",
+      "titre": "Église Sainte-Marguerite d'Hangest-sur-Somme",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Hangest-sur-Somme (80310)",
@@ -3533,7 +3533,7 @@
     },
     {
       "id": "eglise-sainte-marie-madeleine-d-equennes-0d6431",
-      "titre": "église Sainte-Marie-Madeleine d'Équennes",
+      "titre": "Église Sainte-Marie-Madeleine d'Équennes",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Équennes-Éramecourt (80290)",
@@ -3545,7 +3545,7 @@
     },
     {
       "id": "eglise-sainte-marie-madeleine-de-cizancourt-12c31e",
-      "titre": "église Sainte-Marie-Madeleine de Cizancourt",
+      "titre": "Église Sainte-Marie-Madeleine de Cizancourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Cizancourt (80200)",
@@ -3557,7 +3557,7 @@
     },
     {
       "id": "eglise-sainte-radegonde-de-driencourt-bb1bda",
-      "titre": "église Sainte-Radegonde de Driencourt",
+      "titre": "Église Sainte-Radegonde de Driencourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Driencourt (80240)",
@@ -3569,7 +3569,7 @@
     },
     {
       "id": "eglise-sainte-therese-de-l-enfant-jesus-d-amiens-a08d27",
-      "titre": "église Sainte-Thérèse-de-l'Enfant-Jésus d'Amiens",
+      "titre": "Église Sainte-Thérèse-de-l'Enfant-Jésus d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -3581,7 +3581,7 @@
     },
     {
       "id": "ferme-de-valanglart-a87f9a",
-      "titre": "ferme de Valanglart",
+      "titre": "Ferme de Valanglart",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Moyenneville (80870)",
@@ -3593,7 +3593,7 @@
     },
     {
       "id": "fontaine-saint-julien-8dbc4d",
-      "titre": "fontaine Saint-Julien",
+      "titre": "Fontaine Saint-Julien",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -3605,7 +3605,7 @@
     },
     {
       "id": "fortifications-de-peronne-b19f6e",
-      "titre": "fortifications de Péronne",
+      "titre": "Fortifications de Péronne",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Péronne (80200)",
@@ -3640,20 +3640,8 @@
       "source": "Wikidata"
     },
     {
-      "id": "gisement-de-saint-acheul-87308a",
-      "titre": "gisement de Saint-Acheul",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.8786,
-      "lon": 2.3291,
-      "distanceKm": 3,
-      "description": "Site archéologique à Amiens (Somme)",
-      "source": "Wikidata"
-    },
-    {
       "id": "gisement-du-bois-de-montieres-dbca73",
-      "titre": "gisement du bois de Montières",
+      "titre": "Gisement du bois de Montières",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -3688,20 +3676,20 @@
       "source": "Wikidata"
     },
     {
-      "id": "gres-de-saint-martin-445082",
-      "titre": "Grès de Saint-Martin",
+      "id": "grenier-a-sel-de-saint-valery-sur-somme-8916da",
+      "titre": "Grenier à sel de Saint-Valery-sur-Somme",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "commune": "Assevillers (80200)",
-      "lat": 49.897,
-      "lon": 2.8349,
-      "distanceKm": 38.6,
-      "description": "Polissoir d'Assevillers, France",
+      "commune": "Saint-Valery-sur-Somme (80230)",
+      "lat": 50.1823,
+      "lon": 1.64328,
+      "distanceKm": 56.5,
+      "description": "Grenier à sel à Saint-Valery-sur-Somme (Somme)",
       "source": "Wikidata"
     },
     {
       "id": "groupe-scolaire-de-roisel-b9b906",
-      "titre": "groupe scolaire de Roisel",
+      "titre": "Groupe scolaire de Roisel",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Roisel (80240)",
@@ -3725,7 +3713,7 @@
     },
     {
       "id": "halle-d-hornoy-le-bourg-d66594",
-      "titre": "halle d'Hornoy-le-Bourg",
+      "titre": "Halle d'Hornoy-le-Bourg",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Hornoy-le-Bourg (80640)",
@@ -3736,8 +3724,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "herbarium-des-remparts-9cb206",
+      "titre": "Herbarium des Remparts",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Saint-Valery-sur-Somme (80230)",
+      "lat": 50.1889,
+      "lon": 1.63056,
+      "distanceKm": 57.7,
+      "description": "Jardin associatif public localisé sur la Côte picarde",
+      "source": "Wikidata"
+    },
+    {
       "id": "hotel-de-buigny-d8fc5b",
-      "titre": "hôtel de Buigny",
+      "titre": "Hôtel de Buigny",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -3749,7 +3749,7 @@
     },
     {
       "id": "hotel-de-prefecture-de-la-somme-0a6884",
-      "titre": "hôtel de préfecture de la Somme",
+      "titre": "Hôtel de préfecture de la Somme",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -3761,7 +3761,7 @@
     },
     {
       "id": "hotel-de-rambures-dafb7a",
-      "titre": "hôtel de Rambures",
+      "titre": "Hôtel de Rambures",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -3773,7 +3773,7 @@
     },
     {
       "id": "hotel-de-ville-d-abbeville-a32301",
-      "titre": "hôtel de ville d'Abbeville",
+      "titre": "Hôtel de ville d'Abbeville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -3785,7 +3785,7 @@
     },
     {
       "id": "hotel-de-ville-d-amiens-650274",
-      "titre": "hôtel de ville d'Amiens",
+      "titre": "Hôtel de ville d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -3797,7 +3797,7 @@
     },
     {
       "id": "hotel-de-ville-de-montdidier-b795cc",
-      "titre": "hôtel de ville de Montdidier",
+      "titre": "Hôtel de ville de Montdidier",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Montdidier (80500)",
@@ -3809,7 +3809,7 @@
     },
     {
       "id": "hotel-des-trois-cailloux-d92c6e",
-      "titre": "hôtel des Trois-Cailloux",
+      "titre": "Hôtel des Trois-Cailloux",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -3821,7 +3821,7 @@
     },
     {
       "id": "hotel-du-cygne-ba22cb",
-      "titre": "hôtel du Cygne",
+      "titre": "Hôtel du Cygne",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Saint-Riquier (80135)",
@@ -3833,7 +3833,7 @@
     },
     {
       "id": "hotel-particulier-bouctot-vagniez-0d4a68",
-      "titre": "hôtel particulier Bouctôt Vagniez",
+      "titre": "Hôtel particulier Bouctôt Vagniez",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -3845,7 +3845,7 @@
     },
     {
       "id": "hotel-dieu-de-doullens-dbc9e6",
-      "titre": "hôtel-Dieu de Doullens",
+      "titre": "Hôtel-Dieu de Doullens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Doullens (80600)",
@@ -3857,7 +3857,7 @@
     },
     {
       "id": "hotellerie-de-l-angle-d-or-1429c6",
-      "titre": "hôtellerie de l'Angle d'Or",
+      "titre": "Hôtellerie de l'Angle d'Or",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -3869,7 +3869,7 @@
     },
     {
       "id": "immeuble-17-19-place-au-feurre-a35e9b",
-      "titre": "immeuble, 17, 19 place au Feurre",
+      "titre": "Immeuble, 17, 19 place au Feurre",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -3881,7 +3881,7 @@
     },
     {
       "id": "immeuble-2-rue-sadi-carnot-07564a",
-      "titre": "immeuble, 2 rue Sadi-Carnot",
+      "titre": "Immeuble, 2 rue Sadi-Carnot",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Oisemont (80140)",
@@ -3893,7 +3893,7 @@
     },
     {
       "id": "immeuble-26-rue-lesueur-14e563",
-      "titre": "immeuble, 26 rue Lesueur",
+      "titre": "Immeuble, 26 rue Lesueur",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -3905,7 +3905,7 @@
     },
     {
       "id": "immeuble-6-rue-saint-jacques-22a9ec",
-      "titre": "immeuble, 6 rue Saint-Jacques",
+      "titre": "Immeuble, 6 rue Saint-Jacques",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -3917,7 +3917,7 @@
     },
     {
       "id": "immeubles-sans-affectation-immediate-du-groupe-faidherbe-937c8b",
-      "titre": "immeubles sans affectation immédiate du groupe Faidherbe",
+      "titre": "Immeubles sans affectation immédiate du groupe Faidherbe",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -3929,7 +3929,7 @@
     },
     {
       "id": "immeubles-35-rue-du-general-leclerc-8fbec7",
-      "titre": "immeubles, 35 rue du Général Leclerc",
+      "titre": "Immeubles, 35 rue du Général Leclerc",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -3941,7 +3941,7 @@
     },
     {
       "id": "imprimerie-yvert-c72815",
-      "titre": "imprimerie Yvert",
+      "titre": "Imprimerie Yvert",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -3953,7 +3953,7 @@
     },
     {
       "id": "jardin-de-la-maison-braquaval-e309c6",
-      "titre": "jardin de la maison Braquaval",
+      "titre": "Jardin de la maison Braquaval",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Saint-Valery-sur-Somme (80230)",
@@ -3965,7 +3965,7 @@
     },
     {
       "id": "jardin-de-madame-compin-61f0d3",
-      "titre": "jardin de Madame Compin",
+      "titre": "Jardin de Madame Compin",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Ferrières (80470)",
@@ -3977,7 +3977,7 @@
     },
     {
       "id": "jardin-de-monsieur-et-madame-bouche-75562b",
-      "titre": "jardin de Monsieur et Madame Bouche",
+      "titre": "Jardin de Monsieur et Madame Bouche",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Marcelcave (80800)",
@@ -3989,7 +3989,7 @@
     },
     {
       "id": "jardin-des-plantes-6d0c1c",
-      "titre": "jardin des Plantes",
+      "titre": "Jardin des Plantes",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -4001,7 +4001,7 @@
     },
     {
       "id": "jardin-du-chateau-de-courcelles-ef2f7e",
-      "titre": "jardin du château de Courcelles",
+      "titre": "Jardin du château de Courcelles",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Aigneville (80210)",
@@ -4012,8 +4012,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "jardin-du-chateau-de-digeon-4d4117",
+      "titre": "Jardin du château de Digeon",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Morvillers-Saint-Saturnin (80290)",
+      "lat": 49.76444,
+      "lon": 1.79694,
+      "distanceKm": 38.6,
+      "description": "Château à Morvillers-Saint-Saturnin (Somme)",
+      "source": "Wikidata"
+    },
+    {
       "id": "jardin-du-chateau-de-maizicourt-415b0c",
-      "titre": "jardin du château de Maizicourt",
+      "titre": "Jardin du château de Maizicourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Maizicourt (80370)",
@@ -4025,7 +4037,7 @@
     },
     {
       "id": "jardin-du-chateau-de-romerel-e9d82f",
-      "titre": "jardin du château de Romerel",
+      "titre": "Jardin du château de Romerel",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Saint-Valery-sur-Somme (80230)",
@@ -4037,19 +4049,19 @@
     },
     {
       "id": "jardin-public-d-albert-82f565",
-      "titre": "jardin public d'Albert",
+      "titre": "Jardin public d'Albert",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Albert (80300)",
       "lat": 50.0028,
       "lon": 2.65278,
       "distanceKm": 28.3,
-      "description": "Jardin en France",
+      "description": "Hôtel de ville dans la Somme, en France",
       "source": "Wikidata"
     },
     {
       "id": "jardin-10-rue-de-la-chaussee-5e5903",
-      "titre": "jardin, 10 rue de la Chaussée",
+      "titre": "Jardin, 10 rue de la Chaussée",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Sains-en-Amiénois (80680)",
@@ -4061,7 +4073,7 @@
     },
     {
       "id": "jardin-28-rue-notre-dame-4a5b71",
-      "titre": "jardin, 28 rue Notre-Dame",
+      "titre": "Jardin, 28 rue Notre-Dame",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Saint-Riquier (80135)",
@@ -4073,7 +4085,7 @@
     },
     {
       "id": "jardin-55-route-d-amiens-ae1822",
-      "titre": "jardin, 55 route d'Amiens",
+      "titre": "Jardin, 55 route d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Villers-Bretonneux (80800)",
@@ -4085,7 +4097,7 @@
     },
     {
       "id": "jardins-de-maizicourt-85aa5c",
-      "titre": "jardins de Maizicourt",
+      "titre": "Jardins de Maizicourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Maizicourt (80370)",
@@ -4097,7 +4109,7 @@
     },
     {
       "id": "lotissement-du-bois-de-cise-753492",
-      "titre": "lotissement du Bois de Cise",
+      "titre": "Lotissement du Bois de Cise",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Ault (80460)",
@@ -4109,19 +4121,19 @@
     },
     {
       "id": "lycee-sacre-c-ur-9cbce7",
-      "titre": "lycée Sacré-Cœur",
+      "titre": "Lycée Sacré-Cœur",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
       "lat": 49.89334,
       "lon": 2.30493,
       "distanceKm": 0.7,
-      "description": "Lycée à Amiens",
+      "description": "Hôtel particulier à Amiens (Somme)",
       "source": "Wikidata"
     },
     {
       "id": "magasins-de-la-rue-jules-barn-cb031b",
-      "titre": "magasins de la rue Jules-Barn",
+      "titre": "Magasins de la rue Jules-Barn",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Mers-les-Bains (80350)",
@@ -4132,32 +4144,8 @@
       "source": "Wikidata"
     },
     {
-      "id": "mairie-de-chaulnes-91ba1e",
-      "titre": "mairie de Chaulnes",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Chaulnes (80320)",
-      "lat": 49.81864,
-      "lon": 2.7988,
-      "distanceKm": 37,
-      "description": "Siège municipal de Chaulnes, dans la Somme, en France",
-      "source": "Wikidata"
-    },
-    {
-      "id": "mairie-de-proyart-79d0b5",
-      "titre": "mairie de Proyart",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Proyart (80340)",
-      "lat": 49.8868,
-      "lon": 2.70671,
-      "distanceKm": 29.5,
-      "description": "Siège municipal de Proyart, dans la Somme, en France",
-      "source": "Wikidata"
-    },
-    {
       "id": "mairie-de-roisel-d85bf2",
-      "titre": "mairie de Roisel",
+      "titre": "Mairie de Roisel",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Roisel (80240)",
@@ -4168,32 +4156,20 @@
       "source": "Wikidata"
     },
     {
-      "id": "maison-a-pans-de-bois-rue-des-soufflets-a-rue-3987ff",
-      "titre": "maison à pans de bois, rue des Soufflets à Rue",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Rue (80120)",
-      "lat": 50.27304,
-      "lon": 1.66721,
-      "distanceKm": 61.5,
-      "description": "Maison à Rue (Somme)",
-      "source": "Wikidata"
-    },
-    {
       "id": "maison-de-l-atlante-d483a1",
-      "titre": "maison de l'Atlante",
+      "titre": "Maison de l'Atlante",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
       "lat": 49.8922,
       "lon": 2.29589,
       "distanceKm": 0.2,
-      "description": "Maison à Amiens (Somme)",
+      "description": "Église située dans la Somme, en France",
       "source": "Wikidata"
     },
     {
       "id": "maison-de-la-poste-254343",
-      "titre": "maison de la Poste",
+      "titre": "Maison de la Poste",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Bernay-en-Ponthieu (80120)",
@@ -4205,7 +4181,7 @@
     },
     {
       "id": "maison-des-arondelles-2eab56",
-      "titre": "maison des Arondelles",
+      "titre": "Maison des Arondelles",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -4217,7 +4193,7 @@
     },
     {
       "id": "maison-du-bailliage-ea77dc",
-      "titre": "maison du Bailliage",
+      "titre": "Maison du Bailliage",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -4229,19 +4205,19 @@
     },
     {
       "id": "maison-du-sagittaire-455c22",
-      "titre": "maison du Sagittaire",
+      "titre": "Maison du Sagittaire",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
       "lat": 49.89298,
       "lon": 2.29995,
       "distanceKm": 0.3,
-      "description": "Maison à Amiens (Somme)",
+      "description": "Logis seigneurial à Amiens (Somme)",
       "source": "Wikidata"
     },
     {
       "id": "maison-echevinale-de-domart-en-ponthieu-9a3ce8",
-      "titre": "maison échevinale de Domart-en-Ponthieu",
+      "titre": "Maison échevinale de Domart-en-Ponthieu",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Domart-en-Ponthieu (80620)",
@@ -4253,7 +4229,7 @@
     },
     {
       "id": "maison-1-3-rue-pierre-sauvage-rue-de-l-eauwette-c8d9b4",
-      "titre": "maison, 1, 3 rue Pierre-Sauvage, Rue de l'Eauwette",
+      "titre": "Maison, 1, 3 rue Pierre-Sauvage, Rue de l'Eauwette",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -4265,7 +4241,7 @@
     },
     {
       "id": "maison-122-boulevard-de-saint-quentin-92d24e",
-      "titre": "maison, 122 boulevard de Saint-Quentin",
+      "titre": "Maison, 122 boulevard de Saint-Quentin",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -4277,7 +4253,7 @@
     },
     {
       "id": "maison-15-rue-des-capucins-rue-des-teinturiers-c99c86",
-      "titre": "maison, 15 rue des Capucins, rue des Teinturiers",
+      "titre": "Maison, 15 rue des Capucins, rue des Teinturiers",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -4289,7 +4265,7 @@
     },
     {
       "id": "maison-16-rue-cormont-92c853",
-      "titre": "maison, 16 rue Cormont",
+      "titre": "Maison, 16 rue Cormont",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -4301,7 +4277,7 @@
     },
     {
       "id": "maison-22-rue-des-carmes-place-de-l-amiral-courbet-9c9c32",
-      "titre": "maison, 22 rue des Carmes, place de l'Amiral-Courbet",
+      "titre": "Maison, 22 rue des Carmes, place de l'Amiral-Courbet",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -4313,7 +4289,7 @@
     },
     {
       "id": "maison-4-rue-du-pont-de-boulogne-2989ae",
-      "titre": "maison, 4 rue du Pont-de-Boulogne",
+      "titre": "Maison, 4 rue du Pont-de-Boulogne",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -4325,7 +4301,7 @@
     },
     {
       "id": "maison-43-chaussee-jules-ferry-7c5554",
-      "titre": "maison, 43 chaussée Jules-Ferry",
+      "titre": "Maison, 43 chaussée Jules-Ferry",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -4337,7 +4313,7 @@
     },
     {
       "id": "maison-82-chaussee-d-hocquet-7522bd",
-      "titre": "maison, 82 chaussée d'Hocquet",
+      "titre": "Maison, 82 chaussée d'Hocquet",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -4349,7 +4325,7 @@
     },
     {
       "id": "maisons-du-quartier-saint-leu-983ba9",
-      "titre": "maisons du quartier Saint-Leu",
+      "titre": "Maisons du quartier Saint-Leu",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -4361,7 +4337,7 @@
     },
     {
       "id": "maisons-45-47-49-51-53-55-57-59-rue-de-la-barette-0e8ea4",
-      "titre": "maisons, 45, 47, 49, 51, 53, 55, 57, 59, rue de la Barette",
+      "titre": "Maisons, 45, 47, 49, 51, 53, 55, 57, 59, rue de la Barette",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -4373,7 +4349,7 @@
     },
     {
       "id": "manoir-de-croquoison-4ab901",
-      "titre": "manoir de Croquoison",
+      "titre": "Manoir de Croquoison",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Heucourt-Croquoison (80270)",
@@ -4385,7 +4361,7 @@
     },
     {
       "id": "manoir-de-l-heure-26b5f2",
-      "titre": "manoir de l'Heure",
+      "titre": "Manoir de l'Heure",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Caours (80132)",
@@ -4397,7 +4373,7 @@
     },
     {
       "id": "manoir-de-miannay-0a0595",
-      "titre": "manoir de Miannay",
+      "titre": "Manoir de Miannay",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Miannay (80132)",
@@ -4409,7 +4385,7 @@
     },
     {
       "id": "manoir-de-neuville-coppegueule-855651",
-      "titre": "manoir de Neuville-Coppegueule",
+      "titre": "Manoir de Neuville-Coppegueule",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Neuville-Coppegueule (80430)",
@@ -4421,7 +4397,7 @@
     },
     {
       "id": "manoir-de-rumigny-f0f467",
-      "titre": "manoir de Rumigny",
+      "titre": "Manoir de Rumigny",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Rumigny (80680)",
@@ -4433,7 +4409,7 @@
     },
     {
       "id": "manoir-des-alleux-f48738",
-      "titre": "manoir des Alleux",
+      "titre": "Manoir des Alleux",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Béhen (80870)",
@@ -4445,7 +4421,7 @@
     },
     {
       "id": "manufacture-de-velours-et-coton-cosserat-9d4954",
-      "titre": "manufacture de velours et coton Cosserat",
+      "titre": "Manufacture de velours et coton Cosserat",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -4457,7 +4433,7 @@
     },
     {
       "id": "manufacture-des-rames-5784ff",
-      "titre": "manufacture des Rames",
+      "titre": "Manufacture des Rames",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -4469,7 +4445,7 @@
     },
     {
       "id": "modele-innovation-g2-f03fce",
-      "titre": "modèle Innovation G2",
+      "titre": "Modèle Innovation G2",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -4493,7 +4469,7 @@
     },
     {
       "id": "monument-a-jeanne-d-arc-d108a7",
-      "titre": "monument à Jeanne d'Arc",
+      "titre": "Monument à Jeanne d'Arc",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Le Crotoy (80550)",
@@ -4529,7 +4505,7 @@
     },
     {
       "id": "monument-a-la-58e-division-britannique-76612a",
-      "titre": "monument à la 58e Division britannique",
+      "titre": "Monument à la 58e Division britannique",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Chipilly (80800)",
@@ -4540,20 +4516,8 @@
       "source": "Wikidata"
     },
     {
-      "id": "monument-allemand-de-chaulnes-56ec29",
-      "titre": "monument allemand de Chaulnes",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Chaulnes (80320)",
-      "lat": 49.8164,
-      "lon": 2.8047,
-      "distanceKm": 37.5,
-      "description": "Monument situé dans la Somme, en France",
-      "source": "Wikidata"
-    },
-    {
       "id": "monument-allemand-de-flaucourt-4a5ec0",
-      "titre": "monument allemand de Flaucourt",
+      "titre": "Monument allemand de Flaucourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Flaucourt (80200)",
@@ -4589,7 +4553,7 @@
     },
     {
       "id": "monument-la-barre-fbce28",
-      "titre": "monument La Barre",
+      "titre": "Monument La Barre",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -4601,7 +4565,7 @@
     },
     {
       "id": "motte-feodale-de-toutencourt-a21365",
-      "titre": "motte féodale de Toutencourt",
+      "titre": "Motte féodale de Toutencourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Toutencourt (80560)",
@@ -4613,7 +4577,7 @@
     },
     {
       "id": "moulin-a-vent-de-frucourt-4715bc",
-      "titre": "moulin à vent de Frucourt",
+      "titre": "Moulin à vent de Frucourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Frucourt (80490)",
@@ -4624,20 +4588,8 @@
       "source": "Wikidata + OpenStreetMap"
     },
     {
-      "id": "moulin-a-vent-de-saint-maxent-ce9936",
-      "titre": "moulin à vent de Saint-Maxent",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Saint-Maxent (80140)",
-      "lat": 50.01124,
-      "lon": 1.73425,
-      "distanceKm": 42.2,
-      "description": "Moulin à vent à Saint-Maxent (Somme)",
-      "source": "Wikidata"
-    },
-    {
       "id": "moulin-d-yonville-00c2eb",
-      "titre": "moulin d'Yonville",
+      "titre": "Moulin d'Yonville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Citerne (80490)",
@@ -4649,7 +4601,7 @@
     },
     {
       "id": "moulin-de-visse-d0e626",
-      "titre": "moulin de Visse",
+      "titre": "Moulin de Visse",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Maisnières (80220)",
@@ -4661,7 +4613,7 @@
     },
     {
       "id": "moulin-du-belcan-84b4f0",
-      "titre": "moulin du Belcan",
+      "titre": "Moulin du Belcan",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Naours (80260)",
@@ -4673,7 +4625,7 @@
     },
     {
       "id": "moulin-passe-avant-b43de1",
-      "titre": "moulin Passe-Avant",
+      "titre": "Moulin Passe-Avant",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -4696,20 +4648,20 @@
       "source": "Wikidata"
     },
     {
-      "id": "palais-de-justice-d-amiens-e41ba9",
-      "titre": "palais de justice d'Amiens",
+      "id": "palais-de-l-eveche-d-amiens-479d83",
+      "titre": "Palais de l'Évêché d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
-      "lat": 49.89275,
-      "lon": 2.3015,
-      "distanceKm": 0.4,
-      "description": "Palais de justice à Amiens (Somme)",
+      "lat": 49.8951,
+      "lon": 2.30246,
+      "distanceKm": 0.5,
+      "description": "Palais épiscopal situé à Amiens, dans la Somme, en France",
       "source": "Wikidata"
     },
     {
       "id": "parc-d-emonville-412245",
-      "titre": "parc d'Émonville",
+      "titre": "Parc d'Émonville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -4720,20 +4672,8 @@
       "source": "Wikidata"
     },
     {
-      "id": "parc-de-l-eveche-d-amiens-c481a8",
-      "titre": "parc de l'Evéché d'Amiens",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.89482,
-      "lon": 2.30371,
-      "distanceKm": 0.6,
-      "description": "Château, abbaye & monument à Amiens.",
-      "source": "Wikidata"
-    },
-    {
       "id": "parc-de-la-hotoie-70a5bf",
-      "titre": "parc de la Hotoie",
+      "titre": "Parc de la Hotoie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -4745,7 +4685,7 @@
     },
     {
       "id": "parc-jean-rostand-7b90cc",
-      "titre": "parc Jean-Rostand",
+      "titre": "Parc Jean-Rostand",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -4757,7 +4697,7 @@
     },
     {
       "id": "parc-municipal-de-la-bouvaque-165d2f",
-      "titre": "parc municipal de La Bouvaque",
+      "titre": "Parc municipal de La Bouvaque",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -4769,7 +4709,7 @@
     },
     {
       "id": "parc-saint-pierre-22b2a1",
-      "titre": "parc Saint-Pierre",
+      "titre": "Parc Saint-Pierre",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -4781,7 +4721,7 @@
     },
     {
       "id": "pavillon-d-octroi-a2e04e",
-      "titre": "pavillon d'octroi",
+      "titre": "Pavillon d'octroi",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -4805,7 +4745,7 @@
     },
     {
       "id": "phare-d-ault-f5eee2",
-      "titre": "phare d'Ault",
+      "titre": "Phare d'Ault",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Ault (80460)",
@@ -4817,7 +4757,7 @@
     },
     {
       "id": "phare-de-cayeux-76de47",
-      "titre": "phare de Cayeux",
+      "titre": "Phare de Cayeux",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Cayeux-sur-Mer (80410)",
@@ -4829,7 +4769,7 @@
     },
     {
       "id": "phare-du-crotoy-c660cd",
-      "titre": "phare du Crotoy",
+      "titre": "Phare du Crotoy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Le Crotoy (80550)",
@@ -4841,7 +4781,7 @@
     },
     {
       "id": "phare-du-hourdel-bce2f3",
-      "titre": "phare du Hourdel",
+      "titre": "Phare du Hourdel",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Cayeux-sur-Mer (80410)",
@@ -4865,7 +4805,7 @@
     },
     {
       "id": "pierre-d-oblicamp-1f7a4a",
-      "titre": "pierre d'Oblicamp",
+      "titre": "Pierre d'Oblicamp",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Bavelincourt (80260)",
@@ -4877,7 +4817,7 @@
     },
     {
       "id": "pierre-de-gargantua-6727a1",
-      "titre": "pierre de Gargantua",
+      "titre": "Pierre de Gargantua",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Doingt (80200)",
@@ -4889,7 +4829,7 @@
     },
     {
       "id": "pierre-qui-pousse-17f54e",
-      "titre": "pierre qui pousse",
+      "titre": "Pierre qui pousse",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Eppeville (80400)",
@@ -4901,7 +4841,7 @@
     },
     {
       "id": "piscine-aqu-abb-9bfb7b",
-      "titre": "piscine : Aqu'Abb",
+      "titre": "Piscine : Aqu'Abb",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -4912,8 +4852,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "porte-de-nevers-193af4",
+      "titre": "Porte de Nevers",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Saint-Valery-sur-Somme (80230)",
+      "lat": 50.18826,
+      "lon": 1.63099,
+      "distanceKm": 57.6,
+      "description": "Porte à Saint-Valery-sur-Somme (Somme)",
+      "source": "Wikidata"
+    },
+    {
       "id": "porte-guillaume-bc0faa",
-      "titre": "porte Guillaume",
+      "titre": "Porte Guillaume",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Saint-Valery-sur-Somme (80230)",
@@ -4925,7 +4877,7 @@
     },
     {
       "id": "presbytere-de-domqueur-ac632a",
-      "titre": "presbytère de Domqueur",
+      "titre": "Presbytère de Domqueur",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Domqueur (80620)",
@@ -4937,7 +4889,7 @@
     },
     {
       "id": "prieure-d-airaines-b182e1",
-      "titre": "prieuré d'Airaines",
+      "titre": "Prieuré d'Airaines",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Airaines (80270)",
@@ -4949,7 +4901,7 @@
     },
     {
       "id": "remparts-de-roye-b8d8f5",
-      "titre": "remparts de Roye",
+      "titre": "Remparts de Roye",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Roye (80700)",
@@ -4972,8 +4924,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "salle-des-fetes-de-proyart-274a30",
+      "titre": "Salle des Fêtes de Proyart",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Proyart (80340)",
+      "lat": 49.88668,
+      "lon": 2.70615,
+      "distanceKm": 29.4,
+      "description": "Siège municipal de Proyart, dans la Somme, en France",
+      "source": "Wikidata"
+    },
+    {
       "id": "salle-des-fetes-de-saint-leger-les-domart-342846",
-      "titre": "salle des fêtes de Saint-Léger-lès-Domart",
+      "titre": "Salle des fêtes de Saint-Léger-lès-Domart",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Saint-Léger-lès-Domart (80780)",
@@ -4985,7 +4949,7 @@
     },
     {
       "id": "salle-du-commandement-unique-604b7c",
-      "titre": "salle du Commandement unique",
+      "titre": "Salle du Commandement unique",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Doullens (80600)",
@@ -4997,7 +4961,7 @@
     },
     {
       "id": "sucrerie-d-eppeville-99beae",
-      "titre": "sucrerie d'Eppeville",
+      "titre": "Sucrerie d'Eppeville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Eppeville (80400)",
@@ -5008,20 +4972,8 @@
       "source": "Wikidata"
     },
     {
-      "id": "terrain-de-longue-paume-de-chaulnes-3b92ad",
-      "titre": "terrain de longue paume de Chaulnes",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Chaulnes (80320)",
-      "lat": 49.8191,
-      "lon": 2.80131,
-      "distanceKm": 37.2,
-      "description": "Installation sportive à Chaulnes (Somme)",
-      "source": "Wikidata"
-    },
-    {
       "id": "theatre-d-amiens-78f4fb",
-      "titre": "théâtre d'Amiens",
+      "titre": "Théâtre d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -5033,7 +4985,7 @@
     },
     {
       "id": "theatre-municipal-d-abbeville-e41647",
-      "titre": "théâtre municipal d'Abbeville",
+      "titre": "Théâtre municipal d'Abbeville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -5045,7 +4997,7 @@
     },
     {
       "id": "tour-maillefeu-c3991c",
-      "titre": "tour Maillefeu",
+      "titre": "Tour Maillefeu",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Abbeville (80100)",
@@ -5057,7 +5009,7 @@
     },
     {
       "id": "tour-margot-fe1294",
-      "titre": "tour Margot",
+      "titre": "Tour Margot",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Saint-Riquier (80135)",
@@ -5069,7 +5021,7 @@
     },
     {
       "id": "tour-perret-5e1ea2",
-      "titre": "tour Perret",
+      "titre": "Tour Perret",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
@@ -5081,7 +5033,7 @@
     },
     {
       "id": "usine-du-parquet-loutre-60d2c9",
-      "titre": "usine du Parquet Loutré",
+      "titre": "Usine du Parquet Loutré",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Daours (80800)",
@@ -5092,8 +5044,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "usine-hydro-electrique-de-long-b04930",
+      "titre": "Usine hydro-électrique de Long",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Long (80510)",
+      "lat": 50.03536,
+      "lon": 1.98327,
+      "distanceKm": 27.3,
+      "description": "Usine à Long (Somme)",
+      "source": "Wikidata"
+    },
+    {
       "id": "usine-saint-freres-713689",
-      "titre": "usine Saint Frères",
+      "titre": "Usine Saint Frères",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Beauval (80630)",
@@ -5105,7 +5069,7 @@
     },
     {
       "id": "usine-saint-freres-38931a",
-      "titre": "usine Saint-Frères",
+      "titre": "Usine Saint-Frères",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Ville-le-Marclet (80420)",
@@ -5117,7 +5081,7 @@
     },
     {
       "id": "villa-rip-3b29d9",
-      "titre": "villa Rip",
+      "titre": "Villa Rip",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Mers-les-Bains (80350)",
@@ -5141,19 +5105,19 @@
     },
     {
       "id": "maison-de-jules-verne-c0d808",
-      "titre": "maison de Jules Verne",
+      "titre": "Maison de Jules Verne",
       "type": "patrimoine",
       "categorie": "Musée & lieu culturel",
       "commune": "Amiens (80000)",
       "lat": 49.88794,
       "lon": 2.30203,
       "distanceKm": 0.8,
-      "description": "Maison à Amiens (Somme)",
+      "description": "Cirque d'hiver à Amiens (Somme)",
       "source": "Wikidata"
     },
     {
       "id": "musee-de-l-hotel-de-berny-64569e",
-      "titre": "musée de l'Hôtel de Berny",
+      "titre": "Musée de l'Hôtel de Berny",
       "type": "patrimoine",
       "categorie": "Musée & lieu culturel",
       "commune": "Amiens (80000)",
@@ -5165,7 +5129,7 @@
     },
     {
       "id": "musee-de-picardie-208b1d",
-      "titre": "musée de Picardie",
+      "titre": "Musée de Picardie",
       "type": "patrimoine",
       "categorie": "Musée & lieu culturel",
       "commune": "Amiens (80000)",
@@ -5201,7 +5165,7 @@
     },
     {
       "id": "cimetiere-chinois-de-nolette-55c81f",
-      "titre": "cimetière chinois de Nolette",
+      "titre": "Cimetière chinois de Nolette",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
       "commune": "Noyelles-sur-Mer (80860)",
@@ -5237,7 +5201,7 @@
     },
     {
       "id": "cimetiere-militaire-allemand-de-rancourt-b6b187",
-      "titre": "cimetière militaire allemand de Rancourt",
+      "titre": "Cimetière militaire allemand de Rancourt",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
       "commune": "Rancourt (80360)",
@@ -5249,7 +5213,7 @@
     },
     {
       "id": "cimetiere-militaire-de-louvencourt-37c8e7",
-      "titre": "cimetière militaire de Louvencourt",
+      "titre": "Cimetière militaire de Louvencourt",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
       "commune": "Louvencourt (80560)",
@@ -5297,7 +5261,7 @@
     },
     {
       "id": "cratere-lochnagar-e62a3e",
-      "titre": "cratère Lochnagar",
+      "titre": "Cratère Lochnagar",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
       "commune": "Ovillers-la-Boisselle (80300)",
@@ -5309,7 +5273,7 @@
     },
     {
       "id": "memorial-a-la-38e-division-galloise-7842b4",
-      "titre": "mémorial à la 38e division galloise",
+      "titre": "Mémorial à la 38e division galloise",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
       "commune": "Carnoy-Mametz (80300)",
@@ -5321,7 +5285,7 @@
     },
     {
       "id": "memorial-australien-du-hamel-396cc7",
-      "titre": "mémorial australien du Hamel",
+      "titre": "Mémorial australien du Hamel",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
       "commune": "Le Hamel (80800)",
@@ -5333,7 +5297,7 @@
     },
     {
       "id": "memorial-canadien-de-courcelette-bc2023",
-      "titre": "mémorial canadien de Courcelette",
+      "titre": "Mémorial canadien de Courcelette",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
       "commune": "Courcelette (80300)",
@@ -5345,7 +5309,7 @@
     },
     {
       "id": "memorial-canadien-du-quesnel-5024d0",
-      "titre": "mémorial canadien du Quesnel",
+      "titre": "Mémorial canadien du Quesnel",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
       "commune": "Le Quesnel (80118)",
@@ -5369,31 +5333,31 @@
     },
     {
       "id": "memorial-de-pozieres-392531",
-      "titre": "mémorial de Pozières",
+      "titre": "Mémorial de Pozières",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
       "commune": "Ovillers-la-Boisselle (80300)",
       "lat": 50.0345,
       "lon": 2.71483,
       "distanceKm": 33.8,
-      "description": "Cimetière situé dans la Somme, en France",
+      "description": "Cimetière militaire du Commonwealth sur le plateau de Pozières, secteur d’Ovillers-La Boisselle.",
       "source": "Wikidata + Patrimoine & Mémoire Somme (80)"
     },
     {
       "id": "memorial-de-thiepval-181e28",
-      "titre": "mémorial de Thiepval",
+      "titre": "Mémorial de Thiepval",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
       "commune": "Authuille (80300)",
       "lat": 50.05056,
       "lon": 2.68583,
       "distanceKm": 32.9,
-      "description": "Cimetière franco-britanique situé dans la Somme, en France",
+      "description": "Cimetière militaire de la Première Guerre mondiale aux abords de Thiepval et Authuile.",
       "source": "Wikidata + Patrimoine & Mémoire Somme (80)"
     },
     {
       "id": "memorial-du-bois-de-gentelles-ef3efd",
-      "titre": "mémorial du bois de Gentelles",
+      "titre": "Mémorial du bois de Gentelles",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
       "commune": "Boves (80440)",
@@ -5405,19 +5369,19 @@
     },
     {
       "id": "memorial-national-australien-de-villers-bretonneux-82f78f",
-      "titre": "mémorial national australien de Villers-Bretonneux",
+      "titre": "Mémorial national australien de Villers-Bretonneux",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
       "commune": "Fouilloy (80800)",
       "lat": 49.88701,
       "lon": 2.51291,
       "distanceKm": 15.6,
-      "description": "Cimetière situé dans la Somme, en France",
+      "description": "Mémorial majeur dédié aux soldats australiens tombés en France et en Belgique.",
       "source": "Wikidata + Patrimoine & Mémoire Somme (80)"
     },
     {
       "id": "memorial-national-neo-zelandais-de-longueval-4aacb8",
-      "titre": "mémorial national néo-zélandais de Longueval",
+      "titre": "Mémorial national néo-zélandais de Longueval",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
       "commune": "Longueval (80360)",
@@ -5429,31 +5393,31 @@
     },
     {
       "id": "memorial-national-sud-africain-du-bois-delville-e44a9d",
-      "titre": "mémorial national sud-africain du Bois Delville",
+      "titre": "Mémorial national sud-africain du Bois Delville",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
       "commune": "Longueval (80360)",
       "lat": 50.02448,
       "lon": 2.81268,
       "distanceKm": 39.7,
-      "description": "Cimetière situé dans la Somme, en France",
+      "description": "Mémorial et bois commémoratif dédiés à la brigade d’infanterie sud-africaine en 1916.",
       "source": "Wikidata + Patrimoine & Mémoire Somme (80)"
     },
     {
       "id": "memorial-terre-neuvien-de-beaumont-hamel-269aa3",
-      "titre": "mémorial terre-neuvien de Beaumont-Hamel",
+      "titre": "Mémorial terre-neuvien de Beaumont-Hamel",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
       "commune": "Beaumont-Hamel (80300)",
       "lat": 50.07384,
       "lon": 2.64823,
       "distanceKm": 32.2,
-      "description": "Monument aux morts à Beaumont-Hamel et Auchonvillers",
+      "description": "Site mémoriel majeur de la bataille de la Somme (1916), tranchées préservées et parc paysager.",
       "source": "Wikidata + Patrimoine & Mémoire Somme (80)"
     },
     {
       "id": "monument-commemoratif-de-l-ancienne-assemblee-du-desert-des--a037f6",
-      "titre": "monument commémoratif de l'ancienne assemblée du désert des Protestants",
+      "titre": "Monument commémoratif de l'ancienne assemblée du désert des Protestants",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
       "commune": "Hesbécourt (80240)",
@@ -5465,7 +5429,7 @@
     },
     {
       "id": "moulin-a-vent-de-pozieres-8c748c",
-      "titre": "moulin à vent de Pozières",
+      "titre": "Moulin à vent de Pozières",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
       "commune": "Pozières (80300)",
@@ -5477,7 +5441,7 @@
     },
     {
       "id": "necropole-nationale-de-rancourt-255e98",
-      "titre": "nécropole nationale de Rancourt",
+      "titre": "Nécropole nationale de Rancourt",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
       "commune": "Bouchavesnes-Bergen (80200)",
@@ -5501,7 +5465,7 @@
     },
     {
       "id": "tour-de-l-ulster-1aad52",
-      "titre": "tour de l'Ulster",
+      "titre": "Tour de l'Ulster",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
       "commune": "Thiepval (80300)",
@@ -5532,7 +5496,7 @@
       "lat": 49.98563,
       "lon": 2.0564,
       "distanceKm": 19.9,
-      "description": "Belvédère & point de vue à Hangest-sur-Somme.",
+      "description": "Balisage / gestion : Conseil Départemental de la Somme.",
       "source": "OpenStreetMap"
     },
     {
@@ -5676,7 +5640,7 @@
       "lat": 49.87359,
       "lon": 2.4207,
       "distanceKm": 9.2,
-      "description": "Sentier & randonnée à Blangy-Tronville.",
+      "description": "Parcours reliant Ailly-sur-Noye à Pommera.",
       "source": "OpenStreetMap"
     },
     {
@@ -5688,7 +5652,7 @@
       "lat": 49.76207,
       "lon": 2.18751,
       "distanceKm": 16.6,
-      "description": "Sentier & randonnée à Ô-de-Selle.",
+      "description": "Parcours reliant Amiens à La Houssoye.",
       "source": "OpenStreetMap"
     },
     {
@@ -5700,7 +5664,7 @@
       "lat": 50.04077,
       "lon": 1.97117,
       "distanceKm": 28.4,
-      "description": "Sentier & randonnée à Cocquerel.",
+      "description": "Parcours reliant Amiens à Saint-Valéry-sur-Somme.",
       "source": "OpenStreetMap"
     },
     {
@@ -5712,7 +5676,7 @@
       "lat": 50.08715,
       "lon": 1.90563,
       "distanceKm": 35.2,
-      "description": "Sentier & randonnée à Bellancourt.",
+      "description": "Parcours reliant Cocquerel à Rouvroy.",
       "source": "OpenStreetMap"
     },
     {
@@ -5784,7 +5748,7 @@
       "lat": 50.23147,
       "lon": 1.61058,
       "distanceKm": 61.6,
-      "description": "Sentier & randonnée à Le Crotoy.",
+      "description": "Balisage / gestion : Dept de la Somme.",
       "source": "OpenStreetMap"
     },
     {
@@ -5820,7 +5784,19 @@
       "lat": 50.22666,
       "lon": 1.82559,
       "distanceKm": 49.9,
-      "description": "Sentier & randonnée à Crécy-en-Ponthieu.",
+      "description": "Balisage / gestion : ONF;Conseil départemental de la Somme.",
+      "source": "OpenStreetMap"
+    },
+    {
+      "id": "chateau-de-regniere-ecluse-daa73b",
+      "titre": "Château de Régnière-Ecluse",
+      "type": "balade",
+      "categorie": "Sentier & randonnée",
+      "commune": "Machy (80150)",
+      "lat": 50.26816,
+      "lon": 1.79657,
+      "distanceKm": 54.7,
+      "description": "Sentier & randonnée à Machy.",
       "source": "OpenStreetMap"
     },
     {
@@ -5832,7 +5808,7 @@
       "lat": 49.86705,
       "lon": 2.33806,
       "distanceKm": 4.3,
-      "description": "Sentier & randonnée à Amiens.",
+      "description": "Parcours reliant Amiens à Compiègne.",
       "source": "OpenStreetMap"
     },
     {
@@ -5856,7 +5832,7 @@
       "lat": 50.16615,
       "lon": 2.3814,
       "distanceKm": 30.9,
-      "description": "Sentier & randonnée à Doullens.",
+      "description": "Balisage / gestion : CC Nord Picardie.",
       "source": "OpenStreetMap"
     },
     {
@@ -5892,7 +5868,7 @@
       "lat": 50.02309,
       "lon": 1.98448,
       "distanceKm": 26.5,
-      "description": "Sentier & randonnée à Longpré-les-Corps-Saints.",
+      "description": "Distance estimée : 1,8 km.",
       "source": "OpenStreetMap"
     },
     {
@@ -5928,7 +5904,7 @@
       "lat": 50.22466,
       "lon": 1.67933,
       "distanceKm": 57.3,
-      "description": "Sentier & randonnée à Favières.",
+      "description": "Balisage / gestion : Dept de la Somme.",
       "source": "OpenStreetMap"
     },
     {
@@ -6024,7 +6000,7 @@
       "lat": 49.96873,
       "lon": 2.42776,
       "distanceKm": 12.6,
-      "description": "Sentier & randonnée à Fréchencourt.",
+      "description": "Balisage / gestion : FFRP.",
       "source": "OpenStreetMap"
     },
     {
@@ -6192,7 +6168,7 @@
       "lat": 50.07412,
       "lon": 2.46904,
       "distanceKm": 23.5,
-      "description": "Sentier & randonnée à Arquèves.",
+      "description": "Balisage / gestion : CC Pays du Coquelicot • Is this route signposted?.",
       "source": "OpenStreetMap"
     },
     {
@@ -6360,7 +6336,7 @@
       "lat": 49.88182,
       "lon": 2.42836,
       "distanceKm": 9.6,
-      "description": "Sentier & randonnée à Blangy-Tronville.",
+      "description": "Distance estimée : 1,6 km • balisage / gestion : Conservatoire des sites naturels de Picardie.",
       "source": "OpenStreetMap"
     },
     {
@@ -6384,7 +6360,7 @@
       "lat": 50.20943,
       "lon": 1.54342,
       "distanceKm": 64.1,
-      "description": "Sentier & randonnée à Cayeux-sur-Mer.",
+      "description": "Distance estimée : 9,7 km.",
       "source": "OpenStreetMap"
     },
     {
@@ -6396,7 +6372,7 @@
       "lat": 49.88206,
       "lon": 2.39126,
       "distanceKm": 7,
-      "description": "Sentier & randonnée à Glisy.",
+      "description": "Balisage / gestion : Mairie de Glisy.",
       "source": "OpenStreetMap"
     },
     {
@@ -6480,7 +6456,7 @@
       "lat": 50.20625,
       "lon": 1.72077,
       "distanceKm": 53.7,
-      "description": "Sentier & randonnée à Noyelles-sur-Mer.",
+      "description": "Balisage / gestion : Dept de la Somme.",
       "source": "OpenStreetMap"
     },
     {
@@ -6732,7 +6708,7 @@
       "lat": 50.21547,
       "lon": 2.39637,
       "distanceKm": 36.4,
-      "description": "Sentier & randonnée à Lucheux.",
+      "description": "Parcours reliant Molliens-au-Bois à Rebreuviette.",
       "source": "OpenStreetMap"
     },
     {
@@ -6744,7 +6720,7 @@
       "lat": 49.93764,
       "lon": 2.34532,
       "distanceKm": 6,
-      "description": "Sentier & randonnée à Allonville.",
+      "description": "Parcours reliant Molliens-au-Bois à Amiens.",
       "source": "OpenStreetMap"
     },
     {
@@ -6756,7 +6732,7 @@
       "lat": 49.91633,
       "lon": 2.61772,
       "distanceKm": 23.2,
-      "description": "Sentier & randonnée à Sailly-Laurette.",
+      "description": "Parcours reliant Péronne à Amiens.",
       "source": "OpenStreetMap"
     },
     {
@@ -6768,7 +6744,7 @@
       "lat": 50.07939,
       "lon": 2.43728,
       "distanceKm": 22.9,
-      "description": "Sentier & randonnée à Raincheval.",
+      "description": "Parcours reliant Pommera à Molliens-au-Bois.",
       "source": "OpenStreetMap"
     },
     {
@@ -6876,7 +6852,7 @@
       "lat": 50.13767,
       "lon": 1.65401,
       "distanceKm": 53.2,
-      "description": "Itinéraire vélo, VTT & voie verte à Boismont.",
+      "description": "Parcours reliant Saint-Valery-sur-somme à Saint-Valery-sur-somme • distance estimée : 28 km • 788C1.",
       "source": "OpenStreetMap"
     },
     {
@@ -6888,7 +6864,7 @@
       "lat": 49.71953,
       "lon": 2.14946,
       "distanceKm": 22.1,
-      "description": "Itinéraire vélo, VTT & voie verte à Conty.",
+      "description": "Parcours reliant Crèvecœur-le-Grand à Bacouel-sur-Selle.",
       "source": "OpenStreetMap"
     },
     {
@@ -6900,7 +6876,7 @@
       "lat": 50.31539,
       "lon": 1.60672,
       "distanceKm": 67.9,
-      "description": "Itinéraire vélo, VTT & voie verte à Quend.",
+      "description": "Parcours reliant Le Crotoy à Berck.",
       "source": "OpenStreetMap"
     },
     {
@@ -6912,7 +6888,7 @@
       "lat": 50.27671,
       "lon": 1.59803,
       "distanceKm": 65.5,
-      "description": "Itinéraire vélo, VTT & voie verte à Saint-Quentin-en-Tourmont.",
+      "description": "Distance estimée : 8 km • 727C1.",
       "source": "OpenStreetMap"
     },
     {
@@ -6924,7 +6900,7 @@
       "lat": 50.25497,
       "lon": 1.64174,
       "distanceKm": 61.5,
-      "description": "Itinéraire vélo, VTT & voie verte à Rue.",
+      "description": "Distance estimée : 19 km • 727C2.",
       "source": "OpenStreetMap"
     },
     {
@@ -6936,7 +6912,7 @@
       "lat": 50.18329,
       "lon": 2.05425,
       "distanceKm": 36.5,
-      "description": "Itinéraire vélo, VTT & voie verte à Conteville.",
+      "description": "Distance estimée : 26 km • Le tracé n'est pas adapté pour un vélo de route.",
       "source": "OpenStreetMap"
     },
     {
@@ -6948,7 +6924,7 @@
       "lat": 50.18671,
       "lon": 2.283,
       "distanceKm": 32.5,
-      "description": "Itinéraire vélo, VTT & voie verte à Occoches.",
+      "description": "Distance estimée : 65 km • balisage / gestion : Conseil départemental de la Somme.",
       "source": "OpenStreetMap"
     },
     {
@@ -6960,7 +6936,7 @@
       "lat": 50.21514,
       "lon": 1.75,
       "distanceKm": 52.8,
-      "description": "Itinéraire vélo, VTT & voie verte à Nouvion.",
+      "description": "Distance estimée : 21 km • 830C1.",
       "source": "OpenStreetMap"
     },
     {
@@ -6972,7 +6948,7 @@
       "lat": 50.24602,
       "lon": 1.83347,
       "distanceKm": 51.2,
-      "description": "Itinéraire vélo, VTT & voie verte à Crécy-en-Ponthieu.",
+      "description": "Distance estimée : 17 km • 830C2.",
       "source": "OpenStreetMap"
     },
     {
@@ -6984,7 +6960,7 @@
       "lat": 50.18639,
       "lon": 1.53916,
       "distanceKm": 63,
-      "description": "Itinéraire vélo, VTT & voie verte à Cayeux-sur-Mer.",
+      "description": "Distance estimée : 28 km • 789C1.",
       "source": "OpenStreetMap"
     },
     {
@@ -6996,7 +6972,7 @@
       "lat": 50.16764,
       "lon": 1.61504,
       "distanceKm": 57.3,
-      "description": "Itinéraire vélo, VTT & voie verte à Saint-Valery-sur-Somme.",
+      "description": "Distance estimée : 13 km.",
       "source": "OpenStreetMap"
     },
     {
@@ -7008,7 +6984,7 @@
       "lat": 50.21171,
       "lon": 1.69463,
       "distanceKm": 55.6,
-      "description": "Itinéraire vélo, VTT & voie verte à Ponthoile.",
+      "description": "Distance estimée : 17 km.",
       "source": "OpenStreetMap"
     },
     {
@@ -7020,7 +6996,7 @@
       "lat": 50.22805,
       "lon": 1.65068,
       "distanceKm": 59.1,
-      "description": "Itinéraire vélo, VTT & voie verte à Favières.",
+      "description": "Distance estimée : 16 km • 829C2.",
       "source": "OpenStreetMap"
     },
     {
@@ -7032,7 +7008,7 @@
       "lat": 50.30323,
       "lon": 1.62543,
       "distanceKm": 66,
-      "description": "Itinéraire vélo, VTT & voie verte à Quend.",
+      "description": "Distance estimée : 24 km • 691C1.",
       "source": "OpenStreetMap"
     },
     {
@@ -7044,7 +7020,7 @@
       "lat": 50.13742,
       "lon": 1.52452,
       "distanceKm": 61.4,
-      "description": "Itinéraire vélo, VTT & voie verte à Brutelles.",
+      "description": "Distance estimée : 28 km • 781C1.",
       "source": "OpenStreetMap"
     },
     {
@@ -7056,7 +7032,7 @@
       "lat": 50.1265,
       "lon": 2.0279,
       "distanceKm": 32.1,
-      "description": "Itinéraire vélo, VTT & voie verte à Maison-Roland.",
+      "description": "Distance estimée : 55 km.",
       "source": "OpenStreetMap"
     },
     {
@@ -7068,7 +7044,7 @@
       "lat": 50.28199,
       "lon": 1.85027,
       "distanceKm": 53.6,
-      "description": "Itinéraire vélo, VTT & voie verte à Machiel.",
+      "description": "Distance estimée : 51 km • 750C1.",
       "source": "OpenStreetMap"
     },
     {
@@ -7080,7 +7056,7 @@
       "lat": 49.98658,
       "lon": 2.64544,
       "distanceKm": 27.1,
-      "description": "Itinéraire vélo, VTT & voie verte à Albert.",
+      "description": "Balisage / gestion : CD80.",
       "source": "OpenStreetMap"
     },
     {
@@ -7092,7 +7068,7 @@
       "lat": 50.15159,
       "lon": 1.73427,
       "distanceKm": 49.3,
-      "description": "Itinéraire vélo, VTT & voie verte à Port-le-Grand.",
+      "description": "Balisage / gestion : CD80.",
       "source": "OpenStreetMap"
     },
     {
@@ -7104,7 +7080,7 @@
       "lat": 50.07993,
       "lon": 2.53038,
       "distanceKm": 26.6,
-      "description": "Itinéraire vélo, VTT & voie verte à Acheux-en-Amiénois.",
+      "description": "Parcours reliant Amiens à Dainville.",
       "source": "OpenStreetMap"
     },
     {
@@ -7116,7 +7092,7 @@
       "lat": 49.76841,
       "lon": 3.01785,
       "distanceKm": 53.7,
-      "description": "Itinéraire vélo, VTT & voie verte à Offoy.",
+      "description": "Parcours reliant Saint-Valéry-sur-Somme à Condé-sur-Marne.",
       "source": "OpenStreetMap"
     },
     {
@@ -7140,7 +7116,7 @@
       "lat": 49.98928,
       "lon": 1.88598,
       "distanceKm": 31.2,
-      "description": "Itinéraire vélo, VTT & voie verte à Hallencourt.",
+      "description": "Distance estimée : 20 km • balisage / gestion : Syndicat Mixte d'Aménagement de l'Ancienne Voie Ferrée.",
       "source": "OpenStreetMap"
     },
     {
@@ -7152,7 +7128,7 @@
       "lat": 49.86414,
       "lon": 2.25691,
       "distanceKm": 4.3,
-      "description": "Itinéraire vélo, VTT & voie verte à Salouël.",
+      "description": "Parcours reliant Beauvais à Amiens.",
       "source": "OpenStreetMap"
     },
     {
@@ -7164,7 +7140,7 @@
       "lat": 50.29974,
       "lon": 1.5813,
       "distanceKm": 68,
-      "description": "Itinéraire vélo, VTT & voie verte à Saint-Quentin-en-Tourmont.",
+      "description": "Distance estimée : 11 km.",
       "source": "OpenStreetMap"
     },
     {
@@ -7176,7 +7152,7 @@
       "lat": 49.86231,
       "lon": 2.80223,
       "distanceKm": 36.5,
-      "description": "Itinéraire vélo, VTT & voie verte à Soyécourt.",
+      "description": "Parcours reliant Albert à Compiègne.",
       "source": "OpenStreetMap"
     },
     {
@@ -7190,18 +7166,6 @@
       "distanceKm": 15.1,
       "description": "Parcours nautiques, bateaux promenades et chemins de halage au fil de l’eau dans la Somme.",
       "source": "Balades & Nature Somme (80)"
-    },
-    {
-      "id": "canal-maritime-d-abbeville-a-saint-valery-sur-somme-2c5c82",
-      "titre": "canal maritime d'Abbeville à Saint-Valery-sur-Somme",
-      "type": "balade",
-      "categorie": "Balade nautique & sur l'eau",
-      "commune": "Saint-Valery-sur-Somme (80230)",
-      "lat": 50.17667,
-      "lon": 1.64861,
-      "distanceKm": 55.9,
-      "description": "Balade nautique & sur l'eau à Saint-Valery-sur-Somme.",
-      "source": "Wikidata"
     },
     {
       "id": "hortillonnages-d-amiens-barques-rives-ba7ecb",
@@ -7224,7 +7188,7 @@
       "lat": 50.20233,
       "lon": 1.53224,
       "distanceKm": 64.4,
-      "description": "Site naturel & réserve à Cayeux-sur-Mer.",
+      "description": "Limites extrapolées du plan en page 5 de https://www.hauts-de-france.developpement-durable.gouv.fr/IMG/pdf/picardie_apb_le_cordon_de-galets_a_cayeux-sur-mer_cle7aa312.pdf, très perfectibles donc.",
       "source": "OpenStreetMap"
     },
     {
@@ -7289,7 +7253,7 @@
     },
     {
       "id": "reserve-naturelle-nationale-de-l-etang-saint-ladre-6920b9",
-      "titre": "réserve naturelle nationale de l'étang Saint-Ladre",
+      "titre": "Réserve naturelle nationale de l'étang Saint-Ladre",
       "type": "balade",
       "categorie": "Site naturel & réserve",
       "commune": "Boves (80440)",
@@ -7313,7 +7277,7 @@
     },
     {
       "id": "reserve-naturelle-regionale-du-bois-des-agneux-989ceb",
-      "titre": "réserve naturelle régionale du bois des Agneux",
+      "titre": "Réserve naturelle régionale du bois des Agneux",
       "type": "balade",
       "categorie": "Site naturel & réserve",
       "commune": "Rue (80120)",
