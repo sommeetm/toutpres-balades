@@ -1,20 +1,3 @@
-#!/usr/bin/env node
-/**
- * fetch-balades-somme.mjs : patrimoine & balades de la Somme (80)
- * Sortie : public/data/balades-patrimoine-somme.json
- *
- * Sources (sans clé API) :
- *  1. Wikidata SPARQL (libellés FR obligatoires, UNESCO, Mérimée, Muséofile, classes)
- *  2. data.culture.gouv.fr : Base Mérimée (Monuments Historiques)
- *  3. data.culture.gouv.fr : Muséofile (Musées de France)
- *  4. Overpass (OSM) : UNIQUEMENT pour sentiers, véloroutes, réserves, belvédères.
- *     Facultatif : s'il échoue, on retombe sur le cache, puis sur le JSON précédent.
- *  5. geo.api.gouv.fr : commune + code postal à partir des coordonnées.
- *
- * Variables d'environnement : CONTACT (email/URL pour le User-Agent),
- *   REF_LAT / REF_LON (point de calcul de distanceKm, défaut Amiens),
- *   MIN_ITEMS (sécurité avant écrasement, défaut 40), NO_OVERPASS=1.
- */
 import { mkdir, readFile, writeFile, rename } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
@@ -41,6 +24,189 @@ const CAT = {
 };
 const BALADE_CATS = new Set([CAT.SENTIER, CAT.VELO, CAT.NATURE]);
 const CAT_ORDER = Object.values(CAT);
+
+/* Grands sites mémoriels majeurs de la Somme (noms français soignés) */
+const GRANDS_MEMORIAUX_SOMME = [
+  {
+    titre: 'Mémorial terre-neuvien de Beaumont-Hamel',
+    cat: CAT.MEMOIRE,
+    lat: 50.0747,
+    lon: 2.6486,
+    desc: 'Site mémoriel majeur de la bataille de la Somme (1916), tranchées préservées et parc paysager.',
+  },
+  {
+    titre: "Mémorial d'Auchonvillers",
+    cat: CAT.MEMOIRE,
+    lat: 50.0725,
+    lon: 2.6164,
+    desc: 'Site commémoratif de la Première Guerre mondiale dans le secteur de l’Ancre.',
+  },
+  {
+    titre: 'Mémorial franco-britannique de Thiepval',
+    cat: CAT.MEMOIRE,
+    lat: 50.0511,
+    lon: 2.6869,
+    desc: 'Monument aux disparus de la Somme et centre d’interprétation historique.',
+  },
+  {
+    titre: 'Cimetière militaire du Commonwealth de Thiepval et Authuile',
+    cat: CAT.MEMOIRE,
+    lat: 50.0442,
+    lon: 2.6778,
+    desc: 'Cimetière militaire de la Première Guerre mondiale aux abords de Thiepval et Authuile.',
+  },
+  {
+    titre: 'Cimetière britannique de Pozières',
+    cat: CAT.MEMOIRE,
+    lat: 50.0314,
+    lon: 2.7178,
+    desc: 'Cimetière militaire du Commonwealth sur le plateau de Pozières, secteur d’Ovillers-La Boisselle.',
+  },
+  {
+    titre: 'Mémorial aux disparus de Pozières',
+    cat: CAT.MEMOIRE,
+    lat: 50.0316,
+    lon: 2.7183,
+    desc: 'Mémorial dédié aux soldats britanniques sans sépulture connue de la bataille de Pozières.',
+  },
+  {
+    titre: 'Mémorial national sud-africain de Delville Wood à Longueval',
+    cat: CAT.MEMOIRE,
+    lat: 50.0258,
+    lon: 2.8136,
+    desc: 'Mémorial et bois commémoratif dédiés à la brigade d’infanterie sud-africaine en 1916.',
+  },
+  {
+    titre: 'Cimetière du Commonwealth de Longueval',
+    cat: CAT.MEMOIRE,
+    lat: 50.0225,
+    lon: 2.8069,
+    desc: 'Site funéraire de la Première Guerre mondiale à proximité de Longueval.',
+  },
+  {
+    titre: 'Nécropole nationale et chapelle du Souvenir français de Rancourt',
+    cat: CAT.MEMOIRE,
+    lat: 49.9636,
+    lon: 2.9481,
+    desc: 'Nécropole nationale française et chapelle commémorative de la bataille de la Somme.',
+  },
+  {
+    titre: 'Cimetière allemand de Rancourt',
+    cat: CAT.MEMOIRE,
+    lat: 49.9653,
+    lon: 2.9497,
+    desc: 'Cimetière militaire allemand rassemblant des combattants tombés dans le secteur de Rancourt.',
+  },
+  {
+    titre: 'Cimetière militaire du Commonwealth de Bouchavesnes-Bergen',
+    cat: CAT.MEMOIRE,
+    lat: 49.9742,
+    lon: 2.9311,
+    desc: 'Cimetière militaire de la Première Guerre mondiale en Haute-Somme.',
+  },
+  {
+    titre: 'Mémorial national australien de Villers-Bretonneux',
+    cat: CAT.MEMOIRE,
+    lat: 49.8861,
+    lon: 2.5131,
+    desc: 'Mémorial majeur dédié aux soldats australiens tombés en France et en Belgique.',
+  },
+  {
+    titre: 'Cimetière militaire du Commonwealth de Villers-Bretonneux et Fouilloy',
+    cat: CAT.MEMOIRE,
+    lat: 49.8856,
+    lon: 2.5119,
+    desc: 'Cimetière militaire de la Première Guerre mondiale entre Villers-Bretonneux et Fouilloy.',
+  },
+  {
+    titre: 'Cimetière chinois de Nolette à Noyelles-sur-Mer',
+    cat: CAT.MEMOIRE,
+    lat: 50.1758,
+    lon: 1.6889,
+    desc: 'Lieu de mémoire unique dédié aux travailleurs du Corps de travailleurs chinois durant la Grande Guerre.',
+  },
+  {
+    titre: 'Cimetière militaire du Commonwealth de Louvencourt',
+    cat: CAT.MEMOIRE,
+    lat: 50.1231,
+    lon: 2.5114,
+    desc: 'Cimetière militaire du Commonwealth situé dans le nord de la Somme.',
+  },
+];
+
+/* Grands espaces & balades nature emblématiques de la Somme (recoupés et dédoublonnés) */
+const GRANDES_BALADES_NATURE_SOMME = [
+  {
+    titre: 'Baie de Somme — Sentiers du littoral',
+    cat: CAT.SENTIER,
+    lat: 50.215,
+    lon: 1.625,
+    desc: 'Balades et promenades entre estuaire, prés-salés, digues et points de vue maritimes.',
+  },
+  {
+    titre: 'Parc du Marquenterre',
+    cat: CAT.NATURE,
+    lat: 50.2339,
+    lon: 1.6136,
+    desc: 'Réserve ornithologique et sentiers d’observation de la faune sauvage en baie de Somme.',
+  },
+  {
+    titre: 'Réserve naturelle nationale de la Baie de Somme',
+    cat: CAT.NATURE,
+    lat: 50.205,
+    lon: 1.595,
+    desc: 'Espace naturel protégé majeur abritant phoques, oiseaux migrateurs et vasières.',
+  },
+  {
+    titre: 'Hortillonnages d’Amiens — Rives et chemins',
+    cat: CAT.NATURE,
+    lat: 49.9035,
+    lon: 2.318,
+    desc: 'Réseau de marais, étangs et chemins de promenade au fil de l’eau dans la vallée de la Somme.',
+  },
+  {
+    titre: 'Réserve naturelle nationale des Étangs de Saint-Ladre',
+    cat: CAT.NATURE,
+    lat: 49.914,
+    lon: 2.337,
+    desc: 'Zone humide protégée et espace de découverte naturaliste aux portes d’Amiens.',
+  },
+  {
+    titre: 'Véloroute de la Vallée de la Somme (V30)',
+    cat: CAT.VELO,
+    lat: 49.96,
+    lon: 2.52,
+    desc: 'Itinéraire cyclable le long du canal et des paysages de la vallée de la Somme.',
+  },
+  {
+    titre: 'Sentier de grande randonnée GR 800 — Vallée de la Somme',
+    cat: CAT.SENTIER,
+    lat: 49.95,
+    lon: 2.45,
+    desc: 'Itinéraire pédestre reliant la vallée de la Somme jusqu’au littoral.',
+  },
+  {
+    titre: 'Falaises et larris de la vallée de la Somme',
+    cat: CAT.BELVEDERE,
+    lat: 49.943,
+    lon: 2.509,
+    desc: 'Coteaux calcaires, pelouses sèches et points de vue dominant la vallée.',
+  },
+  {
+    titre: 'Forêt domaniale de Crécy',
+    cat: CAT.NATURE,
+    lat: 50.268,
+    lon: 1.835,
+    desc: 'Massif forestier propice aux randonnées pédestres et balades en pleine nature.',
+  },
+  {
+    titre: 'Marais de Camon et de la vallée de l’Avre',
+    cat: CAT.NATURE,
+    lat: 49.888,
+    lon: 2.338,
+    desc: 'Espaces humides et sentiers paisibles à proximité d’Amiens et de la vallée de l’Avre.',
+  },
+];
 
 /* ------------------------------ utilitaires ------------------------------ */
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -119,17 +285,17 @@ async function pool(items, size, fn) {
 }
 
 /* --------------------------- filtres qualité ---------------------------- */
-const NOISE = /\b(calvaire|croix|plaque|st[èe]le|borne|lavoir|puits|transformateur|bo[iî]te|cabine|abri|monument aux morts|poteau|panneau)\b/i;
+const NOISE = /\b(calvaire|croix|plaque|st[èe]le|borne|lavoir|puits|transformateur|bo[iî]te|cabine|abri|monument aux morts|poteau|panneau|mémorial de régiment|mémorial de bataillon|mémorial de division)\b/i;
 const GENERIC = /^(l[’']?)?(église|eglise|chapelle|château|chateau|maison|ferme|hôtel|hotel|manoir|moulin|usine|immeuble|cimetière|monument|mémorial|memorial|musée|musee|site|sentier|chemin|parc|bois|marais|pont|ancien(ne)?s?|vestiges?|ruines?)( [a-zé]+)?$/i;
-const EN_WORDS = /\b(the|of|and|cemetery|war|hill|road|trail|farm|wood|church|memorial park|trench|crater|south|north|british|canadian|australian)\b/i;
+const EN_ONLY = /\b(the|of|and|cemetery|war|hill|road|trail|farm|wood|church|memorial park|trench|crater|south|north|british|canadian|australian|battalion|regiment|division)\b/i;
 const FR_MARK = /\b(de|du|des|la|le|les|d['’]|saint|sainte|notre|mémorial|cimetière|château|abbaye|musée|baie|marais|parc|réserve|voie|sentier|vallée|belvédère|nécropole)\b/i;
-const isFrench = (t) => /[a-zà-ÿ]/i.test(t) && !(EN_WORDS.test(t) && !FR_MARK.test(t));
+const isFrenchTitle = (t) => /[a-zà-ÿ]/i.test(t) && !(EN_ONLY.test(t) && !FR_MARK.test(t));
 const GENERIC_DESC = /homonymie|page d.aide|^$/i;
 
 function categorize({ text, unesco, museum, base }) {
   if (unesco) return CAT.UNESCO;
   if (museum || /\bmus[ée]e\b|écomusée|ecomusee|\bmaison de\b.*(jules verne|picardie)/i.test(text)) return CAT.MUSEE;
-  if (/m[ée]morial|n[ée]cropole|cimeti[èe]re militaire|monument commémoratif|tranch[ée]e|op[ée]ra de guerre|champ de bataille|ossuaire|newfoundland|thiepval|lochnagar|pozi[èe]res/i.test(text)) return CAT.MEMOIRE;
+  if (/m[ée]morial|n[ée]cropole|cimeti[èe]re militaire|monument commémoratif|tranch[ée]e|champ de bataille|ossuaire|newfoundland|thiepval|lochnagar|pozi[èe]res|beaumont-hamel|villers-bretonneux|nolette/i.test(text)) return CAT.MEMOIRE;
   if (/belv[ée]d[èe]re|point de vue|panorama|observatoire/i.test(text)) return CAT.BELVEDERE;
   if (/r[ée]serve|marais|baie|parc naturel|étang|etang|tourbi|hortillonnage|forêt|foret|natura|espace naturel|dune|falaise|estuaire|vall[ée]e/i.test(text) && base === 'nature') return CAT.NATURE;
   return CAT.CHATEAU;
@@ -150,7 +316,7 @@ const WD_QUERIES = {
     { ?item wdt:P757 ?unesco } UNION { ?item wdt:P380 ?mer } UNION { ?item wdt:P539 ?muse } ${TAIL} }`,
   classes: `SELECT ?item ?titre ?desc ?loc ?wp ?clsLabel WHERE { ${BOX}
     VALUES ?k { wd:Q9259 wd:Q23413 wd:Q16560 wd:Q160742 wd:Q2977 wd:Q33506 wd:Q5003624 wd:Q575759 wd:Q4989906
-                wd:Q179049 wd:Q46169 wd:Q22698 wd:Q39715 }
+                wd:Q179049 wd:Q46169 wd:Q22698 wd:Q39715 wd:Q473972 wd:Q40080 wd:Q46831 wd:Q2143825 }
     ?item wdt:P31 ?k . ${TAIL} }`,
 };
 const sparql = (q) => request(`${WD}?format=json&query=${encodeURIComponent(q)}`, { headers: { Accept: 'application/sparql-results+json' }, timeout: 90000, retries: 4 });
@@ -171,13 +337,12 @@ async function fetchWikidata() {
       if (b.mer) e.mer = true;
       if (b.muse) e.muse = true;
       byItem.set(id, e);
-      await 0;
     }
     await sleep(1000);
   }
   return [...byItem.values()].map((e) => {
     const clsText = [...e.cls].join(' ');
-    const natural = /réserve naturelle|parc national|parc naturel|parc/i.test(clsText);
+    const natural = /réserve naturelle|parc national|parc naturel|parc|baie|estuaire|marais|forêt|larris|falaise/i.test(clsText);
     const cat = categorize({ text: `${e.titre} ${clsText}`, unesco: e.unesco, museum: e.muse || /musée/i.test(clsText), base: natural ? 'nature' : '' });
     return { titre: e.titre, lat: e.lat, lon: e.lon, cat: natural && cat === CAT.CHATEAU ? CAT.NATURE : cat, desc: e.desc, src: 'Wikidata', prio: 1, wiki: e.wiki, major: e.unesco || e.wiki || e.muse };
   });
@@ -216,7 +381,7 @@ async function fetchMerimee() {
     const classe = /class/i.test(prot);
     const text = `${titre} ${denom}`;
     if (NOISE.test(titre)) continue;
-    if (!(classe || MAJOR.test(text))) continue; // mode sélectif : classés ou « majeurs »
+    if (!(classe || MAJOR.test(text))) continue;
     out.push({ titre, lat: ll.lat, lon: ll.lon, cat: categorize({ text, base: '' }), src: 'Base Mérimée (Ministère de la Culture)', prio: 2, mh: true, siecle: siecle.split(' ; ')[0], classe });
   }
   return out;
@@ -239,9 +404,9 @@ async function fetchMuseofile() {
 const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 const OP_QUERY = `[out:json][timeout:120];
 area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${DEPT}"]->.s;
-( relation["route"~"^(hiking|foot|bicycle)$"]["name"]["network"~"^(lwn|rwn|nwn|iwn|rcn|ncn|icn)$"](area.s);
-  relation["leisure"="nature_reserve"]["name"](area.s);
-  relation["boundary"="protected_area"]["name"]["protect_class"~"^(1|2|4|5)$"](area.s);
+( relation["route"~"^(hiking|foot|bicycle)$"]["name"](area.s);
+  nwr["leisure"="nature_reserve"]["name"](area.s);
+  nwr["boundary"="protected_area"]["name"]["protect_class"~"^(1|2|4|5)$"](area.s);
   nwr["tourism"="viewpoint"]["name"](area.s);
 );
 out center tags 800;`;
@@ -258,15 +423,42 @@ async function fetchOverpass() {
     const t = el.tags ?? {};
     const titre = (t['name:fr'] || t.name || '').trim();
     const ll = el.center ?? (el.lat ? { lat: el.lat, lon: el.lon } : null);
-    if (!titre || !ll || !inBbox(ll.lat, ll.lon) || !isFrench(titre) || NOISE.test(titre)) continue;
-    let cat, prefix = '';
-    if (t.route === 'bicycle') { cat = CAT.VELO; prefix = /voie verte|v\d+|eurovelo/i.test(titre) ? '' : ''; }
+    if (!titre || !ll || !inBbox(ll.lat, ll.lon) || !isFrenchTitle(titre) || NOISE.test(titre)) continue;
+    let cat;
+    if (t.route === 'bicycle') cat = CAT.VELO;
     else if (t.route) cat = CAT.SENTIER;
     else if (t.tourism === 'viewpoint') cat = CAT.BELVEDERE;
     else cat = CAT.NATURE;
-    out.push({ titre: prefix + titre, lat: ll.lat, lon: ll.lon, cat, desc: t['description:fr'] || (t.description && isFrench(t.description) ? t.description : undefined), src: 'OpenStreetMap', prio: 3 });
+    out.push({ titre, lat: ll.lat, lon: ll.lon, cat, desc: t['description:fr'] || (t.description && isFrenchTitle(t.description) ? t.description : undefined), src: 'OpenStreetMap', prio: 3 });
   }
   return out;
+}
+
+/* --------------------- Socles de référence Somme (80) -------------------- */
+function fetchGrandsMemoriaux() {
+  return GRANDS_MEMORIAUX_SOMME.map((m) => ({
+    titre: m.titre,
+    lat: m.lat,
+    lon: m.lon,
+    cat: m.cat,
+    desc: m.desc,
+    src: 'Patrimoine & Mémoire Somme (80)',
+    prio: 2,
+    major: true,
+  }));
+}
+
+function fetchGrandesBaladesNature() {
+  return GRANDES_BALADES_NATURE_SOMME.map((b) => ({
+    titre: b.titre,
+    lat: b.lat,
+    lon: b.lon,
+    cat: b.cat,
+    desc: b.desc,
+    src: 'Balades & Nature Somme (80)',
+    prio: 2,
+    major: true,
+  }));
 }
 
 /* ----------------------- cache + repli sur sources ----------------------- */
@@ -308,7 +500,7 @@ function similar(a, b) {
   const A = tokens(a), B = tokens(b);
   if (!A.size || !B.size) return false;
   const inter = [...A].filter((x) => B.has(x)).length;
-  return inter / Math.min(A.size, B.size) >= 0.6;
+  return inter / Math.min(A.size, B.size) >= 0.65;
 }
 function dedupe(list) {
   const sorted = [...list].sort((a, b) => a.prio - b.prio || (b.wiki ? 1 : 0) - (a.wiki ? 1 : 0));
@@ -316,12 +508,11 @@ function dedupe(list) {
   for (const c of sorted) {
     const twin = kept.find((k) => {
       const d = haversine(k.lat, k.lon, c.lat, c.lon) * 1000;
-      return d < 25 || (d < 600 && similar(k.titre, c.titre)) || (d < 2500 && norm(k.titre) === norm(c.titre));
+      return d < 50 || (d < 800 && similar(k.titre, c.titre)) || (d < 2500 && norm(k.titre) === norm(c.titre));
     });
     if (!twin) { kept.push({ ...c, srcs: new Set([c.src]) }); continue; }
     twin.srcs.add(c.src);
     if (!twin.desc && c.desc) twin.desc = c.desc;
-    if (twin.cat === CAT.CHATEAU && c.cat !== CAT.CHATEAU && c.prio < 3) twin.cat = c.cat;
     if (c.cat === CAT.UNESCO) twin.cat = CAT.UNESCO;
     twin.mh ||= c.mh; twin.siecle ||= c.siecle; twin.classe ||= c.classe;
   }
@@ -333,12 +524,14 @@ const jobs = [
   source('wikidata', /Wikidata/, fetchWikidata),
   source('merimee', /Mérimée/, fetchMerimee),
   source('museofile', /Muséofile/, fetchMuseofile),
+  source('grands-memoriaux', /Patrimoine & Mémoire Somme/, fetchGrandsMemoriaux),
+  source('grandes-balades', /Balades & Nature Somme/, fetchGrandesBaladesNature),
   process.env.NO_OVERPASS ? [] : source('osm', /OpenStreetMap/, fetchOverpass),
 ];
 const all = (await Promise.all(jobs)).flat();
 log(`${all.length} candidats bruts`);
 
-const clean = all.filter((c) => c.preresolved || (c.titre && isFrench(c.titre) && !NOISE.test(c.titre) && inBbox(c.lat, c.lon)));
+const clean = all.filter((c) => c.preresolved || (c.titre && isFrenchTitle(c.titre) && !NOISE.test(c.titre) && inBbox(c.lat, c.lon)));
 const unique = dedupe(clean);
 log(`${unique.length} après dédoublonnage`);
 
@@ -348,10 +541,10 @@ const resolved = await pool(unique, 8, async (c) => {
   if (!com || com.dep !== DEPT) return null;
   let titre = c.titre.trim();
   if (GENERIC.test(titre)) {
-    if (!c.mh && !c.wiki) return null; // fiche générique sans valeur : exclue
+    if (!c.mh && !c.wiki && !c.major) return null;
     titre = `${cap1(titre)} ${de(com.nom)}`;
   }
-  let desc = c.desc && !GENERIC_DESC.test(c.desc) && isFrench(c.desc) ? cap1(c.desc) : '';
+  let desc = c.desc && !GENERIC_DESC.test(c.desc) && isFrenchTitle(c.desc) ? cap1(c.desc) : '';
   if (!desc) {
     if (c.mh) desc = `${c.classe ? 'Monument historique classé' : 'Monument historique'}${c.siecle ? ` (${c.siecle})` : ''} à ${com.nom}.`;
     else desc = `${c.cat} à ${com.nom}.`;
