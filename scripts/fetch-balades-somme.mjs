@@ -437,25 +437,46 @@ async function fetchOverpass() {
 }
 
 /* ---------------- Enrichissement vignette Wikimedia Commons -------------- */
-const commonsGeoCache = await readJson(path.join(CACHE_DIR, 'commons-geo.json'), {});
-const BAD_COMMONS_FILE = /(map|carte|plan|logo|blason|coat of arms|flag|drapeau|diagram|schema|locator|grave|tomb|headstone|plaque|panneau|sign|certificate|document|stamp)/i;
+const commonsMatchCache = await readJson(path.join(CACHE_DIR, 'commons-match-v2.json'), {});
+const BAD_COMMONS_FILE = /(map|carte|plan|logo|blason|coat of arms|flag|drapeau|diagram|schema|locator|grave|tomb|headstone|plaque|panneau|sign|certificate|document|stamp|dscn|img_|p\d{6,}|capture)/i;
+const MATCH_STOP = new Set([
+  'de', 'du', 'des', 'les', 'la', 'le', 'd', 'l', 'au', 'aux', 'et', 'a', 'en', 'sur', 'dans',
+  'sentier', 'chemin', 'voie', 'parcours', 'circuit', 'balade', 'randonnee', 'itineraire',
+  'site', 'lieu', 'espace', 'naturel', 'reserve', 'parc', 'bois', 'foret', 'marais', 'vallee',
+  'chateau', 'abbaye', 'eglise', 'chapelle', 'monument', 'memorial', 'musee', 'somme', 'variante',
+]);
 
-async function resolveCommonsGeoThumb(lat, lon, isBalade = false) {
-  const radius = isBalade ? 3500 : 1500;
-  const key = `${lat.toFixed(3)},${lon.toFixed(3)},${radius}`;
-  if (key in commonsGeoCache) return commonsGeoCache[key] || undefined;
+function significantTokens(text = '') {
+  return norm(text)
+    .split(' ')
+    .filter((w) => w.length >= 4 && !MATCH_STOP.has(w));
+}
+
+function hasTitleMatch(titre, commune, fileTitle) {
+  const keys = significantTokens(`${titre} ${commune}`);
+  if (!keys.length) return false;
+  const fNorm = norm(fileTitle);
+  return keys.some((k) => fNorm.includes(k));
+}
+
+async function resolveCommonsThumb(titre, commune, lat, lon, isBalade = false) {
+  const key = `${norm(titre)}|${norm(commune)}|${lat.toFixed(3)},${lon.toFixed(3)}`;
+  if (key in commonsMatchCache) return commonsMatchCache[key] || undefined;
 
   try {
-    const url =
+    // 1. Recherche géolocalisée proche, mais uniquement si le fichier correspond au lieu
+    const radius = isBalade ? 3000 : 1200;
+    const geoUrl =
       `https://commons.wikimedia.org/w/api.php` +
       `?action=query&format=json&origin=*` +
-      `&generator=geosearch&ggscoord=${lat}|${lon}&ggsradius=${radius}&ggsnamespace=6&ggslimit=8` +
+      `&generator=geosearch&ggscoord=${lat}|${lon}&ggsradius=${radius}&ggsnamespace=6&ggslimit=10` +
       `&prop=imageinfo&iiprop=url|size&iiurlwidth=640`;
-    const json = await request(url, { retries: 2, timeout: 20000 });
-    const pages = Object.values(json?.query?.pages ?? {});
-    for (const p of pages) {
-      const title = String(p?.title || '');
-      if (BAD_COMMONS_FILE.test(title)) continue;
+    const geoJson = await request(geoUrl, { retries: 2, timeout: 20000 });
+    const geoPages = Object.values(geoJson?.query?.pages ?? {});
+    for (const p of geoPages) {
+      const fileTitle = String(p?.title || '');
+      if (BAD_COMMONS_FILE.test(fileTitle)) continue;
+      if (!hasTitleMatch(titre, commune, fileTitle)) continue;
       const ii = p?.imageinfo?.[0];
       const thumb = ii?.thumburl || ii?.url;
       const w = Number(ii?.thumbwidth || ii?.width || 0);
@@ -463,12 +484,47 @@ async function resolveCommonsGeoThumb(lat, lon, isBalade = false) {
       if (thumb && w >= 300 && h >= 180) {
         const clean = toThumbUrl(thumb);
         if (clean) {
-          commonsGeoCache[key] = clean;
+          commonsMatchCache[key] = clean;
           return clean;
         }
       }
     }
-    commonsGeoCache[key] = '';
+
+    // 2. Recherche textuelle ciblée sur le titre du lieu (sans mot générique)
+    const keys = significantTokens(titre);
+    if (keys.length) {
+      const searchQuery = `${keys.slice(0, 3).join(' ')} ${significantTokens(commune)[0] || 'Somme'}`.trim();
+      const srchUrl =
+        `https://commons.wikimedia.org/w/api.php` +
+        `?action=query&format=json&origin=*` +
+        `&list=search&srnamespace=6&srlimit=6&srsearch=${encodeURIComponent(searchQuery)}`;
+      const srchJson = await request(srchUrl, { retries: 2, timeout: 20000 });
+      const candidates = (srchJson?.query?.search ?? [])
+        .map((r) => String(r?.title || ''))
+        .filter((t) => t && !BAD_COMMONS_FILE.test(t) && hasTitleMatch(titre, '', t));
+
+      for (const fileTitle of candidates.slice(0, 3)) {
+        const infoUrl =
+          `https://commons.wikimedia.org/w/api.php` +
+          `?action=query&format=json&origin=*&titles=${encodeURIComponent(fileTitle)}` +
+          `&prop=imageinfo&iiprop=url|size&iiurlwidth=640`;
+        const infoJson = await request(infoUrl, { retries: 2, timeout: 20000 });
+        const page = Object.values(infoJson?.query?.pages ?? {})[0];
+        const ii = page?.imageinfo?.[0];
+        const thumb = ii?.thumburl || ii?.url;
+        const w = Number(ii?.thumbwidth || ii?.width || 0);
+        const h = Number(ii?.thumbheight || ii?.height || 0);
+        if (thumb && w >= 300 && h >= 180) {
+          const clean = toThumbUrl(thumb);
+          if (clean) {
+            commonsMatchCache[key] = clean;
+            return clean;
+          }
+        }
+      }
+    }
+
+    commonsMatchCache[key] = '';
     return undefined;
   } catch {
     return undefined;
@@ -572,7 +628,7 @@ const resolved = await pool(unique, 6, async (c) => {
   }
   const lat = +c.lat.toFixed(5), lon = +c.lon.toFixed(5);
   const isBalade = BALADE_CATS.has(c.cat);
-  const image = c.image || (await resolveCommonsGeoThumb(lat, lon, isBalade));
+  const image = c.image || (await resolveCommonsThumb(titre, com.nom, lat, lon, isBalade));
   return {
     id: `${slug(titre)}-${createHash('sha1').update(`${norm(titre)}|${lat.toFixed(3)}|${lon.toFixed(3)}`).digest('hex').slice(0, 6)}`,
     titre,
@@ -587,7 +643,7 @@ const resolved = await pool(unique, 6, async (c) => {
   };
 });
 await writeJsonAtomic(path.join(CACHE_DIR, 'communes.json'), communeCache);
-await writeJsonAtomic(path.join(CACHE_DIR, 'commons-geo.json'), commonsGeoCache);
+await writeJsonAtomic(path.join(CACHE_DIR, 'commons-match-v2.json'), commonsMatchCache);
 
 const seenIds = new Set();
 const seenTitleCommune = new Set();
