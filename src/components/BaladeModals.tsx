@@ -1,9 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { X, MapPin, Navigation, CalendarDays, Compass, Landmark, CheckCircle2 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import type { LieuOuBalade, TypeEntite } from "@/types/balade";
+
+function capFirst(str = ""): string {
+  const s = str.trim();
+  if (!s) return "";
+  return s.charAt(0).toLocaleUpperCase("fr") + s.slice(1);
+}
 
 export function FicheDetailModal({
   item,
@@ -12,9 +18,17 @@ export function FicheDetailModal({
   item: LieuOuBalade | null;
   onClose: () => void;
 }) {
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [item?.id, item?.image]);
+
   if (!item) return null;
 
   const isBalade = item.type === "balade";
+  const titre = capFirst(item.titre);
+  const showImage = Boolean(item.image && !imgError);
   const routeUrl = `https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lon}`;
   const agendaCommuneUrl =
     item.commune && item.commune !== "Somme"
@@ -60,8 +74,22 @@ export function FicheDetailModal({
           </button>
         </div>
 
+        {showImage && (
+          <div className="mt-4 overflow-hidden rounded-control border border-line bg-sable">
+            <img
+              src={item.image}
+              alt={titre}
+              loading="lazy"
+              decoding="async"
+              referrerPolicy="no-referrer"
+              onError={() => setImgError(true)}
+              className="aspect-[16/9] w-full object-cover"
+            />
+          </div>
+        )}
+
         <h2 id="fiche-detail-titre" className="mt-4 font-display text-h2 font-extrabold text-ink">
-          {item.titre}
+          {titre}
         </h2>
 
         <p className="mt-2 flex items-center gap-2 text-body font-medium text-ink-soft">
@@ -186,7 +214,7 @@ export function ProposerLieuModal({
 
     setSubmitting(true);
     const { error } = await supabase.from("balades_patrimoine_somme").insert({
-      titre: titre.trim(),
+      titre: capFirst(titre),
       type,
       categorie,
       commune: commune.trim(),
