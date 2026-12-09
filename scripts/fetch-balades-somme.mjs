@@ -172,14 +172,12 @@ async function fetchDatatourisme() {
 
   const pageSize = 250;
   const maxPages = 16;
-  const deptFilter = `isLocatedAt.schema:address.hasAddressCity.isPartOfDepartment.insee=${DEPT}`;
   const rawObjects = [];
 
   for (let page = 1; page <= maxPages; page++) {
     const url =
       `https://api.datatourisme.fr/v1/catalog` +
-      `?page_size=${pageSize}&page=${page}` +
-      `&filters=${encodeURIComponent(deptFilter)}`;
+      `?page_size=${pageSize}&page=${page}&q=${encodeURIComponent('Somme')}`;
 
     const json = await request(url, {
       headers: {
@@ -442,15 +440,16 @@ async function fetchOverpass() {
 const commonsGeoCache = await readJson(path.join(CACHE_DIR, 'commons-geo.json'), {});
 const BAD_COMMONS_FILE = /(map|carte|plan|logo|blason|coat of arms|flag|drapeau|diagram|schema|locator|grave|tomb|headstone|plaque|panneau|sign|certificate|document|stamp)/i;
 
-async function resolveCommonsGeoThumb(lat, lon) {
-  const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+async function resolveCommonsGeoThumb(lat, lon, isBalade = false) {
+  const radius = isBalade ? 3500 : 1500;
+  const key = `${lat.toFixed(3)},${lon.toFixed(3)},${radius}`;
   if (key in commonsGeoCache) return commonsGeoCache[key] || undefined;
 
   try {
     const url =
       `https://commons.wikimedia.org/w/api.php` +
       `?action=query&format=json&origin=*` +
-      `&generator=geosearch&ggscoord=${lat}|${lon}&ggsradius=1500&ggsnamespace=6&ggslimit=6` +
+      `&generator=geosearch&ggscoord=${lat}|${lon}&ggsradius=${radius}&ggsnamespace=6&ggslimit=8` +
       `&prop=imageinfo&iiprop=url|size&iiurlwidth=640`;
     const json = await request(url, { retries: 2, timeout: 20000 });
     const pages = Object.values(json?.query?.pages ?? {});
@@ -572,11 +571,12 @@ const resolved = await pool(unique, 6, async (c) => {
     else desc = `${c.cat} à ${com.nom}.`;
   }
   const lat = +c.lat.toFixed(5), lon = +c.lon.toFixed(5);
-  const image = c.image || (await resolveCommonsGeoThumb(lat, lon));
+  const isBalade = BALADE_CATS.has(c.cat);
+  const image = c.image || (await resolveCommonsGeoThumb(lat, lon, isBalade));
   return {
     id: `${slug(titre)}-${createHash('sha1').update(`${norm(titre)}|${lat.toFixed(3)}|${lon.toFixed(3)}`).digest('hex').slice(0, 6)}`,
     titre,
-    type: BALADE_CATS.has(c.cat) ? 'balade' : 'patrimoine',
+    type: isBalade ? 'balade' : 'patrimoine',
     categorie: c.cat,
     commune: `${com.nom} (${com.cp})`,
     lat, lon,
