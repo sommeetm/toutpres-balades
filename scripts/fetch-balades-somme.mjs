@@ -203,20 +203,12 @@ function extractDatatourismeDescription(props = {}) {
   return cap1(cleanRichText(collected.join('\n\n')));
 }
 
-async function fetchDatatourisme() {
-  if (!DATATOURISME_API_KEY) {
-    log('DATATOURISME_API_KEY absent : source ignorée (cache conservé si présent)');
-    return [];
-  }
-
-  const pageSize = 250;
-  const maxPages = 16;
-  const rawObjects = [];
-
+async function fetchDatatourismePageLoop(queryText, maxPages, pageSize = 250) {
+  const collected = [];
   for (let page = 1; page <= maxPages; page++) {
     const url =
       `https://api.datatourisme.fr/v1/catalog` +
-      `?page_size=${pageSize}&page=${page}&q=${encodeURIComponent('Somme')}`;
+      `?page_size=${pageSize}&page=${page}&q=${encodeURIComponent(queryText)}`;
 
     const json = await request(url, {
       headers: {
@@ -235,12 +227,62 @@ async function fetchDatatourisme() {
           ? json['@graph']
           : [];
 
-    rawObjects.push(...batch);
-    log(`DATAtourisme page ${page} : +${batch.length} fiches`);
+    collected.push(...batch);
+    log(`DATAtourisme [${queryText}] page ${page} : +${batch.length} fiches`);
     if (batch.length < pageSize) break;
     await sleep(300);
   }
+  return collected;
+}
 
+function getDatatourismeEntryKey(entry, props) {
+  const rawId =
+    entry?.['@id'] ??
+    entry?.id ??
+    props?.['@id'] ??
+    props?.id ??
+    props?.['dc:identifier'] ??
+    props?.identifier;
+  if (rawId) return String(rawId);
+
+  const titre = extractFrLabel(
+    props?.['rdfs:label'] ?? props?.label ?? props?.nom ?? props?.title ?? props?.name
+  );
+  const loc = Array.isArray(props?.isLocatedAt) ? props.isLocatedAt[0] : props?.isLocatedAt;
+  const geo = loc?.['schema:geo'] ?? props?.geo ?? props;
+  const lat = num(geo?.['schema:latitude'] ?? geo?.latitude ?? geo?.lat);
+  const lon = num(geo?.['schema:longitude'] ?? geo?.longitude ?? geo?.lon);
+  return `${norm(titre)}|${Number.isFinite(lat) ? lat.toFixed(4) : ''}|${Number.isFinite(lon) ? lon.toFixed(4) : ''}`;
+}
+
+async function fetchDatatourisme() {
+  if (!DATATOURISME_API_KEY) {
+    log('DATATOURISME_API_KEY absent : source ignorée (cache conservé si présent)');
+    return [];
+  }
+
+  const queries = [
+    { q: 'Somme', maxPages: 16 },
+    { q: 'randonnée Somme', maxPages: 8 },
+  ];
+
+  const uniqueEntries = new Map();
+  for (const { q, maxPages } of queries) {
+    try {
+      const batch = await fetchDatatourismePageLoop(q, maxPages, 250);
+      for (const entry of batch) {
+        const props = entry?.properties ?? entry;
+        const key = getDatatourismeEntryKey(entry, props);
+        if (!uniqueEntries.has(key)) {
+          uniqueEntries.set(key, entry);
+        }
+      }
+    } catch (e) {
+      warn(`DATAtourisme [${q}] : ${e.message}`);
+    }
+  }
+
+  const rawObjects = [...uniqueEntries.values()];
   const out = [];
   for (const entry of rawObjects) {
     const props = entry?.properties ?? entry;
@@ -612,7 +654,7 @@ async function source(key, matchSrc, fn) {
     const old = (prev.items ?? []).filter((i) => matchSrc.test(i.source));
     if (old.length) {
       log(`→ repli sur le JSON précédent pour ${key} (${old.length})`);
-      return old.map((i) => ({ ...i, titre: cap1(i.titre), cat: i.categorie, desc: i.description, image: i.image, src: i.source, prio: 9, preresolved: { ...i, titre: cap1(i.titre) } }));
+      return old.map((i) => ({ ...i, titre: cap1(i.titre), cat: i.categorie, desc: i.descriptionDetaillee || i.description, image: i.image, src: i.source, prio: 9, preresolved: { ...i, titre: cap1(i.titre) } }));
     }
     return [];
   }
