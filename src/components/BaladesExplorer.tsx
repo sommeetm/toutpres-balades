@@ -55,7 +55,7 @@ function distanceHaversineKm(lat1: number, lon1: number, lat2: number, lon2: num
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-const RAYONS_OPTIONS = [10, 25, 50, 0] as const; // 0 = tout le département
+const RAYONS_OPTIONS = [10, 25, 50, 0] as const;
 const PAGE_SIZE = 24;
 
 export default function BaladesExplorer({
@@ -78,6 +78,7 @@ export default function BaladesExplorer({
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
   const [geoLoading, setGeoLoading] = useState(false);
   const [geoError, setGeoError] = useState<string | null>(null);
+  const [brokenImages, setBrokenImages] = useState<Record<string, true>>({});
   const mapSectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -413,6 +414,7 @@ export default function BaladesExplorer({
               const isBalade = item.type === "balade";
               const routeUrl = `https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lon}`;
               const isSelected = item.id === selectedId;
+              const showImage = Boolean(item.image && !brokenImages[item.id]);
 
               return (
                 <article
@@ -421,64 +423,86 @@ export default function BaladesExplorer({
                     setSelectedId(item.id);
                     setDetailItem(item);
                   }}
-                  className={`flex cursor-pointer flex-col justify-between rounded-card bg-surface p-4 shadow-card transition ${
+                  className={`flex cursor-pointer flex-col justify-between overflow-hidden rounded-card bg-surface shadow-card transition ${
                     isSelected ? "ring-2 ring-primary" : "hover:translate-y-[-1px]"
                   }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={`rounded-[14px] px-3 py-1 text-xs font-bold ${
-                          isBalade
-                            ? "bg-territoire-tint text-territoire"
-                            : "bg-balades-tint text-balades"
-                        }`}
-                      >
-                        {item.categorie}
-                      </span>
-                      {typeof item.distanceKm === "number" && (
-                        <span className="rounded-[14px] bg-primary-tint px-2.5 py-1 font-display text-xs font-extrabold text-primary">
-                          {item.distanceKm.toString().replace(".", ",")} km
+                    {showImage && (
+                      <div className="relative aspect-[16/9] w-full overflow-hidden bg-sable">
+                        <img
+                          src={item.image}
+                          alt={capFirst(item.titre)}
+                          loading="lazy"
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setBrokenImages((prev) => ({ ...prev, [item.id]: true }))
+                          }
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                    )}
+
+                    <div className="p-4 pb-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`rounded-[14px] px-3 py-1 text-xs font-bold ${
+                            isBalade
+                              ? "bg-territoire-tint text-territoire"
+                              : "bg-balades-tint text-balades"
+                          }`}
+                        >
+                          {item.categorie}
                         </span>
+                        {typeof item.distanceKm === "number" && (
+                          <span className="rounded-[14px] bg-primary-tint px-2.5 py-1 font-display text-xs font-extrabold text-primary">
+                            {item.distanceKm.toString().replace(".", ",")} km
+                          </span>
+                        )}
+                      </div>
+
+                      <h2 className="mt-3 font-display text-card font-extrabold text-ink">
+                        {capFirst(item.titre)}
+                      </h2>
+                      <p className="mt-1 flex items-center gap-1.5 text-small font-medium text-ink-soft">
+                        <MapPin size={16} aria-hidden className="flex-none text-primary" />
+                        {item.commune}
+                      </p>
+
+                      {item.description && (
+                        <p className="mt-2 line-clamp-3 text-small text-ink-soft">
+                          {item.description}
+                        </p>
                       )}
                     </div>
-
-                    <h2 className="mt-3 font-display text-card font-extrabold text-ink">
-                      {capFirst(item.titre)}
-                    </h2>
-                    <p className="mt-1 flex items-center gap-1.5 text-small font-medium text-ink-soft">
-                      <MapPin size={16} aria-hidden className="flex-none text-primary" />
-                      {item.commune}
-                    </p>
-
-                    {item.description && (
-                      <p className="mt-2 line-clamp-3 text-small text-ink-soft">{item.description}</p>
-                    )}
                   </div>
 
-                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-line pt-3">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        setSelectedId(item.id);
-                        setDetailItem(item);
-                      }}
-                      className="flex min-h-10 items-center gap-1.5 rounded-control bg-sable px-3 text-small font-bold text-ink hover:bg-line/50"
-                    >
-                      <Info size={15} aria-hidden />
-                      Détails
-                    </button>
-                    <a
-                      href={routeUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="flex min-h-10 items-center gap-1.5 rounded-control bg-primary px-3.5 text-small font-bold text-white"
-                    >
-                      <Navigation size={15} aria-hidden />
-                      Y aller
-                    </a>
+                  <div className="p-4 pt-3">
+                    <div className="flex items-center justify-between gap-2 border-t border-line pt-3">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedId(item.id);
+                          setDetailItem(item);
+                        }}
+                        className="flex min-h-10 items-center gap-1.5 rounded-control bg-sable px-3 text-small font-bold text-ink hover:bg-line/50"
+                      >
+                        <Info size={15} aria-hidden />
+                        Détails
+                      </button>
+                      <a
+                        href={routeUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        className="flex min-h-10 items-center gap-1.5 rounded-control bg-primary px-3.5 text-small font-bold text-white"
+                      >
+                        <Navigation size={15} aria-hidden />
+                        Y aller
+                      </a>
+                    </div>
                   </div>
                 </article>
               );
