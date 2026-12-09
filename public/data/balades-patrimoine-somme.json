@@ -1,22 +1,8 @@
 {
   "departement": "Somme (80)",
-  "misAJourLe": "2026-12-09T23:23:20.463Z",
-  "total": 592,
+  "misAJourLe": "2026-12-09T23:39:23.211Z",
+  "total": 595,
   "items": [
-    {
-      "id": "abbaye-royale-de-saint-riquier-90d72e",
-      "titre": "Abbaye royale de Saint-Riquier",
-      "type": "patrimoine",
-      "categorie": "Site UNESCO & patrimoine majeur",
-      "commune": "Saint-Riquier (80135)",
-      "lat": 50.13417,
-      "lon": 1.94861,
-      "distanceKm": 36.4,
-      "description": "Abbaye située dans la Somme, en France",
-      "descriptionDetaillee": "Saint-Riquier est une commune française située dans le département de la Somme en région Hauts-de-France.\nDepuis juillet 2020, la commune fait partie du parc naturel régional Baie de Somme - Picardie maritime.\nLa commune fait aussi partie des villages labellisés Pays d'art et d'histoire qui œuvrent à mettre en avant leur patrimoine.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Saint-Riquier%2023-09-2008%2012-25-38.JPG?width=640",
-      "source": "Wikidata"
-    },
     {
       "id": "beffroi-d-abbeville-744917",
       "titre": "Beffroi d'Abbeville",
@@ -102,31 +88,31 @@
       "source": "Wikidata"
     },
     {
-      "id": "eglise-saint-jacques-le-majeur-et-saint-jean-baptiste-de-fol-34e20d",
-      "titre": "Église Saint-Jacques-le-Majeur-et-Saint-Jean-Baptiste de Folleville",
+      "id": "chateau-de-folleville-fa60a9",
+      "titre": "Château de Folleville",
       "type": "patrimoine",
       "categorie": "Site UNESCO & patrimoine majeur",
       "commune": "Folleville (80250)",
-      "lat": 49.67666,
-      "lon": 2.36352,
-      "distanceKm": 24.7,
+      "lat": 49.6771,
+      "lon": 2.36253,
+      "distanceKm": 24.6,
       "description": "Église située dans la Somme, en France",
       "descriptionDetaillee": "Folleville est une commune française située dans le département de la Somme, en région Hauts-de-France.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Folleville%20Church.jpg?width=640",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Folleville%20ch%C3%A2teau%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
-      "id": "abbatiale-de-berteaucourt-les-dames-51069c",
-      "titre": "Abbatiale de Berteaucourt-les-Dames",
+      "id": "hospice-de-saint-riquier-fa9cb8",
+      "titre": "Hospice de Saint-Riquier",
       "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Berteaucourt-les-Dames (80850)",
-      "lat": 50.04862,
-      "lon": 2.15871,
-      "distanceKm": 19.8,
-      "description": "Abbatiale située dans la Somme, en France",
-      "descriptionDetaillee": "Berteaucourt-les-Dames est une commune française située dans le département de la Somme en région Hauts-de-France.\nL'abbaye Notre-Dame de Berteaucourt-les-Dames de l'ordre bénédictin en a marqué l'histoire et constitue un des éléments de son patrimoine. L'industrie textile a également structuré le village aux XIXe et XXe siècles.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Berteaucourt-les-Dames%20abbaye%20et%20%C3%A9glise%201.jpg?width=640",
+      "categorie": "Site UNESCO & patrimoine majeur",
+      "commune": "Saint-Riquier (80135)",
+      "lat": 50.13548,
+      "lon": 1.94593,
+      "distanceKm": 36.7,
+      "description": "Abbaye située dans la Somme, en France",
+      "descriptionDetaillee": "Saint-Riquier est une commune française située dans le département de la Somme en région Hauts-de-France.\nDepuis juillet 2020, la commune fait partie du parc naturel régional Baie de Somme - Picardie maritime.\nLa commune fait aussi partie des villages labellisés Pays d'art et d'histoire qui œuvrent à mettre en avant leur patrimoine.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Saint-Riquier%2023-09-2008%2010-24-36.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -212,20 +198,6 @@
       "descriptionDetaillee": "L'église Saint-Fuscien et Saint-Gentien de Morcourt est située au centre du village de Morcourt dans le département de la Somme à environ 35 km à l'est d'Amiens.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abbaye%20saint%20fuscien%202.jpg?width=640",
       "source": "Wikidata"
-    },
-    {
-      "id": "abbaye-de-saint-valery-c12825",
-      "titre": "Abbaye de Saint-Valery",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Saint-Valery-sur-Somme (80230)",
-      "lat": 50.18756,
-      "lon": 1.62304,
-      "distanceKm": 58.1,
-      "description": "Église à Saint-Valery-sur-Somme (Somme)",
-      "descriptionDetaillee": "Saint-Valery-sur-Somme (/sɛ̃.val.ʁi.syʁ.sɔm/) est une commune française située dans le département de la Somme et dans la région des Hauts-de-France.\nElle fait partie du parc naturel régional Baie de Somme - Picardie maritime depuis 2020.\nLa commune fait aussi partie des villages labellisés Pays d'art et d'histoire qui œuvrent à mettre en avant leur patrimoine.\nSaint-Valery-sur-Somme est l'un des trois ports de la baie de Somme, avec Le Crotoy et Le Hourdel (commune de Cayeux-sur-Mer).",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abbaye%20de%20Saint-Valery-sur-Somme%20%28logis%20abbatial%29.jpg?width=640",
-      "source": "Wikidata + OpenStreetMap"
     },
     {
       "id": "abbaye-de-selincourt-b0f251",
@@ -340,6 +312,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "abbaye-saint-martin-aux-jumeaux-079798",
+      "titre": "Abbaye Saint-Martin-aux-Jumeaux",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Amiens (80000)",
+      "lat": 49.88333,
+      "lon": 2.32442,
+      "distanceKm": 2.4,
+      "description": "Abbaye située dans la Somme, en France",
+      "descriptionDetaillee": "L'ancienne abbaye Saint-Martin-aux-Jumeaux d'Amiens était une abbaye de chanoines réguliers fondée en 1073 et disparue à la Révolution française.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/AMIENS%20-%20PALAIS%20DE%20JUSTICE%20-%20Plaque%20de%20fondation%20abbaye%20des%20C%C3%A9lestins.JPG?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "abbaye-saint-vaast-de-moreuil-9b943e",
       "titre": "Abbaye Saint-Vaast de Moreuil",
       "type": "patrimoine",
@@ -354,16 +340,17 @@
       "source": "Wikidata"
     },
     {
-      "id": "ancien-couvent-de-la-visitation-sainte-marie-d-amiens-b7f8ff",
-      "titre": "Ancien couvent de la Visitation-Sainte-Marie d'Amiens",
+      "id": "abbaye-sainte-marie-de-berteaucourt-1d0471",
+      "titre": "Abbaye Sainte-Marie de Berteaucourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.88386,
-      "lon": 2.30422,
-      "distanceKm": 1.3,
-      "description": "Structure architecturale à Amiens (Somme)",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Chapelle%20de%20l%27ancien%20couvent%20Sainte-Philom%C3%A8ne%20%28oct%202026%29.jpg?width=640",
+      "commune": "Berteaucourt-les-Dames (80850)",
+      "lat": 50.0485,
+      "lon": 2.15854,
+      "distanceKm": 19.8,
+      "description": "Abbatiale située dans la Somme, en France",
+      "descriptionDetaillee": "Berteaucourt-les-Dames est une commune française située dans le département de la Somme en région Hauts-de-France.\nL'abbaye Notre-Dame de Berteaucourt-les-Dames de l'ordre bénédictin en a marqué l'histoire et constitue un des éléments de son patrimoine. L'industrie textile a également structuré le village aux XIXe et XXe siècles.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Berteaucourt-les-Dames%20abbaye%20et%20%C3%A9glise%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -516,19 +503,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "camp-de-cesar-154172",
-      "titre": "Camp de César",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "La Chaussée-Tirancourt (80310)",
-      "lat": 49.94981,
-      "lon": 2.17697,
-      "distanceKm": 10.5,
-      "description": "Camp militaire à La Chaussée-Tirancourt (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Oppidum_de_La_Chauss%C3%A9e-Tirancourt%2C_chemin_sur_la_lev%C3%A9e_de_terre_01.jpg/960px-Oppidum_de_La_Chauss%C3%A9e-Tirancourt%2C_chemin_sur_la_lev%C3%A9e_de_terre_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "source": "Wikidata"
-    },
-    {
       "id": "camp-de-cesar-4c8df2",
       "titre": "Camp de César",
       "type": "patrimoine",
@@ -539,6 +513,19 @@
       "distanceKm": 25.1,
       "description": "Camp militaire à L'Étoile (Somme)",
       "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Jules_Cesar_%28IA_julescesar00shakrich%29.pdf/page1-500px-Jules_Cesar_%28IA_julescesar00shakrich%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "Wikidata"
+    },
+    {
+      "id": "camp-de-cesar-154172",
+      "titre": "Camp de César",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "La Chaussée-Tirancourt (80310)",
+      "lat": 49.94981,
+      "lon": 2.17697,
+      "distanceKm": 10.5,
+      "description": "Camp militaire à La Chaussée-Tirancourt (Somme)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Oppidum_de_La_Chauss%C3%A9e-Tirancourt%2C_chemin_sur_la_lev%C3%A9e_de_terre_01.jpg/960px-Oppidum_de_La_Chauss%C3%A9e-Tirancourt%2C_chemin_sur_la_lev%C3%A9e_de_terre_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -609,6 +596,33 @@
       "source": "Wikidata"
     },
     {
+      "id": "chapelle-de-l-ancien-couvent-sainte-philomene-d-amiens-8aa02d",
+      "titre": "Chapelle de l'ancien couvent Sainte-Philomène d'Amiens",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Amiens (80000)",
+      "lat": 49.89444,
+      "lon": 2.3053,
+      "distanceKm": 0.7,
+      "description": "Structure architecturale à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Chapelle%20de%20l%27ancien%20couvent%20Sainte-Philom%C3%A8ne%20%28oct%202026%29.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "chapelle-de-l-hospice-de-rue-0c6a01",
+      "titre": "Chapelle de l'Hospice de Rue",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Rue (80120)",
+      "lat": 50.27225,
+      "lon": 1.66941,
+      "distanceKm": 61.4,
+      "description": "Chapelle située dans la Somme, en France",
+      "descriptionDetaillee": "La chapelle de l'hospice de Rue est située dans le centre du bourg de Rue, dans le département français de la Somme au nord de la Baie de Somme.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chapelle%20de%20l%27Hospice%20de%20Rue.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "chapelle-des-templiers-d-ecoreau-c7bfef",
       "titre": "Chapelle des Templiers d'Écoreau",
       "type": "patrimoine",
@@ -619,20 +633,6 @@
       "distanceKm": 35.2,
       "description": "Chapelle à Frettecuisse (Somme)",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Frettecuisse%2C%20Somme%2C%20Fr%2C%20Ecoreaux.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
-      "id": "chapelle-du-saint-esprit-de-rue-3098e1",
-      "titre": "Chapelle du Saint-Esprit de Rue",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Rue (80120)",
-      "lat": 50.27303,
-      "lon": 1.66754,
-      "distanceKm": 61.5,
-      "description": "Chapelle située dans la Somme, en France",
-      "descriptionDetaillee": "La chapelle du Saint-Esprit de Rue est une chapelle latérale édifiée sur le côté nord de l'ancienne église Saint-Wulphy détruite en 1827, pour la vénération du Saint Voult. Elle est construite au XIVe siècle, embellie et agrandie entre 1440 et 1515. Elle constitue un des trois édifices majeurs de l’art gothique flamboyant picard avec la collégiale Saint-Vulfran d'Abbeville et l’abbatiale de Saint-Riquier.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chapelle%20du%20Saint-Esprit%20de%20Rue.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -930,7 +930,7 @@
       "lon": 2.5348,
       "distanceKm": 18.2,
       "description": "Château à Heilly et Ribemont-sur-Ancre (Somme)",
-      "descriptionDetaillee": "La seigneurie d'Heilly était située en Picardie, dans la vallée de la Somme, en amont d'Amiens et non loin de Corbie.",
+      "descriptionDetaillee": "Heilly est une commune française située dans le département de la Somme en région Hauts-de-France.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Heilly%20ch%C3%A2teau%201.jpg?width=640",
       "source": "Wikidata"
     },
@@ -984,7 +984,7 @@
       "lon": 1.5185,
       "distanceKm": 58.5,
       "description": "Château à Yzengremer, France",
-      "descriptionDetaillee": "Yzengremer est une commune française située dans le département de la Somme, en région Hauts-de-France.\nLa commune fait partie du parc naturel régional Baie de Somme - Picardie maritime.",
+      "descriptionDetaillee": "Le château d'Yzengremer est une propriété privée située sur le territoire de la commune d'Yzengremer, dans le département de la Somme à l'ouest d'Abbeville.",
       "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Yzengremer%2C_Fr-80%2C_la_place.jpg/960px-Yzengremer%2C_Fr-80%2C_la_place.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
@@ -998,7 +998,7 @@
       "lon": 1.84333,
       "distanceKm": 39.3,
       "description": "Château français situé à Abbeville",
-      "descriptionDetaillee": "Le château de Bagatelle est un château du XVIIIe siècle situé à Abbeville, dans le département de la Somme.",
+      "descriptionDetaillee": "Le château de Bagatelle, dans le parc de Bagatelle, est un pavillon de plaisance, ou « folie », construit en 1777 par l'architecte François-Joseph Bélanger pour le comte d'Artois (futur Charles X) dans le bois de Boulogne, aujourd'hui annexé à Paris.\nLe pavillon, sauf les bâtiments annexes, est classé monument historique par arrêté depuis le 31 janvier 1978, remplacé par un arrêté de classement plus complet du 20 décembre 2022, qui s'y substitue.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abbeville%2C%20Somme%2C%20Fr%2C%20Ch%C3%A2teau%20de%20Bagatelle.JPG?width=640",
       "source": "Wikidata"
     },
@@ -1041,20 +1041,6 @@
       "distanceKm": 36.7,
       "description": "Château à Bernâtre (Somme)",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bern%C3%A2tre%20ch%C3%A2teau%201.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
-      "id": "chateau-de-bertangles-aaa8be",
-      "titre": "Château de Bertangles",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Poulainville (80260)",
-      "lat": 49.96541,
-      "lon": 2.31,
-      "distanceKm": 8,
-      "description": "Château français situé à Poulainville",
-      "descriptionDetaillee": "Bertangles est une commune française située dans le département de la Somme en région Hauts-de-France.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bertangles%20ch%C3%A2teau%202a.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1168,20 +1154,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "chateau-de-chaulnes-826394",
-      "titre": "Château de Chaulnes",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Chaulnes (80320)",
-      "lat": 49.817,
-      "lon": 2.7967,
-      "distanceKm": 36.9,
-      "description": "Siège municipal de Chaulnes, dans la Somme, en France",
-      "descriptionDetaillee": "Le château de Chaulnes est situé à Noyarey, commune du département de l'Isère, dans la région Auvergne-Rhône-Alpes.\nCette ancienne maison seigneuriale doit son nom à une branche de la famille des Chaulnes, originaire, selon certains ouvrages, de l'ancienne province de Picardie, voire selon d'autres sources, directement du Tonnerrois en Bourgogne, et dont un membre est venu s'installer dans le Dauphiné à la fin du XVIe siècle ou au début du XVIIe siècle.\nLe château et son domaine ont notamment appartenu à deux évêques qui se sont succédé au XVIIIe siècle au diocèse de Grenoble.\nL'édifice se présente dans un bon état général en 2020. Il appartient à un propriétaire privé qui l'utilise commercialement pour des réceptions des expositions et autres projets événementiels.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/CHATEAU%20DE%20CHAULNES%20sch%C3%A9ma.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "chateau-de-courcelles-sous-moyencourt-afbb1e",
       "titre": "Château de Courcelles-sous-Moyencourt",
       "type": "patrimoine",
@@ -1207,6 +1179,19 @@
       "description": "Château à Creuse (Somme)",
       "descriptionDetaillee": "La Creuse (/kʁøz/) est un département français situé dans la région Nouvelle-Aquitaine et ayant appartenu, avant 2016, à la région Limousin avant la disparition de cette dernière.\nIl succède à la province de la Marche dont il reprend une grande partie du territoire. La Creuse est située dans le nord-ouest du Massif central et tire son nom de la rivière Creuse qui la traverse.\nC'est le second département français le moins peuplé avec 115 527 habitants en 2023. Sa plus grande ville, Guéret (12 955 habitants en 2023), est également le siège de la préfecture. Le département ne compte qu'une seule sous-préfecture, Aubusson. L'Institut national de la statistique et des études économiques (Insee) et La Poste attribuent le code 23 au département.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Creuse%20-%20ch%C3%A2teau%205456a.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "chateau-de-digeon-71286a",
+      "titre": "Château de Digeon",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Morvillers-Saint-Saturnin (80290)",
+      "lat": 49.7642,
+      "lon": 1.79447,
+      "distanceKm": 38.7,
+      "description": "Château à Morvillers-Saint-Saturnin (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20de%20Digeon%20-%20WP%2020190330%2014%2037%2019%20Rich.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1357,6 +1342,20 @@
       "distanceKm": 16.2,
       "description": "Château à Lœuilly (Somme)",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Loeuilly%20-%20ch%C3%A2teau%203947.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "chateau-de-long-14d9d6",
+      "titre": "Château de Long",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Long (80510)",
+      "lat": 50.03865,
+      "lon": 1.98112,
+      "distanceKm": 27.6,
+      "description": "Église située dans la Somme, en France",
+      "descriptionDetaillee": "Le château de Long est une propriété privée ouverte à la visite qui se situe à Long dans le département de la Somme, entre Abbeville et Amiens.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20Long%201a.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1687,6 +1686,20 @@
       "description": "Château à Tailly (Somme)",
       "descriptionDetaillee": "Le château de Tailly-l'Arbre-à-Mouches est une propriété privée située sur le territoire de la commune de Tailly, dans le département de la Somme à l'ouest d'Amiens.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tailly%20ch%C3%A2teau%201.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "chateau-de-tilloloy-aa1435",
+      "titre": "Château de Tilloloy",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Tilloloy (80700)",
+      "lat": 49.6456,
+      "lon": 2.74484,
+      "distanceKm": 42.5,
+      "description": "Château fort français situé à Tilloloy",
+      "descriptionDetaillee": "Tilloloy est une commune française située dans le département de la Somme, en région Hauts-de-France.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20de%20Tilloloy%20by%20CH.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2115,6 +2128,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "eglise-du-sacre-c-ur-d-amiens-6a600c",
+      "titre": "Église du Sacré-Cœur d'Amiens",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Amiens (80000)",
+      "lat": 49.89306,
+      "lon": 2.31222,
+      "distanceKm": 1.2,
+      "description": "Église située dans la Somme, en France",
+      "descriptionDetaillee": "Amiens (/a.mjɛ̃/, en picard : Anmien) est une commune française, préfecture du département de la Somme en région Hauts-de-France.\nCapitale historique de la Picardie, elle est, avec ses 136 449 habitants (au dernier recensement en 2023) appelés Amiénois, la principale ville du département, la deuxième de la région après Lille et la vingt-huitième de France. Située à l'intérieur du triangle Paris - Londres - Bruxelles, elle est le centre du pôle métropolitain du Grand Amiénois regroupant près de 400 000 habitants.\nPremière ville de France en nombre d'inscriptions au patrimoine de l'Unesco, Amiens est célèbre pour sa cathédrale Notre-Dame, joyau de l'art gothique et l'une des plus vastes cathédrales du monde.\nSurnommée la « petite Venise du Nord » en raison des nombreux canaux qui la traversent et des hortillonnages (ensemble de jardins flottants couvrant 300 hectares), Amiens offre un riche patrimoine et des quartiers pittoresques, tém…",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20du%20Sacr%C3%A9-C%C5%93ur%20d%27Amiens%206.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "eglise-notre-dame-d-aumatre-b9d813",
       "titre": "Église Notre-Dame d'Aumâtre",
       "type": "patrimoine",
@@ -2168,20 +2195,6 @@
       "description": "Église située dans la Somme, en France",
       "descriptionDetaillee": "Corbie (en picard: Corbeu) est une commune française située dans le département de la Somme, en région Hauts-de-France.\nLes habitants se nomment les Corbéens et les Corbéennes.\nCorbie est le siège de la communauté de communes du Val de Somme.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/La%20Neuville-sous-Corbie%20%C3%A9glise%201.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
-      "id": "eglise-notre-dame-de-lorette-de-tilloloy-891322",
-      "titre": "Église Notre-Dame de Lorette de Tilloloy",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Tilloloy (80700)",
-      "lat": 49.64613,
-      "lon": 2.7461,
-      "distanceKm": 42.5,
-      "description": "Église située dans la Somme, en France",
-      "descriptionDetaillee": "Tilloloy est une commune française située dans le département de la Somme, en région Hauts-de-France.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tilloloy%20-%20%C3%A9glise%207252.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2350,20 +2363,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "eglise-saint-acheul-d-amiens-1a13f2",
-      "titre": "Église Saint-Acheul d'Amiens",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.88333,
-      "lon": 2.32442,
-      "distanceKm": 2.4,
-      "description": "Église située dans la Somme, en France",
-      "descriptionDetaillee": "L'église Saint-Martin d'Amiens est située à Amiens, dans le département de la Somme. C'est l'église paroissiale du quartier Henriville au sud du centre-ville.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Eglise%20Saint-Acheul%20%284%29.JPG?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "eglise-saint-aignan-de-grivesnes-6180cd",
       "titre": "Église Saint-Aignan de Grivesnes",
       "type": "patrimoine",
@@ -2415,7 +2414,7 @@
       "lon": 1.94441,
       "distanceKm": 25.4,
       "description": "Église située dans la Somme, en France",
-      "descriptionDetaillee": "Warlus est une commune française située dans le département de la Somme, en région Hauts-de-France.",
+      "descriptionDetaillee": "Warlus est une commune française située dans le département du Pas-de-Calais en région Hauts-de-France. Ses habitants sont appelés les Warlusiens. Sa population est de 377 habitants au recensement de 2023, elle connait un pic de population en 1851 avec 436 habitants. Elle est membre de la communauté de communes des Campagnes de l'Artois. La commune s'inscrit dans les « paysages des grandes plaines arrageoises et cambrésiennes » tels qu'ils sont définis dans l'atlas de paysages.\nLe patrimoine architectural de la commune comprend le château et l'église Saint-Lambert qui font l’objet d’une inscription au titre des monuments historiques.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Warlus%2C%20%C3%A9glise%20Saint-Apr%C3%A9%201.jpg?width=640",
       "source": "Wikidata"
     },
@@ -2528,6 +2527,20 @@
       "description": "Château à Senarpont (Somme)",
       "descriptionDetaillee": "Senarpont est une commune française située dans le département de la Somme en région Hauts-de-France.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Senarpont-FR-80-%C3%A9glise-02.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "eglise-saint-didier-de-chaulnes-a26a6b",
+      "titre": "Église Saint-Didier de Chaulnes",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Chaulnes (80320)",
+      "lat": 49.81861,
+      "lon": 2.80083,
+      "distanceKm": 37.2,
+      "description": "Église située dans la Somme, en France",
+      "descriptionDetaillee": "Chaulnes est une commune française située dans le département de la Somme, en région Hauts-de-France.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eglise%20Saint-Didier%20de%20Chaulnes%20%281%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2712,20 +2725,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "eglise-saint-germain-l-ecossais-d-amiens-aa579d",
-      "titre": "Église Saint-Germain-l'Écossais d'Amiens",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.8964,
-      "lon": 2.29639,
-      "distanceKm": 0.2,
-      "description": "Église détruite située dans la Somme, en France",
-      "descriptionDetaillee": "Amiens (/a.mjɛ̃/, en picard : Anmien) est une commune française, préfecture du département de la Somme en région Hauts-de-France.\nCapitale historique de la Picardie, elle est, avec ses 136 449 habitants (au dernier recensement en 2023) appelés Amiénois, la principale ville du département, la deuxième de la région après Lille et la vingt-huitième de France. Située à l'intérieur du triangle Paris - Londres - Bruxelles, elle est le centre du pôle métropolitain du Grand Amiénois regroupant près de 400 000 habitants.\nPremière ville de France en nombre d'inscriptions au patrimoine de l'Unesco, Amiens est célèbre pour sa cathédrale Notre-Dame, joyau de l'art gothique et l'une des plus vastes cathédrales du monde.\nSurnommée la « petite Venise du Nord » en raison des nombreux canaux qui la traversent et des hortillonnages (ensemble de jardins flottants couvrant 300 hectares), Amiens offre un riche patrimoine et des quartiers pittoresques, tém…",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Eglise%20Saint-Germain%20%289%29.JPG?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "eglise-saint-gervais-et-saint-protais-de-querrieu-574e85",
       "titre": "Église Saint-Gervais-et-Saint-Protais de Querrieu",
       "type": "patrimoine",
@@ -2768,6 +2767,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "eglise-saint-gilles-d-abbeville-466427",
+      "titre": "Église Saint-Gilles d'Abbeville",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Abbeville (80100)",
+      "lat": 50.10116,
+      "lon": 1.83988,
+      "distanceKm": 39.9,
+      "description": "Église située dans la Somme, en France",
+      "descriptionDetaillee": "Abbeville /abvil/ est une commune française, sous-préfecture du département de la Somme, en région Hauts-de-France.\nAvec 22 395 habitants en 2023, elle est la 2e commune du département derrière Amiens, ainsi que la 28e de la région Hauts-de-France.\nAncienne capitale du Ponthieu, elle a fait partie de la province puis de la région administrative de Picardie jusqu'en 2015.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abbeville%20%C3%A9glise%20St-Gilles%201.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "eglise-saint-gilles-de-frechencourt-f59ad3",
       "titre": "Église Saint-Gilles de Fréchencourt",
       "type": "patrimoine",
@@ -2793,6 +2806,20 @@
       "description": "Château à Contay (Somme)",
       "descriptionDetaillee": "Le château de Contay est situé sur le territoire de la commune de Contay, dans le département de la Somme au nord d'Amiens dans l'ancienne province de Picardie et depuis 2015 en région des Hauts-de-France.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/CR200804%20France%20Contay%20Eglise.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "eglise-saint-honore-d-amiens-521538",
+      "titre": "Église Saint-Honoré d'Amiens",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Amiens (80000)",
+      "lat": 49.89021,
+      "lon": 2.28961,
+      "distanceKm": 0.6,
+      "description": "Église détruite située dans la Somme, en France",
+      "descriptionDetaillee": "Amiens (/a.mjɛ̃/, en picard : Anmien) est une commune française, préfecture du département de la Somme en région Hauts-de-France.\nCapitale historique de la Picardie, elle est, avec ses 136 449 habitants (au dernier recensement en 2023) appelés Amiénois, la principale ville du département, la deuxième de la région après Lille et la vingt-huitième de France. Située à l'intérieur du triangle Paris - Londres - Bruxelles, elle est le centre du pôle métropolitain du Grand Amiénois regroupant près de 400 000 habitants.\nPremière ville de France en nombre d'inscriptions au patrimoine de l'Unesco, Amiens est célèbre pour sa cathédrale Notre-Dame, joyau de l'art gothique et l'une des plus vastes cathédrales du monde.\nSurnommée la « petite Venise du Nord » en raison des nombreux canaux qui la traversent et des hortillonnages (ensemble de jardins flottants couvrant 300 hectares), Amiens offre un riche patrimoine et des quartiers pittoresques, tém…",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%D0%A5%D1%80%D0%B0%D0%BC%20-%20panoramio%20%285%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2849,20 +2876,6 @@
       "description": "Église à Fourdrinoy (Somme)",
       "descriptionDetaillee": "Fourdrinoy est une commune française située dans le département de la Somme, en région Hauts-de-France.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fourdrinoy%2C%20Somme%2C%20France%20%284%29.JPG?width=640",
-      "source": "Wikidata"
-    },
-    {
-      "id": "eglise-saint-jean-baptiste-de-long-7dba4e",
-      "titre": "Église Saint-Jean-Baptiste de Long",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Long (80510)",
-      "lat": 50.0399,
-      "lon": 1.9818,
-      "distanceKm": 27.7,
-      "description": "Église située dans la Somme, en France",
-      "descriptionDetaillee": "L'église Saint-Jean-Baptiste est une église catholique située à Long, dans le département de la Somme, dans la basse vallée de la Somme. en France.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Long%20%C3%A9glise%201b.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2943,7 +2956,7 @@
       "lat": 50.19603,
       "lon": 2.40507,
       "distanceKm": 34.5,
-      "description": "Église à Lucheux (Somme)",
+      "description": "Château à Lucheux (Somme)",
       "descriptionDetaillee": "Lucheux est une commune française située dans le département de la Somme en région Hauts-de-France.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lucheux%20%C3%A9glise%20et%20ancien%20presbyt%C3%A8re%201.jpg?width=640",
       "source": "Wikidata"
@@ -3041,7 +3054,7 @@
       "lon": 2.00347,
       "distanceKm": 37.9,
       "description": "Église située dans la Somme, en France",
-      "descriptionDetaillee": "L'église Saint-Martin d'Yvrench est située à Yvrench, dans le département de la Somme, au nord-est d'Abbeville.",
+      "descriptionDetaillee": "Yvrench est une commune française située dans le département de la Somme, en région Hauts-de-France.\nDepuis le 20 juillet 2020, la commune fait partie du parc naturel régional Baie de Somme - Picardie maritime.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Yvrench%205.JPG?width=640",
       "source": "Wikidata"
     },
@@ -3283,6 +3296,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "eglise-saint-martin-de-saint-valery-sur-somme-0413bd",
+      "titre": "Église Saint-Martin de Saint-Valery-sur-Somme",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Saint-Valery-sur-Somme (80230)",
+      "lat": 50.1885,
+      "lon": 1.63044,
+      "distanceKm": 57.7,
+      "description": "Jardin associatif public localisé sur la Côte picarde",
+      "descriptionDetaillee": "Saint-Valery-sur-Somme (/sɛ̃.val.ʁi.syʁ.sɔm/) est une commune française située dans le département de la Somme et dans la région des Hauts-de-France.\nElle fait partie du parc naturel régional Baie de Somme - Picardie maritime depuis 2020.\nLa commune fait aussi partie des villages labellisés Pays d'art et d'histoire qui œuvrent à mettre en avant leur patrimoine.\nSaint-Valery-sur-Somme est l'un des trois ports de la baie de Somme, avec Le Crotoy et Le Hourdel (commune de Cayeux-sur-Mer).",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Saint-Valery-sur-Somme%20%C3%A9glise%201b.jpg?width=640",
+      "source": "Wikidata + OpenStreetMap"
+    },
+    {
       "id": "eglise-saint-martin-de-vitz-sur-authie-8c4813",
       "titre": "Église Saint-Martin de Vitz-sur-Authie",
       "type": "patrimoine",
@@ -3294,6 +3321,20 @@
       "description": "Église à Vitz-sur-Authie (Somme)",
       "descriptionDetaillee": "L’Authie est un fleuve côtier du Nord de la France qui se jette dans la Manche après un cours long de 108,18 kilomètres sis dans les départements de la Somme et du Pas-de-Calais, dans le bassin Artois-Picardie. Son cours, orienté ouest - nord-ouest, épouse la direction des autres fleuves côtiers du nord de la France, la Canche au nord, la Somme et la Bresle au sud.\nSon cours régulier, lié à la présence d'un puissant aquifère, a depuis longtemps attiré les hommes qui y ont développé une activité agricole encore dominante aujourd'hui. La vallée de l'Authie, autrefois frontière entre le royaume de France et les possessions des Habsbourgs d'Autriche et d'Espagne, occupée par de nombreux villages et de petites agglomérations, recèle un riche patrimoine architectural, abbayes et châteaux s'égrenant le long des rives du fleuve. Son embouchure formant une vaste baie, comprise entre Fort-Mahon-Plage et Berck, typique des estuaires picards, ab…",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vitz%202.JPG?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "eglise-saint-maurice-d-amiens-eb349a",
+      "titre": "Église Saint-Maurice d'Amiens",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Amiens (80000)",
+      "lat": 49.90369,
+      "lon": 2.28815,
+      "distanceKm": 1.2,
+      "description": "Église détruite située dans la Somme, en France",
+      "descriptionDetaillee": "Amiens (/a.mjɛ̃/, en picard : Anmien) est une commune française, préfecture du département de la Somme en région Hauts-de-France.\nCapitale historique de la Picardie, elle est, avec ses 136 449 habitants (au dernier recensement en 2023) appelés Amiénois, la principale ville du département, la deuxième de la région après Lille et la vingt-huitième de France. Située à l'intérieur du triangle Paris - Londres - Bruxelles, elle est le centre du pôle métropolitain du Grand Amiénois regroupant près de 400 000 habitants.\nPremière ville de France en nombre d'inscriptions au patrimoine de l'Unesco, Amiens est célèbre pour sa cathédrale Notre-Dame, joyau de l'art gothique et l'une des plus vastes cathédrales du monde.\nSurnommée la « petite Venise du Nord » en raison des nombreux canaux qui la traversent et des hortillonnages (ensemble de jardins flottants couvrant 300 hectares), Amiens offre un riche patrimoine et des quartiers pittoresques, tém…",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eglise%20Saint-Maurice%20d%27Amiens%207.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3687,20 +3728,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "eglise-saint-pierre-de-montdidier-b29dc2",
-      "titre": "Église Saint-Pierre de Montdidier",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Montdidier (80500)",
-      "lat": 49.64945,
-      "lon": 2.56728,
-      "distanceKm": 33.5,
-      "description": "Église située dans la Somme, en France",
-      "descriptionDetaillee": "Montdidier est une commune française située dans le département de la Somme, en région Hauts-de-France.\nElle est le chef-lieu de l'arrondissement de Montdidier.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Montdidier%20%C3%A9glise%20St-Pierre%20%28portail%29.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "eglise-saint-pierre-de-poulainville-71d7d5",
       "titre": "Église Saint-Pierre de Poulainville",
       "type": "patrimoine",
@@ -3827,17 +3854,17 @@
       "source": "Wikidata"
     },
     {
-      "id": "eglise-saint-sepulcre-d-abbeville-01d274",
-      "titre": "Église Saint-Sépulcre d'Abbeville",
+      "id": "eglise-saint-sepulcre-de-montdidier-bdcfa0",
+      "titre": "Église Saint-Sépulcre de Montdidier",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "commune": "Abbeville (80100)",
-      "lat": 50.10909,
-      "lon": 1.83752,
-      "distanceKm": 40.5,
+      "commune": "Montdidier (80500)",
+      "lat": 49.6463,
+      "lon": 2.56815,
+      "distanceKm": 33.8,
       "description": "Église située dans la Somme, en France",
-      "descriptionDetaillee": "Abbeville /abvil/ est une commune française, sous-préfecture du département de la Somme, en région Hauts-de-France.\nAvec 22 395 habitants en 2023, elle est la 2e commune du département derrière Amiens, ainsi que la 28e de la région Hauts-de-France.\nAncienne capitale du Ponthieu, elle a fait partie de la province puis de la région administrative de Picardie jusqu'en 2015.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abbeville%20St%20S%C3%A9pulchre.JPG?width=640",
+      "descriptionDetaillee": "Montdidier est une commune française située dans le département de la Somme, en région Hauts-de-France.\nElle est le chef-lieu de l'arrondissement de Montdidier.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Montdidier%20%C3%A9glise%20St-S%C3%A9pulcre%203.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3978,17 +4005,17 @@
       "source": "Wikidata"
     },
     {
-      "id": "eglise-sainte-anne-d-amiens-8f38b0",
-      "titre": "Église Sainte-Anne d'Amiens",
+      "id": "eglise-saint-vincent-de-bertangles-c0d9d0",
+      "titre": "Église Saint-Vincent de Bertangles",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.88742,
-      "lon": 2.30783,
-      "distanceKm": 1.2,
-      "description": "Église située dans la Somme, en France",
-      "descriptionDetaillee": "Amiens (/a.mjɛ̃/, en picard : Anmien) est une commune française, préfecture du département de la Somme en région Hauts-de-France.\nCapitale historique de la Picardie, elle est, avec ses 136 449 habitants (au dernier recensement en 2023) appelés Amiénois, la principale ville du département, la deuxième de la région après Lille et la vingt-huitième de France. Située à l'intérieur du triangle Paris - Londres - Bruxelles, elle est le centre du pôle métropolitain du Grand Amiénois regroupant près de 400 000 habitants.\nPremière ville de France en nombre d'inscriptions au patrimoine de l'Unesco, Amiens est célèbre pour sa cathédrale Notre-Dame, joyau de l'art gothique et l'une des plus vastes cathédrales du monde.\nSurnommée la « petite Venise du Nord » en raison des nombreux canaux qui la traversent et des hortillonnages (ensemble de jardins flottants couvrant 300 hectares), Amiens offre un riche patrimoine et des quartiers pittoresques, tém…",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Eglise%20Sainte-Anne.JPG?width=640",
+      "commune": "Bertangles (80260)",
+      "lat": 49.97184,
+      "lon": 2.30043,
+      "distanceKm": 8.6,
+      "description": "Château français situé à Poulainville",
+      "descriptionDetaillee": "Bertangles est une commune française située dans le département de la Somme en région Hauts-de-France.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bertangles%20%C3%A9glise%203a.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4156,6 +4183,19 @@
       "source": "Wikidata"
     },
     {
+      "id": "gisement-de-saint-acheul-87308a",
+      "titre": "Gisement de Saint-Acheul",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Amiens (80000)",
+      "lat": 49.8786,
+      "lon": 2.3291,
+      "distanceKm": 3,
+      "description": "Site archéologique à Amiens (Somme)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Saint-Acheul_3_2017-06-11.jpg/960px-Saint-Acheul_3_2017-06-11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "Wikidata"
+    },
+    {
       "id": "gisement-du-bois-de-montieres-dbca73",
       "titre": "Gisement du bois de Montières",
       "type": "patrimoine",
@@ -4191,20 +4231,6 @@
       "distanceKm": 1.3,
       "description": "Séminaire à Amiens (Somme)",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Grand%20s%C3%A9minaire%20d%27Amiens.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
-      "id": "grenier-a-sel-de-saint-valery-sur-somme-8916da",
-      "titre": "Grenier à sel de Saint-Valery-sur-Somme",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Saint-Valery-sur-Somme (80230)",
-      "lat": 50.1823,
-      "lon": 1.64328,
-      "distanceKm": 56.5,
-      "description": "Grenier à sel à Saint-Valery-sur-Somme (Somme)",
-      "descriptionDetaillee": "Saint-Valery-sur-Somme (/sɛ̃.val.ʁi.syʁ.sɔm/) est une commune française située dans le département de la Somme et dans la région des Hauts-de-France.\nElle fait partie du parc naturel régional Baie de Somme - Picardie maritime depuis 2020.\nLa commune fait aussi partie des villages labellisés Pays d'art et d'histoire qui œuvrent à mettre en avant leur patrimoine.\nSaint-Valery-sur-Somme est l'un des trois ports de la baie de Somme, avec Le Crotoy et Le Hourdel (commune de Cayeux-sur-Mer).",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Entrep%C3%B4t%20aux%20sels%20de%20Saint-Valery-sur-Somme%203.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4259,20 +4285,6 @@
       "distanceKm": 28.9,
       "description": "Halle à Hornoy-le-Bourg (Somme)",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hornoy-le-Bourg%20-%20Charpente%20de%20la%20halle.JPG?width=640",
-      "source": "Wikidata"
-    },
-    {
-      "id": "herbarium-des-remparts-9cb206",
-      "titre": "Herbarium des Remparts",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Saint-Valery-sur-Somme (80230)",
-      "lat": 50.1889,
-      "lon": 1.63056,
-      "distanceKm": 57.7,
-      "description": "Jardin associatif public localisé sur la Côte picarde",
-      "descriptionDetaillee": "L’Herbarium des Remparts est un jardin associatif ouvert au public, situé à Saint-Valery-sur-Somme sur la Côte picarde, dans le département de la Somme.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/St-Valery-Somme%20Fruticetum%20%282%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4358,19 +4370,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "hotel-des-trois-cailloux-d92c6e",
-      "titre": "Hôtel des Trois-Cailloux",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.8935,
-      "lon": 2.3001,
-      "distanceKm": 0.3,
-      "description": "Hôtel particulier à Amiens (Somme)",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%2C%207%20rue%20Porion.JPG?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "hotel-du-cygne-ba22cb",
       "titre": "Hôtel du Cygne",
       "type": "patrimoine",
@@ -4407,7 +4406,6 @@
       "lon": 2.34558,
       "distanceKm": 29.3,
       "description": "Hôpital à Doullens (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Mus%C3%A9e_Lombart_de_Doullens_1.jpg/960px-Mus%C3%A9e_Lombart_de_Doullens_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4462,16 +4460,16 @@
       "source": "Wikidata"
     },
     {
-      "id": "immeuble-6-rue-saint-jacques-22a9ec",
-      "titre": "Immeuble, 6 rue Saint-Jacques",
+      "id": "immeuble-7-rue-porion-a7ef56",
+      "titre": "Immeuble, 7 rue Porion",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
-      "lat": 49.89569,
-      "lon": 2.29245,
+      "lat": 49.8938,
+      "lon": 2.30027,
       "distanceKm": 0.3,
-      "description": "Immeuble à Amiens (Somme)",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%2C%206%20r%20St-Jacques%20%285%29.jpg?width=640",
+      "description": "Hôtel particulier à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%2C%207%20rue%20Porion.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -4523,7 +4521,6 @@
       "lon": 1.6281,
       "distanceKm": 57.8,
       "description": "Jardin d'agrément situé à Saint-Valery-sur-Somme, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Plage_Baie_Somme_Chauss%C3%A9e_Cap_Hornu_-_Saint-Valery-sur-Somme_%28FR80%29_-_2021-05-29_-_4.jpg/960px-Plage_Baie_Somme_Chauss%C3%A9e_Cap_Hornu_-_Saint-Valery-sur-Somme_%28FR80%29_-_2021-05-29_-_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4536,7 +4533,6 @@
       "lon": 2.17736,
       "distanceKm": 8.5,
       "description": "Jardin d'agrément situé à Ferrières, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Ferri%C3%A8res_ch%C3%A2teau_1.jpg/960px-Ferri%C3%A8res_ch%C3%A2teau_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4549,7 +4545,6 @@
       "lon": 2.57702,
       "distanceKm": 20.8,
       "description": "Jardin d'agrément situé à Marcelcave, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Salle_des_f%C3%AAtes_de_Marcelcave_1.jpg/960px-Salle_des_f%C3%AAtes_de_Marcelcave_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4577,19 +4572,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "jardin-du-chateau-de-digeon-4d4117",
-      "titre": "Jardin du château de Digeon",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Morvillers-Saint-Saturnin (80290)",
-      "lat": 49.76444,
-      "lon": 1.79694,
-      "distanceKm": 38.6,
-      "description": "Château à Morvillers-Saint-Saturnin (Somme)",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20de%20Digeon%20-%20WP%2020190330%2014%2037%2019%20Rich.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "jardin-du-chateau-de-maizicourt-415b0c",
       "titre": "Jardin du château de Maizicourt",
       "type": "patrimoine",
@@ -4612,7 +4594,6 @@
       "lon": 1.63436,
       "distanceKm": 57.4,
       "description": "Jardin d'agrément situé à Saint-Valery-sur-Somme, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Saint-Valery-sur-Somme%2C_oriel%2C_quai_Blavet_3.jpg/960px-Saint-Valery-sur-Somme%2C_oriel%2C_quai_Blavet_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4723,6 +4704,32 @@
       "source": "Wikidata"
     },
     {
+      "id": "mairie-de-chaulnes-91ba1e",
+      "titre": "Mairie de Chaulnes",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Chaulnes (80320)",
+      "lat": 49.81864,
+      "lon": 2.7988,
+      "distanceKm": 37,
+      "description": "Siège municipal de Chaulnes, dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaulnes%20Place%20de%20l%27H%C3%B4tel-de-ville.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "maison-a-pans-de-bois-rue-des-soufflets-a-rue-3987ff",
+      "titre": "Maison à pans de bois, rue des Soufflets à Rue",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Rue (80120)",
+      "lat": 50.27304,
+      "lon": 1.66721,
+      "distanceKm": 61.5,
+      "description": "Maison à Rue (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Maison%20%C3%A0%20pans%20de%20bois%2C%20rue%20des%20Soufflets%20%C3%A0%20Rue.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "maison-de-l-atlante-d483a1",
       "titre": "Maison de l'Atlante",
       "type": "patrimoine",
@@ -4731,7 +4738,7 @@
       "lat": 49.8922,
       "lon": 2.29589,
       "distanceKm": 0.2,
-      "description": "Église située dans la Somme, en France",
+      "description": "Maison à Amiens (Somme)",
       "descriptionDetaillee": "La maison de l'Atlante ou maison du Samson est un monument historique, sise rue Jules-Lardière, à Amiens.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Maison%20du%20Samson.jpg?width=640",
       "source": "Wikidata"
@@ -5120,6 +5127,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "monument-allemand-de-chaulnes-56ec29",
+      "titre": "Monument allemand de Chaulnes",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Chaulnes (80320)",
+      "lat": 49.8164,
+      "lon": 2.8047,
+      "distanceKm": 37.5,
+      "description": "Monument situé dans la Somme, en France",
+      "descriptionDetaillee": "Chaulnes est une commune française située dans le département de la Somme, en région Hauts-de-France.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaulnes%2C%20monument%20allemand.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "monument-allemand-de-flaucourt-4a5ec0",
       "titre": "Monument allemand de Flaucourt",
       "type": "patrimoine",
@@ -5257,17 +5278,17 @@
       "source": "Wikidata"
     },
     {
-      "id": "moulin-passe-avant-b43de1",
-      "titre": "Moulin Passe-Avant",
+      "id": "moulin-passe-arriere-b5b968",
+      "titre": "Moulin Passe-Arrière",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
-      "lat": 49.9007,
-      "lon": 2.30024,
+      "lat": 49.90076,
+      "lon": 2.30047,
       "distanceKm": 0.8,
       "description": "Moulin à eau à Amiens (Somme)",
-      "descriptionDetaillee": "Le moulin Passe-Avant est un moulin à eau situé 186 rue Saint-Leu à Amiens, dans le département de la Somme.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Moulins%20de%20Passe-Avant%20et%20Passe-Arri%C3%A8re.JPG?width=640",
+      "descriptionDetaillee": "Le moulin Passe-Arrière est un moulin à eau situé 186 rue Saint-Leu à Amiens, dans le département de la Somme.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Moulins%20de%20Passe-Avant%20et%20Passe-Arri%C3%A8re%20%285%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -5285,17 +5306,17 @@
       "source": "Wikidata"
     },
     {
-      "id": "palais-de-l-eveche-d-amiens-479d83",
-      "titre": "Palais de l'Évêché d'Amiens",
+      "id": "palais-de-justice-d-amiens-e41ba9",
+      "titre": "Palais de justice d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
-      "lat": 49.8951,
-      "lon": 2.30246,
-      "distanceKm": 0.5,
+      "lat": 49.89275,
+      "lon": 2.3015,
+      "distanceKm": 0.4,
       "description": "Palais épiscopal situé à Amiens, dans la Somme, en France",
       "descriptionDetaillee": "Amiens (/a.mjɛ̃/, en picard : Anmien) est une commune française, préfecture du département de la Somme en région Hauts-de-France.\nCapitale historique de la Picardie, elle est, avec ses 136 449 habitants (au dernier recensement en 2023) appelés Amiénois, la principale ville du département, la deuxième de la région après Lille et la vingt-huitième de France. Située à l'intérieur du triangle Paris - Londres - Bruxelles, elle est le centre du pôle métropolitain du Grand Amiénois regroupant près de 400 000 habitants.\nPremière ville de France en nombre d'inscriptions au patrimoine de l'Unesco, Amiens est célèbre pour sa cathédrale Notre-Dame, joyau de l'art gothique et l'une des plus vastes cathédrales du monde.\nSurnommée la « petite Venise du Nord » en raison des nombreux canaux qui la traversent et des hortillonnages (ensemble de jardins flottants couvrant 300 hectares), Amiens offre un riche patrimoine et des quartiers pittoresques, tém…",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Palais%20%C3%A9piscopal%20d%27Amiens%2C%20%C3%89cole%20sup%C3%A9rieure%20de%20commerce%20d%27Amiens-3383.jpg?width=640",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/P7210050%20Palais%20de%20justice%20Amiens.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -5310,6 +5331,20 @@
       "description": "Parc public situé à Abbeville",
       "descriptionDetaillee": "Le parc d'Émonville est un jardin public situé dans le centre-ville d'Abbeville. Il est attenant au jardin du Carmel.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Parc-et-Hotel-d%27Emonville-DSC%200134.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "parc-de-l-eveche-d-amiens-c481a8",
+      "titre": "Parc de l'Evéché d'Amiens",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Amiens (80000)",
+      "lat": 49.89482,
+      "lon": 2.30371,
+      "distanceKm": 0.6,
+      "description": "Château, abbaye & monument à Amiens.",
+      "descriptionDetaillee": "Amiens (/a.mjɛ̃/, en picard : Anmien) est une commune française, préfecture du département de la Somme en région Hauts-de-France.\nCapitale historique de la Picardie, elle est, avec ses 136 449 habitants (au dernier recensement en 2023) appelés Amiénois, la principale ville du département, la deuxième de la région après Lille et la vingt-huitième de France. Située à l'intérieur du triangle Paris - Londres - Bruxelles, elle est le centre du pôle métropolitain du Grand Amiénois regroupant près de 400 000 habitants.\nPremière ville de France en nombre d'inscriptions au patrimoine de l'Unesco, Amiens est célèbre pour sa cathédrale Notre-Dame, joyau de l'art gothique et l'une des plus vastes cathédrales du monde.\nSurnommée la « petite Venise du Nord » en raison des nombreux canaux qui la traversent et des hortillonnages (ensemble de jardins flottants couvrant 300 hectares), Amiens offre un riche patrimoine et des quartiers pittoresques, tém…",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Palais%20%C3%A9piscopal%20d%27Amiens%2C%20%C3%89cole%20sup%C3%A9rieure%20de%20commerce%20d%27Amiens-3383.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5518,20 +5553,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "porte-de-nevers-193af4",
-      "titre": "Porte de Nevers",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Saint-Valery-sur-Somme (80230)",
-      "lat": 50.18826,
-      "lon": 1.63099,
-      "distanceKm": 57.6,
-      "description": "Porte à Saint-Valery-sur-Somme (Somme)",
-      "descriptionDetaillee": "Saint-Valery-sur-Somme (/sɛ̃.val.ʁi.syʁ.sɔm/) est une commune française située dans le département de la Somme et dans la région des Hauts-de-France.\nElle fait partie du parc naturel régional Baie de Somme - Picardie maritime depuis 2020.\nLa commune fait aussi partie des villages labellisés Pays d'art et d'histoire qui œuvrent à mettre en avant leur patrimoine.\nSaint-Valery-sur-Somme est l'un des trois ports de la baie de Somme, avec Le Crotoy et Le Hourdel (commune de Cayeux-sur-Mer).",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/PSvalery%209176.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "porte-guillaume-bc0faa",
       "titre": "Porte Guillaume",
       "type": "patrimoine",
@@ -5595,7 +5616,7 @@
       "lat": 49.89316,
       "lon": 2.28355,
       "distanceKm": 0.9,
-      "description": "Gare ferroviaire française",
+      "description": "Église située dans la Somme, en France",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20St%20Roch%20%28ext%C3%A9rieur%29.jpg?width=640",
       "source": "Wikidata"
     },
@@ -5663,6 +5684,19 @@
       "description": "Entreprise sucrière de la Somme",
       "descriptionDetaillee": "La sucrerie d’Eppeville est une usine sucrière française située à Eppeville (Somme) emblématique de la reconstruction de la Haute-Somme par suite des destructions de la Première Guerre mondiale, notamment dans la région naturelle du Santerre, et inventoriée à ce titre . La sucrerie d'Eppeville a fermé ses portes en février 2020.\nC'est un établissement de la société Saint Louis Sucre.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eppeville-suikerfabriek.JPG?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "terrain-de-longue-paume-de-chaulnes-3b92ad",
+      "titre": "Terrain de longue paume de Chaulnes",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Chaulnes (80320)",
+      "lat": 49.8191,
+      "lon": 2.80131,
+      "distanceKm": 37.2,
+      "description": "Installation sportive à Chaulnes (Somme)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Eglise_Saint-Didier_de_Chaulnes_%2811%29.jpg/960px-Eglise_Saint-Didier_de_Chaulnes_%2811%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -5748,19 +5782,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "usine-hydro-electrique-de-long-b04930",
-      "titre": "Usine hydro-électrique de Long",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Long (80510)",
-      "lat": 50.03536,
-      "lon": 1.98327,
-      "distanceKm": 27.3,
-      "description": "Usine à Long (Somme)",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Long%20%28usine%20hydro-%C3%A9lectrique%29%206946.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "usine-saint-freres-713689",
       "titre": "Usine Saint Frères",
       "type": "patrimoine",
@@ -5800,6 +5821,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "historial-de-la-grande-guerre-776710",
+      "titre": "Historial de la Grande Guerre",
+      "type": "patrimoine",
+      "categorie": "Musée & lieu culturel",
+      "commune": "Péronne (80200)",
+      "lat": 49.92917,
+      "lon": 2.93083,
+      "distanceKm": 45.6,
+      "description": "Musée d'Histoire comparée (Somme)",
+      "descriptionDetaillee": "L'Historial de la Grande Guerre est situé à Péronne, dans le département de la Somme. C’est à la fois un musée d'histoire de la Première Guerre mondiale, un centre international de recherches et un centre de documentation. C'est un « Musée de France ».",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/P%C3%A9ronne%20foss%C3%A9%20du%20ch%C3%A2teau%20avec%20vue%20vers%20%C3%A9glise.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "maison-de-jules-verne-c0d808",
       "titre": "Maison de Jules Verne",
       "type": "patrimoine",
@@ -5811,20 +5846,6 @@
       "description": "Cirque d'hiver à Amiens (Somme)",
       "descriptionDetaillee": "La Maison de Jules Verne ou Maison à la Tour est une demeure-musée d'Amiens, dans laquelle Jules Verne a vécu de 1882 à 1900. Ce musée, à l'intersection du 2 rue Charles-Dubois et du boulevard Jules-Verne, commémore la vie, l'œuvre et l'action publique de l'écrivain, qui y a composé une quarantaine des romans à succès de ses « Voyages extraordinaires ». Certains éléments de la maison sont inscrits au titre des monuments historiques depuis 1998 ; elle est labellisée Maisons des Illustres depuis 2011.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20Maison%20Jules%20Verne%201.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
-      "id": "musee-alfred-danicourt-5ef018",
-      "titre": "Musée Alfred-Danicourt",
-      "type": "patrimoine",
-      "categorie": "Musée & lieu culturel",
-      "commune": "Péronne (80200)",
-      "lat": 49.92917,
-      "lon": 2.93083,
-      "distanceKm": 45.6,
-      "description": "Musée d'Histoire comparée (Somme)",
-      "descriptionDetaillee": "Le Musée Alfred-Danicourt est un musée municipal labellisé Musée de France situé à Péronne, dans le département de la Somme, qui rassemble des collections archéologiques pour l’essentiel, et des œuvres d’art venant d'achats mais aussi de dons et legs privés. L'intégralité des dépôts de l'État fut perdue pendant la Grande Guerre. Le musée est situé dans l’hôtel de ville de Péronne.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/P%C3%A9ronne%20H%C3%B4tel-de-ville%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5949,7 +5970,7 @@
       "lon": 2.5667,
       "distanceKm": 19.5,
       "description": "Lieu de mémoire & mémorial à Le Hamel.",
-      "descriptionDetaillee": "Beaumont-Hamel est une commune française située dans le département de la Somme en région Hauts-de-France.\nC'est une des communes du Circuit du Souvenir.",
+      "descriptionDetaillee": "La bataille du Hamel (4 juillet 1918) est une attaque planifiée par les troupes de l'Australian Imperial Force contre les positions allemandes près du bourg picard du Hamel dans la Somme, pendant la Première Guerre mondiale.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%A9morial%20australien%20du%20Hamel%203.jpg?width=640",
       "source": "Wikidata"
     },
@@ -6297,7 +6318,6 @@
       "distanceKm": 9.2,
       "description": "Parcours reliant Ailly-sur-Noye à Pommera.",
       "descriptionDetaillee": "L'aire d'attraction d'Amiens est un zonage d'étude défini par l'Insee pour caractériser l’influence de la commune d'Amiens sur les communes environnantes. Publiée en octobre 2020, elle se substitue à l'aire urbaine d'Amiens, qui comportait 254 communes dans le zonage de 2010.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Monument_aux_morts_de_Blangy-Tronville_2.jpg/960px-Monument_aux_morts_de_Blangy-Tronville_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6324,7 +6344,6 @@
       "distanceKm": 28.4,
       "description": "Parcours reliant Amiens à Saint-Valéry-sur-Somme.",
       "descriptionDetaillee": "Cocquerel est une commune française située dans le département de la Somme en région Hauts-de-France.\nLa commune fait partie du parc naturel régional Baie de Somme - Picardie maritime et des villages labellisés Pays d'art et d'histoire qui œuvrent à mettre en avant leur patrimoine.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/%C3%89glise_Saint-Jean-Baptiste_de_Long_2.jpg/960px-%C3%89glise_Saint-Jean-Baptiste_de_Long_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6364,7 +6383,7 @@
       "distanceKm": 61.6,
       "description": "Sentier & randonnée à Rue.",
       "descriptionDetaillee": "Le terme château désigne deux types de bâtiments : la forteresse médiévale (château fort) et la résidence seigneuriale de prestige (château d'apparat).\nÀ l'origine, le château est une construction du Moyen Âge qui cumule plusieurs fonctions : militaire, en assurant le contrôle d'un territoire ou une frontière ; symbolique et politique, en matérialisant l'emprise d'un homme ou d'un lignage sur un domaine ; publique, comme lieu de réception et, lorsqu'il détient le droit de ban, de perception de l'impôt et pour rendre la justice ; et d'habitation. Les premiers châteaux furent construits en bois, souvent sur une élévation de terre, une motte dite « castrale » ou « féodale », on parle alors de châteaux de terres, bâtis en terre et en bois, remplacés par les châteaux de pierres, que l'on a coutume d’appeler châteaux forts.\nÀ la Renaissance, les rois de France, bientôt imités par leurs vassaux, décidèrent de construire ou d'aménager leurs…",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Histoire_de_France%2C_depuis_les_temps_les_plus_recul%C3%A9s_jusqu%27en_1789_%28IA_histoiredefrance05mart%29.pdf/page1-500px-Histoire_de_France%2C_depuis_les_temps_les_plus_recul%C3%A9s_jusqu%27en_1789_%28IA_histoiredefrance05mart%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Espaces_libres_et_Fortifications_-_Albert_THOMAS.pdf/page1-960px-Espaces_libres_et_Fortifications_-_Albert_THOMAS.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6406,7 +6425,6 @@
       "distanceKm": 28.4,
       "description": "Sentier & randonnée à Authie.",
       "descriptionDetaillee": "Nampont, parfois appelée Nampont-Saint-Martin, est une commune française située dans le département de la Somme, en région Hauts-de-France.\nDepuis juillet 2020, la commune fait partie du parc naturel régional Baie de Somme - Picardie maritime.\nLa commune fait partie des villages labellisés Pays d'art et d'histoire qui œuvrent à mettre en avant leur patrimoine.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Authie_%28Somme%29_en_avril_2014_05.JPG/960px-Authie_%28Somme%29_en_avril_2014_05.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6433,7 +6451,6 @@
       "lon": 1.94547,
       "distanceKm": 36.3,
       "description": "Sentier & randonnée à Saint-Riquier.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Saint-Riquier%2C_house_10_Place_de_l%27%C3%A9glise.JPG/960px-Saint-Riquier%2C_house_10_Place_de_l%27%C3%A9glise.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6474,7 +6491,7 @@
       "distanceKm": 4.3,
       "description": "Parcours reliant Amiens à Compiègne.",
       "descriptionDetaillee": "Amiens (/a.mjɛ̃/, en picard : Anmien) est une commune française, préfecture du département de la Somme en région Hauts-de-France.\nCapitale historique de la Picardie, elle est, avec ses 136 449 habitants (au dernier recensement en 2023) appelés Amiénois, la principale ville du département, la deuxième de la région après Lille et la vingt-huitième de France. Située à l'intérieur du triangle Paris - Londres - Bruxelles, elle est le centre du pôle métropolitain du Grand Amiénois regroupant près de 400 000 habitants.\nPremière ville de France en nombre d'inscriptions au patrimoine de l'Unesco, Amiens est célèbre pour sa cathédrale Notre-Dame, joyau de l'art gothique et l'une des plus vastes cathédrales du monde.\nSurnommée la « petite Venise du Nord » en raison des nombreux canaux qui la traversent et des hortillonnages (ensemble de jardins flottants couvrant 300 hectares), Amiens offre un riche patrimoine et des quartiers pittoresques, tém…",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Amiens_-_Val-d%27Avre%2C_Amiens%2C_France_-_panoramio.jpg/960px-Amiens_-_Val-d%27Avre%2C_Amiens%2C_France_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Autorail_73500_Compi%C3%A8gne-Amiens_en_gare_d%27Estr%C3%A9es_St_Denis.JPG/960px-Autorail_73500_Compi%C3%A8gne-Amiens_en_gare_d%27Estr%C3%A9es_St_Denis.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6501,7 +6518,6 @@
       "distanceKm": 30.9,
       "description": "Balisage / gestion : CC Nord Picardie.",
       "descriptionDetaillee": "Paris-Roubaix est l'une des plus anciennes courses cyclistes, créée en 1896 par Théodore Vienne après l'ouverture du nouveau vélodrome de Roubaix. Cette Classique flandrienne s'est disputée tous les ans jusqu'à nos jours, interrompue seulement par les deux guerres mondiales et la pandémie de Covid-19. Elle a maintenant lieu en avril, une semaine après le Tour des Flandres, donc souvent le deuxième dimanche du mois qui peut également être le dimanche de Pâques. Depuis 1966, elle ne part plus de la région parisienne mais de l'Oise dans les Hauts-de-France : de Chantilly de 1966 à 1976 et de Compiègne, depuis 1977, avant de parcourir plus de 250 kilomètres vers le Nord.\nSurnommée « l'enfer du Nord », « la dure des dures » comme le vantent les affiches de la 106e édition, « la Pascale », « la reine des classiques », ou encore « la plus belle des classiques », la course inclut plusieurs secteurs pavés, tel le décisif « Carrefour de l'Arbr…",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Doullens%2C_cimeti%C3%A8re_communal_%28carr%C3%A9_militaire_britannique_A%29.jpg/960px-Doullens%2C_cimeti%C3%A8re_communal_%28carr%C3%A9_militaire_britannique_A%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6540,7 +6556,6 @@
       "distanceKm": 26.5,
       "description": "Distance estimée : 1,8 km.",
       "descriptionDetaillee": "L'électrification du réseau ferré en France est un processus toujours en cours d’équipement des lignes de chemin de fer en installations fixes permettant la traction électrique, principalement en 25 kV alternatif ou en 1 500 V continu. Environ 55 % du réseau ferré français en service est électrifié. L'électrification des lignes secondaires étant très coûteuse, des solutions partielles ou bien alternatives sont donc recherchées ou en combinant les deux, dont le train à hydrogène, hybride ou doté de batteries ou utilisant des biocarburants (liquide ou gazeux).",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Longpr%C3%A9-les-Corps-Saints%2C_monument_%C3%A0_la_m%C3%A9moire_des_Fran%C3%A7ais_morts_de_la_d%C3%A9fense_de_la_patrie_28_d%C3%A9cembre_1870_2.jpg/960px-Longpr%C3%A9-les-Corps-Saints%2C_monument_%C3%A0_la_m%C3%A9moire_des_Fran%C3%A7ais_morts_de_la_d%C3%A9fense_de_la_patrie_28_d%C3%A9cembre_1870_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6862,7 +6877,6 @@
       "distanceKm": 11.9,
       "description": "Sentier & randonnée à Grattepanche.",
       "descriptionDetaillee": "Grattepanche est une commune française située dans le département de la Somme en région Hauts-de-France.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Grattepanche_%C3%A9glise.jpg/960px-Grattepanche_%C3%A9glise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7025,7 +7039,7 @@
       "lon": 1.60745,
       "distanceKm": 67.2,
       "description": "Sentier & randonnée à Quend.",
-      "descriptionDetaillee": "Brucamps est une commune française située dans le département de la Somme en région Hauts-de-France.",
+      "descriptionDetaillee": "Long est une commune française située dans le département de la Somme, en région Hauts-de-France.\nLa commune fait partie des villages labellisés Pays d'art et d'histoire.",
       "source": "OpenStreetMap"
     },
     {
@@ -7297,7 +7311,7 @@
       "distanceKm": 38.2,
       "description": "Sentier & randonnée à Mareuil-Caubert.",
       "descriptionDetaillee": "Mareuil-Caubert est une commune française située dans le département de la Somme, en région Hauts-de-France.\nLa commune fait partie depuis juillet 2020 du Parc naturel régional Baie de Somme - Picardie maritime et des villages labellisés Pays d'art et d'histoire qui œuvrent à mettre en avant leur patrimoine.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Bray-l%C3%A8s-Mareuil_-_bo%C3%AEte_%C3%A0_livres.jpg/960px-Bray-l%C3%A8s-Mareuil_-_bo%C3%AEte_%C3%A0_livres.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Mareuil-Caubert_%28Fr-80%29%2C_grand_%C3%A9tang.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
       "source": "OpenStreetMap"
     },
     {
@@ -7311,7 +7325,6 @@
       "distanceKm": 29.2,
       "description": "Sentier & randonnée à Cocquerel.",
       "descriptionDetaillee": "Cocquerel est une commune française située dans le département de la Somme en région Hauts-de-France.\nLa commune fait partie du parc naturel régional Baie de Somme - Picardie maritime et des villages labellisés Pays d'art et d'histoire qui œuvrent à mettre en avant leur patrimoine.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/%C3%89glise_Saint-Jean-Baptiste_de_Long_2.jpg/960px-%C3%89glise_Saint-Jean-Baptiste_de_Long_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7760,7 +7773,6 @@
       "distanceKm": 63,
       "description": "Distance estimée : 28 km • 789C1.",
       "descriptionDetaillee": "Jean-Jacques Rousseau, né le 28 juin 1712 à Genève et mort le 2 juillet 1778 à Ermenonville, est un écrivain, philosophe et musicien genevois. Orphelin de mère très jeune, éduqué dans un milieu populaire, il mène une vie marquée par l'errance. Si ses ouvrages l'ont rendu célèbre dans toute l'Europe, ils lui valent aussi des conflits avec l'Église catholique et la République de Genève, ce qui l'oblige à souvent changer de résidence et alimente un sentiment de persécution de plus en plus aigu.\nPassionné par la musique, Rousseau tente d'abord de se faire connaître en ce domaine. Il rencontre un réel succès avec Le Devin du village (1752), premier opéra-comique français. Son ami Diderot lui confie la responsabilité de la section de l'Encyclopédie consacrée à la musique. Dès lors associé par le public au mouvement philosophique des Lumières, il s'en démarque progressivement en affirmant l'importance du sentiment et de la sensibilité par o…",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/80410_Cayeux-sur-Mer%2C_France_-_panoramio_%289%29.jpg/960px-80410_Cayeux-sur-Mer%2C_France_-_panoramio_%289%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7865,7 +7877,6 @@
       "distanceKm": 27.1,
       "description": "Balisage / gestion : CD80.",
       "descriptionDetaillee": "Amiens (/a.mjɛ̃/, en picard : Anmien) est une commune française, préfecture du département de la Somme en région Hauts-de-France.\nCapitale historique de la Picardie, elle est, avec ses 136 449 habitants (au dernier recensement en 2023) appelés Amiénois, la principale ville du département, la deuxième de la région après Lille et la vingt-huitième de France. Située à l'intérieur du triangle Paris - Londres - Bruxelles, elle est le centre du pôle métropolitain du Grand Amiénois regroupant près de 400 000 habitants.\nPremière ville de France en nombre d'inscriptions au patrimoine de l'Unesco, Amiens est célèbre pour sa cathédrale Notre-Dame, joyau de l'art gothique et l'une des plus vastes cathédrales du monde.\nSurnommée la « petite Venise du Nord » en raison des nombreux canaux qui la traversent et des hortillonnages (ensemble de jardins flottants couvrant 300 hectares), Amiens offre un riche patrimoine et des quartiers pittoresques, tém…",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Albert%2C_cimeti%C3%A8re_militaire_britannique_Bouzincourt_Ridge_1.jpg/960px-Albert%2C_cimeti%C3%A8re_militaire_britannique_Bouzincourt_Ridge_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7893,7 +7904,6 @@
       "distanceKm": 26.6,
       "description": "Parcours reliant Amiens à Dainville.",
       "descriptionDetaillee": "Doullens (prononcé [d̪ulɑ̃]) est une commune française située dans le département de la Somme en région Hauts-de-France.\nC'est dans la grande salle de l'hôtel de ville qu'est signée, le 26 mars 1918, l'acte confiant au général Foch, le « Commandement unique des forces alliées sur le front occidental » lors de la Première Guerre mondiale.\nDoullens abrite, jusqu'en 2006, la base aérienne 922 Doullens, support de la station radar de Lucheux.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Acheux-en-Ami%C3%A9nois_%C3%A9glise_1.jpg/960px-Acheux-en-Ami%C3%A9nois_%C3%A9glise_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7958,6 +7968,20 @@
       "description": "Parcours reliant Albert à Compiègne.",
       "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Soy%C3%A9court%2C_calvaire_%22Jubil%C3%A9_1934%22.jpg/960px-Soy%C3%A9court%2C_calvaire_%22Jubil%C3%A9_1934%22.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
+    },
+    {
+      "id": "canal-maritime-d-abbeville-a-saint-valery-sur-somme-2c5c82",
+      "titre": "Canal maritime d'Abbeville à Saint-Valery-sur-Somme",
+      "type": "balade",
+      "categorie": "Balade nautique & sur l'eau",
+      "commune": "Saint-Valery-sur-Somme (80230)",
+      "lat": 50.17667,
+      "lon": 1.64861,
+      "distanceKm": 55.9,
+      "description": "Balade nautique & sur l'eau à Saint-Valery-sur-Somme.",
+      "descriptionDetaillee": "Saint-Valery-sur-Somme (/sɛ̃.val.ʁi.syʁ.sɔm/) est une commune française située dans le département de la Somme et dans la région des Hauts-de-France.\nElle fait partie du parc naturel régional Baie de Somme - Picardie maritime depuis 2020.\nLa commune fait aussi partie des villages labellisés Pays d'art et d'histoire qui œuvrent à mettre en avant leur patrimoine.\nSaint-Valery-sur-Somme est l'un des trois ports de la baie de Somme, avec Le Crotoy et Le Hourdel (commune de Cayeux-sur-Mer).",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Pont_sur_le_canal_de_la_Somme.jpg/960px-Pont_sur_le_canal_de_la_Somme.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "Wikidata"
     },
     {
       "id": "arrete-de-protection-de-biotope-cordon-de-galets-de-la-molli-fa89ca",
