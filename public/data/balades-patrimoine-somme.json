@@ -1,7 +1,7 @@
 {
   "departement": "Somme (80)",
-  "misAJourLe": "2026-12-09T18:56:38.913Z",
-  "total": 650,
+  "misAJourLe": "2026-12-09T19:10:51.078Z",
+  "total": 612,
   "items": [
     {
       "id": "beffroi-d-abbeville-744917",
@@ -76,15 +76,15 @@
       "source": "Wikidata"
     },
     {
-      "id": "eglise-saint-jacques-le-majeur-et-saint-jean-baptiste-de-fol-34e20d",
-      "titre": "église Saint-Jacques-le-Majeur-et-Saint-Jean-Baptiste de Folleville",
+      "id": "chateau-de-folleville-fa60a9",
+      "titre": "château de Folleville",
       "type": "patrimoine",
       "categorie": "Site UNESCO & patrimoine majeur",
       "commune": "Folleville (80250)",
-      "lat": 49.67666,
-      "lon": 2.36352,
-      "distanceKm": 24.7,
-      "description": "Église située dans la Somme, en France",
+      "lat": 49.6771,
+      "lon": 2.36253,
+      "distanceKm": 24.6,
+      "description": "Château à Folleville (Somme)",
       "source": "Wikidata"
     },
     {
@@ -256,18 +256,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "abbaye-notre-dame-de-willencourt-806792",
-      "titre": "abbaye Notre-Dame de Willencourt",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Abbeville (80100)",
-      "lat": 50.11139,
-      "lon": 1.82929,
-      "distanceKm": 41.2,
-      "description": "Abbaye à Abbeville (Somme)",
-      "source": "Wikidata"
-    },
-    {
       "id": "abbaye-saint-jean-des-premontres-d-amiens-dababf",
       "titre": "abbaye Saint-Jean-des-Prémontrés d'Amiens",
       "type": "patrimoine",
@@ -280,14 +268,14 @@
       "source": "Wikidata"
     },
     {
-      "id": "abbaye-saint-michel-de-doullens-4f6576",
-      "titre": "abbaye Saint-Michel de Doullens",
+      "id": "abbaye-saint-martin-aux-jumeaux-079798",
+      "titre": "abbaye Saint-Martin-aux-Jumeaux",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "commune": "Doullens (80600)",
-      "lat": 50.1575,
-      "lon": 2.34139,
-      "distanceKm": 29.5,
+      "commune": "Amiens (80000)",
+      "lat": 49.88333,
+      "lon": 2.32442,
+      "distanceKm": 2.4,
       "description": "Abbaye située dans la Somme, en France",
       "source": "Wikidata"
     },
@@ -313,18 +301,6 @@
       "lon": 2.15854,
       "distanceKm": 19.8,
       "description": "Abbaye française",
-      "source": "Wikidata"
-    },
-    {
-      "id": "abbeville-509f3b",
-      "titre": "Abbeville",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Abbeville (80100)",
-      "lat": 50.10212,
-      "lon": 1.82419,
-      "distanceKm": 40.9,
-      "description": "Gare ferroviaire française",
       "source": "Wikidata"
     },
     {
@@ -556,18 +532,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "chapelle-de-l-ancien-couvent-sainte-philomene-d-amiens-8aa02d",
-      "titre": "chapelle de l'ancien couvent Sainte-Philomène d'Amiens",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.89444,
-      "lon": 2.3053,
-      "distanceKm": 0.7,
-      "description": "Chapelle située dans la Somme, en France",
-      "source": "Wikidata"
-    },
-    {
       "id": "chapelle-de-l-hospice-de-rue-0c6a01",
       "titre": "chapelle de l'Hospice de Rue",
       "type": "patrimoine",
@@ -796,30 +760,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "chateau-d-en-haut-de-belloy-sur-somme-3e1283",
-      "titre": "château d'En-Haut de Belloy-sur-Somme",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Belloy-sur-Somme (80310)",
-      "lat": 49.96993,
-      "lon": 2.1381,
-      "distanceKm": 14.1,
-      "description": "Château à Belloy-sur-Somme (Somme)",
-      "source": "Wikidata"
-    },
-    {
-      "id": "chateau-d-essertaux-61cf70",
-      "titre": "château d'Essertaux",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Essertaux (80160)",
-      "lat": 49.7408,
-      "lon": 2.23972,
-      "distanceKm": 17.5,
-      "description": "Château fort français",
-      "source": "Wikidata"
-    },
-    {
       "id": "chateau-d-etrejust-4862c0",
       "titre": "château d'Étréjust",
       "type": "patrimoine",
@@ -964,18 +904,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "chateau-de-bertangles-aaa8be",
-      "titre": "château de Bertangles",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Poulainville (80260)",
-      "lat": 49.96541,
-      "lon": 2.31,
-      "distanceKm": 8,
-      "description": "Château français situé à Poulainville",
-      "source": "Wikidata"
-    },
-    {
       "id": "chateau-de-boufflers-86cc9d",
       "titre": "château de Boufflers",
       "type": "patrimoine",
@@ -1072,30 +1000,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "chateau-de-chaulnes-826394",
-      "titre": "château de Chaulnes",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Chaulnes (80320)",
-      "lat": 49.817,
-      "lon": 2.7967,
-      "distanceKm": 36.9,
-      "description": "Château à Chaulnes (Somme)",
-      "source": "Wikidata"
-    },
-    {
-      "id": "chateau-de-chaussoy-epagny-a6c15d",
-      "titre": "château de Chaussoy-Epagny",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Chaussoy-Epagny (80250)",
-      "lat": 49.72504,
-      "lon": 2.32786,
-      "distanceKm": 19,
-      "description": "Château à Chaussoy-Epagny (Somme)",
-      "source": "Wikidata"
-    },
-    {
       "id": "chateau-de-contay-2bedf4",
       "titre": "château de Contay",
       "type": "patrimoine",
@@ -1132,15 +1036,15 @@
       "source": "Wikidata"
     },
     {
-      "id": "chateau-de-davenescourt-f414f0",
-      "titre": "château de Davenescourt",
+      "id": "chateau-de-digeon-71286a",
+      "titre": "château de Digeon",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "commune": "Davenescourt (80500)",
-      "lat": 49.71134,
-      "lon": 2.59772,
-      "distanceKm": 29.7,
-      "description": "Château à Davenescourt (Somme)",
+      "commune": "Morvillers-Saint-Saturnin (80290)",
+      "lat": 49.7642,
+      "lon": 1.79447,
+      "distanceKm": 38.7,
+      "description": "Château à Morvillers-Saint-Saturnin (Somme)",
       "source": "Wikidata"
     },
     {
@@ -1180,18 +1084,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "chateau-de-flesselles-c39dd7",
-      "titre": "château de Flesselles",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Flesselles (80260)",
-      "lat": 50.00105,
-      "lon": 2.25958,
-      "distanceKm": 12.2,
-      "description": "Château à Flesselles (Somme)",
-      "source": "Wikidata"
-    },
-    {
       "id": "chateau-de-flixecourt-992386",
       "titre": "château de Flixecourt",
       "type": "patrimoine",
@@ -1201,18 +1093,6 @@
       "lon": 2.07232,
       "distanceKm": 21.1,
       "description": "Château à Flixecourt (Somme)",
-      "source": "Wikidata"
-    },
-    {
-      "id": "chateau-de-folleville-fa60a9",
-      "titre": "château de Folleville",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Folleville (80250)",
-      "lat": 49.6771,
-      "lon": 2.36253,
-      "distanceKm": 24.6,
-      "description": "Château à Folleville (Somme)",
       "source": "Wikidata"
     },
     {
@@ -1237,30 +1117,6 @@
       "lon": 2.09206,
       "distanceKm": 28,
       "description": "Château à Fransu (Somme)",
-      "source": "Wikidata"
-    },
-    {
-      "id": "chateau-de-frucourt-9740f4",
-      "titre": "château de Frucourt",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Frucourt (80490)",
-      "lat": 49.99669,
-      "lon": 1.80907,
-      "distanceKm": 36.6,
-      "description": "Château à Frucourt (Somme)",
-      "source": "Wikidata"
-    },
-    {
-      "id": "chateau-de-gamaches-c17855",
-      "titre": "château de Gamaches",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Gamaches (80220)",
-      "lat": 49.98423,
-      "lon": 1.5576,
-      "distanceKm": 53.8,
-      "description": "Château à Gamaches (Somme)",
       "source": "Wikidata"
     },
     {
@@ -1300,18 +1156,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "chateau-de-huppy-061259",
-      "titre": "château de Huppy",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Huppy (80140)",
-      "lat": 50.02778,
-      "lon": 1.76784,
-      "distanceKm": 40.6,
-      "description": "Château à Huppy (Somme)",
-      "source": "Wikidata"
-    },
-    {
       "id": "chateau-de-la-tour-9f5ddb",
       "titre": "château de la Tour",
       "type": "patrimoine",
@@ -1345,18 +1189,6 @@
       "lon": 1.98112,
       "distanceKm": 27.6,
       "description": "Château à Long (Somme)",
-      "source": "Wikidata"
-    },
-    {
-      "id": "chateau-de-lucheux-0e33ab",
-      "titre": "château de Lucheux",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Lucheux (80600)",
-      "lat": 50.19803,
-      "lon": 2.41013,
-      "distanceKm": 34.8,
-      "description": "Château à Lucheux (Somme)",
       "source": "Wikidata"
     },
     {
@@ -1504,18 +1336,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "chateau-de-querrieu-daf5c2",
-      "titre": "château de Querrieu",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Querrieu (80115)",
-      "lat": 49.93973,
-      "lon": 2.43514,
-      "distanceKm": 11.2,
-      "description": "Château à Querrieu et à Pont-Noyelles (Somme)",
-      "source": "Wikidata"
-    },
-    {
       "id": "chateau-de-quesnoy-sur-airaines-13ab4b",
       "titre": "château de Quesnoy-sur-Airaines",
       "type": "patrimoine",
@@ -1612,18 +1432,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "chateau-de-saint-riquier-c1cd63",
-      "titre": "château de Saint-Riquier",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Saint-Riquier (80135)",
-      "lat": 50.1299,
-      "lon": 1.9345,
-      "distanceKm": 36.8,
-      "description": "Château à Saint-Riquier (Somme)",
-      "source": "Wikidata"
-    },
-    {
       "id": "chateau-de-selincourt-988936",
       "titre": "château de Selincourt",
       "type": "patrimoine",
@@ -1633,18 +1441,6 @@
       "lon": 1.89771,
       "distanceKm": 28.6,
       "description": "Édifice historique à Hornoy-le-Bourg (Somme)",
-      "source": "Wikidata"
-    },
-    {
-      "id": "chateau-de-senarpont-3e49be",
-      "titre": "château de Senarpont",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Senarpont (80140)",
-      "lat": 49.8869,
-      "lon": 1.72008,
-      "distanceKm": 41.2,
-      "description": "Château à Senarpont (Somme)",
       "source": "Wikidata"
     },
     {
@@ -1741,18 +1537,6 @@
       "lon": 1.96023,
       "distanceKm": 28,
       "description": "Château à Fontaine-sur-Somme (Somme)",
-      "source": "Wikidata"
-    },
-    {
-      "id": "chateau-de-wailly-ff8972",
-      "titre": "château de Wailly",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Conty (80160)",
-      "lat": 49.76671,
-      "lon": 2.15628,
-      "distanceKm": 17.3,
-      "description": "Château à Conty (Somme)",
       "source": "Wikidata"
     },
     {
@@ -1897,18 +1681,6 @@
       "lon": 2.5091,
       "distanceKm": 15.4,
       "description": "Collégiale à Corbie (Somme)",
-      "source": "Wikidata"
-    },
-    {
-      "id": "collegiale-saint-martin-de-picquigny-0d2a8d",
-      "titre": "collégiale Saint-Martin de Picquigny",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Picquigny (80310)",
-      "lat": 49.94292,
-      "lon": 2.1423,
-      "distanceKm": 12.2,
-      "description": "Collégiale située dans la Somme, en France",
       "source": "Wikidata"
     },
     {
@@ -2068,6 +1840,18 @@
       "source": "Wikidata"
     },
     {
+      "id": "eglise-du-sacre-c-ur-d-amiens-6a600c",
+      "titre": "église du Sacré-Cœur d'Amiens",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Amiens (80000)",
+      "lat": 49.89306,
+      "lon": 2.31222,
+      "distanceKm": 1.2,
+      "description": "Église située dans la Somme, en France",
+      "source": "Wikidata"
+    },
+    {
       "id": "eglise-notre-dame-d-aumatre-b9d813",
       "titre": "église Notre-Dame d'Aumâtre",
       "type": "patrimoine",
@@ -2077,18 +1861,6 @@
       "lon": 1.76705,
       "distanceKm": 38,
       "description": "Église à Aumâtre (Somme)",
-      "source": "Wikidata"
-    },
-    {
-      "id": "eglise-notre-dame-de-ham-e7c148",
-      "titre": "église Notre-Dame de Ham",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Ham (80400)",
-      "lat": 49.74991,
-      "lon": 3.07202,
-      "distanceKm": 58,
-      "description": "Église située dans la Somme, en France",
       "source": "Wikidata"
     },
     {
@@ -2124,18 +1896,6 @@
       "lat": 49.91323,
       "lon": 2.49181,
       "distanceKm": 14.2,
-      "description": "Église située dans la Somme, en France",
-      "source": "Wikidata"
-    },
-    {
-      "id": "eglise-notre-dame-de-lorette-de-tilloloy-891322",
-      "titre": "église Notre-Dame de Lorette de Tilloloy",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Tilloloy (80700)",
-      "lat": 49.64613,
-      "lon": 2.7461,
-      "distanceKm": 42.5,
       "description": "Église située dans la Somme, en France",
       "source": "Wikidata"
     },
@@ -2272,18 +2032,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "eglise-notre-dame-de-la-nativite-de-boves-915951",
-      "titre": "église Notre-Dame-de-la-Nativité de Boves",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Boves (80440)",
-      "lat": 49.84451,
-      "lon": 2.38267,
-      "distanceKm": 8.3,
-      "description": "Église située dans la Somme, en France",
-      "source": "Wikidata"
-    },
-    {
       "id": "eglise-notre-dame-de-la-nativite-de-vismes-a968a4",
       "titre": "église Notre-Dame-de-la-Nativité de Vismes",
       "type": "patrimoine",
@@ -2293,18 +2041,6 @@
       "lon": 1.67326,
       "distanceKm": 46.4,
       "description": "Église à Vismes (Somme)",
-      "source": "Wikidata"
-    },
-    {
-      "id": "eglise-saint-acheul-d-amiens-1a13f2",
-      "titre": "église Saint-Acheul d'Amiens",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.88333,
-      "lon": 2.32442,
-      "distanceKm": 2.4,
-      "description": "Église située dans la Somme, en France",
       "source": "Wikidata"
     },
     {
@@ -2620,18 +2356,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "eglise-saint-germain-l-ecossais-d-amiens-aa579d",
-      "titre": "église Saint-Germain-l'Écossais d'Amiens",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.8964,
-      "lon": 2.29639,
-      "distanceKm": 0.2,
-      "description": "Église située dans la Somme, en France",
-      "source": "Wikidata"
-    },
-    {
       "id": "eglise-saint-gervais-et-saint-protais-de-querrieu-574e85",
       "titre": "église Saint-Gervais-et-Saint-Protais de Querrieu",
       "type": "patrimoine",
@@ -2701,18 +2425,6 @@
       "lon": 2.40908,
       "distanceKm": 11.3,
       "description": "Église située dans la Somme, en France",
-      "source": "Wikidata"
-    },
-    {
-      "id": "eglise-saint-hilaire-de-contay-e5d79b",
-      "titre": "église Saint-Hilaire de Contay",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Contay (80560)",
-      "lat": 50.00491,
-      "lon": 2.48023,
-      "distanceKm": 18.1,
-      "description": "Église à Contay (Somme)",
       "source": "Wikidata"
     },
     {
@@ -2788,18 +2500,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "eglise-saint-jean-baptiste-de-long-7dba4e",
-      "titre": "église Saint-Jean-Baptiste de Long",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Long (80510)",
-      "lat": 50.0399,
-      "lon": 1.9818,
-      "distanceKm": 27.7,
-      "description": "Église située dans la Somme, en France",
-      "source": "Wikidata"
-    },
-    {
       "id": "eglise-saint-jean-baptiste-de-mirvaux-1ea2ce",
       "titre": "église Saint-Jean-Baptiste de Mirvaux",
       "type": "patrimoine",
@@ -2820,18 +2520,6 @@
       "lat": 49.92889,
       "lon": 2.93499,
       "distanceKm": 45.9,
-      "description": "Église située dans la Somme, en France",
-      "source": "Wikidata"
-    },
-    {
-      "id": "eglise-saint-jean-baptiste-de-pierregot-9724f7",
-      "titre": "église Saint-Jean-Baptiste de Pierregot",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Pierregot (80260)",
-      "lat": 50.00345,
-      "lon": 2.38037,
-      "distanceKm": 13.6,
       "description": "Église située dans la Somme, en France",
       "source": "Wikidata"
     },
@@ -2904,18 +2592,6 @@
       "lat": 50.01851,
       "lon": 2.38709,
       "distanceKm": 15.3,
-      "description": "Église située dans la Somme, en France",
-      "source": "Wikidata"
-    },
-    {
-      "id": "eglise-saint-martin-d-amiens-00f273",
-      "titre": "église Saint-Martin d'Amiens",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.88492,
-      "lon": 2.30037,
-      "distanceKm": 1.1,
       "description": "Église située dans la Somme, en France",
       "source": "Wikidata"
     },
@@ -3196,18 +2872,6 @@
       "source": "Wikidata + OpenStreetMap"
     },
     {
-      "id": "eglise-saint-martin-de-vadencourt-b01603",
-      "titre": "église Saint-Martin de Vadencourt",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Vadencourt (80560)",
-      "lat": 50.00659,
-      "lon": 2.48835,
-      "distanceKm": 18.6,
-      "description": "Église située dans la Somme, en France",
-      "source": "Wikidata"
-    },
-    {
       "id": "eglise-saint-martin-de-vitz-sur-authie-8c4813",
       "titre": "église Saint-Martin de Vitz-sur-Authie",
       "type": "patrimoine",
@@ -3396,18 +3060,6 @@
       "lat": 49.91451,
       "lon": 2.24506,
       "distanceKm": 4.3,
-      "description": "Église située dans la Somme, en France",
-      "source": "Wikidata"
-    },
-    {
-      "id": "eglise-saint-pierre-d-amiens-0d0a8f",
-      "titre": "église Saint-Pierre d'Amiens",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.90299,
-      "lon": 2.30593,
-      "distanceKm": 1.2,
       "description": "Église située dans la Somme, en France",
       "source": "Wikidata"
     },
@@ -3688,18 +3340,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "eglise-saint-sepulcre-d-abbeville-01d274",
-      "titre": "église Saint-Sépulcre d'Abbeville",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Abbeville (80100)",
-      "lat": 50.10909,
-      "lon": 1.83752,
-      "distanceKm": 40.5,
-      "description": "Église située dans la Somme, en France",
-      "source": "Wikidata"
-    },
-    {
       "id": "eglise-saint-sepulcre-de-montdidier-bdcfa0",
       "titre": "église Saint-Sépulcre de Montdidier",
       "type": "patrimoine",
@@ -3856,18 +3496,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "eglise-sainte-anne-d-amiens-8f38b0",
-      "titre": "église Sainte-Anne d'Amiens",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.88742,
-      "lon": 2.30783,
-      "distanceKm": 1.2,
-      "description": "Église située dans la Somme, en France",
-      "source": "Wikidata"
-    },
-    {
       "id": "eglise-sainte-benoite-d-origny-de-falvy-ae552a",
       "titre": "église Sainte-Benoîte-d'Origny de Falvy",
       "type": "patrimoine",
@@ -3925,18 +3553,6 @@
       "lon": 2.92203,
       "distanceKm": 45.2,
       "description": "Église située dans la Somme, en France",
-      "source": "Wikidata"
-    },
-    {
-      "id": "eglise-sainte-pierre-d-heilly-213362",
-      "titre": "église Sainte-Pierre d'Heilly",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Heilly (80800)",
-      "lat": 49.95381,
-      "lon": 2.53674,
-      "distanceKm": 18.5,
-      "description": "Église à Heilly (Somme)",
       "source": "Wikidata"
     },
     {
@@ -4024,6 +3640,18 @@
       "source": "Wikidata"
     },
     {
+      "id": "gisement-de-saint-acheul-87308a",
+      "titre": "gisement de Saint-Acheul",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Amiens (80000)",
+      "lat": 49.8786,
+      "lon": 2.3291,
+      "distanceKm": 3,
+      "description": "Site archéologique à Amiens (Somme)",
+      "source": "Wikidata"
+    },
+    {
       "id": "gisement-du-bois-de-montieres-dbca73",
       "titre": "gisement du bois de Montières",
       "type": "patrimoine",
@@ -4060,18 +3688,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "grenier-a-sel-de-saint-valery-sur-somme-8916da",
-      "titre": "grenier à sel de Saint-Valery-sur-Somme",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Saint-Valery-sur-Somme (80230)",
-      "lat": 50.1823,
-      "lon": 1.64328,
-      "distanceKm": 56.5,
-      "description": "Grenier à sel à Saint-Valery-sur-Somme (Somme)",
-      "source": "Wikidata"
-    },
-    {
       "id": "gres-de-saint-martin-445082",
       "titre": "Grès de Saint-Martin",
       "type": "patrimoine",
@@ -4105,7 +3721,7 @@
       "lon": 1.47917,
       "distanceKm": 64.7,
       "description": "Aire protégée de France",
-      "source": "Wikidata"
+      "source": "Wikidata + OpenStreetMap"
     },
     {
       "id": "halle-d-hornoy-le-bourg-d66594",
@@ -4396,18 +4012,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "jardin-du-chateau-de-digeon-4d4117",
-      "titre": "jardin du château de Digeon",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Morvillers-Saint-Saturnin (80290)",
-      "lat": 49.76444,
-      "lon": 1.79694,
-      "distanceKm": 38.6,
-      "description": "Jardin situé en France",
-      "source": "Wikidata"
-    },
-    {
       "id": "jardin-du-chateau-de-maizicourt-415b0c",
       "titre": "jardin du château de Maizicourt",
       "type": "patrimoine",
@@ -4537,6 +4141,30 @@
       "lon": 2.7988,
       "distanceKm": 37,
       "description": "Siège municipal de Chaulnes, dans la Somme, en France",
+      "source": "Wikidata"
+    },
+    {
+      "id": "mairie-de-proyart-79d0b5",
+      "titre": "mairie de Proyart",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Proyart (80340)",
+      "lat": 49.8868,
+      "lon": 2.70671,
+      "distanceKm": 29.5,
+      "description": "Siège municipal de Proyart, dans la Somme, en France",
+      "source": "Wikidata"
+    },
+    {
+      "id": "mairie-de-roisel-d85bf2",
+      "titre": "mairie de Roisel",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Roisel (80240)",
+      "lat": 49.94663,
+      "lon": 3.0979,
+      "distanceKm": 57.7,
+      "description": "Siège municipal de Roisel, dans la Somme, en France",
       "source": "Wikidata"
     },
     {
@@ -4852,18 +4480,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "modele-innovation-maisons-gradins-jardins-43d2ee",
-      "titre": "modèle Innovation Maisons Gradins Jardins",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.86856,
-      "lon": 2.3276,
-      "distanceKm": 3.7,
-      "description": "Structure architecturale située à Amiens, en France",
-      "source": "Wikidata"
-    },
-    {
       "id": "montagne-de-montenoy-baf876",
       "titre": "Montagne de Montenoy",
       "type": "patrimoine",
@@ -5005,7 +4621,7 @@
       "lon": 1.80765,
       "distanceKm": 36.5,
       "description": "Moulin à vent à Frucourt (Somme)",
-      "source": "Wikidata"
+      "source": "Wikidata + OpenStreetMap"
     },
     {
       "id": "moulin-a-vent-de-saint-maxent-ce9936",
@@ -5041,7 +4657,7 @@
       "lon": 1.60889,
       "distanceKm": 50.9,
       "description": "Moulin à Maisnières (Somme)",
-      "source": "Wikidata"
+      "source": "Wikidata + OpenStreetMap"
     },
     {
       "id": "moulin-du-belcan-84b4f0",
@@ -5056,15 +4672,15 @@
       "source": "Wikidata"
     },
     {
-      "id": "moulin-passe-arriere-b5b968",
-      "titre": "moulin Passe-Arrière",
+      "id": "moulin-passe-avant-b43de1",
+      "titre": "moulin Passe-Avant",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
-      "lat": 49.90076,
-      "lon": 2.30047,
+      "lat": 49.9007,
+      "lon": 2.30024,
       "distanceKm": 0.8,
-      "description": "Moulin à Amiens (Somme)",
+      "description": "Moulin à eau à Amiens (Somme)",
       "source": "Wikidata"
     },
     {
@@ -5080,15 +4696,87 @@
       "source": "Wikidata"
     },
     {
-      "id": "palais-de-l-eveche-d-amiens-479d83",
-      "titre": "palais de l'Évêché d'Amiens",
+      "id": "palais-de-justice-d-amiens-e41ba9",
+      "titre": "palais de justice d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
-      "lat": 49.8951,
-      "lon": 2.30246,
-      "distanceKm": 0.5,
-      "description": "Palais épiscopal situé à Amiens, dans la Somme, en France",
+      "lat": 49.89275,
+      "lon": 2.3015,
+      "distanceKm": 0.4,
+      "description": "Palais de justice à Amiens (Somme)",
+      "source": "Wikidata"
+    },
+    {
+      "id": "parc-d-emonville-412245",
+      "titre": "parc d'Émonville",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Abbeville (80100)",
+      "lat": 50.10966,
+      "lon": 1.83389,
+      "distanceKm": 40.8,
+      "description": "Parc public situé à Abbeville",
+      "source": "Wikidata"
+    },
+    {
+      "id": "parc-de-l-eveche-d-amiens-c481a8",
+      "titre": "parc de l'Evéché d'Amiens",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Amiens (80000)",
+      "lat": 49.89482,
+      "lon": 2.30371,
+      "distanceKm": 0.6,
+      "description": "Château, abbaye & monument à Amiens.",
+      "source": "Wikidata"
+    },
+    {
+      "id": "parc-de-la-hotoie-70a5bf",
+      "titre": "parc de la Hotoie",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Amiens (80000)",
+      "lat": 49.89852,
+      "lon": 2.28004,
+      "distanceKm": 1.2,
+      "description": "Château, abbaye & monument à Amiens.",
+      "source": "Wikidata"
+    },
+    {
+      "id": "parc-jean-rostand-7b90cc",
+      "titre": "parc Jean-Rostand",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Amiens (80000)",
+      "lat": 49.9,
+      "lon": 2.3,
+      "distanceKm": 0.7,
+      "description": "Jardin public situé à Amiens, en France",
+      "source": "Wikidata"
+    },
+    {
+      "id": "parc-municipal-de-la-bouvaque-165d2f",
+      "titre": "parc municipal de La Bouvaque",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Abbeville (80100)",
+      "lat": 50.114,
+      "lon": 1.8341,
+      "distanceKm": 41.1,
+      "description": "Parc public français",
+      "source": "Wikidata"
+    },
+    {
+      "id": "parc-saint-pierre-22b2a1",
+      "titre": "parc Saint-Pierre",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Amiens (80000)",
+      "lat": 49.899,
+      "lon": 2.308,
+      "distanceKm": 1,
+      "description": "Château, abbaye & monument à Amiens.",
       "source": "Wikidata"
     },
     {
@@ -5224,18 +4912,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "plage-de-fort-mahon-a52023",
-      "titre": "plage de Fort-Mahon",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Fort-Mahon-Plage (80120)",
-      "lat": 50.33333,
-      "lon": 1.55,
-      "distanceKm": 72.2,
-      "description": "Château, abbaye & monument à Fort-Mahon-Plage.",
-      "source": "Wikidata"
-    },
-    {
       "id": "porte-guillaume-bc0faa",
       "titre": "porte Guillaume",
       "type": "patrimoine",
@@ -5296,18 +4972,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "salle-des-fetes-de-proyart-274a30",
-      "titre": "salle des Fêtes de Proyart",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Proyart (80340)",
-      "lat": 49.88668,
-      "lon": 2.70615,
-      "distanceKm": 29.4,
-      "description": "Installation sportive à Proyart (Somme)",
-      "source": "Wikidata"
-    },
-    {
       "id": "salle-des-fetes-de-saint-leger-les-domart-342846",
       "titre": "salle des fêtes de Saint-Léger-lès-Domart",
       "type": "patrimoine",
@@ -5320,15 +4984,15 @@
       "source": "Wikidata"
     },
     {
-      "id": "salle-des-fetes-et-cinema-de-roisel-94266d",
-      "titre": "salle des fêtes et cinéma de Roisel",
+      "id": "salle-du-commandement-unique-604b7c",
+      "titre": "salle du Commandement unique",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "commune": "Roisel (80240)",
-      "lat": 49.94694,
-      "lon": 3.09797,
-      "distanceKm": 57.7,
-      "description": "Salle située à Roisel, en France",
+      "commune": "Doullens (80600)",
+      "lat": 50.15732,
+      "lon": 2.34115,
+      "distanceKm": 29.4,
+      "description": "Salle à Doullens (Somme)",
       "source": "Wikidata"
     },
     {
@@ -5425,18 +5089,6 @@
       "lon": 2.45799,
       "distanceKm": 11.7,
       "description": "Usine à Daours (Somme)",
-      "source": "Wikidata"
-    },
-    {
-      "id": "usine-hydro-electrique-de-long-b04930",
-      "titre": "usine hydro-électrique de Long",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Long (80510)",
-      "lat": 50.03536,
-      "lon": 1.98327,
-      "distanceKm": 27.3,
-      "description": "Usine à Long (Somme)",
       "source": "Wikidata"
     },
     {
@@ -5548,18 +5200,6 @@
       "source": "Patrimoine & Mémoire Somme (80)"
     },
     {
-      "id": "cimetiere-britannique-de-pozieres-8aedce",
-      "titre": "Cimetière britannique de Pozières",
-      "type": "patrimoine",
-      "categorie": "Lieu de mémoire & mémorial",
-      "commune": "Pozières (80300)",
-      "lat": 50.0314,
-      "lon": 2.7178,
-      "distanceKm": 33.8,
-      "description": "Cimetière militaire du Commonwealth sur le plateau de Pozières, secteur d’Ovillers-La Boisselle.",
-      "source": "Patrimoine & Mémoire Somme (80)"
-    },
-    {
       "id": "cimetiere-chinois-de-nolette-55c81f",
       "titre": "cimetière chinois de Nolette",
       "type": "patrimoine",
@@ -5641,18 +5281,6 @@
       "lon": 2.5114,
       "distanceKm": 29.8,
       "description": "Cimetière militaire du Commonwealth situé dans le nord de la Somme.",
-      "source": "Patrimoine & Mémoire Somme (80)"
-    },
-    {
-      "id": "cimetiere-militaire-du-commonwealth-de-thiepval-et-authuile-8f5681",
-      "titre": "Cimetière militaire du Commonwealth de Thiepval et Authuile",
-      "type": "patrimoine",
-      "categorie": "Lieu de mémoire & mémorial",
-      "commune": "Authuille (80300)",
-      "lat": 50.0442,
-      "lon": 2.6778,
-      "distanceKm": 32,
-      "description": "Cimetière militaire de la Première Guerre mondiale aux abords de Thiepval et Authuile.",
       "source": "Patrimoine & Mémoire Somme (80)"
     },
     {
@@ -6784,30 +6412,6 @@
       "source": "OpenStreetMap"
     },
     {
-      "id": "le-moulin-de-frucourt-aa9e79",
-      "titre": "Le Moulin de Frucourt",
-      "type": "balade",
-      "categorie": "Sentier & randonnée",
-      "commune": "Vaux-Marquenneville (80140)",
-      "lat": 49.98958,
-      "lon": 1.79311,
-      "distanceKm": 37.5,
-      "description": "Sentier & randonnée à Vaux-Marquenneville.",
-      "source": "OpenStreetMap"
-    },
-    {
-      "id": "le-moulin-de-visse-ebf8e4",
-      "titre": "Le Moulin de Visse",
-      "type": "balade",
-      "categorie": "Sentier & randonnée",
-      "commune": "Maisnières (80220)",
-      "lat": 50.02191,
-      "lon": 1.60201,
-      "distanceKm": 51.6,
-      "description": "Sentier & randonnée à Maisnières.",
-      "source": "OpenStreetMap"
-    },
-    {
       "id": "le-parcours-du-chevreuil-da5ab4",
       "titre": "Le Parcours du Chevreuil",
       "type": "balade",
@@ -7255,325 +6859,361 @@
       "id": "centre-ville-salouel-d46fc8",
       "titre": "Centre-ville - Salouël",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Amiens (80000)",
       "lat": 49.87792,
       "lon": 2.27399,
       "distanceKm": 2.4,
-      "description": "Itinéraire vélo & voie verte à Amiens.",
+      "description": "Itinéraire vélo, VTT & voie verte à Amiens.",
       "source": "OpenStreetMap"
     },
     {
       "id": "circuit-de-la-mesange-41ef67",
       "titre": "Circuit de la Mésange",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Boismont (80230)",
       "lat": 50.13767,
       "lon": 1.65401,
       "distanceKm": 53.2,
-      "description": "Itinéraire vélo & voie verte à Boismont.",
+      "description": "Itinéraire vélo, VTT & voie verte à Boismont.",
       "source": "OpenStreetMap"
     },
     {
       "id": "coulee-verte-crevec-ur-le-grand-bacouel-sur-selle-f9c57d",
       "titre": "Coulée Verte : Crèvecœur-le-Grand - Bacouel-sur-Selle",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Conty (80160)",
       "lat": 49.71953,
       "lon": 2.14946,
       "distanceKm": 22.1,
-      "description": "Itinéraire vélo & voie verte à Conty.",
+      "description": "Itinéraire vélo, VTT & voie verte à Conty.",
       "source": "OpenStreetMap"
     },
     {
       "id": "ev4-france-le-crotoy-berck-32ef17",
       "titre": "EV4 France, Le Crotoy - Berck",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Quend (80120)",
       "lat": 50.31539,
       "lon": 1.60672,
       "distanceKm": 67.9,
-      "description": "Itinéraire vélo & voie verte à Quend.",
+      "description": "Itinéraire vélo, VTT & voie verte à Quend.",
       "source": "OpenStreetMap"
     },
     {
       "id": "l-avocette-boucle-a-a08e26",
       "titre": "L’Avocette (boucle A)",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Saint-Quentin-en-Tourmont (80120)",
       "lat": 50.27671,
       "lon": 1.59803,
       "distanceKm": 65.5,
-      "description": "Itinéraire vélo & voie verte à Saint-Quentin-en-Tourmont.",
+      "description": "Itinéraire vélo, VTT & voie verte à Saint-Quentin-en-Tourmont.",
       "source": "OpenStreetMap"
     },
     {
       "id": "l-avocette-boucle-b-67d369",
       "titre": "L’Avocette (boucle B)",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Rue (80120)",
       "lat": 50.25497,
       "lon": 1.64174,
       "distanceKm": 61.5,
-      "description": "Itinéraire vélo & voie verte à Rue.",
+      "description": "Itinéraire vélo, VTT & voie verte à Rue.",
       "source": "OpenStreetMap"
     },
     {
       "id": "la-traverse-du-ponthieux-9bc8d0",
       "titre": "La Traverse du Ponthieux",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Conteville (80370)",
       "lat": 50.18329,
       "lon": 2.05425,
       "distanceKm": 36.5,
-      "description": "Itinéraire vélo & voie verte à Conteville.",
+      "description": "Itinéraire vélo, VTT & voie verte à Conteville.",
       "source": "OpenStreetMap"
     },
     {
       "id": "le-doullennais-3e5bfc",
       "titre": "Le Doullennais",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Occoches (80600)",
       "lat": 50.18671,
       "lon": 2.283,
       "distanceKm": 32.5,
-      "description": "Itinéraire vélo & voie verte à Occoches.",
+      "description": "Itinéraire vélo, VTT & voie verte à Occoches.",
       "source": "OpenStreetMap"
     },
     {
       "id": "le-geai-boucle-a-5d94bb",
       "titre": "Le Geai (boucle A)",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Nouvion (80860)",
       "lat": 50.21514,
       "lon": 1.75,
       "distanceKm": 52.8,
-      "description": "Itinéraire vélo & voie verte à Nouvion.",
+      "description": "Itinéraire vélo, VTT & voie verte à Nouvion.",
       "source": "OpenStreetMap"
     },
     {
       "id": "le-geai-boucle-b-f9d36e",
       "titre": "Le Geai (boucle B)",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Crécy-en-Ponthieu (80150)",
       "lat": 50.24602,
       "lon": 1.83347,
       "distanceKm": 51.2,
-      "description": "Itinéraire vélo & voie verte à Crécy-en-Ponthieu.",
+      "description": "Itinéraire vélo, VTT & voie verte à Crécy-en-Ponthieu.",
       "source": "OpenStreetMap"
     },
     {
       "id": "le-gravelot-boucle-a-b5a20f",
       "titre": "Le Gravelot (boucle A)",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Cayeux-sur-Mer (80410)",
       "lat": 50.18639,
       "lon": 1.53916,
       "distanceKm": 63,
-      "description": "Itinéraire vélo & voie verte à Cayeux-sur-Mer.",
+      "description": "Itinéraire vélo, VTT & voie verte à Cayeux-sur-Mer.",
       "source": "OpenStreetMap"
     },
     {
       "id": "le-gravelot-boucle-b-84af87",
       "titre": "Le Gravelot (boucle B)",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Saint-Valery-sur-Somme (80230)",
       "lat": 50.16764,
       "lon": 1.61504,
       "distanceKm": 57.3,
-      "description": "Itinéraire vélo & voie verte à Saint-Valery-sur-Somme.",
+      "description": "Itinéraire vélo, VTT & voie verte à Saint-Valery-sur-Somme.",
       "source": "OpenStreetMap"
     },
     {
       "id": "le-heron-boucle-a-7cb83f",
       "titre": "Le Heron (boucle A)",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Ponthoile (80860)",
       "lat": 50.21171,
       "lon": 1.69463,
       "distanceKm": 55.6,
-      "description": "Itinéraire vélo & voie verte à Ponthoile.",
+      "description": "Itinéraire vélo, VTT & voie verte à Ponthoile.",
       "source": "OpenStreetMap"
     },
     {
       "id": "le-heron-boucle-b-c09ca5",
       "titre": "Le Héron (boucle B)",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Favières (80120)",
       "lat": 50.22805,
       "lon": 1.65068,
       "distanceKm": 59.1,
-      "description": "Itinéraire vélo & voie verte à Favières.",
+      "description": "Itinéraire vélo, VTT & voie verte à Favières.",
       "source": "OpenStreetMap"
     },
     {
       "id": "le-tadorne-9a30d7",
       "titre": "Le Tadorne",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Quend (80120)",
       "lat": 50.30323,
       "lon": 1.62543,
       "distanceKm": 66,
-      "description": "Itinéraire vélo & voie verte à Quend.",
+      "description": "Itinéraire vélo, VTT & voie verte à Quend.",
       "source": "OpenStreetMap"
     },
     {
       "id": "le-vanneau-dbac0a",
       "titre": "Le Vanneau",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Brutelles (80230)",
       "lat": 50.13742,
       "lon": 1.52452,
       "distanceKm": 61.4,
-      "description": "Itinéraire vélo & voie verte à Brutelles.",
+      "description": "Itinéraire vélo, VTT & voie verte à Brutelles.",
       "source": "OpenStreetMap"
     },
     {
       "id": "les-muches-85c80b",
       "titre": "Les Muches",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Maison-Roland (80135)",
       "lat": 50.1265,
       "lon": 2.0279,
       "distanceKm": 32.1,
-      "description": "Itinéraire vélo & voie verte à Maison-Roland.",
+      "description": "Itinéraire vélo, VTT & voie verte à Maison-Roland.",
       "source": "OpenStreetMap"
     },
     {
       "id": "les-vieux-chenes-a551da",
       "titre": "Les Vieux Chênes",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Machiel (80150)",
       "lat": 50.28199,
       "lon": 1.85027,
       "distanceKm": 53.6,
-      "description": "Itinéraire vélo & voie verte à Machiel.",
+      "description": "Itinéraire vélo, VTT & voie verte à Machiel.",
       "source": "OpenStreetMap"
     },
     {
       "id": "reseau-point-n-ud-haute-somme-circuit-du-souvenir-c2685c",
       "titre": "Réseau Point-Nœud Haute-Somme - Circuit du souvenir",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Albert (80300)",
       "lat": 49.98658,
       "lon": 2.64544,
       "distanceKm": 27.1,
-      "description": "Itinéraire vélo & voie verte à Albert.",
+      "description": "Itinéraire vélo, VTT & voie verte à Albert.",
       "source": "OpenStreetMap"
     },
     {
       "id": "reseau-point-n-ud-somme-a-velo-e20e0c",
       "titre": "Réseau Point-Nœud, Somme à Vélo",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Port-le-Grand (80132)",
       "lat": 50.15159,
       "lon": 1.73427,
       "distanceKm": 49.3,
-      "description": "Itinéraire vélo & voie verte à Port-le-Grand.",
+      "description": "Itinéraire vélo, VTT & voie verte à Port-le-Grand.",
       "source": "OpenStreetMap"
     },
     {
       "id": "veloroute-de-la-memoire-f504dd",
       "titre": "Véloroute de la Mémoire",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Acheux-en-Amiénois (80560)",
       "lat": 50.07993,
       "lon": 2.53038,
       "distanceKm": 26.6,
-      "description": "Itinéraire vélo & voie verte à Acheux-en-Amiénois.",
+      "description": "Itinéraire vélo, VTT & voie verte à Acheux-en-Amiénois.",
       "source": "OpenStreetMap"
     },
     {
       "id": "veloroute-de-la-somme-a-la-marne-projet-33c2ac",
       "titre": "Véloroute de la Somme à la Marne (projet)",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Offoy (80400)",
       "lat": 49.76841,
       "lon": 3.01785,
       "distanceKm": 53.7,
-      "description": "Itinéraire vélo & voie verte à Offoy.",
+      "description": "Itinéraire vélo, VTT & voie verte à Offoy.",
       "source": "OpenStreetMap"
     },
     {
       "id": "veloroute-de-la-vallee-de-la-somme-v30-f28ff7",
       "titre": "Véloroute de la Vallée de la Somme (V30)",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Heilly (80800)",
       "lat": 49.96,
       "lon": 2.52,
       "distanceKm": 17.6,
-      "description": "Itinéraire cyclable le long du canal et des paysages de la vallée de la Somme.",
+      "description": "Itinéraire cyclable et voie verte le long du canal et des paysages de la vallée de la Somme.",
       "source": "Balades & Nature Somme (80)"
     },
     {
       "id": "veloroute-du-vimeu-a-l-airaines-1c33a5",
       "titre": "Véloroute du Vimeu à l'Airaines",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Hallencourt (80490)",
       "lat": 49.98928,
       "lon": 1.88598,
       "distanceKm": 31.2,
-      "description": "Itinéraire vélo & voie verte à Hallencourt.",
+      "description": "Itinéraire vélo, VTT & voie verte à Hallencourt.",
       "source": "OpenStreetMap"
     },
     {
       "id": "veloroute-paris-lille-a10f87",
       "titre": "Véloroute Paris-Lille",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Salouël (80480)",
       "lat": 49.86414,
       "lon": 2.25691,
       "distanceKm": 4.3,
-      "description": "Itinéraire vélo & voie verte à Salouël.",
+      "description": "Itinéraire vélo, VTT & voie verte à Salouël.",
       "source": "OpenStreetMap"
     },
     {
       "id": "voie-verte-de-quend-plage-au-parc-de-marquenterre-75aaf6",
       "titre": "Voie Verte de Quend-Plage au Parc de Marquenterre",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Saint-Quentin-en-Tourmont (80120)",
       "lat": 50.29974,
       "lon": 1.5813,
       "distanceKm": 68,
-      "description": "Itinéraire vélo & voie verte à Saint-Quentin-en-Tourmont.",
+      "description": "Itinéraire vélo, VTT & voie verte à Saint-Quentin-en-Tourmont.",
       "source": "OpenStreetMap"
     },
     {
       "id": "western-front-way-albert-compiegne-7506b0",
       "titre": "Western Front Way : Albert -> Compiègne",
       "type": "balade",
-      "categorie": "Itinéraire vélo & voie verte",
+      "categorie": "Itinéraire vélo, VTT & voie verte",
       "commune": "Soyécourt (80200)",
       "lat": 49.86231,
       "lon": 2.80223,
       "distanceKm": 36.5,
-      "description": "Itinéraire vélo & voie verte à Soyécourt.",
+      "description": "Itinéraire vélo, VTT & voie verte à Soyécourt.",
       "source": "OpenStreetMap"
+    },
+    {
+      "id": "canal-et-vallee-de-la-somme-navigation-halage-4cf510",
+      "titre": "Canal et vallée de la Somme — Navigation & halage",
+      "type": "balade",
+      "categorie": "Balade nautique & sur l'eau",
+      "commune": "Lahoussoye (80800)",
+      "lat": 49.955,
+      "lon": 2.485,
+      "distanceKm": 15.1,
+      "description": "Parcours nautiques, bateaux promenades et chemins de halage au fil de l’eau dans la Somme.",
+      "source": "Balades & Nature Somme (80)"
+    },
+    {
+      "id": "canal-maritime-d-abbeville-a-saint-valery-sur-somme-2c5c82",
+      "titre": "canal maritime d'Abbeville à Saint-Valery-sur-Somme",
+      "type": "balade",
+      "categorie": "Balade nautique & sur l'eau",
+      "commune": "Saint-Valery-sur-Somme (80230)",
+      "lat": 50.17667,
+      "lon": 1.64861,
+      "distanceKm": 55.9,
+      "description": "Balade nautique & sur l'eau à Saint-Valery-sur-Somme.",
+      "source": "Wikidata"
+    },
+    {
+      "id": "hortillonnages-d-amiens-barques-rives-ba7ecb",
+      "titre": "Hortillonnages d’Amiens — Barques & rives",
+      "type": "balade",
+      "categorie": "Balade nautique & sur l'eau",
+      "commune": "Amiens (80000)",
+      "lat": 49.9035,
+      "lon": 2.318,
+      "distanceKm": 1.9,
+      "description": "Balades en barque ou à pied le long des rieux, marais et jardins flottants de la Somme.",
+      "source": "Balades & Nature Somme (80)"
     },
     {
       "id": "arrete-de-protection-de-biotope-cordon-de-galets-de-la-molli-fa89ca",
@@ -7596,19 +7236,7 @@
       "lat": 50.268,
       "lon": 1.835,
       "distanceKm": 53,
-      "description": "Massif forestier propice aux randonnées pédestres et balades en pleine nature.",
-      "source": "Balades & Nature Somme (80)"
-    },
-    {
-      "id": "hortillonnages-d-amiens-rives-et-chemins-9ffae4",
-      "titre": "Hortillonnages d’Amiens — Rives et chemins",
-      "type": "balade",
-      "categorie": "Site naturel & réserve",
-      "commune": "Amiens (80000)",
-      "lat": 49.9035,
-      "lon": 2.318,
-      "distanceKm": 1.9,
-      "description": "Réseau de marais, étangs et chemins de promenade au fil de l’eau dans la vallée de la Somme.",
+      "description": "Massif forestier propice aux randonnées pédestres, VTT et balades en pleine nature.",
       "source": "Balades & Nature Somme (80)"
     },
     {
@@ -7636,78 +7264,6 @@
       "source": "Balades & Nature Somme (80)"
     },
     {
-      "id": "parc-d-emonville-412245",
-      "titre": "parc d'Émonville",
-      "type": "balade",
-      "categorie": "Site naturel & réserve",
-      "commune": "Abbeville (80100)",
-      "lat": 50.10966,
-      "lon": 1.83389,
-      "distanceKm": 40.8,
-      "description": "Parc public situé à Abbeville",
-      "source": "Wikidata"
-    },
-    {
-      "id": "parc-de-la-hotoie-70a5bf",
-      "titre": "parc de la Hotoie",
-      "type": "balade",
-      "categorie": "Site naturel & réserve",
-      "commune": "Amiens (80000)",
-      "lat": 49.89852,
-      "lon": 2.28004,
-      "distanceKm": 1.2,
-      "description": "Site naturel & réserve à Amiens.",
-      "source": "Wikidata"
-    },
-    {
-      "id": "parc-delicourt-de-ham-6a76bd",
-      "titre": "parc Delicourt de Ham",
-      "type": "balade",
-      "categorie": "Site naturel & réserve",
-      "commune": "Ham (80400)",
-      "lat": 49.7472,
-      "lon": 3.07361,
-      "distanceKm": 58.2,
-      "description": "Site naturel & réserve à Ham.",
-      "source": "Wikidata"
-    },
-    {
-      "id": "parc-du-marquenterre-4366ab",
-      "titre": "Parc du Marquenterre",
-      "type": "balade",
-      "categorie": "Site naturel & réserve",
-      "commune": "Le Crotoy (80550)",
-      "lat": 50.2339,
-      "lon": 1.6136,
-      "distanceKm": 61.6,
-      "description": "Réserve ornithologique et sentiers d’observation de la faune sauvage en baie de Somme.",
-      "source": "Balades & Nature Somme (80)"
-    },
-    {
-      "id": "parc-jean-rostand-7b90cc",
-      "titre": "parc Jean-Rostand",
-      "type": "balade",
-      "categorie": "Site naturel & réserve",
-      "commune": "Amiens (80000)",
-      "lat": 49.9,
-      "lon": 2.3,
-      "distanceKm": 0.7,
-      "description": "Jardin public situé à Amiens, en France",
-      "source": "Wikidata"
-    },
-    {
-      "id": "parc-municipal-de-la-bouvaque-165d2f",
-      "titre": "parc municipal de La Bouvaque",
-      "type": "balade",
-      "categorie": "Site naturel & réserve",
-      "commune": "Abbeville (80100)",
-      "lat": 50.114,
-      "lon": 1.8341,
-      "distanceKm": 41.1,
-      "description": "Parc public français",
-      "source": "Wikidata"
-    },
-    {
       "id": "parc-naturel-regional-baie-de-somme-picardie-maritime-976305",
       "titre": "Parc naturel régional Baie de Somme - Picardie maritime",
       "type": "balade",
@@ -7729,18 +7285,6 @@
       "lon": 1.7316,
       "distanceKm": 50.4,
       "description": "Site naturel & réserve à Port-le-Grand.",
-      "source": "OpenStreetMap"
-    },
-    {
-      "id": "reserve-de-chasse-et-de-faune-sauvage-du-hable-d-ault-bf655e",
-      "titre": "Réserve de chasse et de faune sauvage du Hable d'Ault",
-      "type": "balade",
-      "categorie": "Site naturel & réserve",
-      "commune": "Cayeux-sur-Mer (80410)",
-      "lat": 50.15708,
-      "lon": 1.48538,
-      "distanceKm": 64.8,
-      "description": "Site naturel & réserve à Cayeux-sur-Mer.",
       "source": "OpenStreetMap"
     },
     {
