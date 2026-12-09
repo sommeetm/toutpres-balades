@@ -70,7 +70,7 @@ const de = (nom) => (/^[aeiouyàâéèêîôûh]/i.test(nom) ? `d'${nom}` : `de 
 function toThumbUrl(raw = '') {
   const u = String(raw).trim();
   if (!u || !/^https?:\/\//i.test(u)) return undefined;
-  if (/\.(pdf|gpx|kml|zip|mp3|mp4)(\?|$)/i.test(u)) return undefined;
+  if (/\.(pdf|gpx|kml|zip|mp3|mp4|svg|tif|tiff)(\?|$)/i.test(u)) return undefined;
   if (/commons\.wikimedia\.org\/wiki\/Special:FilePath\//i.test(u)) {
     const base = u.replace(/^http:\/\//i, 'https://').split('?')[0];
     return `${base}?width=640`;
@@ -96,8 +96,10 @@ async function request(url, { headers = {}, method = 'GET', body, retries = 3, t
       if (res.status === 429 || res.status >= 500) {
         throw Object.assign(new Error(`HTTP ${res.status}`), { wait: (Number(res.headers.get('retry-after')) || 0) * 1000 });
       }
-      if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status} ${url.slice(0, 90)}`), { fatal: true });
       const txt = await res.text();
+      if (!res.ok) {
+        throw Object.assign(new Error(`HTTP ${res.status} ${url.slice(0, 90)} — ${txt.slice(0, 180)}`), { fatal: true });
+      }
       if (kind !== 'json') return txt;
       const t = txt.trimStart();
       if (!t.startsWith('{') && !t.startsWith('[')) throw new Error('Réponse non JSON (serveur surchargé ?)');
@@ -384,13 +386,9 @@ out center tags 800;`;
 function osmTagToThumb(t = {}) {
   if (t.image) return toThumbUrl(t.image);
   const wc = String(t.wikimedia_commons || '').trim();
-  if (wc) {
-    const fileName = wc.replace(/^File:/i, '').replace(/^Category:/i, '');
-    if (/^File:/i.test(wc)) {
-      return toThumbUrl(
-        `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(fileName)}`
-      );
-    }
+  if (wc && /^File:/i.test(wc)) {
+    const fileName = wc.replace(/^File:/i, '');
+    return toThumbUrl(`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(fileName)}`);
   }
   return undefined;
 }
@@ -438,6 +436,44 @@ async function fetchOverpass() {
     });
   }
   return out;
+}
+
+/* ---------------- Enrichissement vignette Wikimedia Commons -------------- */
+const commonsGeoCache = await readJson(path.join(CACHE_DIR, 'commons-geo.json'), {});
+const BAD_COMMONS_FILE = /(map|carte|plan|logo|blason|coat of arms|flag|drapeau|diagram|schema|locator|grave|tomb|headstone|plaque|panneau|sign|certificate|document|stamp)/i;
+
+async function resolveCommonsGeoThumb(lat, lon) {
+  const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+  if (key in commonsGeoCache) return commonsGeoCache[key] || undefined;
+
+  try {
+    const url =
+      `https://commons.wikimedia.org/w/api.php` +
+      `?action=query&format=json&origin=*` +
+      `&generator=geosearch&ggscoord=${lat}|${lon}&ggsradius=1500&ggsnamespace=6&ggslimit=6` +
+      `&prop=imageinfo&iiprop=url|size&iiurlwidth=640`;
+    const json = await request(url, { retries: 2, timeout: 20000 });
+    const pages = Object.values(json?.query?.pages ?? {});
+    for (const p of pages) {
+      const title = String(p?.title || '');
+      if (BAD_COMMONS_FILE.test(title)) continue;
+      const ii = p?.imageinfo?.[0];
+      const thumb = ii?.thumburl || ii?.url;
+      const w = Number(ii?.thumbwidth || ii?.width || 0);
+      const h = Number(ii?.thumbheight || ii?.height || 0);
+      if (thumb && w >= 300 && h >= 180) {
+        const clean = toThumbUrl(thumb);
+        if (clean) {
+          commonsGeoCache[key] = clean;
+          return clean;
+        }
+      }
+    }
+    commonsGeoCache[key] = '';
+    return undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 /* ----------------------- cache + repli sur sources ----------------------- */
@@ -521,7 +557,7 @@ const clean = all.filter((c) => c.preresolved || (c.titre && isFrenchTitle(c.tit
 const unique = dedupe(clean);
 log(`${unique.length} après dédoublonnage`);
 
-const resolved = await pool(unique, 8, async (c) => {
+const resolved = await pool(unique, 6, async (c) => {
   if (c.preresolved) return { ...c.preresolved, titre: cap1(c.preresolved.titre) };
   const com = await resolveCommune(c.lat, c.lon);
   if (!com || com.dep !== DEPT) return null;
@@ -536,6 +572,7 @@ const resolved = await pool(unique, 8, async (c) => {
     else desc = `${c.cat} à ${com.nom}.`;
   }
   const lat = +c.lat.toFixed(5), lon = +c.lon.toFixed(5);
+  const image = c.image || (await resolveCommonsGeoThumb(lat, lon));
   return {
     id: `${slug(titre)}-${createHash('sha1').update(`${norm(titre)}|${lat.toFixed(3)}|${lon.toFixed(3)}`).digest('hex').slice(0, 6)}`,
     titre,
@@ -545,11 +582,12 @@ const resolved = await pool(unique, 8, async (c) => {
     lat, lon,
     distanceKm: +haversine(REF.lat, REF.lon, lat, lon).toFixed(1),
     description: desc.length > 220 ? `${desc.slice(0, 217).trimEnd()}…` : desc,
-    ...(c.image ? { image: c.image } : {}),
+    ...(image ? { image } : {}),
     source: [...c.srcs].join(' + '),
   };
 });
 await writeJsonAtomic(path.join(CACHE_DIR, 'communes.json'), communeCache);
+await writeJsonAtomic(path.join(CACHE_DIR, 'commons-geo.json'), commonsGeoCache);
 
 const seenIds = new Set();
 const seenTitleCommune = new Set();
@@ -570,5 +608,6 @@ if (items.length < MIN_ITEMS) {
   process.exit(1);
 }
 await writeJsonAtomic(OUT, { departement: 'Somme (80)', misAJourLe: new Date().toISOString(), total: items.length, items });
+const withImg = items.filter((i) => i.image).length;
 const stats = items.reduce((m, i) => ((m[i.categorie] = (m[i.categorie] ?? 0) + 1), m), {});
-log(`✔ ${items.length} lieux écrits dans ${path.relative(ROOT, OUT)}`, stats);
+log(`✔ ${items.length} lieux écrits (${withImg} avec vignette) dans ${path.relative(ROOT, OUT)}`, stats);
