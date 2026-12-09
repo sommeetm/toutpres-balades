@@ -1,11 +1,11 @@
 {
   "departement": "Somme (80)",
-  "misAJourLe": "2026-12-09T17:42:47.831Z",
+  "misAJourLe": "2026-12-09T17:58:53.805Z",
   "total": 69,
   "items": [
     {
       "id": "osm-node-1352158813",
-      "titre": "'Crucifix Corner' Mémorial",
+      "titre": "'Crucifix Carrefour' Mémorial",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
       "commune": "Aveluy (80300)",
@@ -15,7 +15,7 @@
     },
     {
       "id": "osm-node-1363997778",
-      "titre": "'the Dying Horse' Mémorial to the 58th (London) Division",
+      "titre": "'Le Cheval mourant' Mémorial de la 58e (London) Division",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
       "commune": "Chipilly (80800)",
@@ -25,7 +25,7 @@
     },
     {
       "id": "osm-node-1363982114",
-      "titre": "12th Battalion Gloucestershire Regiment Mémorial",
+      "titre": "12e Bataillon Gloucestershire Régiment Mémorial",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
       "commune": "Longueval (80360)",
@@ -35,7 +35,7 @@
     },
     {
       "id": "osm-node-1411771188",
-      "titre": "14th battalion Royal Welsh Fusiliers Mémorial Bench",
+      "titre": "14e Bataillon Royal galloise Fusiliers Mémorial Bench",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
       "commune": "Carnoy-Mametz (80300)",
@@ -45,7 +45,7 @@
     },
     {
       "id": "osm-node-1354495677",
-      "titre": "18th (Eastern) Division Mémorial, Trones Wood",
+      "titre": "18e (orientale) Division Mémorial, Trones Bois",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
       "commune": "Longueval (80360)",
@@ -55,7 +55,7 @@
     },
     {
       "id": "osm-node-1363982115",
-      "titre": "20th (Light) Division Mémorial",
+      "titre": "20e (légère) Division Mémorial",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
       "commune": "Guillemont (80360)",
@@ -65,7 +65,7 @@
     },
     {
       "id": "osm-node-1332844106",
-      "titre": "2nd Australian Division Mémorial (The Windmill)",
+      "titre": "2e australienne Division Mémorial (Le Moulin à vent)",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
       "commune": "Pozières (80300)",
@@ -75,7 +75,7 @@
     },
     {
       "id": "osm-node-1352426812",
-      "titre": "41st English Division Mémorial",
+      "titre": "41e anglaise Division Mémorial",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
       "commune": "Flers (80360)",
@@ -85,7 +85,7 @@
     },
     {
       "id": "osm-node-1339189851",
-      "titre": "47th (London) Division Mémorial",
+      "titre": "47e (London) Division Mémorial",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
       "commune": "Longueval (80360)",
@@ -95,7 +95,7 @@
     },
     {
       "id": "osm-node-1363982172",
-      "titre": "7th Battalion East Yorkshire Regiment (Green Howards) Mémorial",
+      "titre": "7e Bataillon East Yorkshire Régiment (Green Howards) Mémorial",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
       "commune": "Fricourt (80300)",
@@ -185,7 +185,7 @@
     },
     {
       "id": "osm-node-1363982167",
-      "titre": "British 19th (Western) Division Mémorial",
+      "titre": "Britannique 19e (occidentale) Division Mémorial",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
       "commune": "Ovillers-la-Boisselle (80300)",
@@ -195,7 +195,7 @@
     },
     {
       "id": "osm-node-1411766096",
-      "titre": "British 34th Division Mémorial",
+      "titre": "Britannique 34e Division Mémorial",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
       "commune": "Ovillers-la-Boisselle (80300)",
@@ -205,7 +205,7 @@
     },
     {
       "id": "osm-node-1363982140",
-      "titre": "British 34th Division Mémorial Bench",
+      "titre": "Britannique 34e Division Mémorial Bench",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
       "commune": "Ovillers-la-Boisselle (80300)",
@@ -334,8 +334,18 @@
       "source": "OpenStreetMap"
     },
     {
+      "id": "osm-node-1323104774",
+      "titre": "Écossaise Divisions Mémorial at the Sunken Lane",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Beaumont-Hamel (80300)",
+      "lat": 50.085769,
+      "lon": 2.648279,
+      "source": "OpenStreetMap"
+    },
+    {
       "id": "osm-node-348993735",
-      "titre": "Franco Australian Musée",
+      "titre": "Franco australienne Musée",
       "type": "patrimoine",
       "categorie": "Musée & lieu culturel",
       "commune": "Villers-Bretonneux (80800)",
@@ -345,7 +355,7 @@
     },
     {
       "id": "osm-node-1357936744",
-      "titre": "Grévillers New Zealand Mémorial",
+      "titre": "Grévillers néo-zélandaise Mémorial",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
       "commune": "Grévillers (62450)",
@@ -424,6 +434,16 @@
       "source": "OpenStreetMap"
     },
     {
+      "id": "osm-node-1411766004",
+      "titre": "Mémorial de la 12e Bataillon, Manchester Régiment",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Contalmaison (80300)",
+      "lat": 50.018995,
+      "lon": 2.733788,
+      "source": "OpenStreetMap"
+    },
+    {
       "id": "osm-node-1363985449",
       "titre": "Mémorial de la 29ᵉ Division britannique",
       "type": "patrimoine",
@@ -434,18 +454,8 @@
       "source": "OpenStreetMap"
     },
     {
-      "id": "osm-node-1411766004",
-      "titre": "Mémorial to the 12th Battalion, Manchester Regiment",
-      "type": "patrimoine",
-      "categorie": "Lieu de mémoire & monument",
-      "commune": "Contalmaison (80300)",
-      "lat": 50.018995,
-      "lon": 2.733788,
-      "source": "OpenStreetMap"
-    },
-    {
       "id": "osm-node-1352995889",
-      "titre": "Mémorial to the Guards Division",
+      "titre": "Mémorial de la Guards Division",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
       "commune": "Ginchy (80360)",
@@ -535,6 +545,16 @@
       "source": "OpenStreetMap"
     },
     {
+      "id": "osm-node-1382730169",
+      "titre": "Monument de la 1e Black Watch & 1e Cameron Highlanders",
+      "type": "patrimoine",
+      "categorie": "Lieu de mémoire & monument",
+      "commune": "Longueval (80360)",
+      "lat": 50.038754,
+      "lon": 2.788816,
+      "source": "OpenStreetMap"
+    },
+    {
       "id": "osm-node-1352158738",
       "titre": "Monument de la Grand Guerre",
       "type": "patrimoine",
@@ -552,16 +572,6 @@
       "commune": "Amiens (80000)",
       "lat": 49.891362,
       "lon": 2.302701,
-      "source": "OpenStreetMap"
-    },
-    {
-      "id": "osm-node-1382730169",
-      "titre": "Monument to the 1st Black Watch & 1st Cameron Highlanders",
-      "type": "patrimoine",
-      "categorie": "Lieu de mémoire & monument",
-      "commune": "Longueval (80360)",
-      "lat": 50.038754,
-      "lon": 2.788816,
       "source": "OpenStreetMap"
     },
     {
@@ -645,16 +655,6 @@
       "source": "OpenStreetMap"
     },
     {
-      "id": "osm-node-1323104774",
-      "titre": "Scottish Divisions Mémorial at the Sunken Lane",
-      "type": "patrimoine",
-      "categorie": "Lieu de mémoire & monument",
-      "commune": "Beaumont-Hamel (80300)",
-      "lat": 50.085769,
-      "lon": 2.648279,
-      "source": "OpenStreetMap"
-    },
-    {
       "id": "osm-node-987620376",
       "titre": "Seigneurie de Plouy",
       "type": "patrimoine",
@@ -676,7 +676,7 @@
     },
     {
       "id": "osm-node-1356011402",
-      "titre": "The 'Accrington Pals' (11th Bataillon East Lancashire Regiment) Mémorial",
+      "titre": "The 'Accrington Pals' (11e Bataillon East Lancashire Régiment) Mémorial",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
       "commune": "Hébuterne (62111)",
