@@ -510,14 +510,33 @@ async function fetchOverpass() {
 }
 
 /* ------------- Enrichissement description via Wikipédia FR ------------- */
-const wikiExtractCache = await readJson(path.join(CACHE_DIR, 'wiki-extracts.json'), {});
+const wikiExtractCache = await readJson(path.join(CACHE_DIR, 'wiki-extracts-v2.json'), {});
+const WIKI_STOP = new Set([
+  'de', 'du', 'des', 'les', 'la', 'le', 'd', 'l', 'au', 'aux', 'et', 'a', 'en', 'sur', 'dans',
+  'sentier', 'chemin', 'voie', 'parcours', 'circuit', 'balade', 'randonnee', 'itineraire',
+  'site', 'lieu', 'espace', 'naturel', 'reserve', 'parc', 'bois', 'foret', 'marais', 'vallee',
+  'chateau', 'abbaye', 'eglise', 'chapelle', 'monument', 'memorial', 'musee', 'somme', 'variante',
+]);
+
+function isValidWikiExtractForPlace(titre, commune, pageTitle, extract) {
+  if (!extract || GENERIC_DESC.test(extract) || extract.length < 70) return false;
+  if (/commune française située dans le département/i.test(extract) && !norm(pageTitle).includes(norm(commune))) {
+    return false;
+  }
+  const titleKeys = norm(titre)
+    .split(' ')
+    .filter((w) => w.length >= 4 && !WIKI_STOP.has(w));
+  if (!titleKeys.length) return false;
+  const hay = `${norm(pageTitle)} ${norm(extract.slice(0, 180))}`;
+  return titleKeys.some((k) => hay.includes(k));
+}
 
 async function resolveWikiExtract(titre, commune) {
   const key = `${norm(titre)}|${norm(commune)}`;
   if (key in wikiExtractCache) return wikiExtractCache[key] || undefined;
 
   try {
-    const query = `${titre} ${commune}`.trim();
+    const query = `"${titre}" ${commune}`.trim();
     const srchUrl =
       `https://fr.wikipedia.org/w/api.php` +
       `?action=query&format=json&origin=*&list=search&srlimit=2&srsearch=${encodeURIComponent(query)}`;
@@ -534,7 +553,7 @@ async function resolveWikiExtract(titre, commune) {
     const extJson = await request(extUrl, { retries: 2, timeout: 20000 });
     const page = Object.values(extJson?.query?.pages ?? {})[0];
     const extract = cap1(cleanRichText(page?.extract || ''));
-    if (!extract || GENERIC_DESC.test(extract) || extract.length < 70) {
+    if (!isValidWikiExtractForPlace(titre, commune, pageTitle, extract)) {
       wikiExtractCache[key] = '';
       return undefined;
     }
@@ -739,7 +758,8 @@ const resolved = await pool(unique, 6, async (c) => {
   }
 
   let detailedDesc = rawDesc;
-  if (detailedDesc.length < 110 && (c.wiki || c.major || c.mh || BALADE_CATS.has(c.cat))) {
+  const allowWiki = c.src !== 'OpenStreetMap' && (c.wiki || c.major || c.mh);
+  if (detailedDesc.length < 110 && allowWiki) {
     const wikiExtract = await resolveWikiExtract(titre, com.nom);
     if (wikiExtract && wikiExtract.length > detailedDesc.length) {
       detailedDesc = wikiExtract;
@@ -766,7 +786,7 @@ const resolved = await pool(unique, 6, async (c) => {
 });
 await writeJsonAtomic(path.join(CACHE_DIR, 'communes.json'), communeCache);
 await writeJsonAtomic(path.join(CACHE_DIR, 'commons-match-v2.json'), commonsMatchCache);
-await writeJsonAtomic(path.join(CACHE_DIR, 'wiki-extracts.json'), wikiExtractCache);
+await writeJsonAtomic(path.join(CACHE_DIR, 'wiki-extracts-v2.json'), wikiExtractCache);
 
 const seenIds = new Set();
 const seenTitleCommune = new Set();
