@@ -250,7 +250,10 @@ const norm = (s) =>
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 const slug = (s) => norm(s).replace(/ /g, '-').slice(0, 60);
-const cap1 = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const cap1 = (s = '') => {
+  const t = String(s).trim();
+  return t ? t.charAt(0).toLocaleUpperCase('fr') + t.slice(1) : '';
+};
 const de = (nom) => (/^[aeiouyàâéèêîôûh]/i.test(nom) ? `d'${nom}` : `de ${nom}`);
 
 async function writeJsonAtomic(file, data) {
@@ -366,7 +369,7 @@ async function fetchWikidata() {
       museum: e.muse || /musée/i.test(clsText),
       base: isWater ? 'eau' : natural ? 'nature' : '',
     });
-    return { titre: e.titre, lat: e.lat, lon: e.lon, cat, desc: e.desc, src: 'Wikidata', prio: 1, wiki: e.wiki, major: e.unesco || e.wiki || e.muse };
+    return { titre: cap1(e.titre), lat: e.lat, lon: e.lon, cat, desc: e.desc, src: 'Wikidata', prio: 1, wiki: e.wiki, major: e.unesco || e.wiki || e.muse };
   });
 }
 
@@ -395,7 +398,7 @@ async function fetchMerimee() {
   const out = [];
   for (const r of rows) {
     const ll = findLatLon(pick(r, ['coordonnees_au_format_wgs84', 'coordonnees', 'geo_point_2d'])) ?? findLatLon(r);
-    const titre = asText(pick(r, ['titre_editorial_de_la_notice', 'appellation_courante', 'titre_courant', 'denomination_de_l_edifice'])).split(' ; ')[0].trim();
+    const titre = cap1(asText(pick(r, ['titre_editorial_de_la_notice', 'appellation_courante', 'titre_courant', 'denomination_de_l_edifice'])).split(' ; ')[0]);
     if (!ll || !titre || !inBbox(ll.lat, ll.lon)) continue;
     const denom = asText(pick(r, ['denomination_de_l_edifice', 'denomination']));
     const prot = asText(pick(r, ['protection', 'statut_juridique', 'date_et_typologie_de_la_protection']));
@@ -415,7 +418,7 @@ async function fetchMuseofile() {
   for (const r of rows) {
     const ll = findLatLon(pick(r, ['coordonnees', 'geo_point_2d', 'coordonnees_geographiques'])) ?? findLatLon(r)
       ?? (Number.isFinite(num(r.latitude)) ? { lat: num(r.latitude), lon: num(r.longitude) } : null);
-    const titre = asText(pick(r, ['nom_officiel', 'nom_usuel', 'nom_du_musee'])).trim();
+    const titre = cap1(asText(pick(r, ['nom_officiel', 'nom_usuel', 'nom_du_musee'])));
     if (!ll || !titre || !inBbox(ll.lat, ll.lon)) continue;
     out.push({ titre, lat: ll.lat, lon: ll.lon, cat: CAT.MUSEE, src: 'Muséofile (Ministère de la Culture)', prio: 2, desc: asText(pick(r, ['themes', 'domaine_thematique'])).split(' ; ').filter(Boolean).slice(0, 2).join(', ') });
   }
@@ -443,7 +446,7 @@ async function fetchOverpass() {
   const out = [];
   for (const el of json.elements) {
     const t = el.tags ?? {};
-    const titre = (t['name:fr'] || t.name || '').trim();
+    const titre = cap1((t['name:fr'] || t.name || '').trim());
     const ll = el.center ?? (el.lat ? { lat: el.lat, lon: el.lon } : null);
     if (!titre || !ll || !inBbox(ll.lat, ll.lon) || !isFrenchTitle(titre) || NOISE.test(titre)) continue;
     let cat;
@@ -452,7 +455,7 @@ async function fetchOverpass() {
     else if (t.route) cat = CAT.SENTIER;
     else if (t.tourism === 'viewpoint') cat = CAT.BELVEDERE;
     else cat = CAT.NATURE;
-    out.push({ titre, lat: ll.lat, lon: ll.lon, cat, desc: t['description:fr'] || (t.description && isFrenchTitle(t.description) ? t.description : undefined), src: 'OpenStreetMap', prio: 3 });
+    out.push({ titre, lat: ll.lat, lon: ll.lon, cat, desc: t['description:fr'] || (t.description && isFrenchTitle(t.description) ? cap1(t.description) : undefined), src: 'OpenStreetMap', prio: 3 });
   }
   return out;
 }
@@ -460,7 +463,7 @@ async function fetchOverpass() {
 /* --------------------- Socles de référence Somme (80) -------------------- */
 function fetchGrandsMemoriaux() {
   return GRANDS_MEMORIAUX_SOMME.map((m) => ({
-    titre: m.titre,
+    titre: cap1(m.titre),
     lat: m.lat,
     lon: m.lon,
     cat: m.cat,
@@ -473,7 +476,7 @@ function fetchGrandsMemoriaux() {
 
 function fetchGrandesBaladesNature() {
   return GRANDES_BALADES_NATURE_SOMME.map((b) => ({
-    titre: b.titre,
+    titre: cap1(b.titre),
     lat: b.lat,
     lon: b.lon,
     cat: b.cat,
@@ -499,7 +502,7 @@ async function source(key, matchSrc, fn) {
     const old = (prev.items ?? []).filter((i) => matchSrc.test(i.source));
     if (old.length) {
       log(`→ repli sur le JSON précédent pour ${key} (${old.length})`);
-      return old.map((i) => ({ ...i, titre: i.titre, cat: i.categorie, desc: i.description, src: i.source, prio: 9, preresolved: i }));
+      return old.map((i) => ({ ...i, titre: cap1(i.titre), cat: i.categorie, desc: i.description, src: i.source, prio: 9, preresolved: { ...i, titre: cap1(i.titre) } }));
     }
     return [];
   }
@@ -564,13 +567,13 @@ const unique = dedupe(clean);
 log(`${unique.length} après dédoublonnage`);
 
 const resolved = await pool(unique, 8, async (c) => {
-  if (c.preresolved) return c.preresolved;
+  if (c.preresolved) return { ...c.preresolved, titre: cap1(c.preresolved.titre) };
   const com = await resolveCommune(c.lat, c.lon);
   if (!com || com.dep !== DEPT) return null;
-  let titre = c.titre.trim();
+  let titre = cap1(c.titre);
   if (GENERIC.test(titre)) {
     if (!c.mh && !c.wiki && !c.major) return null;
-    titre = `${cap1(titre)} ${de(com.nom)}`;
+    titre = cap1(`${titre} ${de(com.nom)}`);
   }
   let desc = c.desc && !GENERIC_DESC.test(c.desc) && isFrenchTitle(c.desc) ? cap1(c.desc) : '';
   if (!desc) {
