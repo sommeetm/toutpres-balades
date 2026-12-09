@@ -11,7 +11,7 @@ const BBOX = { s: 49.55, w: 1.37, n: 50.4, e: 3.25 };
 const REF = { lat: Number(process.env.REF_LAT ?? 49.8942), lon: Number(process.env.REF_LON ?? 2.2957) };
 const MIN_ITEMS = Number(process.env.MIN_ITEMS ?? 40);
 const UA = `territoire-tout-pres/1.0 (${process.env.CONTACT || 'https://toutpres.org'})`;
-const DATATOURISME_URL = (process.env.DATATOURISME_URL || '').trim();
+const DATATOURISME_API_KEY = (process.env.DATATOURISME_API_KEY || '').trim();
 
 const CAT = {
   UNESCO: 'Site UNESCO & patrimoine majeur',
@@ -321,7 +321,7 @@ function categorize({ text, unesco, museum, base }) {
   return CAT.CHATEAU;
 }
 
-/* --------------------- DATAtourisme (flux ouvert) ------------------------ */
+/* --------------------- DATAtourisme API REST v1 ------------------------ */
 function extractFrLabel(val) {
   if (!val) return '';
   if (typeof val === 'string') return val.trim();
@@ -342,59 +342,82 @@ function extractFrLabel(val) {
 }
 
 async function fetchDatatourisme() {
-  if (!DATATOURISME_URL) return [];
-  const raw = await request(DATATOURISME_URL, { timeout: 90000, retries: 2 });
-  const list = Array.isArray(raw)
-    ? raw
-    : Array.isArray(raw?.['@graph'])
-      ? raw['@graph']
-      : Array.isArray(raw?.features)
-        ? raw.features
-        : Array.isArray(raw?.results)
-          ? raw.results
+  if (!DATATOURISME_API_KEY) {
+    log('DATATOURISME_API_KEY absent : source ignorée (cache conservé si présent)');
+    return [];
+  }
+
+  const pageSize = 250;
+  const maxPages = 16; // max 4 000 fiches par run (< 20 requêtes au total)
+  const typeFilter = 'Tour,CulturalHeritage,NaturalHeritage';
+  const deptFilter = `isLocatedAt.schema:address.hasAddressCity.isPartOfDepartment.insee=${DEPT}`;
+  const rawObjects = [];
+
+  for (let page = 1; page <= maxPages; page++) {
+    const url =
+      `https://api.datatourisme.fr/v1/catalog` +
+      `?page_size=${pageSize}&page=${page}` +
+      `&filters=${encodeURIComponent(`${deptFilter};rdf:type=${typeFilter}`)}`;
+
+    const json = await request(url, {
+      headers: {
+        'X-API-Key': DATATOURISME_API_KEY,
+        Accept: 'application/json',
+      },
+      timeout: 60000,
+      retries: 3,
+    });
+
+    const batch = Array.isArray(json?.objects)
+      ? json.objects
+      : Array.isArray(json?.results)
+        ? json.results
+        : Array.isArray(json?.['@graph'])
+          ? json['@graph']
           : [];
 
+    rawObjects.push(...batch);
+    log(`DATAtourisme page ${page} : +${batch.length} fiches`);
+    if (batch.length < pageSize) break;
+    await sleep(300); // respecte largement la limite de 10 req/s
+  }
+
   const out = [];
-  for (const entry of list) {
+  for (const entry of rawObjects) {
     const props = entry?.properties ?? entry;
-    const geom = entry?.geometry;
     const titre = cap1(
       extractFrLabel(props?.['rdfs:label'] ?? props?.label ?? props?.nom ?? props?.title ?? props?.name)
     );
-    if (!titre || NOISE.test(titre)) continue;
+    if (!titre || NOISE.test(titre) || !isFrenchTitle(titre)) continue;
 
-    let ll = null;
-    if (Array.isArray(geom?.coordinates) && geom.coordinates.length >= 2) {
-      ll = { lon: Number(geom.coordinates[0]), lat: Number(geom.coordinates[1]) };
-    } else {
-      const loc = Array.isArray(props?.isLocatedAt) ? props.isLocatedAt[0] : props?.isLocatedAt;
-      const geo = loc?.['schema:geo'] ?? props?.geo ?? props;
-      const lat = num(geo?.['schema:latitude'] ?? geo?.latitude ?? geo?.lat);
-      const lon = num(geo?.['schema:longitude'] ?? geo?.longitude ?? geo?.lon);
-      if (Number.isFinite(lat) && Number.isFinite(lon)) ll = { lat, lon };
-    }
-    if (!ll || !inBbox(ll.lat, ll.lon)) continue;
+    const loc = Array.isArray(props?.isLocatedAt) ? props.isLocatedAt[0] : props?.isLocatedAt;
+    const geo = loc?.['schema:geo'] ?? props?.geo ?? props;
+    const lat = num(geo?.['schema:latitude'] ?? geo?.latitude ?? geo?.lat);
+    const lon = num(geo?.['schema:longitude'] ?? geo?.longitude ?? geo?.lon);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon) || !inBbox(lat, lon)) continue;
 
+    const descBlock = Array.isArray(props?.hasDescription) ? props.hasDescription[0] : props?.hasDescription;
     const desc = cap1(
       extractFrLabel(
-        props?.hasDescription?.[0]?.shortDescription ??
+        descBlock?.shortDescription ??
+          descBlock?.['dc:description'] ??
           props?.['rdfs:comment'] ??
-          props?.description ??
-          props?.resume
+          props?.description
       )
     );
+
     const types = asText(props?.['@type'] ?? props?.type ?? '').toLowerCase();
     const text = `${titre} ${types} ${desc}`;
     let base = '';
-    if (/nautical|river|canoe|kayak|eau|barque|navigation/i.test(text)) base = 'eau';
-    else if (/cycling|bicycle|mtb|velo|vtt|voie verte/i.test(text)) base = 'velo';
+    if (/nautical|river|canoe|kayak|eau|barque|navigation|fluvial/i.test(text)) base = 'eau';
+    else if (/cycling|bicycle|mtb|velo|vtt|voie verte|cyclable/i.test(text)) base = 'velo';
     else if (/tour|walking|hiking|sentier|circuit|randonnee|pedestre/i.test(text)) base = 'sentier';
-    else if (/natural|reserve|parc|marais|baie|foret/i.test(text)) base = 'nature';
+    else if (/natural|reserve|parc|marais|baie|foret|etang/i.test(text)) base = 'nature';
 
     out.push({
       titre,
-      lat: ll.lat,
-      lon: ll.lon,
+      lat,
+      lon,
       cat: categorize({ text, base }),
       desc: desc || undefined,
       src: 'DATAtourisme / Offices de Tourisme',
@@ -402,7 +425,8 @@ async function fetchDatatourisme() {
       major: true,
     });
   }
-  log(`DATAtourisme : ${out.length} fiches retenues`);
+
+  log(`DATAtourisme : ${out.length} fiches retenues dans la Somme`);
   return out;
 }
 
@@ -591,7 +615,7 @@ async function source(key, matchSrc, fn) {
   const file = path.join(CACHE_DIR, `${key}.json`);
   try {
     const data = await fn();
-    await writeJsonAtomic(file, data);
+    if (data.length) await writeJsonAtomic(file, data);
     return data;
   } catch (e) {
     warn(`Source ${key} indisponible : ${e.message}`);
@@ -642,7 +666,6 @@ function dedupe(list) {
     });
     if (!twin) { kept.push({ ...c, srcs: new Set([c.src]) }); continue; }
     twin.srcs.add(c.src);
-    // Si une source apporte un titre éditorial plus complet (ex. DATAtourisme) ou une meilleure description, on les privilégie
     if (c.prio < twin.prio && c.titre.length > twin.titre.length) twin.titre = c.titre;
     if ((!twin.desc || (c.desc && c.desc.length > twin.desc.length)) && c.desc) twin.desc = c.desc;
     if (c.cat === CAT.UNESCO) twin.cat = CAT.UNESCO;
