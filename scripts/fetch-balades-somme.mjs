@@ -7,19 +7,24 @@ const OVERPASS_ENDPOINTS = [
   "https://overpass.private.coffee/api/interpreter",
 ];
 
-// Périmètre approximatif du département de la Somme (80) : sud, ouest, nord, est
+// Périmètre du département de la Somme (80) : sud, ouest, nord, est
 const BBOX = "49.60,1.35,50.39,3.20";
 
+// Requête ciblée : UNESCO, Monuments Historiques, sites naturels, belvédères, châteaux, musées et sentiers
 const QUERY = `
 [out:json][timeout:90];
 (
-  nwr["route"~"hiking|foot|bicycle"](${BBOX});
-  nwr["tourism"~"viewpoint|attraction|museum"](${BBOX});
-  nwr["historic"~"monument|memorial|castle|ruins|manor|wayside_cross"](${BBOX});
-  nwr["natural"~"wetland|cliff|peak|spring"](${BBOX});
+  nwr["heritage"~"1|2|3"](${BBOX});
+  nwr["ref:mhs"](${BBOX});
+  nwr["tourism"~"viewpoint|museum|theme_park|zoo"](${BBOX});
+  nwr["historic"~"castle|abbey|monastery|archaeological_site|fort|belfry"](${BBOX});
   nwr["leisure"="nature_reserve"](${BBOX});
+  nwr["boundary"="protected_area"](${BBOX});
+  nwr["natural"~"cliff|wetland|beach|dune"](${BBOX});
+  relation["route"~"hiking|foot|bicycle"](${BBOX});
+  way["highway"="cycleway"]["name"](${BBOX});
 );
-out center tags 400;
+out center tags 500;
 `.trim();
 
 const communeCache = new Map();
@@ -38,29 +43,77 @@ function getCoords(el) {
   return null;
 }
 
+function isExcluded(tags = {}, titre = "") {
+  if (tags.historic === "wayside_cross" || tags.historic === "wayside_shrine") {
+    return true;
+  }
+  const lower = titre.toLowerCase().trim();
+  if (
+    lower === "calvaire" ||
+    lower === "monument" ||
+    lower === "croix" ||
+    lower === "chapelle" ||
+    lower === "stèle" ||
+    lower.startsWith("calvaire ")
+  ) {
+    return true;
+  }
+  return false;
+}
+
+function franciserTitre(raw = "") {
+  let t = raw.trim();
+  t = t.replace(/\bFranco-Australian Museum\b/gi, "Musée Franco-Australien");
+  t = t.replace(/\bMuseum\b/gi, "Musée");
+  t = t.replace(/\bMemorial\b/gi, "Mémorial");
+  t = t.replace(/\bCastle\b/gi, "Château");
+  t = t.replace(/\bAbbey\b/gi, "Abbaye");
+  t = t.replace(/\bNature Reserve\b/gi, "Réserve naturelle");
+  return t;
+}
+
 function classifyItem(tags = {}) {
+  if (
+    tags.heritage === "1" ||
+    String(tags["heritage:operator"] || "").toLowerCase().includes("whc") ||
+    String(tags["heritage:website"] || "").toLowerCase().includes("unesco")
+  ) {
+    return { type: "patrimoine", categorie: "Site UNESCO & patrimoine majeur" };
+  }
   if (tags.route === "hiking" || tags.route === "foot") {
     return { type: "balade", categorie: "Sentier & randonnée" };
   }
-  if (tags.route === "bicycle") {
+  if (tags.route === "bicycle" || tags.highway === "cycleway") {
     return { type: "balade", categorie: "Itinéraire vélo & voie verte" };
+  }
+  if (
+    tags.leisure === "nature_reserve" ||
+    tags.boundary === "protected_area" ||
+    tags.natural === "wetland" ||
+    tags.natural === "dune" ||
+    tags.natural === "beach"
+  ) {
+    return { type: "balade", categorie: "Site naturel & réserve" };
   }
   if (tags.tourism === "viewpoint" || tags.natural === "cliff") {
     return { type: "patrimoine", categorie: "Belvédère & point de vue" };
   }
-  if (tags.leisure === "nature_reserve" || tags.natural === "wetland") {
-    return { type: "balade", categorie: "Site naturel & réserve" };
-  }
-  if (tags.historic === "memorial" || tags.historic === "monument") {
-    return { type: "patrimoine", categorie: "Lieu de mémoire & monument" };
-  }
-  if (tags.historic === "castle" || tags.historic === "manor" || tags.historic === "ruins") {
-    return { type: "patrimoine", categorie: "Château & édifice ancien" };
+  if (
+    tags.historic === "castle" ||
+    tags.historic === "abbey" ||
+    tags.historic === "monastery" ||
+    tags.historic === "belfry" ||
+    tags.historic === "fort"
+  ) {
+    return { type: "patrimoine", categorie: "Château, abbaye & monument" };
   }
   if (tags.tourism === "museum") {
     return { type: "patrimoine", categorie: "Musée & lieu culturel" };
   }
-  return { type: "patrimoine", categorie: "Curiosité & patrimoine" };
+  if (tags.historic === "memorial" || tags.historic === "monument") {
+    return { type: "patrimoine", categorie: "Lieu de mémoire" };
+  }
+  return { type: "patrimoine", categorie: "Patrimoine remarquable" };
 }
 
 async function resolveCommuneFromCoords(lat, lon, fallback = "Somme") {
@@ -70,7 +123,7 @@ async function resolveCommuneFromCoords(lat, lon, fallback = "Somme") {
   }
 
   try {
-    const url = `https://geo.api.gouv.fr/communes?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&fields=nom,codeDepartement&format=json`;
+    const url = `https://geo.api.gouv.fr/communes?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}&fields=nom,codesPostaux,codeDepartement&format=json`;
     const res = await fetch(url, {
       headers: {
         Accept: "application/json",
@@ -82,10 +135,12 @@ async function resolveCommuneFromCoords(lat, lon, fallback = "Somme") {
     if (res.ok) {
       const list = await res.json();
       if (Array.isArray(list) && list.length > 0) {
-        const commune80 = list.find((c) => c.codeDepartement === "80") || list[0];
-        if (commune80?.nom) {
-          communeCache.set(cacheKey, commune80.nom);
-          return commune80.nom;
+        const c = list.find((item) => item.codeDepartement === "80") || list[0];
+        if (c?.nom) {
+          const cp = Array.isArray(c.codesPostaux) && c.codesPostaux[0] ? ` (${c.codesPostaux[0]})` : "";
+          const formatted = `${c.nom}${cp}`;
+          communeCache.set(cacheKey, formatted);
+          return formatted;
         }
       }
     }
@@ -139,9 +194,10 @@ async function main() {
     const seen = new Set();
     for (const el of elements) {
       const tags = el.tags || {};
-      const titre = (tags["name:fr"] || tags.name || "").trim();
-      if (!titre) continue;
+      const rawTitre = (tags["name:fr"] || tags.name || "").trim();
+      if (!rawTitre || isExcluded(tags, rawTitre)) continue;
 
+      const titre = franciserTitre(rawTitre);
       const coords = getCoords(el);
       if (!coords) continue;
 
@@ -154,6 +210,7 @@ async function main() {
         ? Number.parseFloat(String(tags.distance).replace(",", "."))
         : undefined;
       const fallbackCommune = (tags["addr:city"] || tags["is_in:city"] || "Somme").trim();
+      const desc = (tags["description:fr"] || tags.description || "").trim();
 
       candidates.push({
         id: `osm-${el.type}-${el.id}`,
@@ -164,14 +221,20 @@ async function main() {
         lat: Number(coords.lat.toFixed(6)),
         lon: Number(coords.lon.toFixed(6)),
         ...(Number.isFinite(distanceKm) && distanceKm > 0 ? { distanceKm } : {}),
-        ...(tags.description ? { description: String(tags.description).trim() } : {}),
+        ...(desc ? { description: desc } : {}),
         source: "OpenStreetMap",
       });
     }
   } else if (fs.existsSync(outPath)) {
-    console.warn("Serveurs Overpass indisponibles : enrichissement des communes sur le JSON existant.");
+    console.warn("Serveurs Overpass indisponibles : nettoyage & géocodage sur le JSON existant.");
     const existing = JSON.parse(fs.readFileSync(outPath, "utf8"));
-    candidates = Array.isArray(existing.items) ? existing.items : [];
+    const rawItems = Array.isArray(existing.items) ? existing.items : [];
+    candidates = rawItems
+      .filter((it) => !isExcluded({}, it.titre))
+      .map((it) => ({
+        ...it,
+        titre: franciserTitre(it.titre),
+      }));
   } else {
     throw new Error("Serveurs Overpass indisponibles et aucun fichier local de secours trouvé.");
   }
