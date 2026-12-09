@@ -11,7 +11,7 @@ const OVERPASS_ENDPOINTS = [
 const BBOX = "49.60,1.35,50.39,3.20";
 
 const QUERY = `
-[out:json][timeout:75];
+[out:json][timeout:60];
 (
   nwr["heritage"~"1|2|3"](${BBOX});
   nwr["ref:mhs"](${BBOX});
@@ -108,7 +108,6 @@ function franciserTitre(raw = "") {
     t = t.replace(pattern, replacement);
   }
 
-  // Nettoyer les doubles espaces éventuels
   t = t.replace(/\s{2,}/g, " ").trim();
   return t.charAt(0).toUpperCase() + t.slice(1);
 }
@@ -234,10 +233,10 @@ async function resolveCommuneFromCoords(lat, lon, fallback = "Somme") {
 }
 
 async function fetchOverpass() {
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  for (let attempt = 1; attempt <= 2; attempt++) {
     for (const endpoint of OVERPASS_ENDPOINTS) {
       try {
-        console.log(`Tentative Overpass (${attempt}/3) sur ${endpoint}...`);
+        console.log(`Tentative Overpass (${attempt}/2) sur ${endpoint}...`);
         const res = await fetch(endpoint, {
           method: "POST",
           headers: {
@@ -245,13 +244,14 @@ async function fetchOverpass() {
             "User-Agent": "ToutPresBaladesSomme/0.1 (balades.toutpres.org)",
           },
           body: `data=${encodeURIComponent(QUERY)}`,
-          signal: AbortSignal.timeout(80000),
+          signal: AbortSignal.timeout(45000),
         });
-        if (!res.ok) {
-          console.warn(`Réponse HTTP ${res.status} depuis ${endpoint}`);
+        const text = await res.text();
+        if (!res.ok || text.trim().startsWith("<")) {
+          console.warn(`Réponse non-JSON ou HTTP ${res.status} depuis ${endpoint}`);
           continue;
         }
-        const json = await res.json();
+        const json = JSON.parse(text);
         if (Array.isArray(json.elements) && json.elements.length > 0) {
           return json.elements;
         }
@@ -259,9 +259,9 @@ async function fetchOverpass() {
         console.warn(`Échec sur ${endpoint} : ${err.message}`);
       }
     }
-    if (attempt < 3) await sleep(6000);
+    if (attempt < 2) await sleep(3000);
   }
-  throw new Error("Impossible de joindre Overpass après 3 tentatives sur les miroirs.");
+  return null;
 }
 
 async function main() {
@@ -270,70 +270,98 @@ async function main() {
 
   const elements = await fetchOverpass();
   const seen = new Set();
-  const candidates = [];
-
-  for (const el of elements) {
-    const tags = el.tags || {};
-    const wikiFr = String(tags.wikipedia || "").startsWith("fr:")
-      ? String(tags.wikipedia).slice(3).trim()
-      : "";
-    const rawTitre = (tags["name:fr"] || wikiFr || tags.name || "").trim();
-    if (!rawTitre || isExcluded(tags, rawTitre)) continue;
-
-    const coords = getCoords(el);
-    if (!coords) continue;
-
-    const { type, categorie } = classifyItem(tags);
-    const distanceKm = tags.distance
-      ? Number.parseFloat(String(tags.distance).replace(",", "."))
-      : undefined;
-    const fallbackCommune = (tags["addr:city"] || tags["is_in:city"] || "Somme").trim();
-    const desc = (tags["description:fr"] || tags.description || "").trim();
-
-    candidates.push({
-      id: `osm-${el.type}-${el.id}`,
-      rawTitre,
-      tags,
-      type,
-      categorie,
-      commune: fallbackCommune,
-      lat: Number(coords.lat.toFixed(6)),
-      lon: Number(coords.lon.toFixed(6)),
-      ...(Number.isFinite(distanceKm) && distanceKm > 0 ? { distanceKm } : {}),
-      ...(desc ? { description: desc } : {}),
-      source: "OpenStreetMap",
-    });
-  }
-
   const items = [];
-  for (let i = 0; i < candidates.length; i++) {
-    const c = candidates[i];
-    const wd = await resolveFrenchFromWikidata(c.tags);
-    const titre = franciserTitre(wd?.titre || c.rawTitre);
-    const description = c.description || wd?.description;
 
-    const dedupKey = `${titre.toLowerCase()}-${c.lat.toFixed(3)}-${c.lon.toFixed(3)}`;
-    if (seen.has(dedupKey)) continue;
-    seen.add(dedupKey);
+  if (elements) {
+    const candidates = [];
+    for (const el of elements) {
+      const tags = el.tags || {};
+      const wikiFr = String(tags.wikipedia || "").startsWith("fr:")
+        ? String(tags.wikipedia).slice(3).trim()
+        : "";
+      const rawTitre = (tags["name:fr"] || wikiFr || tags.name || "").trim();
+      if (!rawTitre || isExcluded(tags, rawTitre)) continue;
 
-    const commune = await resolveCommuneFromCoords(c.lat, c.lon, c.commune || "Somme");
+      const coords = getCoords(el);
+      if (!coords) continue;
 
-    items.push({
-      id: c.id,
-      titre,
-      type: c.type,
-      categorie: c.categorie,
-      commune,
-      lat: c.lat,
-      lon: c.lon,
-      ...(c.distanceKm ? { distanceKm: c.distanceKm } : {}),
-      ...(description ? { description } : {}),
-      source: c.source,
-    });
+      const { type, categorie } = classifyItem(tags);
+      const distanceKm = tags.distance
+        ? Number.parseFloat(String(tags.distance).replace(",", "."))
+        : undefined;
+      const fallbackCommune = (tags["addr:city"] || tags["is_in:city"] || "Somme").trim();
+      const desc = (tags["description:fr"] || tags.description || "").trim();
 
-    if ((i + 1) % 15 === 0) {
-      await sleep(120);
+      candidates.push({
+        id: `osm-${el.type}-${el.id}`,
+        rawTitre,
+        tags,
+        type,
+        categorie,
+        commune: fallbackCommune,
+        lat: Number(coords.lat.toFixed(6)),
+        lon: Number(coords.lon.toFixed(6)),
+        ...(Number.isFinite(distanceKm) && distanceKm > 0 ? { distanceKm } : {}),
+        ...(desc ? { description: desc } : {}),
+        source: "OpenStreetMap",
+      });
     }
+
+    for (let i = 0; i < candidates.length; i++) {
+      const c = candidates[i];
+      const wd = await resolveFrenchFromWikidata(c.tags);
+      const titre = franciserTitre(wd?.titre || c.rawTitre);
+      const description = c.description || wd?.description;
+
+      const dedupKey = `${titre.toLowerCase()}-${c.lat.toFixed(3)}-${c.lon.toFixed(3)}`;
+      if (seen.has(dedupKey)) continue;
+      seen.add(dedupKey);
+
+      const commune = await resolveCommuneFromCoords(c.lat, c.lon, c.commune || "Somme");
+
+      items.push({
+        id: c.id,
+        titre,
+        type: c.type,
+        categorie: c.categorie,
+        commune,
+        lat: c.lat,
+        lon: c.lon,
+        ...(c.distanceKm ? { distanceKm: c.distanceKm } : {}),
+        ...(description ? { description } : {}),
+        source: c.source,
+      });
+
+      if ((i + 1) % 15 === 0) {
+        await sleep(120);
+      }
+    }
+  } else if (fs.existsSync(outPath)) {
+    console.warn("Overpass indisponible : mise à jour des titres et communes sur le JSON existant.");
+    const existing = JSON.parse(fs.readFileSync(outPath, "utf8"));
+    const rawItems = Array.isArray(existing.items) ? existing.items : [];
+
+    for (let i = 0; i < rawItems.length; i++) {
+      const it = rawItems[i];
+      if (isExcluded({}, it.titre)) continue;
+      const titre = franciserTitre(it.titre);
+      const dedupKey = `${titre.toLowerCase()}-${Number(it.lat).toFixed(3)}-${Number(it.lon).toFixed(3)}`;
+      if (seen.has(dedupKey)) continue;
+      seen.add(dedupKey);
+
+      const commune = await resolveCommuneFromCoords(it.lat, it.lon, it.commune || "Somme");
+      items.push({
+        ...it,
+        titre,
+        commune,
+      });
+
+      if ((i + 1) % 15 === 0) {
+        await sleep(120);
+      }
+    }
+  } else {
+    throw new Error("Overpass indisponible et aucun fichier existant trouvé.");
   }
 
   items.sort((a, b) => a.titre.localeCompare(b.titre, "fr"));
@@ -348,7 +376,7 @@ async function main() {
   };
 
   fs.writeFileSync(outPath, JSON.stringify(payload, null, 2), "utf8");
-  console.log(`Écrit ${items.length} lieux/itinéraires en français dans ${outPath}`);
+  console.log(`Écrit ${items.length} lieux/itinéraires dans ${outPath}`);
 }
 
 main().catch((err) => {
