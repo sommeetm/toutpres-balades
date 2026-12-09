@@ -381,6 +381,20 @@ area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${DEPT}"]->.s;
 );
 out center tags 800;`;
 
+function osmTagToThumb(t = {}) {
+  if (t.image) return toThumbUrl(t.image);
+  const wc = String(t.wikimedia_commons || '').trim();
+  if (wc) {
+    const fileName = wc.replace(/^File:/i, '').replace(/^Category:/i, '');
+    if (/^File:/i.test(wc)) {
+      return toThumbUrl(
+        `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(fileName)}`
+      );
+    }
+  }
+  return undefined;
+}
+
 function buildOsmDescription(t = {}) {
   const rawDesc = t['description:fr'] || (t.description && isFrenchTitle(t.description) ? t.description : '');
   if (rawDesc) return cap1(rawDesc);
@@ -412,7 +426,16 @@ async function fetchOverpass() {
     else if (t.route) cat = CAT.SENTIER;
     else if (t.tourism === 'viewpoint') cat = CAT.BELVEDERE;
     else cat = CAT.NATURE;
-    out.push({ titre, lat: ll.lat, lon: ll.lon, cat, desc: buildOsmDescription(t), src: 'OpenStreetMap', prio: 3 });
+    out.push({
+      titre,
+      lat: ll.lat,
+      lon: ll.lon,
+      cat,
+      desc: buildOsmDescription(t),
+      image: osmTagToThumb(t),
+      src: 'OpenStreetMap',
+      prio: 3,
+    });
   }
   return out;
 }
