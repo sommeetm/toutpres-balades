@@ -19,3 +19,17 @@ export interface DonneesBaladesSomme {
   total: number;
   items: LieuOuBalade[];
 }
+
+export interface LieuOuBalade {
+  id: string;
+  titre: string;
+  type: TypeEntite;
+  categorie: string;
+  commune: string;
+  lat: number;
+  lon: number;
+  distanceKm?: number;
+  description?: string;
+  image?: string;
+  source: string;
+}
