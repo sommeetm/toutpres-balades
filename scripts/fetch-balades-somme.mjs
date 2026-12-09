@@ -27,7 +27,6 @@ const CAT = {
 const BALADE_CATS = new Set([CAT.SENTIER, CAT.VELO, CAT.EAU, CAT.NATURE]);
 const CAT_ORDER = Object.values(CAT);
 
-/* Grands sites mémoriels majeurs de la Somme (noms français soignés) */
 const GRANDS_MEMORIAUX_SOMME = [
   {
     titre: 'Mémorial terre-neuvien de Beaumont-Hamel',
@@ -136,7 +135,6 @@ const GRANDS_MEMORIAUX_SOMME = [
   },
 ];
 
-/* Grands espaces, itinéraires à pied, vélo/VTT, sur l'eau & nature de la Somme */
 const GRANDES_BALADES_NATURE_SOMME = [
   {
     titre: 'Baie de Somme — Sentiers du littoral',
@@ -257,6 +255,17 @@ const cap1 = (s = '') => {
 };
 const de = (nom) => (/^[aeiouyàâéèêîôûh]/i.test(nom) ? `d'${nom}` : `de ${nom}`);
 
+function toThumbUrl(raw = '') {
+  const u = String(raw).trim();
+  if (!u || !/^https?:\/\//i.test(u)) return undefined;
+  if (/\.(pdf|gpx|kml|zip|mp3|mp4)(\?|$)/i.test(u)) return undefined;
+  if (/commons\.wikimedia\.org\/wiki\/Special:FilePath\//i.test(u)) {
+    const base = u.replace(/^http:\/\//i, 'https://').split('?')[0];
+    return `${base}?width=640`;
+  }
+  return u.replace(/^http:\/\//i, 'https://');
+}
+
 async function writeJsonAtomic(file, data) {
   await mkdir(path.dirname(file), { recursive: true });
   const tmp = `${file}.${process.pid}.tmp`;
@@ -348,7 +357,7 @@ async function fetchDatatourisme() {
   }
 
   const pageSize = 250;
-  const maxPages = 16; // max 4 000 fiches par run (< 20 requêtes au total)
+  const maxPages = 16;
   const typeFilter = 'Tour,CulturalHeritage,NaturalHeritage';
   const deptFilter = `isLocatedAt.schema:address.hasAddressCity.isPartOfDepartment.insee=${DEPT}`;
   const rawObjects = [];
@@ -379,7 +388,7 @@ async function fetchDatatourisme() {
     rawObjects.push(...batch);
     log(`DATAtourisme page ${page} : +${batch.length} fiches`);
     if (batch.length < pageSize) break;
-    await sleep(300); // respecte largement la limite de 10 req/s
+    await sleep(300);
   }
 
   const out = [];
@@ -406,6 +415,18 @@ async function fetchDatatourisme() {
       )
     );
 
+    const rep = Array.isArray(props?.hasMainRepresentation)
+      ? props.hasMainRepresentation[0]
+      : props?.hasMainRepresentation;
+    const resBlock = Array.isArray(rep?.['ebucore:hasRelatedResource'])
+      ? rep['ebucore:hasRelatedResource'][0]
+      : rep?.['ebucore:hasRelatedResource'];
+    const rawImg =
+      resBlock?.['ebucore:locator']?.[0] ??
+      resBlock?.['ebucore:locator'] ??
+      props?.image;
+    const image = toThumbUrl(Array.isArray(rawImg) ? rawImg[0] : rawImg);
+
     const types = asText(props?.['@type'] ?? props?.type ?? '').toLowerCase();
     const text = `${titre} ${types} ${desc}`;
     let base = '';
@@ -420,6 +441,7 @@ async function fetchDatatourisme() {
       lon,
       cat: categorize({ text, base }),
       desc: desc || undefined,
+      image,
       src: 'DATAtourisme / Offices de Tourisme',
       prio: 0,
       major: true,
@@ -438,12 +460,13 @@ const BOX = `SERVICE wikibase:box { ?item wdt:P625 ?loc .
 const TAIL = `
   ?item rdfs:label ?titre . FILTER(LANG(?titre)="fr")
   OPTIONAL { ?item schema:description ?desc . FILTER(LANG(?desc)="fr") }
+  OPTIONAL { ?item wdt:P18 ?img . }
   OPTIONAL { ?wp schema:about ?item ; schema:isPartOf <https://fr.wikipedia.org/> . }
   OPTIONAL { ?item wdt:P31 ?cls . ?cls rdfs:label ?clsLabel . FILTER(LANG(?clsLabel)="fr") }`;
 const WD_QUERIES = {
-  props: `SELECT ?item ?titre ?desc ?loc ?wp ?clsLabel ?unesco ?mer ?muse WHERE { ${BOX}
+  props: `SELECT ?item ?titre ?desc ?loc ?img ?wp ?clsLabel ?unesco ?mer ?muse WHERE { ${BOX}
     { ?item wdt:P757 ?unesco } UNION { ?item wdt:P380 ?mer } UNION { ?item wdt:P539 ?muse } ${TAIL} }`,
-  classes: `SELECT ?item ?titre ?desc ?loc ?wp ?clsLabel WHERE { ${BOX}
+  classes: `SELECT ?item ?titre ?desc ?loc ?img ?wp ?clsLabel WHERE { ${BOX}
     VALUES ?k { wd:Q9259 wd:Q23413 wd:Q16560 wd:Q160742 wd:Q2977 wd:Q33506 wd:Q5003624 wd:Q575759 wd:Q4989906
                 wd:Q179049 wd:Q46169 wd:Q22698 wd:Q39715 wd:Q473972 wd:Q40080 wd:Q46831 wd:Q2143825 wd:Q12284 }
     ?item wdt:P31 ?k . ${TAIL} }`,
@@ -459,7 +482,8 @@ async function fetchWikidata() {
       const m = /Point\(([-\d.]+) ([-\d.]+)\)/.exec(b.loc.value);
       if (!m) continue;
       const id = b.item.value.split('/').pop();
-      const e = byItem.get(id) ?? { id, titre: b.titre.value, desc: b.desc?.value, lon: +m[1], lat: +m[2], wiki: false, cls: new Set(), unesco: false, mer: false, muse: false };
+      const e = byItem.get(id) ?? { id, titre: b.titre.value, desc: b.desc?.value, image: undefined, lon: +m[1], lat: +m[2], wiki: false, cls: new Set(), unesco: false, mer: false, muse: false };
+      if (b.img && !e.image) e.image = toThumbUrl(b.img.value);
       if (b.wp) e.wiki = true;
       if (b.clsLabel) e.cls.add(b.clsLabel.value);
       if (b.unesco) e.unesco = true;
@@ -479,7 +503,7 @@ async function fetchWikidata() {
       museum: e.muse || /musée/i.test(clsText),
       base: isWater ? 'eau' : natural ? 'nature' : '',
     });
-    return { titre: cap1(e.titre), lat: e.lat, lon: e.lon, cat, desc: e.desc, src: 'Wikidata', prio: 1, wiki: e.wiki, major: e.unesco || e.wiki || e.muse };
+    return { titre: cap1(e.titre), lat: e.lat, lon: e.lon, cat, desc: e.desc, image: e.image, src: 'Wikidata', prio: 1, wiki: e.wiki, major: e.unesco || e.wiki || e.muse };
   });
 }
 
@@ -624,7 +648,7 @@ async function source(key, matchSrc, fn) {
     const old = (prev.items ?? []).filter((i) => matchSrc.test(i.source));
     if (old.length) {
       log(`→ repli sur le JSON précédent pour ${key} (${old.length})`);
-      return old.map((i) => ({ ...i, titre: cap1(i.titre), cat: i.categorie, desc: i.description, src: i.source, prio: 9, preresolved: { ...i, titre: cap1(i.titre) } }));
+      return old.map((i) => ({ ...i, titre: cap1(i.titre), cat: i.categorie, desc: i.description, image: i.image, src: i.source, prio: 9, preresolved: { ...i, titre: cap1(i.titre) } }));
     }
     return [];
   }
@@ -668,6 +692,7 @@ function dedupe(list) {
     twin.srcs.add(c.src);
     if (c.prio < twin.prio && c.titre.length > twin.titre.length) twin.titre = c.titre;
     if ((!twin.desc || (c.desc && c.desc.length > twin.desc.length)) && c.desc) twin.desc = c.desc;
+    if (!twin.image && c.image) twin.image = c.image;
     if (c.cat === CAT.UNESCO) twin.cat = CAT.UNESCO;
     twin.mh ||= c.mh; twin.siecle ||= c.siecle; twin.classe ||= c.classe;
   }
@@ -715,6 +740,7 @@ const resolved = await pool(unique, 8, async (c) => {
     lat, lon,
     distanceKm: +haversine(REF.lat, REF.lon, lat, lon).toFixed(1),
     description: desc.length > 220 ? `${desc.slice(0, 217).trimEnd()}…` : desc,
+    ...(c.image ? { image: c.image } : {}),
     source: [...c.srcs].join(' + '),
   };
 });
