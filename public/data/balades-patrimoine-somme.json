@@ -1,7 +1,7 @@
 {
   "departement": "Somme (80)",
-  "misAJourLe": "2026-12-09T21:24:00.029Z",
-  "total": 611,
+  "misAJourLe": "2026-12-09T22:13:03.810Z",
+  "total": 609,
   "items": [
     {
       "id": "abbaye-royale-de-saint-riquier-90d72e",
@@ -13,6 +13,7 @@
       "lon": 1.94861,
       "distanceKm": 36.4,
       "description": "Abbaye située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Saint-Riquier%2023-09-2008%2012-25-38.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -25,6 +26,7 @@
       "lon": 1.83296,
       "distanceKm": 40.7,
       "description": "Beffroi à Abbeville (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abbeville%20Beffroi%202005-09-29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -37,6 +39,7 @@
       "lon": 2.29598,
       "distanceKm": 0.1,
       "description": "Beffroi à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Le%20beffroi%20d%27Amiens%202004.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -49,6 +52,7 @@
       "lon": 2.34075,
       "distanceKm": 29.2,
       "description": "Beffroi à Doullens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Doullens%20-%20Le%20beffroi.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -61,6 +65,7 @@
       "lon": 2.41117,
       "distanceKm": 34.7,
       "description": "Beffroi à Lucheux (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lucheux%20beffroi.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -73,6 +78,7 @@
       "lon": 1.66875,
       "distanceKm": 61.4,
       "description": "Beffroi à Rue (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Beffroi%20de%20Rue%20%28Somme%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -85,6 +91,7 @@
       "lon": 2.3021,
       "distanceKm": 0.5,
       "description": "Cathédrale située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/0%20Amiens%20-%20Cath%C3%A9drale%20Notre-Dame%20%281%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -97,6 +104,7 @@
       "lon": 2.36352,
       "distanceKm": 24.7,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Folleville%20Church.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -109,6 +117,7 @@
       "lon": 2.15871,
       "distanceKm": 19.8,
       "description": "Abbatiale située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Berteaucourt-les-Dames%20abbaye%20et%20%C3%A9glise%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -121,6 +130,7 @@
       "lon": 2.51028,
       "distanceKm": 15.5,
       "description": "Abbatiale située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/CORBIE%20Abbatiale%20Contre-plong%C3%A9e.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -133,6 +143,7 @@
       "lon": 1.8731,
       "distanceKm": 36.2,
       "description": "Abbaye située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sceau%20de%20l%27abbaye%20d%27Epagne%2001.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -145,6 +156,7 @@
       "lon": 2.51444,
       "distanceKm": 23.8,
       "description": "Abbaye située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ancienne%20abbaye%20de%20Clairfay%202.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -157,6 +169,7 @@
       "lon": 1.7447,
       "distanceKm": 55.5,
       "description": "Abbaye située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abbatiale%20entr%C3%A9e.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -169,6 +182,7 @@
       "lon": 2.05944,
       "distanceKm": 21.4,
       "description": "Abbaye située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/L%27abbaye%20de%20Moreaucourt%20en%202016.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -181,6 +195,7 @@
       "lon": 2.31556,
       "distanceKm": 6.4,
       "description": "Église détruite située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abbaye%20saint%20fuscien%202.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -193,7 +208,8 @@
       "lon": 1.62304,
       "distanceKm": 58.1,
       "description": "Abbaye française",
-      "source": "Wikidata + Wikidata + OpenStreetMap"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abbaye%20de%20Saint-Valery-sur-Somme%20%28logis%20abbatial%29.jpg?width=640",
+      "source": "Wikidata + OpenStreetMap"
     },
     {
       "id": "abbaye-de-selincourt-b0f251",
@@ -205,6 +221,7 @@
       "lon": 1.9022,
       "distanceKm": 28.7,
       "description": "Abbaye située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ferme%20de%20la%20Sainte-Larme%20de%20Selincourt%202.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -217,6 +234,7 @@
       "lon": 1.81889,
       "distanceKm": 60.9,
       "description": "Abbaye située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abbaye%20de%20Valloires%20vue%20des%20jardins.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -229,6 +247,7 @@
       "lon": 2.10333,
       "distanceKm": 15.8,
       "description": "Ancien monastère de moniales chartreuses dans la Somme",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Crouy-St-Pierre%20%28Abbaye%20du%20Gard%29%20%C3%A9glise%20en%20ruines%205921.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -241,6 +260,7 @@
       "lon": 1.52,
       "distanceKm": 56.9,
       "description": "Édifice religieux français du département de la Somme",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Plan%20Lieu-Dieu%20XVIIIe%20si%C3%A8cle.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -253,6 +273,7 @@
       "lon": 2.38333,
       "distanceKm": 11.3,
       "description": "Abbaye située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tr%C3%A9sor%20de%20la%20cath%C3%A9drale%20Notre-Dame%20d%27Amiens%2C%20croix%20du%20Paraclet%20%28d%C3%A9but%20du%20XIIIe%20si%C3%A8cle%29%2002.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -265,6 +286,7 @@
       "lon": 2.90944,
       "distanceKm": 44.1,
       "description": "Abbaye située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Blason%20de%20l%27abbaye%20de%20Biaches%2001.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -277,6 +299,7 @@
       "lon": 1.63139,
       "distanceKm": 47.8,
       "description": "Église située en Seine-Maritime, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abbaye%20Notre-Dame%20de%20S%C3%A9ry.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -289,6 +312,7 @@
       "lon": 2.29012,
       "distanceKm": 0.4,
       "description": "Abbaye située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Abbaye%20Saint-Jean-des-Pr%C3%A9montr%C3%A9s%20%282%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -301,6 +325,7 @@
       "lon": 2.48389,
       "distanceKm": 18.9,
       "description": "Abbaye située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Moreuil%20Church%20in%201915.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -313,6 +338,7 @@
       "lon": 2.29697,
       "distanceKm": 0.3,
       "description": "Immeuble historique d'Amiens",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ancien%20Si%C3%A8ge%20Courrier%20Picard%20-%20Amiens%20%28FR80%29%20-%202021-05-30%20-%202.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -325,6 +351,7 @@
       "lon": 2.29078,
       "distanceKm": 0.4,
       "description": "Caserne à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Caserne%20Stengel%20%284%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -337,6 +364,7 @@
       "lon": 1.83194,
       "distanceKm": 40.6,
       "description": "Ancienne église collégiale, aujourd'hui église paroissiale, sise à Abbeville (Somme, Picardie, France)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abbeville%20St%20Wulfran.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -361,6 +389,7 @@
       "lon": 2.32799,
       "distanceKm": 2.4,
       "description": "Ancienne piscine à Amiens",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Piscine%20L%C3%A9on-Pille%2C%20dite%20%C2%AB%20la%20Cheminote%20%C2%BB%20%C3%A0%20Amiens.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -385,6 +414,7 @@
       "lon": 1.83076,
       "distanceKm": 40.9,
       "description": "Bains publics à Abbeville (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abbeville%20bains-douches%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -397,6 +427,7 @@
       "lon": 2.64813,
       "distanceKm": 28,
       "description": "Basilique située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Albertnotredame%2028-09-2008%2013-14-45.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -409,6 +440,7 @@
       "lon": 2.29495,
       "distanceKm": 0.5,
       "description": "Bibliothèque municipale à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Biblioth%C3%A8que%20municipale%20-%20Amiens.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -433,6 +465,7 @@
       "lon": 2.33996,
       "distanceKm": 5.2,
       "description": "Site paléolithique à Cagny (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cagny%20%28Somme%29%2C%20site%20pal%C3%A9olithique%20de%20la%20Garenne%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -469,6 +502,7 @@
       "lon": 1.88441,
       "distanceKm": 33.6,
       "description": "Camp romain à Érondelle (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Liercourt%20oppidum%20%28extr%C3%A9mit%C3%A9%20du%20talus%29%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -481,6 +515,7 @@
       "lon": 1.83287,
       "distanceKm": 40.8,
       "description": "Carmel situé au centre d'Abbeville, dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abbeville%20%2880%29%2C%20carmel%2C%20jardin%20du%20noviciat%20et%20aile%20est%20du%20couvent%202.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -493,6 +528,7 @@
       "lon": 1.84803,
       "distanceKm": 39.7,
       "description": "Carrière à Abbeville (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abbeville%2C%2080%2C%20Fr%20Carri%C3%A8re%20Carpentier%2C%20route%20de%20Doullens.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -529,6 +565,7 @@
       "lon": 2.3053,
       "distanceKm": 0.7,
       "description": "Structure architecturale à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Chapelle%20de%20l%27ancien%20couvent%20Sainte-Philom%C3%A8ne%20%28oct%202026%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -541,6 +578,7 @@
       "lon": 1.80482,
       "distanceKm": 35.2,
       "description": "Chapelle à Frettecuisse (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Frettecuisse%2C%20Somme%2C%20Fr%2C%20Ecoreaux.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -553,6 +591,7 @@
       "lon": 1.66754,
       "distanceKm": 61.5,
       "description": "Chapelle située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chapelle%20du%20Saint-Esprit%20de%20Rue.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -565,6 +604,7 @@
       "lon": 2.45678,
       "distanceKm": 15.6,
       "description": "Chapelle funéraire située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bavelincourt%20%28Somme%29%2C%20cimeti%C3%A8re%20communal%2C%20chapelle%20fun%C3%A9raire%2001.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -589,6 +629,7 @@
       "lon": 2.92174,
       "distanceKm": 45,
       "description": "Cimetière à Saint-Christ-Briost (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vue%20face%20et%20cot%C3%A9%20de%20la%20chapelle%20%281%29.png?width=640",
       "source": "Wikidata"
     },
     {
@@ -613,6 +654,7 @@
       "lon": 1.89917,
       "distanceKm": 36,
       "description": "Chapelle située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bellancourt%20%288%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -625,6 +667,7 @@
       "lon": 2.21238,
       "distanceKm": 12.5,
       "description": "Chapelle située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chappelle%20ND%20des%20Vertus%20de%20Nampty%20et%20parc%20de%20p%C3%A9lerinage.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -637,6 +680,7 @@
       "lon": 2.38447,
       "distanceKm": 14.3,
       "description": "Chapelle à Pierregot (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chapelle%20Notre-Dame%20O%20Pie%2C%20de%20Pierregot.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -649,6 +693,7 @@
       "lon": 2.02904,
       "distanceKm": 27.2,
       "description": "Chapelle à Sentelie (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Sentelie%20-%20Chapelle%20Saint-Lambert.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -661,6 +706,7 @@
       "lon": 1.83552,
       "distanceKm": 40.7,
       "description": "Chapelle située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Prieur%C3%A9%20Saint-Pierre%20Saint-Paul.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -673,6 +719,7 @@
       "lon": 2.6071,
       "distanceKm": 29.9,
       "description": "Chapelle à Mailly-Maillet (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mailly-Maillet%20chapelle%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -697,6 +744,7 @@
       "lon": 1.83639,
       "distanceKm": 59.6,
       "description": "Château à Argoules (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Argoules%2024-09-2008%2012-42-42.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -709,6 +757,7 @@
       "lon": 1.72629,
       "distanceKm": 58.9,
       "description": "Château à Arry (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Arry-ch%C3%A2teau.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -721,6 +770,7 @@
       "lon": 1.87062,
       "distanceKm": 30.5,
       "description": "Château à Avesnes-Chaussoy (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Avesnes-Chaussoy%20ch%C3%A2teau%201a.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -733,6 +783,7 @@
       "lon": 2.29386,
       "distanceKm": 0.4,
       "description": "Château d'eau à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20Eau%20-%20Amiens%20%28FR80%29%20-%202021-05-30%20-%204.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -745,6 +796,7 @@
       "lon": 1.88278,
       "distanceKm": 34.9,
       "description": "Château fort français",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eaucourt-sur-Somme%20ch%C3%A2teau%202.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -757,6 +809,7 @@
       "lon": 2.1381,
       "distanceKm": 14.1,
       "description": "Château à Belloy-sur-Somme (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Belloy-sur-Somme%2C%20Somme%2C%20France.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -769,6 +822,7 @@
       "lon": 2.23972,
       "distanceKm": 17.5,
       "description": "Église à Essertaux (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20d%27Essertaux.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -793,6 +847,7 @@
       "lon": 2.92049,
       "distanceKm": 44.8,
       "description": "Château à Villers-Carbonnel (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vue%20distante%20des%20ruines%20du%20ch%C3%A2teau%20d%27Happlaincourt%20%282%29.png?width=640",
       "source": "Wikidata"
     },
     {
@@ -817,6 +872,7 @@
       "lon": 2.5348,
       "distanceKm": 18.2,
       "description": "Château à Heilly et Ribemont-sur-Ancre (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Heilly%20ch%C3%A2teau%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -829,6 +885,7 @@
       "lon": 2.56272,
       "distanceKm": 22.7,
       "description": "Château à Hénencourt (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/H%C3%A9nencourt%20ch%C3%A2teau%202c.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -841,6 +898,7 @@
       "lon": 2.04997,
       "distanceKm": 17.7,
       "description": "Château à Oissy (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Oissy%20%28ch%C3%A2teau%29%20entr%C3%A9e%201164.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -877,6 +935,7 @@
       "lon": 1.84333,
       "distanceKm": 39.3,
       "description": "Château français situé à Abbeville",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abbeville%2C%20Somme%2C%20Fr%2C%20Ch%C3%A2teau%20de%20Bagatelle.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -889,6 +948,7 @@
       "lon": 1.77133,
       "distanceKm": 38.5,
       "description": "Château à Beaucamps-le-Jeune (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Beaucamps-le-Jeune%20-%20Chateau.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -901,6 +961,7 @@
       "lon": 1.90483,
       "distanceKm": 28,
       "description": "Château à Belloy-Saint-Léonard (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Belloy-Saint-L%C3%A9onard%20-%20Chateau%20-%20avant%20-%20IMG%2020210619%20114049.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -913,6 +974,7 @@
       "lon": 2.09135,
       "distanceKm": 36.7,
       "description": "Château à Bernâtre (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bern%C3%A2tre%20ch%C3%A2teau%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -925,6 +987,7 @@
       "lon": 2.31,
       "distanceKm": 8,
       "description": "Château français situé à Poulainville",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bertangles%20ch%C3%A2teau%202a.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -937,6 +1000,7 @@
       "lon": 2.38349,
       "distanceKm": 13.5,
       "description": "Château à Remiencourt (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20de%20Remiencourt.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -949,6 +1013,7 @@
       "lon": 1.62892,
       "distanceKm": 48.3,
       "description": "Château à Bouillancourt-en-Séry (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Prise%20de%20vue%20de%20la%20fa%C3%A7ade%20est%20du%20ch%C3%A2teau%20de%20Bouillancourt-en-S%C3%A9ry.png?width=640",
       "source": "Wikidata"
     },
     {
@@ -961,6 +1026,7 @@
       "lon": 2.13782,
       "distanceKm": 11.4,
       "description": "Château à Bovelles (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bovelles%20ch%C3%A2teau%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -973,6 +1039,7 @@
       "lon": 2.38083,
       "distanceKm": 8.3,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Boves%20ch%C3%A2teau%20%28fouilles%20-%20visite%2026%20juillet%202008%29%2014.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -985,6 +1052,7 @@
       "lon": 1.95649,
       "distanceKm": 43.2,
       "description": "Château à Brailly-Cornehotte (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Brailly-Cornehotte%20ch%C3%A2teau%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -997,6 +1065,7 @@
       "lon": 1.81099,
       "distanceKm": 45.2,
       "description": "Château à Buigny-Saint-Maclou (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Buigny-Saint-Maclou%2C%20Somme%2C%20ch%C3%A2teau.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -1009,6 +1078,7 @@
       "lon": 1.65267,
       "distanceKm": 46.8,
       "description": "Château au Translay (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Busm%C3%A9nard%20ch%C3%A2teau%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1021,6 +1091,20 @@
       "lon": 2.2151,
       "distanceKm": 18.4,
       "description": "Château à Canaples (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Canaples%20ch%C3%A2teau%201a.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "chateau-de-chaulnes-826394",
+      "titre": "Château de Chaulnes",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Chaulnes (80320)",
+      "lat": 49.817,
+      "lon": 2.7967,
+      "distanceKm": 36.9,
+      "description": "Siège municipal de Chaulnes, dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/CHATEAU%20DE%20CHAULNES%20sch%C3%A9ma.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1033,6 +1117,7 @@
       "lon": 2.04203,
       "distanceKm": 20.3,
       "description": "Château à Courcelles-sous-Moyencourt (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20de%20Courcelles-sous-Moyencourt.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1045,6 +1130,7 @@
       "lon": 2.16419,
       "distanceKm": 11.2,
       "description": "Château à Creuse (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Creuse%20-%20ch%C3%A2teau%205456a.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1057,6 +1143,7 @@
       "lon": 1.79447,
       "distanceKm": 38.7,
       "description": "Château à Morvillers-Saint-Saturnin (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20de%20Digeon%20-%20WP%2020190330%2014%2037%2019%20Rich.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1069,6 +1156,7 @@
       "lon": 1.9202,
       "distanceKm": 52.9,
       "description": "Château à Dompierre-sur-Authie (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dompierre-sur-Authie%20ch%C3%A2teau%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1081,6 +1169,7 @@
       "lon": 1.86465,
       "distanceKm": 30.9,
       "description": "Château situé à Dromesnil (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dromesnil%2C%20Somme%2C%20France%20%287%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -1093,6 +1182,7 @@
       "lon": 2.17831,
       "distanceKm": 8.4,
       "description": "Château à Ferrières (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ferri%C3%A8res%20ch%C3%A2teau%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1105,6 +1195,7 @@
       "lon": 2.07232,
       "distanceKm": 21.1,
       "description": "Château à Flixecourt (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Flixecourt%2C%20Somme%2C%20Fr%20ch%C3%A2teau%20de%20la%20navette.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1117,6 +1208,7 @@
       "lon": 1.72302,
       "distanceKm": 41.1,
       "description": "Château fort français",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Foucaucourt-Hors-N.%20%282%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -1129,6 +1221,7 @@
       "lon": 2.09206,
       "distanceKm": 28,
       "description": "Château à Fransu (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fransu%20ch%C3%A2teau%201a.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1141,6 +1234,7 @@
       "lon": 2.36972,
       "distanceKm": 13.6,
       "description": "Château français situé à Guyencourt-sur-Noye",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chateau%20de%20Guyencourt.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1165,6 +1259,7 @@
       "lon": 1.91917,
       "distanceKm": 52.9,
       "description": "Château à Dompierre-sur-Authie (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dompierre-sur-Authie%20%28Somme%2C%20Fr%29%2C%20tour%20%282%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -1177,6 +1272,7 @@
       "lon": 2.17245,
       "distanceKm": 16.2,
       "description": "Château à Lœuilly (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Loeuilly%20-%20ch%C3%A2teau%203947.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1189,6 +1285,7 @@
       "lon": 2.44158,
       "distanceKm": 25.9,
       "description": "Château à Marieux (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Marieux%20entr%C3%A9e%20du%20ch%C3%A2teau%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1213,6 +1310,7 @@
       "lon": 1.8527,
       "distanceKm": 32.9,
       "description": "Château à Mérélessart (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%A9r%C3%A9lessart%20architecture%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1225,6 +1323,7 @@
       "lon": 2.67191,
       "distanceKm": 27,
       "description": "Château à Méricourt-sur-Somme (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%A9ricourt-sur-Somme%20%284%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -1237,6 +1336,7 @@
       "lon": 2.16189,
       "distanceKm": 22.4,
       "description": "Château à Monsures (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Monsures%20-%20Ch%C3%A2teau%20-%20Vue%20g%C3%A9n%C3%A9rale%20-%20IMG%2020250920%20135014.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1261,6 +1361,7 @@
       "lon": 2.14162,
       "distanceKm": 12.3,
       "description": "Collégiale située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Picquigny%2026-09-2008%2010-47-47.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -1273,6 +1374,7 @@
       "lon": 2.12665,
       "distanceKm": 12.7,
       "description": "Château à Pissy (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pissy%20ch%C3%A2teau%202.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1285,6 +1387,7 @@
       "lon": 1.5459,
       "distanceKm": 59.3,
       "description": "Château à Vaudricourt (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vaudricourt%2C%2080-Fr%2C%20ch%C3%A2teau%20de%20Poireauville%2C%20fa%C3%A7ade%20arri%C3%A8re.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1297,6 +1400,7 @@
       "lon": 1.90501,
       "distanceKm": 33,
       "description": "Château à Pont-Remy (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pont-Remy%2C%20Somme%2C%20Fr%2C%20ch%C3%A2teau.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1309,6 +1413,7 @@
       "lon": 1.53239,
       "distanceKm": 61.3,
       "description": "Château à Lanchères (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lanch%C3%A8res%2C%20Somme%2C%20Fr%2C%20ruines%20de%20Poutrincourt.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1321,6 +1426,7 @@
       "lon": 2.20156,
       "distanceKm": 10.8,
       "description": "Château à Prouzel (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Prouzel%20-%20Ch%C3%A2teau%20-%20IMG%2020240503%20121411.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1333,6 +1439,7 @@
       "lon": 1.99602,
       "distanceKm": 22.5,
       "description": "Château à Quesnoy-sur-Airaines (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20de%20Quesnoy%20sur%20Airaines%20-%20Fa%C3%A7ade%20sur%20cour.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1345,6 +1452,7 @@
       "lon": 2.08,
       "distanceKm": 17.2,
       "description": "Château fort français",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Quevauvillers%20-%20ch%C3%A2teau%20%28fa%C3%A7ade%29%206224.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1357,7 +1465,8 @@
       "lon": 2.43595,
       "distanceKm": 22.4,
       "description": "Balisage / gestion : CC Pays du Coquelicot.",
-      "source": "Wikidata + Wikidata + OpenStreetMap"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Raincheval%20ch%C3%A2teau%201.jpg?width=640",
+      "source": "Wikidata + OpenStreetMap"
     },
     {
       "id": "chateau-de-rambures-7d0b2b",
@@ -1369,6 +1478,7 @@
       "lon": 1.7074,
       "distanceKm": 42.5,
       "description": "Jardin botanique en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2012-Ch%C3%A2teau%20de%20Rambures.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1381,6 +1491,7 @@
       "lon": 1.77362,
       "distanceKm": 57,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Regniere-Ecluse%2C%20Somme%2C%20France.jpg?width=640",
       "source": "Wikidata + OpenStreetMap"
     },
     {
@@ -1393,6 +1504,7 @@
       "lon": 2.242,
       "distanceKm": 34.2,
       "description": "Château à Remaisnil (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chateau%20de%20Remaisnil%2008.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1405,6 +1517,7 @@
       "lon": 2.11631,
       "distanceKm": 28.2,
       "description": "Château à Ribeaucourt (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ribeaucourt%20ch%C3%A2teau%201a.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1420,6 +1533,19 @@
       "source": "Wikidata"
     },
     {
+      "id": "chateau-de-saint-gratien-6ceac4",
+      "titre": "Château de Saint-Gratien",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Saint-Gratien (80260)",
+      "lat": 49.96341,
+      "lon": 2.4094,
+      "distanceKm": 11.2,
+      "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20de%20Saint-Gratien%20%28Somme%29.JPG?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "chateau-de-selincourt-988936",
       "titre": "Château de Selincourt",
       "type": "patrimoine",
@@ -1429,6 +1555,7 @@
       "lon": 1.89771,
       "distanceKm": 28.6,
       "description": "Édifice historique à Hornoy-le-Bourg (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20et%20parc%20de%20Selincourt.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1441,6 +1568,7 @@
       "lon": 2.76583,
       "distanceKm": 34.2,
       "description": "Château à Suzanne (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Suzanne%20ch%C3%A2teau%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1453,6 +1581,7 @@
       "lon": 1.93952,
       "distanceKm": 25.8,
       "description": "Château à Tailly (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tailly%20ch%C3%A2teau%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1465,6 +1594,7 @@
       "lon": 2.74484,
       "distanceKm": 42.5,
       "description": "Château fort français situé à Tilloloy",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20de%20Tilloloy%20by%20CH.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -1477,6 +1607,7 @@
       "lon": 2.17885,
       "distanceKm": 17.8,
       "description": "Château à Tilloy-lès-Conty (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tilloy%20l%C3%A8s%20Conty%20Chateau%20facade%20Est%C2%B2.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1489,6 +1620,7 @@
       "lon": 2.16168,
       "distanceKm": 11.5,
       "description": "Château français situé à La Chaussée-Tirancourt",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/La%20Chauss%C3%A9e-Tirancourt%20%2880%29%2C%20ch%C3%A2teau%20de%20Tirancourt%2C%20c%C3%B4t%C3%A9%20sud%203.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1501,6 +1633,7 @@
       "lon": 2.4888,
       "distanceKm": 18.6,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vadencourt%20ch%C3%A2teau%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1513,6 +1646,7 @@
       "lon": 2.05495,
       "distanceKm": 24.6,
       "description": "Château à Vauchelles-lès-Domart (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vauchelles-l%C3%A8s-Domart%20ch%C3%A2teau%208a.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1525,6 +1659,7 @@
       "lon": 1.96023,
       "distanceKm": 28,
       "description": "Château à Fontaine-sur-Somme (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fontaine%20%28Somme%29%2C%20Vieulaines%2C%20ch%C3%A2teau.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1537,6 +1672,7 @@
       "lon": 2.15628,
       "distanceKm": 17.3,
       "description": "Château à Conty (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chateau%20Wailly.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -1549,6 +1685,7 @@
       "lon": 1.93991,
       "distanceKm": 26.7,
       "description": "Château à Airaines (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Airaines%20Tours%20de%20Luynes%20avant%201914.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1561,6 +1698,7 @@
       "lon": 1.67747,
       "distanceKm": 60.4,
       "description": "Château situé à Rue",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rue%20%28Somme%29%2C%20France%2C%20Ch%C3%A2teau%20du%20Broutel.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -1573,6 +1711,7 @@
       "lon": 2.13936,
       "distanceKm": 12.1,
       "description": "Château à Clairy-Saulchoix et Revelles (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20du%20Saulchoix.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1585,6 +1724,7 @@
       "lon": 2.65473,
       "distanceKm": 28.2,
       "description": "Cimetière situé dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cimeti%C3%A8re%20militaire%20britannique%2C%20Albert%20Communal%20Cemetery%20Extension%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1597,6 +1737,7 @@
       "lon": 2.28361,
       "distanceKm": 2.4,
       "description": "Cimetière situé à Amiens dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20cimeti%C3%A8re%20de%20la%20Madeleine%20%28entr%C3%A9e%29%202.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1609,6 +1750,7 @@
       "lon": 2.68325,
       "distanceKm": 33.4,
       "description": "Cimetière situé dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mill%20Road%20Cemetery%2014a.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1621,6 +1763,7 @@
       "lon": 2.29861,
       "distanceKm": 1.3,
       "description": "Citadelle à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Citadelle%20%283%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1633,6 +1776,7 @@
       "lon": 2.33333,
       "distanceKm": 28.6,
       "description": "Architecture militaire de la citadelle à Doullens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Doullens%20citadelle%20%28int%C3%A9rieur%29%205.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1657,6 +1801,7 @@
       "lon": 1.83705,
       "distanceKm": 40.5,
       "description": "École à Abbeville (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Porte%20du%20couvent%20des%20Ursulines%20Abbeville.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1669,6 +1814,7 @@
       "lon": 1.99012,
       "distanceKm": 25.5,
       "description": "Église à Longpré-les-Corps-Saints (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Longpr%C3%A9-les-Corps-Saints%20%C3%A9glise%20%28portail%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1681,6 +1827,7 @@
       "lon": 2.5091,
       "distanceKm": 15.4,
       "description": "Collégiale à Corbie (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ancienne%20coll%C3%A9giale%20Saint-%C3%89tienne%20de%20Corbie%20%281%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1693,6 +1840,7 @@
       "lon": 2.45198,
       "distanceKm": 12.4,
       "description": "Colonne à Pont-Noyelles (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Colonne%20Faidherbe%20006.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -1705,6 +1853,7 @@
       "lon": 2.29425,
       "distanceKm": 0.3,
       "description": "Couvent à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Couvent%20des%20S%C5%93urs%20grises%20%285%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -1717,6 +1866,7 @@
       "lon": 2.34969,
       "distanceKm": 4.6,
       "description": "Rotonde ferroviaire à Longueau (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Depot%20en%202009.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -1753,6 +1903,7 @@
       "lon": 2.1826,
       "distanceKm": 34.9,
       "description": "Église à Béalcourt (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eglise-de-B%C3%A9alcourt-dpt-Somme-DSC%200344.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1765,6 +1916,7 @@
       "lon": 1.6911,
       "distanceKm": 63.8,
       "description": "Église à Villers-sur-Authie (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Villers-sur-Authie%20%28Fr-80%29%2C%20la%20place.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1777,6 +1929,7 @@
       "lon": 2.32757,
       "distanceKm": 7.6,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Coisy%20%C3%A9glise%20et%20monument-aux-morts%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1789,6 +1942,7 @@
       "lon": 1.82391,
       "distanceKm": 48.4,
       "description": "Église à Forest-l'Abbaye (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eglise%20de%20Forest-l%27Abbaye%20%28Somme%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1801,6 +1955,7 @@
       "lon": 1.83202,
       "distanceKm": 33.3,
       "description": "Église à Villers-Campsart (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Villers-Campsart%2C%20Somme%2C%20France%20-a-.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -1813,6 +1968,7 @@
       "lon": 2.44485,
       "distanceKm": 14.3,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20de%20Montigny-sur-l%27Hallue.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -1825,6 +1981,7 @@
       "lon": 1.89655,
       "distanceKm": 29.5,
       "description": "Église à Allery (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Allery%20%C3%A9glise%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1837,6 +1994,7 @@
       "lon": 2.32964,
       "distanceKm": 3.2,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20du%20C%C5%93ur-Immacul%C3%A9%20de%20Marie%20d%27Amiens%203.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1849,6 +2007,7 @@
       "lon": 1.76705,
       "distanceKm": 38,
       "description": "Église à Aumâtre (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Aum%C3%A2tre%20%282%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -1861,6 +2020,7 @@
       "lon": 3.07202,
       "distanceKm": 58,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ham%20%2818%20avril%202010%29%20%C3%A9glise%20Notre-Dame%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1873,6 +2033,7 @@
       "lon": 1.87149,
       "distanceKm": 39.8,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Caours-Eglise-de-l%27Heure-dpt-Somme--DSC%200177.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1885,6 +2046,7 @@
       "lon": 1.83202,
       "distanceKm": 41.4,
       "description": "Abbaye située dans le Pas-de-Calais, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20Notre-Dame%20de%20la%20Chapelle%20d%27Abbeville%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1897,6 +2059,7 @@
       "lon": 2.49181,
       "distanceKm": 14.2,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/La%20Neuville-sous-Corbie%20%C3%A9glise%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1909,6 +2072,7 @@
       "lon": 1.98344,
       "distanceKm": 24.9,
       "description": "Église à Bettencourt-Rivière (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rivi%C3%A8re%20%C3%A9glise%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1921,6 +2085,7 @@
       "lon": 1.99513,
       "distanceKm": 29.5,
       "description": "Église à Ailly-le-Haut-Clocher (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ailly-le-Haut-Clocher%20centre%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1933,6 +2098,7 @@
       "lon": 2.98038,
       "distanceKm": 49.3,
       "description": "Église à Athies (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Athies%20%28Somme%29%20-%20le%20porche%20de%20l%27%C3%A9glise.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -1945,6 +2111,7 @@
       "lon": 1.92623,
       "distanceKm": 47.8,
       "description": "Église à Estrées-lès-Crécy (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Estr%C3%A9es-l%C3%A8s-Cr%C3%A9cy%2C%20Somme%2C%20France%2C%20%C3%A9glise.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1957,6 +2124,7 @@
       "lon": 2.6679,
       "distanceKm": 29.7,
       "description": "Église à Beaufort-en-Santerre (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Beaufort-en-Santerre%20%C3%A9glise%20%28fa%C3%A7ade%20Nord%29%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1969,6 +2137,7 @@
       "lon": 1.77153,
       "distanceKm": 39.4,
       "description": "Église à Doudelainville (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Doudelainville%2C%20Somme%2C%20France.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1981,6 +2150,7 @@
       "lon": 1.60731,
       "distanceKm": 52.6,
       "description": "Église à Feuquières-en-Vimeu (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Feuqui%C3%A8res-en-Vimeu%20%C3%A9glise.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1993,6 +2163,7 @@
       "lon": 1.56348,
       "distanceKm": 72,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20Notre-Dame-de-l%27Assomption%20de%20Fort-Mahon-Plage.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2005,6 +2176,7 @@
       "lon": 1.95893,
       "distanceKm": 28.1,
       "description": "Église à Fontaine-sur-Somme (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vieulaines%20%C3%A9glise%20%28tomb%C3%A9e%20de%20la%20nuit%29%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2017,6 +2189,7 @@
       "lon": 2.15556,
       "distanceKm": 26.2,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ep%C3%A9camps.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2029,6 +2202,7 @@
       "lon": 2.76147,
       "distanceKm": 36.6,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bazentin%20Eglise%2011.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2041,6 +2215,7 @@
       "lon": 1.67326,
       "distanceKm": 46.4,
       "description": "Église à Vismes (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vismes%20-%20%C3%A9glise%206612b.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2053,6 +2228,7 @@
       "lon": 2.32442,
       "distanceKm": 2.4,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Eglise%20Saint-Acheul%20%284%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2065,6 +2241,7 @@
       "lon": 2.46972,
       "distanceKm": 25.9,
       "description": "Église à Grivesnes (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Grivesnes%20%C3%A9glise%20%28porche%20et%20d%C3%B4me%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2077,6 +2254,7 @@
       "lon": 2.15042,
       "distanceKm": 20,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20Saint-Antoine%20de%20Conty%2020.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2089,6 +2267,7 @@
       "lon": 2.2947,
       "distanceKm": 10.9,
       "description": "Église à Montonvillers (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Montonvillers%20%28Somme%29%20France%20%282%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2101,6 +2280,7 @@
       "lon": 1.94441,
       "distanceKm": 25.4,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Warlus%2C%20%C3%A9glise%20Saint-Apr%C3%A9%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2113,6 +2293,7 @@
       "lon": 1.76824,
       "distanceKm": 41.8,
       "description": "Église à Béhen (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bo%C3%ABncourt-B%C3%A9hen-02.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2125,6 +2306,7 @@
       "lon": 2.32486,
       "distanceKm": 15.2,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20Saint-Aubin%20de%20Talmas%2011.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2137,6 +2319,7 @@
       "lon": 1.83007,
       "distanceKm": 38.5,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mareuil-Caubert%20%C3%A9glise%20et%20monument-aux-morts%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2149,6 +2332,7 @@
       "lon": 1.946,
       "distanceKm": 26.2,
       "description": "Église française située à Airaines",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Airaines%20%C3%A9glise%20St-Denis%20%28clocher%20face%20Sud%29%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2161,6 +2345,7 @@
       "lon": 1.87698,
       "distanceKm": 31.9,
       "description": "Église à Hallencourt (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hallencourt%20%282%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2173,6 +2358,7 @@
       "lon": 2.34249,
       "distanceKm": 19.3,
       "description": "Château à Chaussoy-Epagny (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaussoy-Epagny%20%C3%A9glise%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2185,6 +2371,7 @@
       "lon": 1.98239,
       "distanceKm": 26,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Poix-de-Picardie%20Portail%20de%20l%27%C3%A9glise%20Saint-denis.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2197,18 +2384,7 @@
       "lon": 1.71628,
       "distanceKm": 41.5,
       "description": "Château à Senarpont (Somme)",
-      "source": "Wikidata"
-    },
-    {
-      "id": "eglise-saint-didier-de-chaulnes-a26a6b",
-      "titre": "Église Saint-Didier de Chaulnes",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Chaulnes (80320)",
-      "lat": 49.81861,
-      "lon": 2.80083,
-      "distanceKm": 37.2,
-      "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Senarpont-FR-80-%C3%A9glise-02.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2221,6 +2397,7 @@
       "lon": 2.44435,
       "distanceKm": 14.9,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20de%20Beaucourt-sur-%20l%27Hallue.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2233,6 +2410,7 @@
       "lon": 2.35523,
       "distanceKm": 9.8,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20de%20Rainneville.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2245,6 +2423,7 @@
       "lon": 2.70306,
       "distanceKm": 29.6,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vauvillers%20%284%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2257,6 +2436,7 @@
       "lon": 1.61299,
       "distanceKm": 49.2,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bouttencourt%20%C3%A9glise%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2269,6 +2449,7 @@
       "lon": 1.53933,
       "distanceKm": 58,
       "description": "Église à Friville-Escarbotin (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Friville-Escarbotin%20Somme%20Fr%2C%20%C3%A9glise%20de%20Friville.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2281,6 +2462,7 @@
       "lon": 2.26058,
       "distanceKm": 12.4,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Flesselles%20%C3%A9glise%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2293,6 +2475,7 @@
       "lon": 1.8819,
       "distanceKm": 29.8,
       "description": "Église à Heucourt-Croquoison (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Clocher%20de%20Croquoison-Heucourt-Croquoison%20%28Somme%29%20France.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2305,6 +2488,7 @@
       "lon": 2.24717,
       "distanceKm": 8.3,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vaux-en-Ami%C3%A9nois%20%C3%A9glise%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2317,6 +2501,7 @@
       "lon": 2.7555,
       "distanceKm": 39.3,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pys.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2329,6 +2514,7 @@
       "lon": 2.23827,
       "distanceKm": 5.6,
       "description": "Église détruite située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Saleux%20%28Somme%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2341,6 +2527,7 @@
       "lon": 2.32456,
       "distanceKm": 2.2,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rivery%2C%20Somme%2C%20fr%2C%20%C3%A9glise.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2353,6 +2540,7 @@
       "lon": 2.63857,
       "distanceKm": 24.6,
       "description": "Église à Cerisy (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cerisy%20%282%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2365,6 +2553,7 @@
       "lon": 2.31874,
       "distanceKm": 11.5,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20de%20Villers-Bocage.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2377,6 +2566,7 @@
       "lon": 2.29639,
       "distanceKm": 0.2,
       "description": "Église détruite située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Eglise%20Saint-Germain%20%289%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2389,6 +2579,7 @@
       "lon": 2.43012,
       "distanceKm": 10.8,
       "description": "Château à Querrieu et à Pont-Noyelles (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Querrieu%20%C3%A9glise%20001.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2401,6 +2592,7 @@
       "lon": 2.05004,
       "distanceKm": 17.9,
       "description": "Église à Riencourt (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Riencourt%20-%20%C3%A9glise%201216.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2413,6 +2605,7 @@
       "lon": 2.93039,
       "distanceKm": 45.5,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Brie%20%282%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2425,18 +2618,7 @@
       "lon": 2.4397,
       "distanceKm": 13,
       "description": "Église située dans la Somme, en France",
-      "source": "Wikidata"
-    },
-    {
-      "id": "eglise-saint-gratien-de-saint-gratien-6ff250",
-      "titre": "Église Saint-Gratien de Saint-Gratien",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Saint-Gratien (80260)",
-      "lat": 49.96541,
-      "lon": 2.40908,
-      "distanceKm": 11.3,
-      "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20de%20Fr%C3%A9chencourt.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2449,6 +2631,7 @@
       "lon": 2.48023,
       "distanceKm": 18.1,
       "description": "Château à Contay (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/CR200804%20France%20Contay%20Eglise.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2461,6 +2644,7 @@
       "lon": 2.26422,
       "distanceKm": 2.4,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20Saint-Jean-Baptiste%20d%27Amiens%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2473,6 +2657,7 @@
       "lon": 2.39305,
       "distanceKm": 22.5,
       "description": "Église à Beauquesne (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Beauquesne%20%283%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2485,6 +2670,7 @@
       "lon": 2.88397,
       "distanceKm": 42.7,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eglise%20Saint-Martin%20de%20Cl%C3%A9ry-sur-Somme%2013.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2497,6 +2683,7 @@
       "lon": 2.10695,
       "distanceKm": 13.8,
       "description": "Église à Fourdrinoy (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fourdrinoy%2C%20Somme%2C%20France%20%284%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2509,6 +2696,7 @@
       "lon": 1.9818,
       "distanceKm": 27.7,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Long%20%C3%A9glise%201b.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2521,6 +2709,7 @@
       "lon": 2.3958,
       "distanceKm": 14.1,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mirvaux.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2533,6 +2722,7 @@
       "lon": 2.93499,
       "distanceKm": 45.9,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eglise%20PERONNE%20F%20Sud.jpeg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2545,6 +2735,7 @@
       "lon": 1.75598,
       "distanceKm": 42.6,
       "description": "Église à Béhen (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/BEHEN%20%284%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2557,6 +2748,7 @@
       "lon": 2.39883,
       "distanceKm": 7.6,
       "description": "Église détruite située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Glisy%20%C3%A9glise%20et%20monument-aux-morts%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2569,6 +2761,7 @@
       "lon": 2.26221,
       "distanceKm": 4.1,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eglise%20Saint-L%C3%A9ger%20d%27Amiens%207.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2581,6 +2774,7 @@
       "lon": 2.40507,
       "distanceKm": 34.5,
       "description": "Église à Lucheux (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lucheux%20%C3%A9glise%20et%20ancien%20presbyt%C3%A8re%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2593,6 +2787,7 @@
       "lon": 2.3832,
       "distanceKm": 12.3,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eglise%20Saint-L%C3%A9ger%20de%20Molliens-au-Bois%2C%20clocher-tour%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2605,6 +2800,7 @@
       "lon": 2.38709,
       "distanceKm": 15.3,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Rubempr%C3%A9%20%C3%A9glise%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2617,6 +2813,7 @@
       "lon": 2.6035,
       "distanceKm": 27,
       "description": "Église à Hangest-en-Santerre (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hangest-en-Santerre%20%28Somme%29%20France%20%282%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2629,6 +2826,7 @@
       "lon": 2.66979,
       "distanceKm": 27.3,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/HarbonnieresChurch.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2641,6 +2839,7 @@
       "lon": 2.81846,
       "distanceKm": 38.9,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hardecourt-au-Bois.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2653,6 +2852,7 @@
       "lon": 2.75335,
       "distanceKm": 40,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Irles%20%284%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2665,6 +2865,7 @@
       "lon": 2.00347,
       "distanceKm": 37.9,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Yvrench%205.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2677,6 +2878,7 @@
       "lon": 2.44891,
       "distanceKm": 14.2,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20de%20B%C3%A9hencourt.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2689,6 +2891,7 @@
       "lon": 2.76751,
       "distanceKm": 43.6,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Beuvraignes%20%C3%A9glise%201%20%E2%80%A2K5%E2%80%A2.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2701,6 +2904,7 @@
       "lon": 2.07566,
       "distanceKm": 18.8,
       "description": "Église à Bourdon (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bourdon%20%C3%A9glise%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2713,6 +2917,7 @@
       "lon": 1.77085,
       "distanceKm": 44.6,
       "description": "Église à Cambron (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cambron%20%C3%A9glise2.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2725,6 +2930,7 @@
       "lon": 1.95077,
       "distanceKm": 29.8,
       "description": "Église à Cocquerel (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cocquerel%20%C3%A9glise%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2737,6 +2943,7 @@
       "lon": 2.5958,
       "distanceKm": 29.8,
       "description": "Château à Davenescourt (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20Saint-Martin%20de%20Davenescourt%202.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2749,6 +2956,7 @@
       "lon": 1.63926,
       "distanceKm": 52.1,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Franleu%20%C3%A9glise%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2761,6 +2969,7 @@
       "lon": 1.86368,
       "distanceKm": 35.2,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eglise%20de%20Frettemolle.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2773,6 +2982,7 @@
       "lon": 3.06079,
       "distanceKm": 55.4,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Longavesnes%20%282%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2785,6 +2995,7 @@
       "lon": 2.39463,
       "distanceKm": 19.2,
       "description": "Église à Louvrechy (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Louvrechy%20-%20%C3%A9glise%204795.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2797,6 +3008,7 @@
       "lon": 1.3876,
       "distanceKm": 67.8,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mers-les-Bains%20Eglise%20R01.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2809,6 +3021,7 @@
       "lon": 1.89636,
       "distanceKm": 40.6,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Millencourt-en-Ponthieu%20%28Somme%29%20France%20%287%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2821,6 +3034,7 @@
       "lon": 2.10798,
       "distanceKm": 16.9,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chevet%20de%20l%27%C3%A9glise%20de%20Namps-au-Val.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2833,6 +3047,7 @@
       "lon": 1.58416,
       "distanceKm": 58.7,
       "description": "Église à Pendé (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Clocher%20%C3%A9glise%20Pend%C3%A9%20%28Somme%2C%20France%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2845,6 +3060,7 @@
       "lon": 2.64079,
       "distanceKm": 38.5,
       "description": "Église à Piennes-Onvillers (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Piennes-Onvillers%20%28Somme%29%20France%20%286%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2857,6 +3073,7 @@
       "lon": 2.43952,
       "distanceKm": 11.5,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20Saint-Martin%20de%20Pont-Noyelles%203.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2869,6 +3086,7 @@
       "lon": 3.09692,
       "distanceKm": 57.7,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Roisel%20%C3%A9glise%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2881,18 +3099,7 @@
       "lon": 2.06217,
       "distanceKm": 43.1,
       "description": "Église à Vitz-sur-Authie (Somme)",
-      "source": "Wikidata"
-    },
-    {
-      "id": "eglise-saint-maxent-de-saint-maxent-928cfa",
-      "titre": "Église Saint-Maxent de Saint-Maxent",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Saint-Maxent (80140)",
-      "lat": 50.00594,
-      "lon": 1.72999,
-      "distanceKm": 42.3,
-      "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vitz%202.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2905,6 +3112,7 @@
       "lon": 2.84604,
       "distanceKm": 40.6,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Omi%C3%A9court%20%283%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2917,6 +3125,7 @@
       "lon": 2.00763,
       "distanceKm": 25.3,
       "description": "Église à Blangy-sous-Poix (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Blangy-sous-Poix%20%C3%A9glise%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2929,6 +3138,7 @@
       "lon": 2.42359,
       "distanceKm": 9.3,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/BLANGY-TRONVILLE%20%282%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -2941,6 +3151,7 @@
       "lon": 2.12482,
       "distanceKm": 23.5,
       "description": "Église à Domart-en-Ponthieu (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Domart-en-Ponthieu%20%C3%A9glise%20et%20ch%C3%A2teau%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2953,6 +3164,7 @@
       "lon": 2.86342,
       "distanceKm": 41,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20Saint-M%C3%A9dard%20de%20Fresnes-Mazancourt.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2965,6 +3177,7 @@
       "lon": 2.35289,
       "distanceKm": 4.9,
       "description": "Église détruite située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Longueau%20Eglise%20Saint-M%C3%A9dard%20WP%2020180804%2011%2040%2021%20Pro.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2977,6 +3190,7 @@
       "lon": 1.83716,
       "distanceKm": 32.9,
       "description": "Église à Saint-Maulvis (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Saint-Maulvis%20-%20Eglise%20-%20IMG%2020200613%20152126.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2989,6 +3203,7 @@
       "lon": 2.71775,
       "distanceKm": 30.6,
       "description": "Église à Bray-sur-Somme (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bray-sur-Somme%20%C3%A9glise%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3001,6 +3216,7 @@
       "lon": 1.97188,
       "distanceKm": 23.2,
       "description": "Église à Camps-en-Amiénois (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Camps-en-Ami%C3%A9nois%20%28%C3%A9glise%29%20fa%C3%A7ade%20Ouest%200160.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3013,6 +3229,7 @@
       "lon": 2.75747,
       "distanceKm": 33.3,
       "description": "Église à Cappy (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cappy%20%C3%A9glise%201b.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3025,6 +3242,7 @@
       "lon": 2.42463,
       "distanceKm": 26.9,
       "description": "Église à Coullemelle (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Coullemelle%20%C3%A9glise%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3037,6 +3255,7 @@
       "lon": 2.26839,
       "distanceKm": 5.7,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Dury%20%28Somme%29%20France%20%283%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -3049,6 +3268,7 @@
       "lon": 2.94475,
       "distanceKm": 47.1,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Allaines%20%282%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -3061,6 +3281,7 @@
       "lon": 2.24506,
       "distanceKm": 4.3,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20Saint-Paul%20d%27Amiens%206.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3073,7 +3294,8 @@
       "lon": 1.44844,
       "distanceKm": 64.8,
       "description": "Église située dans la Somme, en France",
-      "source": "Wikidata + Wikidata + OpenStreetMap"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kerkault%2025-09-2008%2019-16-58.JPG?width=640",
+      "source": "Wikidata + OpenStreetMap"
     },
     {
       "id": "eglise-saint-pierre-d-estrees-mons-7d5695",
@@ -3085,6 +3307,7 @@
       "lon": 3.00637,
       "distanceKm": 50.9,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Estr%C3%A9es-Mons10.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3097,6 +3320,7 @@
       "lon": 2.17096,
       "distanceKm": 24.1,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Berneuil%20clocher%20%28danger%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3109,6 +3333,7 @@
       "lon": 2.02793,
       "distanceKm": 24.8,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bouchon%2C%20Somme%2C%20France%20%286%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -3121,6 +3346,7 @@
       "lon": 1.49275,
       "distanceKm": 65.5,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20Saint-Pierre%20de%20Cayeux-sur-Mer%202.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3133,6 +3359,7 @@
       "lon": 2.34329,
       "distanceKm": 29.3,
       "description": "Abbaye située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Doullens%20%C3%A9glise%20Saint-Pierre.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3145,6 +3372,7 @@
       "lon": 2.23054,
       "distanceKm": 21.1,
       "description": "Église à Fieffes-Montrelet (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fieffes%20%C3%A9glise%20%28vue%20de%20l%27ouest%20depuis%20la%20rivi%C3%A8re%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3157,6 +3385,7 @@
       "lon": 2.07403,
       "distanceKm": 21.9,
       "description": "Église à Frémontiers (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fr%C3%A9montiers%20%C3%A9glise%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3169,6 +3398,7 @@
       "lon": 2.20107,
       "distanceKm": 34.2,
       "description": "Église à Frohen-sur-Authie (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Frohen-sur-Authie-Eglise-St-Pierre-de-Frohen-le-Petit-dpt-Somme-DSC%200347.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3181,6 +3411,7 @@
       "lon": 2.66142,
       "distanceKm": 34,
       "description": "Église à Guerbigny (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Guerbigny%20%C3%A9glise%20et%20monument-aux-morts%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3193,6 +3424,7 @@
       "lon": 2.5987,
       "distanceKm": 21.9,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eglise%20St-Pierre%20de%20Lamotte-Warfus%C3%A9e%20-%201.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -3205,6 +3437,7 @@
       "lon": 2.60452,
       "distanceKm": 30,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mailly-Maillet%20%C3%A9glise%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3217,6 +3450,7 @@
       "lon": 2.96559,
       "distanceKm": 49,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eglise%20de%20Moislains%20par%20l%27architecte%20Louis%20Faille%20au%201er%20mai%202010.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3229,6 +3463,7 @@
       "lon": 3.04508,
       "distanceKm": 53.9,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Monchy-Lagache%2C%20Somme%2C%20Fr%2C%20%C3%A9glise%20St-Pierre.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3241,6 +3476,7 @@
       "lon": 2.56728,
       "distanceKm": 33.5,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Montdidier%20%C3%A9glise%20St-Pierre%20%28portail%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3253,6 +3489,7 @@
       "lon": 2.31349,
       "distanceKm": 5.9,
       "description": "Église détruite située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Poulainville%20%28Somme%29%20France%20%286%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -3265,6 +3502,7 @@
       "lon": 2.79132,
       "distanceKm": 41.7,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20Saint-Pierre%20de%20Roye%20%28Somme%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3277,6 +3515,7 @@
       "lon": 1.62498,
       "distanceKm": 59.7,
       "description": "Balades et randonnées pédestres entre estuaire, prés-salés, digues et points de vue maritimes.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20Saint-Pierre%20du%20Crotoy-2175.jpg?width=640",
       "source": "Wikidata + Balades & Nature Somme (80)"
     },
     {
@@ -3289,6 +3528,7 @@
       "lon": 1.55561,
       "distanceKm": 53.9,
       "description": "Château à Gamaches (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Gamaches%2C%20Somme%2C%20France.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3301,6 +3541,7 @@
       "lon": 3.0037,
       "distanceKm": 50.9,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Devise10.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3313,6 +3554,7 @@
       "lon": 1.93819,
       "distanceKm": 29.6,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Fontaine%20-sur-Somme%2CSomme%2CFrance%20%286031890319%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3325,6 +3567,7 @@
       "lon": 1.90885,
       "distanceKm": 31.8,
       "description": "Église à Liercourt (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Liercourt%20%C3%A9glise%20et%20cimeti%C3%A8re%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3337,6 +3580,7 @@
       "lon": 1.71812,
       "distanceKm": 46.4,
       "description": "Église à Moyenneville (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bouillancourt-sous-Miannay%2C%20Somme%2C%20Fr%2C%20%C3%A9glise.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3349,6 +3593,7 @@
       "lon": 1.74963,
       "distanceKm": 43.7,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Moyenneville%20%C3%A9glise%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3361,6 +3606,7 @@
       "lon": 1.83752,
       "distanceKm": 40.5,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abbeville%20St%20S%C3%A9pulchre.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -3373,6 +3619,7 @@
       "lon": 1.88072,
       "distanceKm": 49.6,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cr%C3%A9cy-en-Ponthieu%20%C3%A9glise%2020a.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3385,6 +3632,7 @@
       "lon": 1.76784,
       "distanceKm": 40.5,
       "description": "Château à Huppy (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Huppy%20%C3%A9glise%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3397,6 +3645,7 @@
       "lon": 2.4536,
       "distanceKm": 15.3,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20de%20Bavelincourt.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -3409,6 +3658,7 @@
       "lon": 2.68546,
       "distanceKm": 29.8,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%A9cordel-B%C3%A9court%20%28Fr-80%29%2C%20%C3%A9glise%20Saint-Vaast.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3421,6 +3671,7 @@
       "lon": 2.35806,
       "distanceKm": 7.8,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20de%20Cardonnette.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -3433,6 +3684,7 @@
       "lon": 2.70744,
       "distanceKm": 29.5,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eglise%20de%20Proyart%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3445,6 +3697,7 @@
       "lon": 2.20639,
       "distanceKm": 10.5,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Saint-Vaast-en-Chauss%C3%A9e%20%28Somme%29%20France%20%285%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -3457,6 +3710,7 @@
       "lon": 1.68436,
       "distanceKm": 52.3,
       "description": "Église à Boismont (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Monument%20et%20%C3%A9glise%20-%20Boismont.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -3469,6 +3723,7 @@
       "lon": 1.71662,
       "distanceKm": 45.7,
       "description": "Église à Tœufles (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Toeufles%20%C3%A9glise%202.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3481,6 +3736,7 @@
       "lon": 1.9043,
       "distanceKm": 34.4,
       "description": "Église à Hescamps (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20Saint-Vaast%20d%27Agni%C3%A8res%20WP%2020170527%2015%2016%2013%20Rich.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3493,6 +3749,7 @@
       "lon": 2.30783,
       "distanceKm": 1.2,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Eglise%20Sainte-Anne.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -3505,6 +3762,7 @@
       "lon": 2.9581,
       "distanceKm": 48.2,
       "description": "Église à Falvy (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20Sainte-Beno%C3%AEte%20de%20Falvy%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3517,6 +3775,7 @@
       "lon": 2.28062,
       "distanceKm": 1.3,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20Sainte-Jeanne-d%27Arc%20d%27Amiens%20%284%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3529,6 +3788,7 @@
       "lon": 2.06497,
       "distanceKm": 19.1,
       "description": "Église à Hangest-sur-Somme (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hangest-sur-Somme%20%C3%A9glise%202a.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3541,6 +3801,7 @@
       "lon": 1.95974,
       "distanceKm": 29.9,
       "description": "Église à Équennes-Éramecourt (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Equennes%20-%20Sainte-Marie-Madeleine.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -3553,6 +3814,7 @@
       "lon": 2.92203,
       "distanceKm": 45.2,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eglisedecizancourt.png?width=640",
       "source": "Wikidata"
     },
     {
@@ -3565,6 +3827,7 @@
       "lon": 3.0094,
       "distanceKm": 51.6,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Driencourt.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -3577,6 +3840,7 @@
       "lon": 2.30507,
       "distanceKm": 2,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20Sainte-Th%C3%A9r%C3%A8se%20de%20l%27Enfant-J%C3%A9sus%20d%27Amiens%205.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3589,6 +3853,7 @@
       "lon": 1.7513,
       "distanceKm": 43.6,
       "description": "Ferme à Moyenneville (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Moyenneville%2080-Fr%2C%20ferme%20de%20Valanglart%2C%20c%C3%B4t%C3%A9%20gauche.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3601,6 +3866,7 @@
       "lon": 2.30153,
       "distanceKm": 0.9,
       "description": "Fontaine à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Fontaine%20Saint-Julien%20%282%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -3613,6 +3879,7 @@
       "lon": 2.93877,
       "distanceKm": 46.2,
       "description": "Fortification à Péronne (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/P%C3%A9ronne%20-%20Porte%20de%20Bretagne%203561.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3637,6 +3904,7 @@
       "lon": 2.30833,
       "distanceKm": 1,
       "description": "Gare ferroviaire française",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/La%20gare%20d%27Amiens%20en%202009.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -3673,6 +3941,7 @@
       "lon": 2.31216,
       "distanceKm": 1.3,
       "description": "Séminaire à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Grand%20s%C3%A9minaire%20d%27Amiens.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3685,6 +3954,7 @@
       "lon": 1.64328,
       "distanceKm": 56.5,
       "description": "Grenier à sel à Saint-Valery-sur-Somme (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Entrep%C3%B4t%20aux%20sels%20de%20Saint-Valery-sur-Somme%203.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3697,6 +3967,7 @@
       "lon": 2.8349,
       "distanceKm": 38.6,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Assevillers%2C%20Polissoir%20Saint%20Martin.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3721,7 +3992,8 @@
       "lon": 1.47917,
       "distanceKm": 64.7,
       "description": "Aire protégée de France",
-      "source": "Wikidata + Wikidata + OpenStreetMap"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hable%20d%27Ault005.JPG?width=640",
+      "source": "Wikidata + OpenStreetMap"
     },
     {
       "id": "halle-d-hornoy-le-bourg-d66594",
@@ -3733,6 +4005,7 @@
       "lon": 1.89878,
       "distanceKm": 28.9,
       "description": "Halle à Hornoy-le-Bourg (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hornoy-le-Bourg%20-%20Charpente%20de%20la%20halle.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -3745,6 +4018,7 @@
       "lon": 1.63056,
       "distanceKm": 57.7,
       "description": "Jardin associatif public localisé sur la Côte picarde",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/St-Valery-Somme%20Fruticetum%20%282%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3769,6 +4043,7 @@
       "lon": 2.29639,
       "distanceKm": 0.4,
       "description": "Bâtiment administratif à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%2C%20h%C3%B4tel%20de%20pr%C3%A9fecture%20%282%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -3793,6 +4068,7 @@
       "lon": 1.83405,
       "distanceKm": 40.5,
       "description": "Château, abbaye & monument à Abbeville.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/H%C3%B4tel%20de%20ville%20%28Abbeville%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3805,6 +4081,7 @@
       "lon": 2.29574,
       "distanceKm": 0,
       "description": "Mairie située dans la Somme",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20France%20Hotel-de-Ville-01.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3817,6 +4094,20 @@
       "lon": 2.56707,
       "distanceKm": 33.7,
       "description": "Hôtel de ville dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Montdidier%20H%C3%B4tel-de-ville%201.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "hotel-des-trois-cailloux-d92c6e",
+      "titre": "Hôtel des Trois-Cailloux",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Amiens (80000)",
+      "lat": 49.8935,
+      "lon": 2.3001,
+      "distanceKm": 0.3,
+      "description": "Hôtel particulier à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%2C%207%20rue%20Porion.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -3841,6 +4132,7 @@
       "lon": 2.30278,
       "distanceKm": 0.7,
       "description": "Hôtel particulier à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20H%C3%B4tel%20Bouctot-Vagniez.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -3865,6 +4157,7 @@
       "lon": 2.30063,
       "distanceKm": 0.4,
       "description": "Hôtel à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20H%C3%B4tellerie%20de%20l%27Ange%20d%27Or%20%282%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3877,6 +4170,7 @@
       "lon": 2.29726,
       "distanceKm": 0.3,
       "description": "Immeuble à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Immeuble%2C%2017-19%20place%20au%20Feurre%2C%20Amiens-3475.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3904,15 +4198,16 @@
       "source": "Wikidata"
     },
     {
-      "id": "immeuble-7-rue-porion-a7ef56",
-      "titre": "Immeuble, 7 rue Porion",
+      "id": "immeuble-6-rue-saint-jacques-22a9ec",
+      "titre": "Immeuble, 6 rue Saint-Jacques",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
-      "lat": 49.8938,
-      "lon": 2.30027,
+      "lat": 49.89569,
+      "lon": 2.29245,
       "distanceKm": 0.3,
-      "description": "Hôtel particulier à Amiens (Somme)",
+      "description": "Immeuble à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%2C%206%20r%20St-Jacques%20%285%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3925,6 +4220,7 @@
       "lon": 2.28931,
       "distanceKm": 0.5,
       "description": "Ensemble d'immeubles à Amiens",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Boulevard%20Faidherbe%20%28Amiens%29%2002.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3949,6 +4245,7 @@
       "lon": 2.29911,
       "distanceKm": 0.3,
       "description": "Usine à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Ancienne%20imprimerie%20Yvert%20%281%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4045,6 +4342,7 @@
       "lon": 2.65278,
       "distanceKm": 28.3,
       "description": "Hôtel de ville dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ancre%2028-09-2008%2014-01-31.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -4093,6 +4391,7 @@
       "lon": 2.1233,
       "distanceKm": 35.8,
       "description": "Jardin en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20de%20Maizicourt%2C%20Somme%2C%20Fr%20%287%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -4105,6 +4404,7 @@
       "lon": 1.42455,
       "distanceKm": 65.9,
       "description": "Lotissement situé à Ault, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Villa%20la%20Marsa%20en%20haut%20de%20falaise%20du%20Bois%20de%20Cise%20IA8000001254.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4117,6 +4417,7 @@
       "lon": 2.30493,
       "distanceKm": 0.7,
       "description": "Hôtel particulier à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%2C%20the%20school%20Sacr%C3%A9-C%C5%93ur.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -4129,18 +4430,7 @@
       "lon": 1.3869,
       "distanceKm": 67.7,
       "description": "Magasins de commerce à Mers-les-Bains (Somme)",
-      "source": "Wikidata"
-    },
-    {
-      "id": "mairie-de-chaulnes-91ba1e",
-      "titre": "Mairie de Chaulnes",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Chaulnes (80320)",
-      "lat": 49.81864,
-      "lon": 2.7988,
-      "distanceKm": 37,
-      "description": "Siège municipal de Chaulnes, dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mers%20les%20bains%20galeries%20com.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -4165,6 +4455,7 @@
       "lon": 2.29589,
       "distanceKm": 0.2,
       "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Maison%20du%20Samson.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4177,6 +4468,7 @@
       "lon": 1.74356,
       "distanceKm": 57.4,
       "description": "Maison à Bernay-en-Ponthieu (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bernay-relais%20de%20poste.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4201,6 +4493,7 @@
       "lon": 2.29499,
       "distanceKm": 0.1,
       "description": "Maison à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Maison%20du%20Bailliage%20%282%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4213,6 +4506,7 @@
       "lon": 2.29995,
       "distanceKm": 0.3,
       "description": "Logis seigneurial à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Logis%20du%20Roi%20et%20maison%20du%20Sagittaire.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -4225,6 +4519,7 @@
       "lon": 2.1261,
       "distanceKm": 23.5,
       "description": "Maison à Domart-en-Ponthieu (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Domart-en-Ponthieu%20maison%20des%20Templiers%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4273,6 +4568,7 @@
       "lon": 2.30167,
       "distanceKm": 0.4,
       "description": "Maison à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Maison%2016%20Rue%20Cormont%20-%20Amiens%20%28FR80%29%20-%202021-05-30%20-%202.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4333,6 +4629,7 @@
       "lon": 2.3034,
       "distanceKm": 0.6,
       "description": "Maison à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%2C%2044%20rue%20du%20Hocquet%20%283%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -4345,6 +4642,7 @@
       "lon": 2.30755,
       "distanceKm": 0.9,
       "description": "Maison à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%2C%2045-49%20rue%20de%20la%20Barette%20%282%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -4369,6 +4667,7 @@
       "lon": 1.86813,
       "distanceKm": 39.9,
       "description": "Manoir à Caours (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Caours-Manoir-de-l%27Heure-dpt-Somme-DSC%200158.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4381,6 +4680,7 @@
       "lon": 1.71847,
       "distanceKm": 46.9,
       "description": "Manoir à Miannay (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Miannay-%20ch%C3%A2teau2.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4405,6 +4705,7 @@
       "lon": 2.2809,
       "distanceKm": 9.8,
       "description": "Manoir à Rumigny (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Manoir%20de%20Rumigny.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4429,6 +4730,7 @@
       "lon": 2.27718,
       "distanceKm": 2,
       "description": "Manufacture à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/P1040254-SIte%20Cosserat%20B%C3%A2timent%20dit%20la%20Cath%C3%A9drale.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4441,6 +4743,7 @@
       "lon": 1.82222,
       "distanceKm": 41.5,
       "description": "Manufacture à Abbeville (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Manufacture%20des%20Rames%2C%20corps%20d%27habitation%20c%C3%B4t%C3%A9%20cour%2C.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4465,6 +4768,7 @@
       "lon": 1.98694,
       "distanceKm": 22.9,
       "description": "Château, abbaye & monument à Saint-Aubin-Montenoy.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Larris%20de%20St-Aubin%20Montenoy047.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -4477,6 +4781,7 @@
       "lon": 1.62845,
       "distanceKm": 59.5,
       "description": "Monument à Le Crotoy, dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Le%20Crotoy%2C%20statue%20de%20Jeanne%20d%27Arc%202.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4489,6 +4794,7 @@
       "lon": 2.8258,
       "distanceKm": 40.2,
       "description": "Monument français de comémoration",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Monument%20%C3%A0%20la%2016e%20division%20irlandaise%20de%20Guillemont%201%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4501,6 +4807,7 @@
       "lon": 2.7859,
       "distanceKm": 38.5,
       "description": "Château, abbaye & monument à Longueval.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Monument%20%C3%A0%20la%2047%20%C3%A8%20Division%20Britannique%20%28Londres%29%2015.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4513,18 +4820,7 @@
       "lon": 2.6506,
       "distanceKm": 25.5,
       "description": "Château, abbaye & monument à Chipilly.",
-      "source": "Wikidata"
-    },
-    {
-      "id": "monument-allemand-de-chaulnes-56ec29",
-      "titre": "Monument allemand de Chaulnes",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Chaulnes (80320)",
-      "lat": 49.8164,
-      "lon": 2.8047,
-      "distanceKm": 37.5,
-      "description": "Monument situé dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chipilly%20a.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -4537,6 +4833,7 @@
       "lon": 2.86714,
       "distanceKm": 41,
       "description": "Monument à Flaucourt (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Monument%20allemand%20de%20Flaucourt%20%281914-1918%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4549,6 +4846,7 @@
       "lon": 1.62918,
       "distanceKm": 59.7,
       "description": "Monument à Le Crotoy, dans la Somme, En France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Le%20Crotoy%2C%20monument%20aux%20fr%C3%A8res%20Caudron%202.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4561,6 +4859,7 @@
       "lon": 2.68744,
       "distanceKm": 31.3,
       "description": "Château, abbaye & monument à Ovillers-la-Boisselle.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Monument%20aux%20Tyneside%20Scottisch%20et%20aux%20Tyneside%20Irish%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4573,6 +4872,7 @@
       "lon": 1.82594,
       "distanceKm": 40.9,
       "description": "Château, abbaye & monument à Abbeville.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/La%20Barre.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4585,6 +4885,7 @@
       "lon": 2.4568,
       "distanceKm": 19.3,
       "description": "Motte castrale à Toutencourt (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Motte%20castrale%20de%20Toutencourt%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4597,7 +4898,21 @@
       "lon": 1.80765,
       "distanceKm": 36.5,
       "description": "Moulin à vent à Frucourt (Somme)",
-      "source": "Wikidata + Wikidata + OpenStreetMap"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Frucourt%20moulin%206.jpg?width=640",
+      "source": "Wikidata + OpenStreetMap"
+    },
+    {
+      "id": "moulin-a-vent-de-saint-maxent-ce9936",
+      "titre": "Moulin à vent de Saint-Maxent",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Saint-Maxent (80140)",
+      "lat": 50.01124,
+      "lon": 1.73425,
+      "distanceKm": 42.2,
+      "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Moulin%20de%20Saint-Maxent%20ext%C3%A9rieur.jpg?width=640",
+      "source": "Wikidata"
     },
     {
       "id": "moulin-d-yonville-00c2eb",
@@ -4621,7 +4936,8 @@
       "lon": 1.60889,
       "distanceKm": 50.9,
       "description": "Moulin à Maisnières (Somme)",
-      "source": "Wikidata + Wikidata + OpenStreetMap"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Maisni%C3%A8res%20moulin%20de%20Visse%204.jpg?width=640",
+      "source": "Wikidata + OpenStreetMap"
     },
     {
       "id": "moulin-du-belcan-84b4f0",
@@ -4633,18 +4949,20 @@
       "lon": 2.28221,
       "distanceKm": 15.7,
       "description": "Moulin à Naours (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Moulin%20de%20Belcan.JPG?width=640",
       "source": "Wikidata"
     },
     {
-      "id": "moulin-passe-avant-b43de1",
-      "titre": "Moulin Passe-Avant",
+      "id": "moulin-passe-arriere-b5b968",
+      "titre": "Moulin Passe-Arrière",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
-      "lat": 49.9007,
-      "lon": 2.30024,
+      "lat": 49.90076,
+      "lon": 2.30047,
       "distanceKm": 0.8,
       "description": "Moulin à eau à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Moulins%20de%20Passe-Avant%20et%20Passe-Arri%C3%A8re%20%285%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -4657,6 +4975,7 @@
       "lon": 2.28145,
       "distanceKm": 15.7,
       "description": "Moulin à vent à Naours (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Moulin%20de%20Westmolen.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -4669,6 +4988,7 @@
       "lon": 2.30246,
       "distanceKm": 0.5,
       "description": "Palais épiscopal situé à Amiens, dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Palais%20%C3%A9piscopal%20d%27Amiens%2C%20%C3%89cole%20sup%C3%A9rieure%20de%20commerce%20d%27Amiens-3383.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4681,6 +5001,7 @@
       "lon": 1.83389,
       "distanceKm": 40.8,
       "description": "Parc public situé à Abbeville",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Parc-et-Hotel-d%27Emonville-DSC%200134.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4693,6 +5014,7 @@
       "lon": 2.28004,
       "distanceKm": 1.2,
       "description": "Château, abbaye & monument à Amiens.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Parc%20de%20la%20Hotoie%205.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4705,6 +5027,7 @@
       "lon": 3.07361,
       "distanceKm": 58.2,
       "description": "Château, abbaye & monument à Ham.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Peltier%20Monument%20in%20Ham.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4717,6 +5040,7 @@
       "lon": 2.3,
       "distanceKm": 0.7,
       "description": "Jardin public situé à Amiens, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Parc%20Jean%20Rostand%20d%27Amiens%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4729,6 +5053,7 @@
       "lon": 1.8341,
       "distanceKm": 41.1,
       "description": "Parc public français",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Parc%20de%20la%20Bouvaque2.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4741,6 +5066,7 @@
       "lon": 2.308,
       "distanceKm": 1,
       "description": "Château, abbaye & monument à Amiens.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ami1c.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -4777,6 +5103,7 @@
       "lon": 1.45389,
       "distanceKm": 64.6,
       "description": "Phare français",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Phare%20d%27Ault.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4789,6 +5116,7 @@
       "lon": 1.51222,
       "distanceKm": 65.1,
       "description": "Phare français",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Phare%20de%20Cayeux%20sur%20Mer.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4801,6 +5129,7 @@
       "lon": 1.62297,
       "distanceKm": 59.8,
       "description": "Phare de la Somme",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Le%20Crotoy%20%28Somme%29%20France%2C%20phare.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -4813,6 +5142,7 @@
       "lon": 1.56667,
       "distanceKm": 63.1,
       "description": "Phare français",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Phare%20du%20Hourdel-3236.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4825,6 +5155,7 @@
       "lon": 2.93903,
       "distanceKm": 46.2,
       "description": "Monument aux morts situé à Péronne dans la Somme",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Monum%20mort%20P%C3%A9ronne.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4837,6 +5168,7 @@
       "lon": 2.47276,
       "distanceKm": 16.5,
       "description": "Menhir à Bavelincourt (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bavelincourt%2C%20Somme%2C%20Fr%2C%20Pierre%20d%27Oblicamp.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4849,6 +5181,7 @@
       "lon": 2.95995,
       "distanceKm": 47.7,
       "description": "Menhir de Doingt, France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Doingt%20Menhir.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4861,6 +5194,7 @@
       "lon": 3.0453,
       "distanceKm": 56.3,
       "description": "Menhir à Eppeville (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eppeville%20menhir%20Alignement%20de%20la%20Pierre%20qui%20Pousse.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4885,6 +5219,7 @@
       "lon": 1.63099,
       "distanceKm": 57.6,
       "description": "Porte à Saint-Valery-sur-Somme (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/PSvalery%209176.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4897,7 +5232,8 @@
       "lon": 1.62623,
       "distanceKm": 58,
       "description": "Porte à Saint-Valery-sur-Somme (Somme)",
-      "source": "Wikidata + Wikidata + OpenStreetMap"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Porte%20Guillaume%20de%20Saint-Valery-sur-Somme.jpg?width=640",
+      "source": "Wikidata + OpenStreetMap"
     },
     {
       "id": "presbytere-de-domqueur-ac632a",
@@ -4909,6 +5245,7 @@
       "lon": 2.04816,
       "distanceKm": 30.2,
       "description": "Presbytère à Domqueur (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/DOMQUEUR%20%2880-Fr%29%2C%20entr%C3%A9e%20des%20muches.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4921,6 +5258,7 @@
       "lon": 1.94417,
       "distanceKm": 26.4,
       "description": "Prieuré situé dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Airaines%20Notre-Dame%20avant%201914.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4933,6 +5271,7 @@
       "lon": 2.78732,
       "distanceKm": 41.6,
       "description": "Rempart à Roye (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/La%20Pens%C3%A9e%203433%20-%20Ruines%20de%20ROYE%20-%20Les%20vieux%20remparts%20-%20Rue%20de%20Lavacquerie.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4945,6 +5284,7 @@
       "lon": 2.28355,
       "distanceKm": 0.9,
       "description": "Gare ferroviaire française",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20St%20Roch%20%28ext%C3%A9rieur%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4957,6 +5297,7 @@
       "lon": 2.70615,
       "distanceKm": 29.4,
       "description": "Siège municipal de Proyart, dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mairie%20de%20Proyart%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4969,6 +5310,7 @@
       "lon": 2.14115,
       "distanceKm": 20.5,
       "description": "Salle des fêtes à Saint-Léger-lès-Domart",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Salle%20des%20f%C3%AAtes%20de%20Saint-L%C3%A9ger-l%C3%A8s-Domart%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4993,18 +5335,7 @@
       "lon": 3.05704,
       "distanceKm": 57.1,
       "description": "Entreprise sucrière de la Somme",
-      "source": "Wikidata"
-    },
-    {
-      "id": "terrain-de-longue-paume-de-chaulnes-3b92ad",
-      "titre": "Terrain de longue paume de Chaulnes",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Chaulnes (80320)",
-      "lat": 49.8191,
-      "lon": 2.80131,
-      "distanceKm": 37.2,
-      "description": "Installation sportive à Chaulnes (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eppeville-suikerfabriek.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -5017,6 +5348,7 @@
       "lon": 2.29992,
       "distanceKm": 0.4,
       "description": "Ancienne salle de spectacle à Amiens (Somme), France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%2C%20fa%C3%A7ade%20de%20l%27ancien%20th%C3%A9%C3%A2tre%20%283%29.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -5029,6 +5361,7 @@
       "lon": 1.84014,
       "distanceKm": 40.3,
       "description": "Théâtre à Abbeville (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abbeville%20-%20Theatre%20Municipal.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5065,6 +5398,7 @@
       "lon": 2.3063,
       "distanceKm": 0.8,
       "description": "Immeuble de grande hauteur à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/La%20gare%20d%27Amiens%20vue%20par%20dessus%20les%20marquises.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -5077,6 +5411,7 @@
       "lon": 2.45799,
       "distanceKm": 11.7,
       "description": "Usine à Daours (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Usine%20du%20Parquet%20Loutr%C3%A9%20vue%20du%20canal.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5089,6 +5424,7 @@
       "lon": 1.98327,
       "distanceKm": 27.3,
       "description": "Usine à Long (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Long%20%28usine%20hydro-%C3%A9lectrique%29%206946.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5128,18 +5464,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "historial-de-la-grande-guerre-776710",
-      "titre": "Historial de la Grande Guerre",
-      "type": "patrimoine",
-      "categorie": "Musée & lieu culturel",
-      "commune": "Péronne (80200)",
-      "lat": 49.92917,
-      "lon": 2.93083,
-      "distanceKm": 45.6,
-      "description": "Musée d'Histoire comparée (Somme)",
-      "source": "Wikidata"
-    },
-    {
       "id": "maison-de-jules-verne-c0d808",
       "titre": "Maison de Jules Verne",
       "type": "patrimoine",
@@ -5149,6 +5473,20 @@
       "lon": 2.30203,
       "distanceKm": 0.8,
       "description": "Cirque d'hiver à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20Maison%20Jules%20Verne%201.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "musee-alfred-danicourt-5ef018",
+      "titre": "Musée Alfred-Danicourt",
+      "type": "patrimoine",
+      "categorie": "Musée & lieu culturel",
+      "commune": "Péronne (80200)",
+      "lat": 49.92917,
+      "lon": 2.93083,
+      "distanceKm": 45.6,
+      "description": "Musée d'Histoire comparée (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/P%C3%A9ronne%20H%C3%B4tel-de-ville%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5161,6 +5499,7 @@
       "lon": 2.30247,
       "distanceKm": 0.5,
       "description": "Musée à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Hotel%20de%20Berny.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -5173,6 +5512,7 @@
       "lon": 2.2953,
       "distanceKm": 0.4,
       "description": "Musée français à Amiens",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mus%C3%A9e%20de%20Picardie.%20Cl.%20T.%20Rambeau-Mus%C3%A9e%20de%20Picardie.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5185,6 +5525,7 @@
       "lon": 2.3435,
       "distanceKm": 29.2,
       "description": "Musée à Doullens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mus%C3%A9e%20Lombart%20de%20Doullens%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5209,6 +5550,7 @@
       "lon": 1.72284,
       "distanceKm": 52.2,
       "description": "Cimetière situé dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cimeti%C3%A8re%20chinois%20de%20Nolette-3312.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5245,6 +5587,7 @@
       "lon": 2.90469,
       "distanceKm": 45,
       "description": "Cimetière situé dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cimeti%C3%A8re%20militaire%20allemand%20de%20Rancourt.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -5257,6 +5600,7 @@
       "lon": 2.50374,
       "distanceKm": 26.3,
       "description": "Cimetière situé dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cimeti%C3%A8re%20militaire%20britannique%20de%20Louvencourt%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5305,7 +5649,8 @@
       "lon": 2.69736,
       "distanceKm": 31.7,
       "description": "Théâtre militaire à Ovillers-la-Boisselle (Somme)",
-      "source": "Wikidata + Wikidata + OpenStreetMap"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lochnagar%20Crater%20Ovillers.JPG?width=640",
+      "source": "Wikidata + OpenStreetMap"
     },
     {
       "id": "memorial-a-la-38e-division-galloise-7842b4",
@@ -5317,6 +5662,7 @@
       "lon": 2.75661,
       "distanceKm": 35.6,
       "description": "Lieu de mémoire & mémorial à Carnoy-Mametz.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mametz%2C%20monument%20%C3%A0%20la%2038e%20division%20galloise%2010.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5329,6 +5675,7 @@
       "lon": 2.5667,
       "distanceKm": 19.5,
       "description": "Lieu de mémoire & mémorial à Le Hamel.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%A9morial%20australien%20du%20Hamel%203.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5341,6 +5688,7 @@
       "lon": 2.75139,
       "distanceKm": 37.1,
       "description": "Lieu de mémoire & mémorial à Courcelette.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%A9morial%20canadien%20de%20Courcelette%204.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5353,6 +5701,7 @@
       "lon": 2.60944,
       "distanceKm": 26.1,
       "description": "Lieu de mémoire & mémorial à Le Quesnel.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Le%20quesnel%20memorial.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -5377,6 +5726,7 @@
       "lon": 2.71483,
       "distanceKm": 33.8,
       "description": "Cimetière militaire du Commonwealth sur le plateau de Pozières, secteur d’Ovillers-La Boisselle.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pozieres%20Memorial%201.jpg?width=640",
       "source": "Wikidata + Patrimoine & Mémoire Somme (80)"
     },
     {
@@ -5389,6 +5739,7 @@
       "lon": 2.68583,
       "distanceKm": 32.9,
       "description": "Cimetière militaire de la Première Guerre mondiale aux abords de Thiepval et Authuile.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Thiepval%20cimeti%C3%A8re%20derri%C3%A8re%20m%C3%A9morial%201.jpg?width=640",
       "source": "Wikidata + Patrimoine & Mémoire Somme (80)"
     },
     {
@@ -5401,6 +5752,7 @@
       "lon": 2.42762,
       "distanceKm": 11,
       "description": "Lieu d'exactions et de mémoire à Boves (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/M%C3%A9morial%20du%20bois%20de%20Gentelles%2C%20monument%20comm%C3%A9moratif%20%281944%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5413,6 +5765,7 @@
       "lon": 2.51291,
       "distanceKm": 15.6,
       "description": "Mémorial majeur dédié aux soldats australiens tombés en France et en Belgique.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Villers-Bretonneux%20m%C3%A9morial%20australien%20%28tour%20et%20croix%29%201.jpg?width=640",
       "source": "Wikidata + Patrimoine & Mémoire Somme (80)"
     },
     {
@@ -5425,6 +5778,7 @@
       "lon": 2.80153,
       "distanceKm": 39.6,
       "description": "Lieu de mémoire & mémorial à Longueval.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Monument%20%C3%A0%20la%20division%20n%C3%A9o-z%C3%A9landaise%20de%20Longueval%202.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5437,6 +5791,7 @@
       "lon": 2.81268,
       "distanceKm": 39.7,
       "description": "Mémorial et bois commémoratif dédiés à la brigade d’infanterie sud-africaine en 1916.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Delville%20Wood%20South%20African%20National%20Memorial%20%28September%202010%29%203.JPG?width=640",
       "source": "Wikidata + Patrimoine & Mémoire Somme (80)"
     },
     {
@@ -5449,6 +5804,7 @@
       "lon": 2.64823,
       "distanceKm": 32.2,
       "description": "Site mémoriel majeur de la bataille de la Somme (1916), tranchées préservées et parc paysager.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/NLS%20Haig%20-%20War%20memorial%20for%20Newfoundland%20soldiers.jpg?width=640",
       "source": "Wikidata + Patrimoine & Mémoire Somme (80)"
     },
     {
@@ -5473,6 +5829,7 @@
       "lon": 2.73606,
       "distanceKm": 35.7,
       "description": "Édifice commémoratif de la guerre",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/PWindm%C3%BChlenh%C3%BCgel.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5485,6 +5842,7 @@
       "lon": 2.91111,
       "distanceKm": 45.5,
       "description": "Nécropole nationale située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cemetryrancourt.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5509,6 +5867,7 @@
       "lon": 2.68031,
       "distanceKm": 33.2,
       "description": "Tour commémorative d'Irlande du Nord (Bataille de la Somme, 1916)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ulster%20Tower%2023.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -7261,6 +7620,7 @@
       "lon": 1.83333,
       "distanceKm": 40.2,
       "description": "Parc naturel régional dans la Somme",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Baie%20de%20Somme%20Picardie%20Maritime.png?width=640",
       "source": "Wikidata"
     },
     {
@@ -7285,7 +7645,8 @@
       "lon": 2.37806,
       "distanceKm": 7.3,
       "description": "Réserve naturelle nationale de France située en Picardie",
-      "source": "Wikidata + Wikidata + OpenStreetMap"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/R%C3%A9serve%20naturelle%20nationale%20de%20l%27%C3%A9tang%20Saint-Ladre%2C%20les%20tremblants.JPG?width=640",
+      "source": "Wikidata + OpenStreetMap"
     },
     {
       "id": "reserve-naturelle-nationale-des-etangs-de-saint-ladre-72d36a",
@@ -7309,7 +7670,8 @@
       "lon": 1.67533,
       "distanceKm": 62.6,
       "description": "Réserve naturelle régionale",
-      "source": "Wikidata + Wikidata + OpenStreetMap"
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/RNR%20Bois%20des%20Agneux%20-%20img%2045686.jpg?width=640",
+      "source": "Wikidata + OpenStreetMap"
     },
     {
       "id": "reserve-ornithologique-de-grand-laviers-baie-de-somme-02fa06",
