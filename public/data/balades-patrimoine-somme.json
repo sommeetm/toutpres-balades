@@ -1,6 +1,6 @@
 {
   "departement": "Somme (80)",
-  "misAJourLe": "2026-12-09T16:44:47.788Z",
+  "misAJourLe": "2026-12-09T17:33:17.061Z",
   "total": 261,
   "items": [
     {
@@ -8,7 +8,7 @@
       "titre": "'Crucifix Corner' Memorial",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Aveluy",
       "lat": 50.026874,
       "lon": 2.666091,
       "source": "OpenStreetMap"
@@ -18,7 +18,7 @@
       "titre": "'the Dying Horse' Memorial to the 58th (London) Division",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Chipilly",
       "lat": 49.909065,
       "lon": 2.64953,
       "source": "OpenStreetMap"
@@ -28,7 +28,7 @@
       "titre": "12th Battalion Gloucestershire Regiment Memorial",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Longueval",
       "lat": 50.025222,
       "lon": 2.797182,
       "source": "OpenStreetMap"
@@ -38,7 +38,7 @@
       "titre": "14th battalion Royal Welsh Fusiliers Memorial Bench",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Carnoy-Mametz",
       "lat": 50.00014,
       "lon": 2.743619,
       "source": "OpenStreetMap"
@@ -48,7 +48,7 @@
       "titre": "18th (Eastern) Division Memorial, Trones Wood",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Longueval",
       "lat": 50.006753,
       "lon": 2.808295,
       "source": "OpenStreetMap"
@@ -58,7 +58,7 @@
       "titre": "20th (Light) Division Memorial",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Guillemont",
       "lat": 50.014338,
       "lon": 2.834392,
       "source": "OpenStreetMap"
@@ -68,7 +68,7 @@
       "titre": "2nd Australian Division Memorial (The Windmill)",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Pozières",
       "lat": 50.044947,
       "lon": 2.736051,
       "source": "OpenStreetMap"
@@ -78,7 +78,7 @@
       "titre": "41st English Division Memorial",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Flers",
       "lat": 50.049676,
       "lon": 2.821665,
       "source": "OpenStreetMap"
@@ -88,7 +88,7 @@
       "titre": "47th (London) Division Memorial",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Longueval",
       "lat": 50.036908,
       "lon": 2.785878,
       "source": "OpenStreetMap"
@@ -98,7 +98,7 @@
       "titre": "7th Battalion East Yorkshire Regiment (Green Howards) Memorial",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Fricourt",
       "lat": 49.995407,
       "lon": 2.711441,
       "source": "OpenStreetMap"
@@ -108,7 +108,7 @@
       "titre": "Abbaye du Gard",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Crouy-Saint-Pierre",
       "lat": 49.961494,
       "lon": 2.109299,
       "source": "OpenStreetMap"
@@ -118,7 +118,7 @@
       "titre": "AIF Memorial - Mouquet Farm Plaque",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Ovillers-la-Boisselle",
       "lat": 50.049507,
       "lon": 2.708199,
       "source": "OpenStreetMap"
@@ -128,7 +128,7 @@
       "titre": "Bateau \"Le Benoît Champy\"",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Cayeux-sur-Mer",
       "lat": 50.184792,
       "lon": 1.495105,
       "source": "OpenStreetMap"
@@ -148,7 +148,7 @@
       "titre": "Bell's Redoubt Memorial",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Contalmaison",
       "lat": 50.020135,
       "lon": 2.730734,
       "source": "OpenStreetMap"
@@ -158,7 +158,7 @@
       "titre": "Borne Vauthier № 10",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Villers-Bretonneux",
       "lat": 49.870581,
       "lon": 2.52641,
       "source": "OpenStreetMap"
@@ -168,7 +168,7 @@
       "titre": "Borne Vauthier № 21",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Hébuterne",
       "lat": 50.121214,
       "lon": 2.668669,
       "source": "OpenStreetMap"
@@ -178,7 +178,7 @@
       "titre": "Boucher de Perthes",
       "type": "patrimoine",
       "categorie": "Musée & lieu culturel",
-      "commune": "Somme",
+      "commune": "Abbeville",
       "lat": 50.107174,
       "lon": 1.833389,
       "source": "OpenStreetMap"
@@ -188,7 +188,7 @@
       "titre": "British 19th (Western) Division Memorial",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Ovillers-la-Boisselle",
       "lat": 50.020694,
       "lon": 2.695426,
       "source": "OpenStreetMap"
@@ -198,7 +198,7 @@
       "titre": "British 34th Division Memorial",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Ovillers-la-Boisselle",
       "lat": 50.021843,
       "lon": 2.696848,
       "source": "OpenStreetMap"
@@ -208,7 +208,7 @@
       "titre": "British 34th Division Memorial Bench",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Ovillers-la-Boisselle",
       "lat": 50.018564,
       "lon": 2.687401,
       "source": "OpenStreetMap"
@@ -218,7 +218,7 @@
       "titre": "Calvaierr",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Aumâtre",
       "lat": 49.915215,
       "lon": 1.760408,
       "source": "OpenStreetMap"
@@ -228,7 +228,7 @@
       "titre": "calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Tully",
       "lat": 50.084704,
       "lon": 1.516493,
       "source": "OpenStreetMap"
@@ -238,7 +238,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Caillouël-Crépigny",
       "lat": 49.61925,
       "lon": 3.124425,
       "source": "OpenStreetMap"
@@ -248,7 +248,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Béthancourt-en-Vaux",
       "lat": 49.625333,
       "lon": 3.15747,
       "source": "OpenStreetMap"
@@ -258,7 +258,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Quesmy",
       "lat": 49.633378,
       "lon": 3.059124,
       "source": "OpenStreetMap"
@@ -268,7 +268,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Belvédère & point de vue",
-      "commune": "Somme",
+      "commune": "Ault",
       "lat": 50.099731,
       "lon": 1.442834,
       "source": "OpenStreetMap"
@@ -278,7 +278,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Mers-les-Bains",
       "lat": 50.067449,
       "lon": 1.387428,
       "source": "OpenStreetMap"
@@ -288,7 +288,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Saint-Quentin-la-Motte-Croix-au-Bailly",
       "lat": 50.074813,
       "lon": 1.45826,
       "source": "OpenStreetMap"
@@ -298,7 +298,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Saint-Quentin-la-Motte-Croix-au-Bailly",
       "lat": 50.068956,
       "lon": 1.460026,
       "source": "OpenStreetMap"
@@ -308,7 +308,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Cayeux-sur-Mer",
       "lat": 50.183465,
       "lon": 1.494608,
       "source": "OpenStreetMap"
@@ -318,7 +318,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Ponthoile",
       "lat": 50.215647,
       "lon": 1.711191,
       "source": "OpenStreetMap"
@@ -328,7 +328,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Ponthoile",
       "lat": 50.211632,
       "lon": 1.687439,
       "source": "OpenStreetMap"
@@ -338,7 +338,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Ponthoile",
       "lat": 50.221351,
       "lon": 1.696747,
       "source": "OpenStreetMap"
@@ -348,7 +348,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Nouvion",
       "lat": 50.216598,
       "lon": 1.765217,
       "source": "OpenStreetMap"
@@ -358,7 +358,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Abbeville",
       "lat": 50.09875,
       "lon": 1.840789,
       "source": "OpenStreetMap"
@@ -368,7 +368,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Abbeville",
       "lat": 50.096685,
       "lon": 1.837182,
       "source": "OpenStreetMap"
@@ -378,7 +378,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Cambron",
       "lat": 50.111231,
       "lon": 1.769095,
       "source": "OpenStreetMap"
@@ -388,7 +388,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Moyenneville",
       "lat": 50.085732,
       "lon": 1.719198,
       "source": "OpenStreetMap"
@@ -398,7 +398,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Moyenneville",
       "lat": 50.07389,
       "lon": 1.755316,
       "source": "OpenStreetMap"
@@ -408,7 +408,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Moyenneville",
       "lat": 50.064734,
       "lon": 1.753167,
       "source": "OpenStreetMap"
@@ -418,7 +418,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Yonval",
       "lat": 50.089672,
       "lon": 1.789216,
       "source": "OpenStreetMap"
@@ -428,7 +428,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Yonval",
       "lat": 50.096004,
       "lon": 1.792082,
       "source": "OpenStreetMap"
@@ -438,7 +438,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Chépy",
       "lat": 50.062098,
       "lon": 1.638012,
       "source": "OpenStreetMap"
@@ -448,7 +448,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Franleu",
       "lat": 50.094555,
       "lon": 1.643432,
       "source": "OpenStreetMap"
@@ -458,7 +458,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Quesnoy-le-Montant",
       "lat": 50.099631,
       "lon": 1.670353,
       "source": "OpenStreetMap"
@@ -468,7 +468,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Quesnoy-le-Montant",
       "lat": 50.102246,
       "lon": 1.672546,
       "source": "OpenStreetMap"
@@ -478,7 +478,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Acheux-en-Vimeu",
       "lat": 50.078369,
       "lon": 1.675095,
       "source": "OpenStreetMap"
@@ -488,7 +488,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Acheux-en-Vimeu",
       "lat": 50.057107,
       "lon": 1.67301,
       "source": "OpenStreetMap"
@@ -498,7 +498,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Acheux-en-Vimeu",
       "lat": 50.074594,
       "lon": 1.666686,
       "source": "OpenStreetMap"
@@ -508,7 +508,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Hescamps",
       "lat": 49.728398,
       "lon": 1.869212,
       "description": "Calvaire : Socle : Rivet en fer scellé - Point vu en place en 2005",
@@ -519,7 +519,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Quend",
       "lat": 50.32568,
       "lon": 1.599771,
       "source": "OpenStreetMap"
@@ -529,7 +529,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Fort-Mahon-Plage",
       "lat": 50.332376,
       "lon": 1.578892,
       "source": "OpenStreetMap"
@@ -539,7 +539,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Fort-Mahon-Plage",
       "lat": 50.351277,
       "lon": 1.568767,
       "source": "OpenStreetMap"
@@ -549,7 +549,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Rue",
       "lat": 50.302049,
       "lon": 1.653586,
       "source": "OpenStreetMap"
@@ -559,7 +559,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Rue",
       "lat": 50.275406,
       "lon": 1.698072,
       "source": "OpenStreetMap"
@@ -569,7 +569,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Rue",
       "lat": 50.280168,
       "lon": 1.695072,
       "source": "OpenStreetMap"
@@ -579,7 +579,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Rue",
       "lat": 50.273979,
       "lon": 1.661342,
       "source": "OpenStreetMap"
@@ -589,7 +589,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Saint-Quentin-en-Tourmont",
       "lat": 50.290145,
       "lon": 1.5949,
       "source": "OpenStreetMap"
@@ -599,7 +599,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Saint-Quentin-en-Tourmont",
       "lat": 50.282392,
       "lon": 1.595274,
       "source": "OpenStreetMap"
@@ -609,7 +609,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Saint-Quentin-en-Tourmont",
       "lat": 50.274434,
       "lon": 1.597105,
       "source": "OpenStreetMap"
@@ -619,7 +619,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Friaucourt",
       "lat": 50.088287,
       "lon": 1.481452,
       "source": "OpenStreetMap"
@@ -629,7 +629,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Bourseville",
       "lat": 50.106146,
       "lon": 1.528053,
       "source": "OpenStreetMap"
@@ -639,7 +639,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Bourseville",
       "lat": 50.09792,
       "lon": 1.507386,
       "source": "OpenStreetMap"
@@ -649,7 +649,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Vaudricourt",
       "lat": 50.119385,
       "lon": 1.549084,
       "source": "OpenStreetMap"
@@ -659,7 +659,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Nibas",
       "lat": 50.103805,
       "lon": 1.587638,
       "source": "OpenStreetMap"
@@ -669,7 +669,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Nibas",
       "lat": 50.091635,
       "lon": 1.581296,
       "source": "OpenStreetMap"
@@ -679,7 +679,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Estrébœuf",
       "lat": 50.155928,
       "lon": 1.617309,
       "source": "OpenStreetMap"
@@ -689,7 +689,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Mons-Boubert",
       "lat": 50.123622,
       "lon": 1.657567,
       "source": "OpenStreetMap"
@@ -699,7 +699,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Fressenneville",
       "lat": 50.070664,
       "lon": 1.57762,
       "source": "OpenStreetMap"
@@ -709,7 +709,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Méneslies",
       "lat": 50.05843,
       "lon": 1.501645,
       "source": "OpenStreetMap"
@@ -719,7 +719,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Woincourt",
       "lat": 50.063016,
       "lon": 1.535823,
       "source": "OpenStreetMap"
@@ -729,7 +729,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Woincourt",
       "lat": 50.067388,
       "lon": 1.534706,
       "source": "OpenStreetMap"
@@ -739,7 +739,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Gamaches",
       "lat": 49.989263,
       "lon": 1.552974,
       "source": "OpenStreetMap"
@@ -749,7 +749,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Gamaches",
       "lat": 49.988353,
       "lon": 1.558993,
       "source": "OpenStreetMap"
@@ -759,7 +759,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Bray-lès-Mareuil",
       "lat": 50.059731,
       "lon": 1.841528,
       "source": "OpenStreetMap"
@@ -769,7 +769,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Huchenneville",
       "lat": 50.058286,
       "lon": 1.824828,
       "source": "OpenStreetMap"
@@ -779,7 +779,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Tilloy-Floriville",
       "lat": 49.986598,
       "lon": 1.607497,
       "source": "OpenStreetMap"
@@ -789,7 +789,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Maisnières",
       "lat": 50.011302,
       "lon": 1.600817,
       "source": "OpenStreetMap"
@@ -799,7 +799,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Maisnières",
       "lat": 50.008585,
       "lon": 1.60102,
       "source": "OpenStreetMap"
@@ -809,7 +809,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Maisnières",
       "lat": 50.020238,
       "lon": 1.624356,
       "source": "OpenStreetMap"
@@ -819,7 +819,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Bouillancourt-en-Séry",
       "lat": 49.961797,
       "lon": 1.62837,
       "source": "OpenStreetMap"
@@ -829,7 +829,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Bouillancourt-en-Séry",
       "lat": 49.95787,
       "lon": 1.626431,
       "source": "OpenStreetMap"
@@ -839,7 +839,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Bouttencourt",
       "lat": 49.949213,
       "lon": 1.596297,
       "source": "OpenStreetMap"
@@ -849,7 +849,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Le Translay",
       "lat": 49.972574,
       "lon": 1.65181,
       "source": "OpenStreetMap"
@@ -859,7 +859,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Favières",
       "lat": 50.235189,
       "lon": 1.664721,
       "source": "OpenStreetMap"
@@ -869,7 +869,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Favières",
       "lat": 50.237263,
       "lon": 1.67016,
       "source": "OpenStreetMap"
@@ -879,7 +879,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Favières",
       "lat": 50.23777,
       "lon": 1.662969,
       "source": "OpenStreetMap"
@@ -889,7 +889,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Forest-Montiers",
       "lat": 50.246089,
       "lon": 1.738032,
       "source": "OpenStreetMap"
@@ -899,7 +899,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Forest-Montiers",
       "lat": 50.241949,
       "lon": 1.747318,
       "source": "OpenStreetMap"
@@ -909,7 +909,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Épagne-Épagnette",
       "lat": 50.077333,
       "lon": 1.877009,
       "source": "OpenStreetMap"
@@ -919,7 +919,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Biencourt",
       "lat": 49.97233,
       "lon": 1.689341,
       "source": "OpenStreetMap"
@@ -929,7 +929,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Vismes",
       "lat": 50.009965,
       "lon": 1.665656,
       "source": "OpenStreetMap"
@@ -939,7 +939,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Vismes",
       "lat": 50.012698,
       "lon": 1.6796,
       "source": "OpenStreetMap"
@@ -949,7 +949,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Vismes",
       "lat": 49.990255,
       "lon": 1.677189,
       "source": "OpenStreetMap"
@@ -959,7 +959,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Tours-en-Vimeu",
       "lat": 50.037571,
       "lon": 1.681866,
       "source": "OpenStreetMap"
@@ -969,7 +969,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Tours-en-Vimeu",
       "lat": 50.052208,
       "lon": 1.68599,
       "source": "OpenStreetMap"
@@ -979,7 +979,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Tœufles",
       "lat": 50.057173,
       "lon": 1.711644,
       "source": "OpenStreetMap"
@@ -989,7 +989,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Tœufles",
       "lat": 50.064979,
       "lon": 1.710005,
       "source": "OpenStreetMap"
@@ -999,7 +999,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Tœufles",
       "lat": 50.066854,
       "lon": 1.71552,
       "source": "OpenStreetMap"
@@ -1009,7 +1009,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Béhen",
       "lat": 50.04024,
       "lon": 1.762404,
       "source": "OpenStreetMap"
@@ -1019,7 +1019,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Lignières-en-Vimeu",
       "lat": 49.913919,
       "lon": 1.732915,
       "source": "OpenStreetMap"
@@ -1029,7 +1029,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Foucaucourt-Hors-Nesle",
       "lat": 49.914899,
       "lon": 1.728906,
       "source": "OpenStreetMap"
@@ -1039,7 +1039,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Lignières-en-Vimeu",
       "lat": 49.907017,
       "lon": 1.733383,
       "source": "OpenStreetMap"
@@ -1049,7 +1049,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Mouflières",
       "lat": 49.920953,
       "lon": 1.749772,
       "source": "OpenStreetMap"
@@ -1059,7 +1059,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Foucaucourt-Hors-Nesle",
       "lat": 49.913726,
       "lon": 1.71645,
       "source": "OpenStreetMap"
@@ -1069,7 +1069,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Foucaucourt-Hors-Nesle",
       "lat": 49.915503,
       "lon": 1.723909,
       "source": "OpenStreetMap"
@@ -1079,7 +1079,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Aumâtre",
       "lat": 49.915634,
       "lon": 1.7711,
       "source": "OpenStreetMap"
@@ -1089,7 +1089,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Aumâtre",
       "lat": 49.921523,
       "lon": 1.768351,
       "source": "OpenStreetMap"
@@ -1099,7 +1099,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Cocquerel",
       "lat": 50.049335,
       "lon": 1.928318,
       "source": "OpenStreetMap"
@@ -1109,7 +1109,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Hallencourt",
       "lat": 49.992428,
       "lon": 1.880735,
       "source": "OpenStreetMap"
@@ -1119,7 +1119,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Hallencourt",
       "lat": 49.989953,
       "lon": 1.87193,
       "source": "OpenStreetMap"
@@ -1129,7 +1129,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Mérélessart",
       "lat": 49.97253,
       "lon": 1.845109,
       "source": "OpenStreetMap"
@@ -1139,7 +1139,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Fresnes-Tilloloy",
       "lat": 49.983107,
       "lon": 1.767391,
       "source": "OpenStreetMap"
@@ -1149,7 +1149,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Cocquerel",
       "lat": 50.043448,
       "lon": 1.952156,
       "source": "OpenStreetMap"
@@ -1159,7 +1159,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Cocquerel",
       "lat": 50.044655,
       "lon": 1.94951,
       "source": "OpenStreetMap"
@@ -1169,7 +1169,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Longpré-les-Corps-Saints",
       "lat": 50.01609,
       "lon": 1.995141,
       "source": "OpenStreetMap"
@@ -1179,7 +1179,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Longpré-les-Corps-Saints",
       "lat": 50.009393,
       "lon": 1.997509,
       "source": "OpenStreetMap"
@@ -1189,7 +1189,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Longpré-les-Corps-Saints",
       "lat": 50.009411,
       "lon": 1.987825,
       "source": "OpenStreetMap"
@@ -1199,7 +1199,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Hangest-sur-Somme",
       "lat": 49.980004,
       "lon": 2.065032,
       "source": "OpenStreetMap"
@@ -1209,7 +1209,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Hangest-sur-Somme",
       "lat": 49.979726,
       "lon": 2.06015,
       "source": "OpenStreetMap"
@@ -1219,7 +1219,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Hangest-sur-Somme",
       "lat": 49.976705,
       "lon": 2.060452,
       "source": "OpenStreetMap"
@@ -1229,7 +1229,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Saint-Maxent",
       "lat": 50.003434,
       "lon": 1.739618,
       "source": "OpenStreetMap"
@@ -1239,7 +1239,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Saint-Maxent",
       "lat": 50.003892,
       "lon": 1.727239,
       "source": "OpenStreetMap"
@@ -1249,7 +1249,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Saint-Maxent",
       "lat": 50.002143,
       "lon": 1.734793,
       "source": "OpenStreetMap"
@@ -1259,7 +1259,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Saint-Maxent",
       "lat": 50.000819,
       "lon": 1.735344,
       "source": "OpenStreetMap"
@@ -1269,7 +1269,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Grébault-Mesnil",
       "lat": 50.02565,
       "lon": 1.725218,
       "source": "OpenStreetMap"
@@ -1279,7 +1279,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Bailleul",
       "lat": 50.02988,
       "lon": 1.86494,
       "source": "OpenStreetMap"
@@ -1289,7 +1289,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Limeux",
       "lat": 50.016793,
       "lon": 1.818994,
       "source": "OpenStreetMap"
@@ -1299,7 +1299,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Ailly-sur-Somme",
       "lat": 49.925525,
       "lon": 2.202901,
       "source": "OpenStreetMap"
@@ -1309,7 +1309,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Ailly-sur-Somme",
       "lat": 49.907415,
       "lon": 2.159036,
       "source": "OpenStreetMap"
@@ -1319,7 +1319,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Breilly",
       "lat": 49.93481,
       "lon": 2.175937,
       "source": "OpenStreetMap"
@@ -1329,7 +1329,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Belloy-sur-Somme",
       "lat": 49.967616,
       "lon": 2.13271,
       "source": "OpenStreetMap"
@@ -1339,7 +1339,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Dernancourt",
       "lat": 49.97752,
       "lon": 2.636167,
       "source": "OpenStreetMap"
@@ -1349,7 +1349,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Millencourt",
       "lat": 50.001911,
       "lon": 2.590548,
       "source": "OpenStreetMap"
@@ -1359,7 +1359,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Ville-sur-Ancre",
       "lat": 49.965879,
       "lon": 2.620798,
       "source": "OpenStreetMap"
@@ -1369,7 +1369,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Ville-sur-Ancre",
       "lat": 49.962432,
       "lon": 2.616141,
       "source": "OpenStreetMap"
@@ -1379,7 +1379,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Heilly",
       "lat": 49.955576,
       "lon": 2.540854,
       "source": "OpenStreetMap"
@@ -1389,7 +1389,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Bussy-lès-Daours",
       "lat": 49.907561,
       "lon": 2.433496,
       "source": "OpenStreetMap"
@@ -1399,7 +1399,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Querrieu",
       "lat": 49.937638,
       "lon": 2.42972,
       "source": "OpenStreetMap"
@@ -1409,7 +1409,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Pont-Noyelles",
       "lat": 49.941655,
       "lon": 2.44413,
       "source": "OpenStreetMap"
@@ -1419,7 +1419,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Bouquemaison",
       "lat": 50.21206,
       "lon": 2.338938,
       "source": "OpenStreetMap"
@@ -1429,7 +1429,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Lucheux",
       "lat": 50.200705,
       "lon": 2.400217,
       "source": "OpenStreetMap"
@@ -1439,7 +1439,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Lucheux",
       "lat": 50.19806,
       "lon": 2.415237,
       "source": "OpenStreetMap"
@@ -1449,7 +1449,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Humbercourt",
       "lat": 50.208208,
       "lon": 2.455142,
       "source": "OpenStreetMap"
@@ -1459,7 +1459,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Beauval",
       "lat": 50.115508,
       "lon": 2.341229,
       "source": "OpenStreetMap"
@@ -1469,7 +1469,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Candas",
       "lat": 50.108844,
       "lon": 2.256576,
       "source": "OpenStreetMap"
@@ -1479,7 +1479,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Candas",
       "lat": 50.106768,
       "lon": 2.255016,
       "source": "OpenStreetMap"
@@ -1489,7 +1489,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Fienvillers",
       "lat": 50.115644,
       "lon": 2.236647,
       "source": "OpenStreetMap"
@@ -1499,7 +1499,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Canaples",
       "lat": 50.060892,
       "lon": 2.216996,
       "source": "OpenStreetMap"
@@ -1509,7 +1509,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Canaples",
       "lat": 50.056152,
       "lon": 2.219516,
       "source": "OpenStreetMap"
@@ -1519,7 +1519,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Canaples",
       "lat": 50.052909,
       "lon": 2.222021,
       "source": "OpenStreetMap"
@@ -1529,7 +1529,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Naours",
       "lat": 50.038148,
       "lon": 2.274977,
       "source": "OpenStreetMap"
@@ -1539,7 +1539,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Naours",
       "lat": 50.037201,
       "lon": 2.27089,
       "source": "OpenStreetMap"
@@ -1549,7 +1549,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Naours",
       "lat": 50.033958,
       "lon": 2.269401,
       "source": "OpenStreetMap"
@@ -1559,7 +1559,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Havernas",
       "lat": 50.036211,
       "lon": 2.2357,
       "source": "OpenStreetMap"
@@ -1569,7 +1569,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Vignacourt",
       "lat": 50.018225,
       "lon": 2.179206,
       "source": "OpenStreetMap"
@@ -1579,7 +1579,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Vignacourt",
       "lat": 50.017309,
       "lon": 2.201132,
       "source": "OpenStreetMap"
@@ -1589,7 +1589,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Berteaucourt-les-Dames",
       "lat": 50.04788,
       "lon": 2.163221,
       "source": "OpenStreetMap"
@@ -1599,7 +1599,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Pernois",
       "lat": 50.054369,
       "lon": 2.188604,
       "source": "OpenStreetMap"
@@ -1609,7 +1609,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Pernois",
       "lat": 50.05448,
       "lon": 2.179407,
       "source": "OpenStreetMap"
@@ -1619,7 +1619,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Caours",
       "lat": 50.134458,
       "lon": 1.882788,
       "source": "OpenStreetMap"
@@ -1629,7 +1629,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Saint-Riquier",
       "lat": 50.138632,
       "lon": 1.945162,
       "source": "OpenStreetMap"
@@ -1639,7 +1639,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Saint-Riquier",
       "lat": 50.129908,
       "lon": 1.947254,
       "source": "OpenStreetMap"
@@ -1649,7 +1649,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Saint-Riquier",
       "lat": 50.133844,
       "lon": 1.954121,
       "source": "OpenStreetMap"
@@ -1659,7 +1659,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Saint-Riquier",
       "lat": 50.129668,
       "lon": 1.927881,
       "source": "OpenStreetMap"
@@ -1669,7 +1669,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Neufmoulin",
       "lat": 50.128323,
       "lon": 1.908278,
       "source": "OpenStreetMap"
@@ -1679,7 +1679,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Millencourt-en-Ponthieu",
       "lat": 50.151683,
       "lon": 1.900345,
       "source": "OpenStreetMap"
@@ -1689,7 +1689,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Millencourt-en-Ponthieu",
       "lat": 50.153443,
       "lon": 1.897194,
       "source": "OpenStreetMap"
@@ -1699,7 +1699,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Millencourt-en-Ponthieu",
       "lat": 50.149364,
       "lon": 1.906246,
       "source": "OpenStreetMap"
@@ -1709,7 +1709,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Drucat",
       "lat": 50.155768,
       "lon": 1.848878,
       "source": "OpenStreetMap"
@@ -1719,7 +1719,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Neuilly-l'Hôpital",
       "lat": 50.169823,
       "lon": 1.882667,
       "source": "OpenStreetMap"
@@ -1729,7 +1729,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Crécy-en-Ponthieu",
       "lat": 50.249127,
       "lon": 1.876118,
       "source": "OpenStreetMap"
@@ -1739,7 +1739,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Crécy-en-Ponthieu",
       "lat": 50.220309,
       "lon": 1.895704,
       "source": "OpenStreetMap"
@@ -1749,7 +1749,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Arry",
       "lat": 50.27775,
       "lon": 1.721994,
       "source": "OpenStreetMap"
@@ -1759,7 +1759,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Vron",
       "lat": 50.302933,
       "lon": 1.774265,
       "source": "OpenStreetMap"
@@ -1769,7 +1769,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Vron",
       "lat": 50.316185,
       "lon": 1.755206,
       "source": "OpenStreetMap"
@@ -1779,7 +1779,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Vironchaux",
       "lat": 50.294224,
       "lon": 1.834243,
       "source": "OpenStreetMap"
@@ -1789,7 +1789,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Vercourt",
       "lat": 50.298795,
       "lon": 1.701398,
       "source": "OpenStreetMap"
@@ -1799,7 +1799,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Machiel",
       "lat": 50.265077,
       "lon": 1.825218,
       "source": "OpenStreetMap"
@@ -1809,7 +1809,7 @@
       "titre": "Calvaire",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Machy",
       "lat": 50.274114,
       "lon": 1.790293,
       "source": "OpenStreetMap"
@@ -1819,7 +1819,7 @@
       "titre": "Calvaire de Caumont",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Caumont",
       "lat": 49.628518,
       "lon": 3.183768,
       "source": "OpenStreetMap"
@@ -1829,7 +1829,7 @@
       "titre": "calvaire de Crépigny",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Caillouël-Crépigny",
       "lat": 49.613328,
       "lon": 3.117864,
       "source": "OpenStreetMap"
@@ -1839,7 +1839,7 @@
       "titre": "Calvaire de Neuflieux",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Neuflieux",
       "lat": 49.620131,
       "lon": 3.16357,
       "source": "OpenStreetMap"
@@ -1849,7 +1849,7 @@
       "titre": "Calvaire des marins",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Saint-Valery-sur-Somme",
       "lat": 50.185992,
       "lon": 1.638521,
       "source": "OpenStreetMap"
@@ -1859,7 +1859,7 @@
       "titre": "Château d'Ansennes",
       "type": "patrimoine",
       "categorie": "Château & édifice ancien",
-      "commune": "Somme",
+      "commune": "Bouillancourt-en-Séry",
       "lat": 49.957573,
       "lon": 1.606918,
       "source": "OpenStreetMap"
@@ -1869,7 +1869,7 @@
       "titre": "Château d'Arrest",
       "type": "patrimoine",
       "categorie": "Château & édifice ancien",
-      "commune": "Somme",
+      "commune": "Arrest",
       "lat": 50.121875,
       "lon": 1.617882,
       "source": "OpenStreetMap"
@@ -1879,7 +1879,7 @@
       "titre": "Château d'En-Bas",
       "type": "patrimoine",
       "categorie": "Château & édifice ancien",
-      "commune": "Somme",
+      "commune": "Belloy-sur-Somme",
       "lat": 49.961974,
       "lon": 2.13163,
       "source": "OpenStreetMap"
@@ -1889,7 +1889,7 @@
       "titre": "Château de Canaples",
       "type": "patrimoine",
       "categorie": "Château & édifice ancien",
-      "commune": "Somme",
+      "commune": "Canaples",
       "lat": 50.051743,
       "lon": 2.214971,
       "source": "OpenStreetMap"
@@ -1899,7 +1899,7 @@
       "titre": "Château de Flixecourt",
       "type": "patrimoine",
       "categorie": "Château & édifice ancien",
-      "commune": "Somme",
+      "commune": "Flixecourt",
       "lat": 50.017729,
       "lon": 2.072313,
       "source": "OpenStreetMap"
@@ -1909,7 +1909,7 @@
       "titre": "Château de Rogeant",
       "type": "patrimoine",
       "categorie": "Château & édifice ancien",
-      "commune": "Somme",
+      "commune": "Tœufles",
       "lat": 50.059745,
       "lon": 1.711107,
       "source": "OpenStreetMap"
@@ -1919,7 +1919,7 @@
       "titre": "Château de Toeufles",
       "type": "patrimoine",
       "categorie": "Château & édifice ancien",
-      "commune": "Somme",
+      "commune": "Tœufles",
       "lat": 50.064363,
       "lon": 1.707833,
       "source": "OpenStreetMap"
@@ -1929,7 +1929,7 @@
       "titre": "Corbie brickworks (Red Baron)",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Vaux-sur-Somme",
       "lat": 49.933639,
       "lon": 2.544257,
       "source": "OpenStreetMap"
@@ -1939,7 +1939,7 @@
       "titre": "Couvent des Carmelles",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Abbeville",
       "lat": 50.109318,
       "lon": 1.832861,
       "source": "OpenStreetMap"
@@ -1949,7 +1949,7 @@
       "titre": "Cristal Fontaine",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Roncherolles-en-Bray",
       "lat": 49.621523,
       "lon": 1.515216,
       "source": "OpenStreetMap"
@@ -1959,7 +1959,7 @@
       "titre": "Croix de Mission",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Tilloy-Floriville",
       "lat": 49.992156,
       "lon": 1.610526,
       "source": "OpenStreetMap"
@@ -1979,7 +1979,7 @@
       "titre": "Grévillers New Zealand Memorial",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Grévillers",
       "lat": 50.109018,
       "lon": 2.819668,
       "source": "OpenStreetMap"
@@ -1989,7 +1989,7 @@
       "titre": "Jeanne d'Arc",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Le Crotoy",
       "lat": 50.214538,
       "lon": 1.628451,
       "source": "OpenStreetMap"
@@ -1999,7 +1999,7 @@
       "titre": "La Barre",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Abbeville",
       "lat": 50.103573,
       "lon": 1.825935,
       "source": "OpenStreetMap"
@@ -2009,7 +2009,7 @@
       "titre": "La Ferme de Drugy",
       "type": "patrimoine",
       "categorie": "Château & édifice ancien",
-      "commune": "Somme",
+      "commune": "Saint-Riquier",
       "lat": 50.129834,
       "lon": 1.935008,
       "source": "OpenStreetMap"
@@ -2019,7 +2019,7 @@
       "titre": "Les Jardins de Valloires",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Argoules",
       "lat": 50.346983,
       "lon": 1.820987,
       "source": "OpenStreetMap"
@@ -2029,7 +2029,7 @@
       "titre": "Liverpool & Manchester Pals Memorial",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Montauban-de-Picardie",
       "lat": 50.00626,
       "lon": 2.783076,
       "source": "OpenStreetMap"
@@ -2039,7 +2039,7 @@
       "titre": "Mémorial à la 18e Division britannique (Première Guerre mondiale)",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Authuille",
       "lat": 50.052701,
       "lon": 2.685574,
       "source": "OpenStreetMap"
@@ -2049,7 +2049,7 @@
       "titre": "Mémorial à la 363e Régiment d'Infanterie - Août-Sept 1916",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Cléry-sur-Somme",
       "lat": 49.961339,
       "lon": 2.857622,
       "source": "OpenStreetMap"
@@ -2059,7 +2059,7 @@
       "titre": "Mémorial de la 29ᵉ Division britannique",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Beaumont-Hamel",
       "lat": 50.072941,
       "lon": 2.648102,
       "source": "OpenStreetMap"
@@ -2069,7 +2069,7 @@
       "titre": "Memorial to the 12th Battalion, Manchester Regiment",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Contalmaison",
       "lat": 50.018995,
       "lon": 2.733788,
       "source": "OpenStreetMap"
@@ -2079,7 +2079,7 @@
       "titre": "Memorial to the Guards Division",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Ginchy",
       "lat": 50.031742,
       "lon": 2.842473,
       "source": "OpenStreetMap"
@@ -2089,7 +2089,7 @@
       "titre": "Monuement",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Port-le-Grand",
       "lat": 50.152167,
       "lon": 1.748185,
       "source": "OpenStreetMap"
@@ -2099,7 +2099,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Guiscard",
       "lat": 49.654991,
       "lon": 3.050149,
       "source": "OpenStreetMap"
@@ -2109,7 +2109,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Ognes",
       "lat": 49.61004,
       "lon": 3.195381,
       "source": "OpenStreetMap"
@@ -2119,7 +2119,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Brutelles",
       "lat": 50.142576,
       "lon": 1.52611,
       "source": "OpenStreetMap"
@@ -2129,7 +2129,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Mons-Boubert",
       "lat": 50.119468,
       "lon": 1.653909,
       "source": "OpenStreetMap"
@@ -2139,7 +2139,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Dargnies",
       "lat": 50.042168,
       "lon": 1.525612,
       "source": "OpenStreetMap"
@@ -2149,7 +2149,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Tilloy-Floriville",
       "lat": 49.989548,
       "lon": 1.611386,
       "source": "OpenStreetMap"
@@ -2159,7 +2159,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Aigneville",
       "lat": 50.033422,
       "lon": 1.617422,
       "source": "OpenStreetMap"
@@ -2169,7 +2169,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Favières",
       "lat": 50.239155,
       "lon": 1.66534,
       "source": "OpenStreetMap"
@@ -2179,7 +2179,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Lignières-en-Vimeu",
       "lat": 49.911447,
       "lon": 1.737107,
       "source": "OpenStreetMap"
@@ -2189,7 +2189,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Aumâtre",
       "lat": 49.917836,
       "lon": 1.767103,
       "source": "OpenStreetMap"
@@ -2199,7 +2199,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Fontaine-le-Sec",
       "lat": 49.945443,
       "lon": 1.806164,
       "source": "OpenStreetMap"
@@ -2209,7 +2209,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Forceville-en-Vimeu",
       "lat": 49.964966,
       "lon": 1.79865,
       "source": "OpenStreetMap"
@@ -2219,7 +2219,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Fresnes-Tilloloy",
       "lat": 49.985815,
       "lon": 1.76873,
       "source": "OpenStreetMap"
@@ -2229,7 +2229,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Sorel-en-Vimeu",
       "lat": 50.011046,
       "lon": 1.907393,
       "source": "OpenStreetMap"
@@ -2239,7 +2239,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Martainneville",
       "lat": 50.000171,
       "lon": 1.706898,
       "source": "OpenStreetMap"
@@ -2249,7 +2249,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Huppy",
       "lat": 50.026995,
       "lon": 1.767418,
       "source": "OpenStreetMap"
@@ -2259,7 +2259,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Breilly",
       "lat": 49.933934,
       "lon": 2.179058,
       "source": "OpenStreetMap"
@@ -2269,7 +2269,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Querrieu",
       "lat": 49.937945,
       "lon": 2.428386,
       "source": "OpenStreetMap"
@@ -2279,7 +2279,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Béhencourt",
       "lat": 49.97506,
       "lon": 2.450732,
       "source": "OpenStreetMap"
@@ -2289,7 +2289,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Saint-Vaast-en-Chaussée",
       "lat": 49.969,
       "lon": 2.206071,
       "source": "OpenStreetMap"
@@ -2299,7 +2299,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Bouquemaison",
       "lat": 50.211212,
       "lon": 2.336969,
       "source": "OpenStreetMap"
@@ -2309,7 +2309,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Neuvillette",
       "lat": 50.20774,
       "lon": 2.320036,
       "source": "OpenStreetMap"
@@ -2319,7 +2319,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Candas",
       "lat": 50.106651,
       "lon": 2.25908,
       "source": "OpenStreetMap"
@@ -2329,7 +2329,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Bonneville",
       "lat": 50.08237,
       "lon": 2.249167,
       "source": "OpenStreetMap"
@@ -2339,7 +2339,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Berteaucourt-les-Dames",
       "lat": 50.048236,
       "lon": 2.15812,
       "source": "OpenStreetMap"
@@ -2349,7 +2349,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Forest-l'Abbaye",
       "lat": 50.205478,
       "lon": 1.823758,
       "source": "OpenStreetMap"
@@ -2359,7 +2359,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Nampont",
       "lat": 50.34866,
       "lon": 1.74637,
       "source": "OpenStreetMap"
@@ -2369,7 +2369,7 @@
       "titre": "Monument",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Vironchaux",
       "lat": 50.28594,
       "lon": 1.827849,
       "source": "OpenStreetMap"
@@ -2379,7 +2379,7 @@
       "titre": "Monument à la 37e division britannique (1917)",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Monchy-le-Preux",
       "lat": 50.269773,
       "lon": 2.891643,
       "source": "OpenStreetMap"
@@ -2389,7 +2389,7 @@
       "titre": "Monument aux Déportés",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Abbeville",
       "lat": 50.107626,
       "lon": 1.83556,
       "source": "OpenStreetMap"
@@ -2399,7 +2399,7 @@
       "titre": "Monument aux Morts",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Ercourt",
       "lat": 50.042382,
       "lon": 1.721127,
       "source": "OpenStreetMap"
@@ -2409,7 +2409,7 @@
       "titre": "Monument aux morts de Beaumont",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Beaumont-Hamel",
       "lat": 50.08271,
       "lon": 2.657904,
       "source": "OpenStreetMap"
@@ -2419,7 +2419,7 @@
       "titre": "Monument aux picards martyrs de la résistance'",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Amiens",
       "lat": 49.891139,
       "lon": 2.303886,
       "source": "OpenStreetMap"
@@ -2429,7 +2429,7 @@
       "titre": "Monument Bouriat - Trintignant",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Estrées-Mons",
       "lat": 49.877474,
       "lon": 2.978129,
       "description": "Le 21 mai 1933, Guy Bouriat se tue pendant le Grand Prix de Picardie tandis que Louis Trintignant s'était tué pendant les essais. L'architecte Daniel Roguet dessine le monument à leur mémoire.",
@@ -2440,7 +2440,7 @@
       "titre": "Monument de l'Amiral Courbet",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Abbeville",
       "lat": 50.107832,
       "lon": 1.832269,
       "source": "OpenStreetMap"
@@ -2450,7 +2450,7 @@
       "titre": "Monument de la Grand Guerre",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Aveluy",
       "lat": 50.023767,
       "lon": 2.657734,
       "source": "OpenStreetMap"
@@ -2460,7 +2460,7 @@
       "titre": "Monument du maréchal Leclerc de Hauteclocque",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Amiens",
       "lat": 49.891362,
       "lon": 2.302701,
       "source": "OpenStreetMap"
@@ -2470,7 +2470,7 @@
       "titre": "Monument to the 1st Black Watch & 1st Cameron Highlanders",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Longueval",
       "lat": 50.038754,
       "lon": 2.788816,
       "source": "OpenStreetMap"
@@ -2480,7 +2480,7 @@
       "titre": "Musée Agricole",
       "type": "patrimoine",
       "categorie": "Musée & lieu culturel",
-      "commune": "Somme",
+      "commune": "Hétomesnil",
       "lat": 49.627682,
       "lon": 2.030957,
       "source": "OpenStreetMap"
@@ -2490,7 +2490,7 @@
       "titre": "Musée de l'Abeille",
       "type": "patrimoine",
       "categorie": "Musée & lieu culturel",
-      "commune": "Somme",
+      "commune": "Bouin-Plumoison",
       "lat": 50.381841,
       "lon": 1.989979,
       "source": "OpenStreetMap"
@@ -2500,7 +2500,7 @@
       "titre": "Musée Louis-Philippe",
       "type": "patrimoine",
       "categorie": "Musée & lieu culturel",
-      "commune": "Somme",
+      "commune": "Eu",
       "lat": 50.049365,
       "lon": 1.417119,
       "source": "OpenStreetMap"
@@ -2510,7 +2510,7 @@
       "titre": "Notre-Dame de la Falaise",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Mers-les-Bains",
       "lat": 50.073287,
       "lon": 1.391425,
       "source": "OpenStreetMap"
@@ -2530,7 +2530,7 @@
       "titre": "Pipers Memorial",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Longueval",
       "lat": 50.02622,
       "lon": 2.803469,
       "source": "OpenStreetMap"
@@ -2540,7 +2540,7 @@
       "titre": "Quai des Hortillonages",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Amiens",
       "lat": 49.896488,
       "lon": 2.311623,
       "source": "OpenStreetMap"
@@ -2550,7 +2550,7 @@
       "titre": "Ruines du château",
       "type": "patrimoine",
       "categorie": "Château & édifice ancien",
-      "commune": "Somme",
+      "commune": "Picquigny",
       "lat": 49.943107,
       "lon": 2.141441,
       "source": "OpenStreetMap"
@@ -2560,7 +2560,7 @@
       "titre": "Scottish Divisions Memorial at the Sunken Lane",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Beaumont-Hamel",
       "lat": 50.085769,
       "lon": 2.648279,
       "source": "OpenStreetMap"
@@ -2570,7 +2570,7 @@
       "titre": "Seigneurie de Plouy",
       "type": "patrimoine",
       "categorie": "Château & édifice ancien",
-      "commune": "Somme",
+      "commune": "Vismes",
       "lat": 50.013371,
       "lon": 1.692881,
       "source": "OpenStreetMap"
@@ -2580,7 +2580,7 @@
       "titre": "Source de la Chevrette",
       "type": "patrimoine",
       "categorie": "Curiosité & patrimoine",
-      "commune": "Somme",
+      "commune": "Forges-les-Eaux",
       "lat": 49.614506,
       "lon": 1.519877,
       "source": "OpenStreetMap"
@@ -2590,7 +2590,7 @@
       "titre": "Stèle",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Fort-Mahon-Plage",
       "lat": 50.335686,
       "lon": 1.548917,
       "source": "OpenStreetMap"
@@ -2600,7 +2600,7 @@
       "titre": "The 'Accrington Pals' (11th Bataillon East Lancashire Regiment) Memorial",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & monument",
-      "commune": "Somme",
+      "commune": "Hébuterne",
       "lat": 50.105744,
       "lon": 2.656473,
       "source": "OpenStreetMap"
@@ -2610,7 +2610,7 @@
       "titre": "Tranchées de première ligne des Britanniques",
       "type": "patrimoine",
       "categorie": "Belvédère & point de vue",
-      "commune": "Somme",
+      "commune": "Beaumont-Hamel",
       "lat": 50.074679,
       "lon": 2.648707,
       "source": "OpenStreetMap"
