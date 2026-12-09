@@ -1,7 +1,7 @@
 {
   "departement": "Somme (80)",
-  "misAJourLe": "2026-12-09T22:13:03.810Z",
-  "total": 609,
+  "misAJourLe": "2026-12-09T22:39:39.687Z",
+  "total": 591,
   "items": [
     {
       "id": "abbaye-royale-de-saint-riquier-90d72e",
@@ -329,6 +329,19 @@
       "source": "Wikidata"
     },
     {
+      "id": "ancien-couvent-de-la-visitation-sainte-marie-d-amiens-b7f8ff",
+      "titre": "Ancien couvent de la Visitation-Sainte-Marie d'Amiens",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Amiens (80000)",
+      "lat": 49.88386,
+      "lon": 2.30422,
+      "distanceKm": 1.3,
+      "description": "Structure architecturale à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Chapelle%20de%20l%27ancien%20couvent%20Sainte-Philom%C3%A8ne%20%28oct%202026%29.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "ancien-siege-du-courrier-picard-193274",
       "titre": "Ancien siège du Courrier picard",
       "type": "patrimoine",
@@ -553,19 +566,6 @@
       "lon": 2.30214,
       "distanceKm": 2.3,
       "description": "Centre aquatique située à Amiens, en France",
-      "source": "Wikidata"
-    },
-    {
-      "id": "chapelle-de-l-ancien-couvent-sainte-philomene-d-amiens-8aa02d",
-      "titre": "Chapelle de l'ancien couvent Sainte-Philomène d'Amiens",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.89444,
-      "lon": 2.3053,
-      "distanceKm": 0.7,
-      "description": "Structure architecturale à Amiens (Somme)",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Chapelle%20de%20l%27ancien%20couvent%20Sainte-Philom%C3%A8ne%20%28oct%202026%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1235,6 +1235,19 @@
       "distanceKm": 13.6,
       "description": "Château français situé à Guyencourt-sur-Noye",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chateau%20de%20Guyencourt.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "chateau-de-ham-b96aec",
+      "titre": "Château de Ham",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Ham (80400)",
+      "lat": 49.7434,
+      "lon": 3.0731,
+      "distanceKm": 58.2,
+      "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/111-SC-26479%20-%20NARA%20-%2055212469%20%28cropped%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2008,19 +2021,6 @@
       "distanceKm": 38,
       "description": "Église à Aumâtre (Somme)",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Aum%C3%A2tre%20%282%29.JPG?width=640",
-      "source": "Wikidata"
-    },
-    {
-      "id": "eglise-notre-dame-de-ham-e7c148",
-      "titre": "Église Notre-Dame de Ham",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Ham (80400)",
-      "lat": 49.74991,
-      "lon": 3.07202,
-      "distanceKm": 58,
-      "description": "Église située dans la Somme, en France",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ham%20%2818%20avril%202010%29%20%C3%A9glise%20Notre-Dame%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3514,9 +3514,9 @@
       "lat": 50.21494,
       "lon": 1.62498,
       "distanceKm": 59.7,
-      "description": "Balades et randonnées pédestres entre estuaire, prés-salés, digues et points de vue maritimes.",
+      "description": "Église située dans la Somme, en France",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20Saint-Pierre%20du%20Crotoy-2175.jpg?width=640",
-      "source": "Wikidata + Balades & Nature Somme (80)"
+      "source": "Wikidata"
     },
     {
       "id": "eglise-saint-pierre-et-saint-paul-de-gamaches-7ce5db",
@@ -4098,19 +4098,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "hotel-des-trois-cailloux-d92c6e",
-      "titre": "Hôtel des Trois-Cailloux",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.8935,
-      "lon": 2.3001,
-      "distanceKm": 0.3,
-      "description": "Hôtel particulier à Amiens (Somme)",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%2C%207%20rue%20Porion.JPG?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "hotel-du-cygne-ba22cb",
       "titre": "Hôtel du Cygne",
       "type": "patrimoine",
@@ -4198,16 +4185,16 @@
       "source": "Wikidata"
     },
     {
-      "id": "immeuble-6-rue-saint-jacques-22a9ec",
-      "titre": "Immeuble, 6 rue Saint-Jacques",
+      "id": "immeuble-7-rue-porion-a7ef56",
+      "titre": "Immeuble, 7 rue Porion",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
-      "lat": 49.89569,
-      "lon": 2.29245,
+      "lat": 49.8938,
+      "lon": 2.30027,
       "distanceKm": 0.3,
-      "description": "Immeuble à Amiens (Somme)",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%2C%206%20r%20St-Jacques%20%285%29.jpg?width=640",
+      "description": "Hôtel particulier à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%2C%207%20rue%20Porion.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -4431,18 +4418,6 @@
       "distanceKm": 67.7,
       "description": "Magasins de commerce à Mers-les-Bains (Somme)",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mers%20les%20bains%20galeries%20com.JPG?width=640",
-      "source": "Wikidata"
-    },
-    {
-      "id": "mairie-de-roisel-d85bf2",
-      "titre": "Mairie de Roisel",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Roisel (80240)",
-      "lat": 49.94663,
-      "lon": 3.0979,
-      "distanceKm": 57.7,
-      "description": "Siège municipal de Roisel, dans la Somme, en France",
       "source": "Wikidata"
     },
     {
@@ -4953,16 +4928,16 @@
       "source": "Wikidata"
     },
     {
-      "id": "moulin-passe-arriere-b5b968",
-      "titre": "Moulin Passe-Arrière",
+      "id": "moulin-passe-avant-b43de1",
+      "titre": "Moulin Passe-Avant",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
-      "lat": 49.90076,
-      "lon": 2.30047,
+      "lat": 49.9007,
+      "lon": 2.30024,
       "distanceKm": 0.8,
       "description": "Moulin à eau à Amiens (Somme)",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Moulins%20de%20Passe-Avant%20et%20Passe-Arri%C3%A8re%20%285%29.JPG?width=640",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Moulins%20de%20Passe-Avant%20et%20Passe-Arri%C3%A8re.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -5015,19 +4990,6 @@
       "distanceKm": 1.2,
       "description": "Château, abbaye & monument à Amiens.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Parc%20de%20la%20Hotoie%205.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
-      "id": "parc-delicourt-de-ham-6a76bd",
-      "titre": "Parc Delicourt de Ham",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Ham (80400)",
-      "lat": 49.7472,
-      "lon": 3.07361,
-      "distanceKm": 58.2,
-      "description": "Château, abbaye & monument à Ham.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Peltier%20Monument%20in%20Ham.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5314,6 +5276,18 @@
       "source": "Wikidata"
     },
     {
+      "id": "salle-des-fetes-et-cinema-de-roisel-94266d",
+      "titre": "Salle des fêtes et cinéma de Roisel",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Roisel (80240)",
+      "lat": 49.94694,
+      "lon": 3.09797,
+      "distanceKm": 57.7,
+      "description": "Siège municipal de Roisel, dans la Somme, en France",
+      "source": "Wikidata"
+    },
+    {
       "id": "salle-du-commandement-unique-604b7c",
       "titre": "Salle du Commandement unique",
       "type": "patrimoine",
@@ -5464,6 +5438,19 @@
       "source": "Wikidata"
     },
     {
+      "id": "historial-de-la-grande-guerre-776710",
+      "titre": "Historial de la Grande Guerre",
+      "type": "patrimoine",
+      "categorie": "Musée & lieu culturel",
+      "commune": "Péronne (80200)",
+      "lat": 49.92917,
+      "lon": 2.93083,
+      "distanceKm": 45.6,
+      "description": "Musée d'Histoire comparée (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/P%C3%A9ronne%20foss%C3%A9%20du%20ch%C3%A2teau%20avec%20vue%20vers%20%C3%A9glise.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "maison-de-jules-verne-c0d808",
       "titre": "Maison de Jules Verne",
       "type": "patrimoine",
@@ -5474,19 +5461,6 @@
       "distanceKm": 0.8,
       "description": "Cirque d'hiver à Amiens (Somme)",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20Maison%20Jules%20Verne%201.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
-      "id": "musee-alfred-danicourt-5ef018",
-      "titre": "Musée Alfred-Danicourt",
-      "type": "patrimoine",
-      "categorie": "Musée & lieu culturel",
-      "commune": "Péronne (80200)",
-      "lat": 49.92917,
-      "lon": 2.93083,
-      "distanceKm": 45.6,
-      "description": "Musée d'Histoire comparée (Somme)",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/P%C3%A9ronne%20H%C3%B4tel-de-ville%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5529,18 +5503,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "cimetiere-allemand-de-rancourt-f13a0b",
-      "titre": "Cimetière allemand de Rancourt",
-      "type": "patrimoine",
-      "categorie": "Lieu de mémoire & mémorial",
-      "commune": "Allaines (80200)",
-      "lat": 49.9653,
-      "lon": 2.9497,
-      "distanceKm": 47.5,
-      "description": "Cimetière militaire allemand rassemblant des combattants tombés dans le secteur de Rancourt.",
-      "source": "Patrimoine & Mémoire Somme (80)"
-    },
-    {
       "id": "cimetiere-chinois-de-nolette-55c81f",
       "titre": "Cimetière chinois de Nolette",
       "type": "patrimoine",
@@ -5552,30 +5514,6 @@
       "description": "Cimetière situé dans la Somme, en France",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cimeti%C3%A8re%20chinois%20de%20Nolette-3312.jpg?width=640",
       "source": "Wikidata"
-    },
-    {
-      "id": "cimetiere-chinois-de-nolette-a-noyelles-sur-mer-a0aeff",
-      "titre": "Cimetière chinois de Nolette à Noyelles-sur-Mer",
-      "type": "patrimoine",
-      "categorie": "Lieu de mémoire & mémorial",
-      "commune": "Boismont (80230)",
-      "lat": 50.1758,
-      "lon": 1.6889,
-      "distanceKm": 53.5,
-      "description": "Lieu de mémoire unique dédié aux travailleurs du Corps de travailleurs chinois durant la Grande Guerre.",
-      "source": "Patrimoine & Mémoire Somme (80)"
-    },
-    {
-      "id": "cimetiere-du-commonwealth-de-longueval-2e9a86",
-      "titre": "Cimetière du Commonwealth de Longueval",
-      "type": "patrimoine",
-      "categorie": "Lieu de mémoire & mémorial",
-      "commune": "Longueval (80360)",
-      "lat": 50.0225,
-      "lon": 2.8069,
-      "distanceKm": 39.3,
-      "description": "Site funéraire de la Première Guerre mondiale à proximité de Longueval.",
-      "source": "Patrimoine & Mémoire Somme (80)"
     },
     {
       "id": "cimetiere-militaire-allemand-de-rancourt-b6b187",
@@ -5602,42 +5540,6 @@
       "description": "Cimetière situé dans la Somme, en France",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cimeti%C3%A8re%20militaire%20britannique%20de%20Louvencourt%201.jpg?width=640",
       "source": "Wikidata"
-    },
-    {
-      "id": "cimetiere-militaire-du-commonwealth-de-bouchavesnes-bergen-5a2215",
-      "titre": "Cimetière militaire du Commonwealth de Bouchavesnes-Bergen",
-      "type": "patrimoine",
-      "categorie": "Lieu de mémoire & mémorial",
-      "commune": "Allaines (80200)",
-      "lat": 49.9742,
-      "lon": 2.9311,
-      "distanceKm": 46.3,
-      "description": "Cimetière militaire de la Première Guerre mondiale en Haute-Somme.",
-      "source": "Patrimoine & Mémoire Somme (80)"
-    },
-    {
-      "id": "cimetiere-militaire-du-commonwealth-de-louvencourt-3ce64f",
-      "titre": "Cimetière militaire du Commonwealth de Louvencourt",
-      "type": "patrimoine",
-      "categorie": "Lieu de mémoire & mémorial",
-      "commune": "Saint-Léger-lès-Authie (80560)",
-      "lat": 50.1231,
-      "lon": 2.5114,
-      "distanceKm": 29.8,
-      "description": "Cimetière militaire du Commonwealth situé dans le nord de la Somme.",
-      "source": "Patrimoine & Mémoire Somme (80)"
-    },
-    {
-      "id": "cimetiere-militaire-du-commonwealth-de-villers-bretonneux-et-87f052",
-      "titre": "Cimetière militaire du Commonwealth de Villers-Bretonneux et Fouilloy",
-      "type": "patrimoine",
-      "categorie": "Lieu de mémoire & mémorial",
-      "commune": "Fouilloy (80800)",
-      "lat": 49.8856,
-      "lon": 2.5119,
-      "distanceKm": 15.5,
-      "description": "Cimetière militaire de la Première Guerre mondiale entre Villers-Bretonneux et Fouilloy.",
-      "source": "Patrimoine & Mémoire Somme (80)"
     },
     {
       "id": "cratere-lochnagar-e62a3e",
@@ -5705,18 +5607,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "memorial-d-auchonvillers-6d1efb",
-      "titre": "Mémorial d'Auchonvillers",
-      "type": "patrimoine",
-      "categorie": "Lieu de mémoire & mémorial",
-      "commune": "Englebelmer (80300)",
-      "lat": 50.0725,
-      "lon": 2.6164,
-      "distanceKm": 30.3,
-      "description": "Site commémoratif de la Première Guerre mondiale dans le secteur de l’Ancre.",
-      "source": "Patrimoine & Mémoire Somme (80)"
-    },
-    {
       "id": "memorial-de-pozieres-392531",
       "titre": "Mémorial de Pozières",
       "type": "patrimoine",
@@ -5725,9 +5615,9 @@
       "lat": 50.0345,
       "lon": 2.71483,
       "distanceKm": 33.8,
-      "description": "Cimetière militaire du Commonwealth sur le plateau de Pozières, secteur d’Ovillers-La Boisselle.",
+      "description": "Cimetière situé dans la Somme, en France",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pozieres%20Memorial%201.jpg?width=640",
-      "source": "Wikidata + Patrimoine & Mémoire Somme (80)"
+      "source": "Wikidata"
     },
     {
       "id": "memorial-de-thiepval-181e28",
@@ -5738,9 +5628,9 @@
       "lat": 50.05056,
       "lon": 2.68583,
       "distanceKm": 32.9,
-      "description": "Cimetière militaire de la Première Guerre mondiale aux abords de Thiepval et Authuile.",
+      "description": "Cimetière franco-britanique situé dans la Somme, en France",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Thiepval%20cimeti%C3%A8re%20derri%C3%A8re%20m%C3%A9morial%201.jpg?width=640",
-      "source": "Wikidata + Patrimoine & Mémoire Somme (80)"
+      "source": "Wikidata"
     },
     {
       "id": "memorial-du-bois-de-gentelles-ef3efd",
@@ -5764,9 +5654,9 @@
       "lat": 49.88701,
       "lon": 2.51291,
       "distanceKm": 15.6,
-      "description": "Mémorial majeur dédié aux soldats australiens tombés en France et en Belgique.",
+      "description": "Cimetière situé dans la Somme, en France",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Villers-Bretonneux%20m%C3%A9morial%20australien%20%28tour%20et%20croix%29%201.jpg?width=640",
-      "source": "Wikidata + Patrimoine & Mémoire Somme (80)"
+      "source": "Wikidata"
     },
     {
       "id": "memorial-national-neo-zelandais-de-longueval-4aacb8",
@@ -5790,9 +5680,9 @@
       "lat": 50.02448,
       "lon": 2.81268,
       "distanceKm": 39.7,
-      "description": "Mémorial et bois commémoratif dédiés à la brigade d’infanterie sud-africaine en 1916.",
+      "description": "Cimetière situé dans la Somme, en France",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Delville%20Wood%20South%20African%20National%20Memorial%20%28September%202010%29%203.JPG?width=640",
-      "source": "Wikidata + Patrimoine & Mémoire Somme (80)"
+      "source": "Wikidata"
     },
     {
       "id": "memorial-terre-neuvien-de-beaumont-hamel-269aa3",
@@ -5803,9 +5693,9 @@
       "lat": 50.07384,
       "lon": 2.64823,
       "distanceKm": 32.2,
-      "description": "Site mémoriel majeur de la bataille de la Somme (1916), tranchées préservées et parc paysager.",
+      "description": "Monument aux morts à Beaumont-Hamel et Auchonvillers",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/NLS%20Haig%20-%20War%20memorial%20for%20Newfoundland%20soldiers.jpg?width=640",
-      "source": "Wikidata + Patrimoine & Mémoire Somme (80)"
+      "source": "Wikidata"
     },
     {
       "id": "monument-commemoratif-de-l-ancienne-assemblee-du-desert-des--a037f6",
@@ -5844,18 +5734,6 @@
       "description": "Nécropole nationale située dans la Somme, en France",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cemetryrancourt.jpg?width=640",
       "source": "Wikidata"
-    },
-    {
-      "id": "necropole-nationale-et-chapelle-du-souvenir-francais-de-ranc-8155e1",
-      "titre": "Nécropole nationale et chapelle du Souvenir français de Rancourt",
-      "type": "patrimoine",
-      "categorie": "Lieu de mémoire & mémorial",
-      "commune": "Allaines (80200)",
-      "lat": 49.9636,
-      "lon": 2.9481,
-      "distanceKm": 47.3,
-      "description": "Nécropole nationale française et chapelle commémorative de la bataille de la Somme.",
-      "source": "Patrimoine & Mémoire Somme (80)"
     },
     {
       "id": "tour-de-l-ulster-1aad52",
@@ -5941,18 +5819,6 @@
       "distanceKm": 37.7,
       "description": "Belvédère & point de vue à Curlu.",
       "source": "OpenStreetMap"
-    },
-    {
-      "id": "falaises-et-larris-de-la-vallee-de-la-somme-c427a3",
-      "titre": "Falaises et larris de la vallée de la Somme",
-      "type": "patrimoine",
-      "categorie": "Belvédère & point de vue",
-      "commune": "Bonnay (80800)",
-      "lat": 49.943,
-      "lon": 2.509,
-      "distanceKm": 16.2,
-      "description": "Coteaux calcaires, pelouses sèches et points de vue dominant la vallée.",
-      "source": "Balades & Nature Somme (80)"
     },
     {
       "id": "la-chaussee-du-catelet-fd8bce",
@@ -7143,18 +7009,6 @@
       "source": "OpenStreetMap"
     },
     {
-      "id": "sentier-de-grande-randonnee-gr-800-vallee-de-la-somme-115081",
-      "titre": "Sentier de grande randonnée GR 800 — Vallée de la Somme",
-      "type": "balade",
-      "categorie": "Sentier & randonnée",
-      "commune": "Pont-Noyelles (80115)",
-      "lat": 49.95,
-      "lon": 2.45,
-      "distanceKm": 12.7,
-      "description": "Itinéraire pédestre reliant la vallée de la Somme jusqu’au littoral.",
-      "source": "Balades & Nature Somme (80)"
-    },
-    {
       "id": "sentier-des-dunes-de-l-authie-d69dcb",
       "titre": "Sentier des Dunes de l'Authie",
       "type": "balade",
@@ -7479,18 +7333,6 @@
       "source": "OpenStreetMap"
     },
     {
-      "id": "veloroute-de-la-vallee-de-la-somme-v30-f28ff7",
-      "titre": "Véloroute de la Vallée de la Somme (V30)",
-      "type": "balade",
-      "categorie": "Itinéraire vélo, VTT & voie verte",
-      "commune": "Heilly (80800)",
-      "lat": 49.96,
-      "lon": 2.52,
-      "distanceKm": 17.6,
-      "description": "Itinéraire cyclable et voie verte le long du canal et des paysages de la vallée de la Somme.",
-      "source": "Balades & Nature Somme (80)"
-    },
-    {
       "id": "veloroute-du-vimeu-a-l-airaines-1c33a5",
       "titre": "Véloroute du Vimeu à l'Airaines",
       "type": "balade",
@@ -7539,30 +7381,6 @@
       "source": "OpenStreetMap"
     },
     {
-      "id": "canal-et-vallee-de-la-somme-navigation-halage-4cf510",
-      "titre": "Canal et vallée de la Somme — Navigation & halage",
-      "type": "balade",
-      "categorie": "Balade nautique & sur l'eau",
-      "commune": "Lahoussoye (80800)",
-      "lat": 49.955,
-      "lon": 2.485,
-      "distanceKm": 15.1,
-      "description": "Parcours nautiques, bateaux promenades et chemins de halage au fil de l’eau dans la Somme.",
-      "source": "Balades & Nature Somme (80)"
-    },
-    {
-      "id": "hortillonnages-d-amiens-barques-rives-ba7ecb",
-      "titre": "Hortillonnages d’Amiens — Barques & rives",
-      "type": "balade",
-      "categorie": "Balade nautique & sur l'eau",
-      "commune": "Amiens (80000)",
-      "lat": 49.9035,
-      "lon": 2.318,
-      "distanceKm": 1.9,
-      "description": "Balades en barque ou à pied le long des rieux, marais et jardins flottants de la Somme.",
-      "source": "Balades & Nature Somme (80)"
-    },
-    {
       "id": "arrete-de-protection-de-biotope-cordon-de-galets-de-la-molli-fa89ca",
       "titre": "Arrêté de Protection de Biotope « Cordon de galets de la Mollière »",
       "type": "balade",
@@ -7575,18 +7393,6 @@
       "source": "OpenStreetMap"
     },
     {
-      "id": "foret-domaniale-de-crecy-c702c4",
-      "titre": "Forêt domaniale de Crécy",
-      "type": "balade",
-      "categorie": "Site naturel & réserve",
-      "commune": "Machiel (80150)",
-      "lat": 50.268,
-      "lon": 1.835,
-      "distanceKm": 53,
-      "description": "Massif forestier propice aux randonnées pédestres, VTT et balades en pleine nature.",
-      "source": "Balades & Nature Somme (80)"
-    },
-    {
       "id": "le-val-aux-lepreux-1c31b5",
       "titre": "Le Val aux Lépreux",
       "type": "balade",
@@ -7597,18 +7403,6 @@
       "distanceKm": 44.8,
       "description": "Site naturel & réserve à Grand-Laviers.",
       "source": "OpenStreetMap"
-    },
-    {
-      "id": "marais-de-camon-et-de-la-vallee-de-l-avre-170cf9",
-      "titre": "Marais de Camon et de la vallée de l’Avre",
-      "type": "balade",
-      "categorie": "Site naturel & réserve",
-      "commune": "Camon (80450)",
-      "lat": 49.888,
-      "lon": 2.338,
-      "distanceKm": 3.1,
-      "description": "Espaces humides et sentiers paisibles à proximité d’Amiens et de la vallée de l’Avre.",
-      "source": "Balades & Nature Somme (80)"
     },
     {
       "id": "parc-naturel-regional-baie-de-somme-picardie-maritime-976305",
@@ -7647,18 +7441,6 @@
       "description": "Réserve naturelle nationale de France située en Picardie",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/R%C3%A9serve%20naturelle%20nationale%20de%20l%27%C3%A9tang%20Saint-Ladre%2C%20les%20tremblants.JPG?width=640",
       "source": "Wikidata + OpenStreetMap"
-    },
-    {
-      "id": "reserve-naturelle-nationale-des-etangs-de-saint-ladre-72d36a",
-      "titre": "Réserve naturelle nationale des Étangs de Saint-Ladre",
-      "type": "balade",
-      "categorie": "Site naturel & réserve",
-      "commune": "Rivery (80136)",
-      "lat": 49.914,
-      "lon": 2.337,
-      "distanceKm": 3.7,
-      "description": "Zone humide protégée et espace de découverte naturaliste aux portes d’Amiens.",
-      "source": "Balades & Nature Somme (80)"
     },
     {
       "id": "reserve-naturelle-regionale-du-bois-des-agneux-989ceb",
