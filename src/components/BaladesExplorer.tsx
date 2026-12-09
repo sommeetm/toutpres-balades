@@ -12,7 +12,6 @@ import {
   PlusCircle,
   Info,
 } from "lucide-react";
-import { FicheDetailModal, ProposerLieuModal } from "@/components/BaladeModals";
 import { supabase } from "@/lib/supabase";
 import type { LieuOuBalade, TypeEntite } from "@/types/balade";
 
@@ -24,6 +23,16 @@ const CarteBalades = dynamic(() => import("@/components/CarteBalades"), {
     </div>
   ),
 });
+
+const FicheDetailModal = dynamic(
+  () => import("@/components/BaladeModals").then((m) => m.FicheDetailModal),
+  { ssr: false }
+);
+
+const ProposerLieuModal = dynamic(
+  () => import("@/components/BaladeModals").then((m) => m.ProposerLieuModal),
+  { ssr: false }
+);
 
 function distanceHaversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const R = 6371;
