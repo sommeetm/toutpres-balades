@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Compass,
   Landmark,
@@ -11,6 +11,8 @@ import {
   CalendarDays,
   PlusCircle,
   Info,
+  Map as MapIcon,
+  CheckCircle2,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import type { LieuOuBalade, TypeEntite } from "@/types/balade";
@@ -62,7 +64,10 @@ export default function BaladesExplorer({
   const [detailItem, setDetailItem] = useState<LieuOuBalade | null>(null);
   const [openSuggest, setOpenSuggest] = useState(false);
   const [userCoords, setUserCoords] = useState<{ lat: number; lon: number } | null>(null);
-  const [geoStatus, setGeoStatus] = useState<string | null>(null);
+  const [userAddress, setUserAddress] = useState<string | null>(null);
+  const [geoLoading, setGeoLoading] = useState(false);
+  const [geoError, setGeoError] = useState<string | null>(null);
+  const mapSectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!supabase) return;
@@ -134,18 +139,44 @@ export default function BaladesExplorer({
 
   const handleGeoloc = () => {
     if (!navigator.geolocation) {
-      setGeoStatus("Géolocalisation indisponible sur cet appareil.");
+      setGeoError("Géolocalisation indisponible sur cet appareil.");
       return;
     }
-    setGeoStatus("Recherche de votre position...");
+    setGeoLoading(true);
+    setGeoError(null);
+
     navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setUserCoords({ lat: pos.coords.latitude, lon: pos.coords.longitude });
-        setGeoStatus("Trié par proximité.");
+      async (pos) => {
+        const lat = pos.coords.latitude;
+        const lon = pos.coords.longitude;
+        setUserCoords({ lat, lon });
+
+        try {
+          const res = await fetch(
+            `https://api-adresse.data.gouv.fr/reverse/?lon=${lon}&lat=${lat}`
+          );
+          if (res.ok) {
+            const data = await res.json();
+            const props = data?.features?.[0]?.properties;
+            const label =
+              props?.label ||
+              [props?.postcode, props?.city].filter(Boolean).join(" ") ||
+              `${lat.toFixed(4)}, ${lon.toFixed(4)}`;
+            setUserAddress(label);
+          } else {
+            setUserAddress(`${lat.toFixed(4)}, ${lon.toFixed(4)}`);
+          }
+        } catch {
+          setUserAddress(`${lat.toFixed(4)}, ${lon.toFixed(4)}`);
+        } finally {
+          setGeoLoading(false);
+        }
       },
       () => {
-        setGeoStatus("Position non autorisée.");
-      }
+        setGeoLoading(false);
+        setGeoError("Position non autorisée par le navigateur.");
+      },
+      { enableHighAccuracy: false, timeout: 10000 }
     );
   };
 
@@ -179,14 +210,41 @@ export default function BaladesExplorer({
           <button
             type="button"
             onClick={handleGeoloc}
-            className="flex min-h-12 items-center justify-center gap-2 rounded-control bg-primary-tint px-4 font-bold text-primary transition hover:opacity-90"
+            disabled={geoLoading}
+            className="flex min-h-12 items-center justify-center gap-2 rounded-control bg-primary px-4 font-bold text-white transition hover:opacity-95 disabled:opacity-60"
           >
             <Navigation size={18} aria-hidden />
-            Autour de moi
+            {geoLoading ? "Localisation..." : "Me géolocaliser"}
           </button>
         </div>
 
-        {geoStatus && <p className="mt-2 text-small text-ink-soft">{geoStatus}</p>}
+        {/* Confirmation visible de l'adresse géolocalisée */}
+        {userCoords && (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-control bg-primary-tint px-3.5 py-2.5 text-small text-primary">
+            <span className="flex items-center gap-2 font-semibold">
+              <CheckCircle2 size={16} aria-hidden />
+              Position détectée :{" "}
+              <strong className="font-extrabold">{userAddress ?? "Position GPS active"}</strong>{" "}
+              (résultats triés du plus proche au plus éloigné)
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                setUserCoords(null);
+                setUserAddress(null);
+              }}
+              className="text-xs font-bold underline"
+            >
+              Effacer
+            </button>
+          </div>
+        )}
+
+        {geoError && (
+          <p className="mt-2 rounded-control bg-cat-sante-tint px-3 py-2 text-small font-semibold text-danger">
+            {geoError}
+          </p>
+        )}
 
         {/* Onglets Balades vs Patrimoine */}
         <div className="mt-4 flex flex-wrap gap-2">
@@ -251,25 +309,25 @@ export default function BaladesExplorer({
         </div>
       </section>
 
-      {/* Carte interactive */}
-      <section aria-label="Carte des lieux">
-        <CarteBalades
-          items={enrichedItems}
-          selectedId={selectedId}
-          onSelect={handleSelectFromMap}
-        />
-      </section>
-
-      {/* Bandeau séparation agenda / contribution */}
+      {/* Bandeau séparation agenda / contribution / accès carte */}
       <section className="flex flex-col justify-between gap-3 rounded-card border border-line bg-surface p-4 shadow-card sm:flex-row sm:items-center">
         <div className="text-small text-ink-soft">
-          <span className="font-bold text-ink">Lieux &amp; itinéraires permanents</span> (hors
-          événements datés) • {enrichedItems.length} résultat
-          {enrichedItems.length > 1 ? "s" : ""} • Mis à jour le{" "}
-          {new Date(misAJourLe).toLocaleDateString("fr-FR")}
+          <span className="font-bold text-ink">
+            {enrichedItems.length} lieu{enrichedItems.length > 1 ? "x" : ""} &amp; itinéraire
+            {enrichedItems.length > 1 ? "s" : ""}
+          </span>{" "}
+          (hors événements datés) • Mis à jour le {new Date(misAJourLe).toLocaleDateString("fr-FR")}
         </div>
 
         <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => mapSectionRef.current?.scrollIntoView({ behavior: "smooth" })}
+            className="flex min-h-11 items-center gap-1.5 rounded-control bg-primary-tint px-3.5 text-small font-bold text-primary"
+          >
+            <MapIcon size={16} aria-hidden />
+            Voir la carte
+          </button>
           <button
             type="button"
             onClick={() => setOpenSuggest(true)}
@@ -288,7 +346,7 @@ export default function BaladesExplorer({
         </div>
       </section>
 
-      {/* Liste des fiches */}
+      {/* Liste des fiches (placée avant la carte) */}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {enrichedItems.map((item) => {
           const isBalade = item.type === "balade";
@@ -364,6 +422,18 @@ export default function BaladesExplorer({
             </article>
           );
         })}
+      </section>
+
+      {/* Carte interactive (placée après les résultats) */}
+      <section ref={mapSectionRef} aria-label="Carte des lieux" className="scroll-mt-6">
+        <h2 className="mb-3 font-display text-h2 font-extrabold text-ink">
+          Carte des lieux &amp; parcours
+        </h2>
+        <CarteBalades
+          items={enrichedItems}
+          selectedId={selectedId}
+          onSelect={handleSelectFromMap}
+        />
       </section>
 
       <FicheDetailModal item={detailItem} onClose={() => setDetailItem(null)} />
