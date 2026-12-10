@@ -4,7 +4,7 @@ type Univers = "accueil" | "services" | "agenda" | "meteo" | "balades";
 
 const ITEMS: { key: Univers; label: string; href: string; icon: LucideIcon; actif: string }[] = [
   { key: "accueil", label: "Accueil", href: "https://toutpres.org", icon: Home, actif: "bg-primary-tint text-primary" },
-  { key: "services", label: "Services", href: "https://territoire.toutpres.org", icon: MapPin, actif: "bg-territoire-tint text-territoire" },
+  { key: "services", label: "Services", href: "https://territoire.toutpres.org/somme/", icon: MapPin, actif: "bg-territoire-tint text-territoire" },
   { key: "balades", label: "Balades", href: "https://balades.toutpres.org", icon: Compass, actif: "bg-balades-tint text-balades" },
   { key: "agenda", label: "Agenda", href: "https://sortirdanslasomme.toutpres.org", icon: CalendarDays, actif: "bg-agenda-tint text-agenda" },
   { key: "meteo", label: "Météo", href: "https://meteo.toutpres.org/somme/", icon: Cloud, actif: "bg-meteo-tint text-meteo" },
