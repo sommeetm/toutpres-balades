@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { ArrowLeft } from "lucide-react";
 import BaladesExplorer from "@/components/BaladesExplorer";
 import type { DonneesBaladesSomme, LieuOuBalade, TypeEntite } from "@/types/balade";
 
@@ -21,6 +22,9 @@ const CATEGORIES_BALADE_KEYWORDS = [
   "foret",
   "balade",
 ];
+
+const focusClass =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
 function inferType(rawType?: string, categorie = ""): TypeEntite {
   const t = (rawType || "").trim().toLowerCase();
@@ -96,33 +100,64 @@ export default function BaladesPage() {
   const data = loadInitialData();
 
   return (
-    <main className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
-      <header className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3">
-          <img
-            src="/logo-toutpres.svg"
-            alt="Tout près !"
-            className="h-11 w-11 rounded-control object-contain"
-          />
+    <>
+      <header className="border-b border-line bg-balades-tint">
+        <div className="mx-auto max-w-6xl px-4 py-6 sm:py-8 space-y-5">
+          <div className="flex items-center justify-between gap-4 flex-wrap">
+            <div className="flex items-center gap-3.5 min-w-0">
+              <a
+                href="https://toutpres.org/"
+                className={`h-11 w-11 shrink-0 rounded-full overflow-hidden flex items-center justify-center ${focusClass}`}
+                aria-label="Accueil Tout près ! dans la Somme"
+              >
+                <img
+                  src="/logo-toutpres.svg"
+                  alt="Tout près ! dans la Somme"
+                  className="h-full w-full object-cover rounded-full"
+                />
+              </a>
+              <div className="min-w-0">
+                <a
+                  href="https://toutpres.org/"
+                  className={`inline-block font-display text-h2 font-extrabold leading-tight tracking-tight text-ink hover:text-primary transition rounded-control ${focusClass}`}
+                >
+                  Tout près ! dans la Somme
+                </a>
+                <p className="text-small text-ink-soft">
+                  Sentiers, sites naturels, belvédères et lieux patrimoniaux
+                  accessibles toute l&apos;année dans la Somme.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <a
+                href="https://toutpres.org/"
+                className={`min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-surface hover:bg-balades-tint border border-line text-small font-display font-bold text-ink transition ${focusClass}`}
+              >
+                <ArrowLeft className="w-4 h-4 text-balades" aria-hidden />
+                <span>Retour au portail</span>
+              </a>
+            </div>
+          </div>
+
           <div>
-            <p className="text-small font-bold text-balades">
-              Tout près ! dans la Somme
-            </p>
-            <h1 className="font-display text-h1 font-extrabold text-ink">
+            <h1 className="font-display text-h1 sm:text-4xl font-extrabold tracking-tight text-ink">
               Balades &amp; Patrimoine
             </h1>
           </div>
         </div>
-        <p className="max-w-md text-small text-ink-soft">
-          Sentiers, sites naturels, belvédères et lieux patrimoniaux
-          accessibles toute l&apos;année dans la Somme.
-        </p>
       </header>
 
-      <BaladesExplorer
-        initialItems={data.items}
-        misAJourLe={data.misAJourLe}
-      />
-    </main>
+      <main className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
+        <BaladesExplorer
+          initialItems={data.items}
+          misAJourLe={data.misAJourLe}
+        />
+      </main>
+    </>
   );
 }
+
+
+Envoie-moi le `page.tsx` et le `layout.tsx` de la brique **agenda** quand tu es prêt pour la suivante !
