@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   X,
   MapPin,
@@ -12,8 +12,10 @@ import {
   Download,
   Route,
   AlertTriangle,
+  Sparkles,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import VignetteSatellite from "@/components/VignetteSatellite";
 import type { LieuOuBalade, TypeEntite } from "@/types/balade";
 
 function capFirst(str = ""): string {
@@ -22,32 +24,149 @@ function capFirst(str = ""): string {
   return s.charAt(0).toLocaleUpperCase("fr") + s.slice(1);
 }
 
+function distanceKmBetween(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const R = 6371;
+  const dLat = ((lat2 - lat1) * Math.PI) / 180;
+  const dLon = ((lon2 - lon1) * Math.PI) / 180;
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos((lat1 * Math.PI) / 180) *
+      Math.cos((lat2 * Math.PI) / 180) *
+      Math.sin(dLon / 2) *
+      Math.sin(dLon / 2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+const STOPWORDS_LIEUX = new Set([
+  "la",
+  "le",
+  "les",
+  "l",
+  "du",
+  "des",
+  "de",
+  "d",
+  "un",
+  "une",
+  "ce",
+  "cet",
+  "cette",
+  "au",
+  "aux",
+  "en",
+  "somme",
+  "baie",
+  "vallée",
+  "vallee",
+  "nord",
+  "sud",
+  "est",
+  "ouest",
+  "france",
+  "picardie",
+  "hauts-de-france",
+  "année",
+  "annee",
+  "jour",
+  "jours",
+  "heure",
+  "heures",
+  "km",
+  "m",
+  "point",
+  "départ",
+  "depart",
+  "arrivée",
+  "arrivee",
+  "chemin",
+  "sentier",
+  "parcours",
+  "boucle",
+  "circuit",
+  "rive",
+  "gauche",
+  "droite",
+  "écluse",
+  "ecluse",
+  "barrage",
+]);
+
+function extraireLieuxDuTexte(texte: string, communePrincipale: string): string[] {
+  if (!texte) return [];
+  const trouves = new Set<string>();
+
+  // 1. Expressions patrimoniales / naturelles typiques
+  const patterns = [
+    /\b(?:château|chateau|abbaye|abbatiale|beffroi|cathédrale|cathedrale|église|eglise|chapelle|moulin|mémorial|memorial|tour|musée|musee|parc|jardin|forêt|foret|marais|étang|etang|réserve|reserve|pont|viaduc|halage|canal|voie verte)\s+(?:de\s+|du\s+|des\s+|d'|de la\s+|de l'|Saint-|Sainte-)?[A-ZÀ-ÖØ-Ý][A-Za-zÀ-ÖØ-ö-ÿ'’\-]{2,}(?:\s+[A-ZÀ-ÖØ-Ý][A-Za-zÀ-ÖØ-ö-ÿ'’\-]{2,}){0,3}/g,
+    /\b(?:à|vers|par|passe par|traverse|longe|jusqu'à|jusqu’à|depuis|autour de)\s+([A-ZÀ-ÖØ-Ý][A-Za-zÀ-ÖØ-ö-ÿ'’\-]{2,}(?:-[A-Za-zÀ-ÖØ-ö-ÿ'’\-]+)*)/g,
+  ];
+
+  for (const regex of patterns) {
+    let match: RegExpExecArray | null;
+    while ((match = regex.exec(texte)) !== null) {
+      const rawCandidate = (match[1] || match[0])
+        .replace(/^(?:à|vers|par|passe par|traverse|longe|jusqu'à|jusqu’à|depuis|autour de)\s+/i, "")
+        .replace(/[.,;:!?()"]+$/g, "")
+        .trim();
+
+      const lower = rawCandidate.toLowerCase();
+      if (
+        rawCandidate.length >= 3 &&
+        rawCandidate.length <= 55 &&
+        !STOPWORDS_LIEUX.has(lower) &&
+        !communePrincipale.toLowerCase().includes(lower)
+      ) {
+        trouves.add(capFirst(rawCandidate));
+      }
+    }
+  }
+
+  return Array.from(trouves).slice(0, 10);
+}
+
 export function FicheDetailModal({
   item,
+  allItems = [],
   onClose,
   onShowTrace,
+  onSelectPlace,
 }: {
   item: LieuOuBalade | null;
+  allItems?: LieuOuBalade[];
   onClose: () => void;
   onShowTrace?: (id: string) => void;
+  onSelectPlace?: (place: LieuOuBalade) => void;
 }) {
-  const [imgError, setImgError] = useState(false);
-
-  useEffect(() => {
-    setImgError(false);
-  }, [item?.id, item?.image]);
-
   if (!item) return null;
 
   const isBalade = item.type === "balade";
   const titre = capFirst(item.titre);
-  const showImage = Boolean(item.image && !imgError);
   const texteDetail = (item.descriptionDetaillee || item.description || "").trim();
   const routeUrl = `https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lon}`;
   const agendaCommuneUrl =
     item.commune && item.commune !== "Somme"
       ? `https://sortirdanslasomme.toutpres.org/?q=${encodeURIComponent(item.commune)}`
       : "https://sortirdanslasomme.toutpres.org";
+
+  const etapesEtLieux = useMemo(() => {
+    const rayonRechercheKm = item.distanceKm
+      ? Math.max(4, Math.min(item.distanceKm * 0.45, 18))
+      : 6;
+
+    const lieuxProches = allItems
+      .filter((other) => other.id !== item.id && typeof other.lat === "number" && typeof other.lon === "number")
+      .map((other) => ({
+        lieu: other,
+        distKm: distanceKmBetween(item.lat, item.lon, other.lat, other.lon),
+      }))
+      .filter((entry) => entry.distKm <= rayonRechercheKm)
+      .sort((a, b) => a.distKm - b.distKm)
+      .slice(0, 6);
+
+    const mentionsTexte = extraireLieuxDuTexte(texteDetail, item.commune);
+
+    return { lieuxProches, mentionsTexte, rayonRechercheKm: Number(rayonRechercheKm.toFixed(1)) };
+  }, [item, allItems, texteDetail]);
 
   return (
     <div
@@ -94,37 +213,9 @@ export function FicheDetailModal({
           </button>
         </div>
 
-        {showImage ? (
-          <div className="mt-4 overflow-hidden rounded-control border border-line bg-sable">
-            <img
-              src={item.image}
-              alt={titre}
-              loading="lazy"
-              decoding="async"
-              referrerPolicy="no-referrer"
-              onError={() => setImgError(true)}
-              className="aspect-[16/9] w-full object-cover"
-            />
-          </div>
-        ) : (
-          <div
-            className={`mt-4 flex items-center justify-between rounded-control p-4 ${
-              isBalade
-                ? "bg-territoire-tint text-territoire"
-                : "bg-balades-tint text-balades"
-            }`}
-          >
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wide opacity-80">
-                {item.categorie}
-              </p>
-              <p className="font-display text-small font-extrabold">
-                {item.commune} (Somme)
-              </p>
-            </div>
-            {isBalade ? <Compass size={28} aria-hidden /> : <Landmark size={28} aria-hidden />}
-          </div>
-        )}
+        <div className="mt-4 overflow-hidden rounded-control border border-line">
+          <VignetteSatellite item={item} className="aspect-[16/9] w-full" />
+        </div>
 
         <h2 id="fiche-detail-titre" className="mt-4 font-display text-h2 font-extrabold text-ink">
           {titre}
@@ -157,6 +248,65 @@ export function FicheDetailModal({
             • Source : {item.source}
           </p>
         </div>
+
+        {/* Villages, étapes et lieux d'intérêt sur / autour du parcours */}
+        {(etapesEtLieux.mentionsTexte.length > 0 || etapesEtLieux.lieuxProches.length > 0) && (
+          <div className="mt-4 rounded-control border border-line bg-surface p-4">
+            <h3 className="flex items-center gap-1.5 font-display text-small font-extrabold text-ink">
+              <Sparkles size={16} aria-hidden className="text-primary" />
+              À voir / villages &amp; lieux d&apos;intérêt sur le parcours
+            </h3>
+
+            {etapesEtLieux.mentionsTexte.length > 0 && (
+              <div className="mt-2.5">
+                <p className="text-xs font-bold uppercase tracking-wide text-ink-soft">
+                  Cités dans l&apos;itinéraire
+                </p>
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {etapesEtLieux.mentionsTexte.map((nomLieu) => (
+                    <span
+                      key={nomLieu}
+                      className="rounded-[12px] bg-sable px-2.5 py-1 text-xs font-semibold text-ink"
+                    >
+                      {nomLieu}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {etapesEtLieux.lieuxProches.length > 0 && (
+              <div className="mt-3">
+                <p className="text-xs font-bold uppercase tracking-wide text-ink-soft">
+                  Sites &amp; communes référencés dans un rayon de {etapesEtLieux.rayonRechercheKm} km
+                </p>
+                <ul className="mt-2 divide-y divide-line">
+                  {etapesEtLieux.lieuxProches.map(({ lieu, distKm }) => (
+                    <li key={lieu.id} className="py-2 first:pt-0 last:pb-0">
+                      <button
+                        type="button"
+                        onClick={() => onSelectPlace?.(lieu)}
+                        className="flex w-full items-center justify-between gap-2 text-left hover:text-primary"
+                      >
+                        <div className="min-w-0">
+                          <p className="truncate text-small font-bold text-ink">
+                            {capFirst(lieu.titre)}
+                          </p>
+                          <p className="truncate text-xs text-ink-soft">
+                            {lieu.commune} • {lieu.categorie}
+                          </p>
+                        </div>
+                        <span className="flex-none rounded-[10px] bg-primary-tint px-2 py-0.5 font-mono text-xs font-bold text-primary">
+                          {distKm.toFixed(1).replace(".", ",")} km
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        )}
 
         {isBalade && (
           <div className="mt-4 flex flex-wrap gap-2">
