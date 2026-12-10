@@ -1,7 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { X, MapPin, Navigation, CalendarDays, Compass, Landmark, CheckCircle2 } from "lucide-react";
+import {
+  X,
+  MapPin,
+  Navigation,
+  CalendarDays,
+  Compass,
+  Landmark,
+  CheckCircle2,
+  Download,
+  Route,
+  AlertTriangle,
+} from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import type { LieuOuBalade, TypeEntite } from "@/types/balade";
 
@@ -14,9 +25,11 @@ function capFirst(str = ""): string {
 export function FicheDetailModal({
   item,
   onClose,
+  onShowTrace,
 }: {
   item: LieuOuBalade | null;
   onClose: () => void;
+  onShowTrace?: (id: string) => void;
 }) {
   const [imgError, setImgError] = useState(false);
 
@@ -63,6 +76,12 @@ export function FicheDetailModal({
                 {item.distanceKm.toString().replace(".", ",")} km
               </span>
             )}
+            {item.traceApproximatif && (
+              <span className="inline-flex items-center gap-1 rounded-[14px] bg-amber-tint px-2.5 py-1 text-xs font-bold text-amber-ink">
+                <AlertTriangle size={13} aria-hidden />
+                Tracé approximatif
+              </span>
+            )}
           </div>
 
           <button
@@ -75,7 +94,7 @@ export function FicheDetailModal({
           </button>
         </div>
 
-        {showImage && (
+        {showImage ? (
           <div className="mt-4 overflow-hidden rounded-control border border-line bg-sable">
             <img
               src={item.image}
@@ -86,6 +105,24 @@ export function FicheDetailModal({
               onError={() => setImgError(true)}
               className="aspect-[16/9] w-full object-cover"
             />
+          </div>
+        ) : (
+          <div
+            className={`mt-4 flex items-center justify-between rounded-control p-4 ${
+              isBalade
+                ? "bg-territoire-tint text-territoire"
+                : "bg-balades-tint text-balades"
+            }`}
+          >
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wide opacity-80">
+                {item.categorie}
+              </p>
+              <p className="font-display text-small font-extrabold">
+                {item.commune} (Somme)
+              </p>
+            </div>
+            {isBalade ? <Compass size={28} aria-hidden /> : <Landmark size={28} aria-hidden />}
           </div>
         )}
 
@@ -121,7 +158,32 @@ export function FicheDetailModal({
           </p>
         </div>
 
-        <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
+        {isBalade && (
+          <div className="mt-4 flex flex-wrap gap-2">
+            {onShowTrace && (
+              <button
+                type="button"
+                onClick={() => onShowTrace(item.id)}
+                className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-control bg-territoire-tint px-4 text-small font-bold text-territoire"
+              >
+                <Route size={17} aria-hidden />
+                Voir le tracé sur la carte
+              </button>
+            )}
+            {item.gpx && (
+              <a
+                href={item.gpx}
+                download={`${item.id}.gpx`}
+                className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-control bg-sable px-4 text-small font-bold text-ink hover:bg-line/50"
+              >
+                <Download size={17} aria-hidden />
+                Télécharger le GPX
+              </a>
+            )}
+          </div>
+        )}
+
+        <div className="mt-3 flex flex-col gap-2.5 sm:flex-row">
           <a
             href={routeUrl}
             target="_blank"
@@ -147,7 +209,8 @@ export function FicheDetailModal({
 const CATEGORIES_PAR_TYPE: Record<TypeEntite, string[]> = {
   balade: [
     "Sentier & randonnée",
-    "Itinéraire vélo & voie verte",
+    "Itinéraire vélo, VTT & voie verte",
+    "Balade nautique & sur l'eau",
     "Site naturel & réserve",
   ],
   patrimoine: [
