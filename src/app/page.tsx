@@ -116,18 +116,12 @@ export default function BaladesPage() {
                   className="h-full w-full object-cover rounded-full"
                 />
               </a>
-              <div className="min-w-0">
-                <a
-                  href="https://toutpres.org/"
-                  className={`inline-block font-display text-h2 font-extrabold leading-tight tracking-tight text-ink hover:text-primary transition rounded-control ${focusClass}`}
-                >
-                  Tout près ! dans la Somme
-                </a>
-                <p className="text-small text-ink-soft">
-                  Sentiers, sites naturels, belvédères et lieux patrimoniaux
-                  accessibles toute l&apos;année dans la Somme.
-                </p>
-              </div>
+              <a
+                href="https://toutpres.org/"
+                className={`font-display text-h2 font-extrabold leading-none tracking-tight text-ink hover:text-primary transition rounded-control ${focusClass}`}
+              >
+                Tout près ! dans la Somme
+              </a>
             </div>
 
             <div className="flex items-center gap-2.5 flex-wrap">
@@ -145,6 +139,10 @@ export default function BaladesPage() {
             <h1 className="font-display text-h1 sm:text-4xl font-extrabold tracking-tight text-ink">
               Balades &amp; Patrimoine
             </h1>
+            <p className="text-body text-ink-soft mt-1.5 max-w-2xl leading-relaxed">
+              Sentiers, sites naturels, belvédères et lieux patrimoniaux
+              accessibles toute l&apos;année dans la Somme.
+            </p>
           </div>
         </div>
       </header>
@@ -158,4 +156,3 @@ export default function BaladesPage() {
     </>
   );
 }
-
