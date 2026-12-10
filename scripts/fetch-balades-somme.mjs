@@ -29,7 +29,6 @@ const CAT = {
 const BALADE_CATS = new Set([CAT.SENTIER, CAT.VELO, CAT.EAU, CAT.NATURE]);
 const CAT_ORDER = Object.values(CAT);
 
-// Contour simplifié de la Somme (80) utilisé en repli si l'API GeoJSON est indisponible
 const FALLBACK_SOMME_RING = [
   [1.43, 50.22], [1.56, 50.28], [1.74, 50.25], [1.92, 50.32], [2.15, 50.36],
   [2.42, 50.33], [2.68, 50.24], [2.95, 50.14], [3.18, 50.02], [3.12, 49.84],
@@ -163,7 +162,7 @@ const isFrenchTitle = (t) => /[a-zà-ÿ]/i.test(t) && !(EN_ONLY.test(t) && !FR_M
 const GENERIC_DESC = /homonymie|page d.aide|^$/i;
 
 const ITINERARY_RE =
-  /\b(circuit|boucle|itin[ée]raire|sentier|randonn[ée]e|balade|parcours|voie verte|cyclable|vtt|vélo|velo|chemin|\bgr\s*\d+|\bpr\b|r[ée]f\.\s*\d+|r[ée]seau\s*(lcn|lwn|nwn|rcn|rwn)?)\b|\b(de\s+.+\s+[àa]\s+.+|reliant\s+.+\s+[àa]\s+.+|d['’]\s*.+\s+[àa]\s+.+)\b|\s+[-–—]\s+/i;
+  /\b(circuit|boucle|itin[ée]raire|sentier|randonn[ée]e|balade|parcours|voie verte|cyclable|vtt|vélo|velo|chemin|\bgr\s*\d+|\bpr\b|r[ée]f\.\s*\d+|r[ée]seau\s*(lcn|lwn|nwn|rcn|rwn|iwn)?)\b|\b(de\s+.+\s+[àa]\s+.+|reliant\s+.+\s+[àa]\s+.+|d['’]\s*.+\s+[àa]\s+.+)\b|\s+[-–—]\s+/i;
 
 function isItineraryItem(titre = '', desc = '', isRoute = false, cat = '') {
   if (isRoute || cat === CAT.SENTIER || cat === CAT.VELO) return true;
@@ -490,7 +489,7 @@ async function fetchMuseofile() {
   return out;
 }
 
-/* ------------------------- Overpass (facultatif) ------------------------- */
+/* ------------------------- Overpass (léger + géométrie à la demande) ---- */
 const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 const OP_QUERY = `[out:json][timeout:120];
 area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${DEPT}"]->.s;
@@ -499,7 +498,9 @@ area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${DEPT}"]->.s;
   nwr["boundary"="protected_area"]["name"]["protect_class"~"^(1|2|4|5)$"](area.s);
   nwr["tourism"="viewpoint"]["name"](area.s);
 );
-out center geom tags 800;`;
+out center tags 800;`;
+
+const osmGeomCache = await readJson(path.join(CACHE_DIR, 'osm-geom.json'), {});
 
 function extractRelationCoords(el = {}) {
   const pts = [];
@@ -527,6 +528,35 @@ function extractRelationCoords(el = {}) {
   const last = pts[pts.length - 1];
   if (sampled[sampled.length - 1] !== last) sampled.push(last);
   return sampled;
+}
+
+async function fetchOsmRelationGeometry(osmId) {
+  if (!osmId) return undefined;
+  const key = String(osmId);
+  if (key in osmGeomCache) return osmGeomCache[key] || undefined;
+
+  const q = `[out:json][timeout:25];relation(${osmId});out geom;`;
+  for (const url of OVERPASS) {
+    try {
+      const json = await request(url, {
+        method: 'POST',
+        body: `data=${encodeURIComponent(q)}`,
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        timeout: 30000,
+        retries: 1,
+      });
+      const el = json?.elements?.[0];
+      const pts = el ? extractRelationCoords(el) : [];
+      if (pts.length >= 2) {
+        osmGeomCache[key] = pts;
+        return pts;
+      }
+    } catch {
+      // essaie le miroir suivant ou repli
+    }
+  }
+  osmGeomCache[key] = null;
+  return undefined;
 }
 
 function buildOsmDescription(t = {}) {
@@ -571,13 +601,11 @@ async function fetchOverpass() {
         ? titre.split(' - ')[0].trim()
         : '';
 
-    const coords = el.type === 'relation' ? extractRelationCoords(el) : [];
-
     out.push({
       titre,
       lat: ll.lat,
       lon: ll.lon,
-      coords: coords.length >= 2 ? coords : undefined,
+      osmId: el.type === 'relation' ? el.id : undefined,
       cat,
       desc: buildOsmDescription(t),
       startHint: startHint || undefined,
@@ -586,6 +614,7 @@ async function fetchOverpass() {
       prio: 3,
     });
   }
+  log(`Overpass : ${out.length} fiches retenues dans la Somme`);
   return out;
 }
 
@@ -686,12 +715,12 @@ ${trkpts}
   return `/gpx/${itemId}.gpx`;
 }
 
-async function generateSommeItineraryMapSvg(itemId, { titre, commune, categorie, distanceKm, lat, lon, coords, desc }) {
+async function generateSommeItineraryMapSvg(itemId, { titre, commune, categorie, distanceKm, lat, lon, osmId, desc }) {
   const w = 800;
   const h = 450;
 
-  let routePts = Array.isArray(coords) && coords.length >= 2 ? coords : [];
-  if (routePts.length < 2) {
+  let routePts = osmId ? await fetchOsmRelationGeometry(osmId) : undefined;
+  if (!routePts || routePts.length < 2) {
     const waypoints = extractWaypointsFromText(titre, desc);
     routePts = await resolveWaypointCoords(waypoints, { lat, lon });
   }
@@ -725,7 +754,6 @@ async function generateSommeItineraryMapSvg(itemId, { titre, commune, categorie,
     return [Number(x.toFixed(1)), Number(y.toFixed(1))];
   };
 
-  // Contour neutre du département de la Somme (jamais coloré en rouge)
   const sommePoly = sommeRing
     .map(([pLon, pLat]) => projectLonLat(pLon, pLat).join(','))
     .join(' ');
@@ -1007,7 +1035,7 @@ function dedupe(list) {
     if (c.prio < twin.prio && c.titre.length > twin.titre.length) twin.titre = c.titre;
     if ((!twin.desc || (c.desc && c.desc.length > twin.desc.length)) && c.desc) twin.desc = c.desc;
     if (!twin.image && c.image) twin.image = c.image;
-    if (!twin.coords && c.coords) twin.coords = c.coords;
+    if (!twin.osmId && c.osmId) twin.osmId = c.osmId;
     if (c.cat === CAT.UNESCO) twin.cat = CAT.UNESCO;
     twin.mh ||= c.mh; twin.siecle ||= c.siecle; twin.classe ||= c.classe;
   }
@@ -1030,6 +1058,7 @@ const unique = dedupe(clean);
 log(`${unique.length} après dédoublonnage`);
 
 const resolved = await pool(unique, 6, async (c) => {
+  if (c.preresolved) return { ...c.preresolved, titre: cap1(c.preresolved.titre) };
   const com = await resolveCommune(c.lat, c.lon, c.startHint);
   if (!com || com.dep !== DEPT) return null;
   let titre = cap1(c.titre);
@@ -1070,7 +1099,7 @@ const resolved = await pool(unique, 6, async (c) => {
       distanceKm,
       lat,
       lon,
-      coords: c.coords,
+      osmId: c.osmId,
       desc: detailedDesc,
     });
   } else {
@@ -1093,6 +1122,7 @@ const resolved = await pool(unique, 6, async (c) => {
 });
 await writeJsonAtomic(path.join(CACHE_DIR, 'communes.json'), communeCache);
 await writeJsonAtomic(path.join(CACHE_DIR, 'communes-by-name.json'), communeByNameCache);
+await writeJsonAtomic(path.join(CACHE_DIR, 'osm-geom.json'), osmGeomCache);
 await writeJsonAtomic(path.join(CACHE_DIR, 'waypoint-geo.json'), waypointGeoCache);
 await writeJsonAtomic(path.join(CACHE_DIR, 'commons-match-v8.json'), commonsMatchCache);
 await writeJsonAtomic(path.join(CACHE_DIR, 'wiki-extracts-v3.json'), wikiExtractCache);
