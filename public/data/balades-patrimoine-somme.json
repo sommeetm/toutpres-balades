@@ -1,7 +1,7 @@
 {
   "departement": "Somme (80)",
-  "misAJourLe": "2026-12-10T09:00:42.519Z",
-  "total": 598,
+  "misAJourLe": "2026-12-10T09:37:29.517Z",
+  "total": 600,
   "items": [
     {
       "id": "abbaye-royale-de-saint-riquier-90d72e",
@@ -200,20 +200,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "abbaye-de-saint-fuscien-8ae0f7",
-      "titre": "Abbaye de Saint-Fuscien",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Saint-Fuscien (80680)",
-      "lat": 49.83833,
-      "lon": 2.31556,
-      "distanceKm": 6.4,
-      "description": "Église détruite située dans la Somme, en France",
-      "descriptionDetaillee": "Le monastère de Saint-Fuscien-aux-Bois est une ancienne abbaye de moines bénédictins fondée à la fin du VIe siècle dans le village de Saint-Fuscien, dans la Somme, et supprimée à la Révolution.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abbaye%20saint%20fuscien%202.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "abbaye-de-saint-valery-c12825",
       "titre": "Abbaye de Saint-Valery",
       "type": "patrimoine",
@@ -222,10 +208,10 @@
       "lat": 50.18756,
       "lon": 1.62304,
       "distanceKm": 58.1,
-      "description": "Réf. 22 • réseau lwn.",
+      "description": "L’ancienne abbaye Saint-Valery est située à Saint-Valery-sur-Somme. Fondée vers 615 et supprimée à la Révolution, elle était rattachée à l’ordre bénédictin. Elle fut, selon toute vraisemblance, le plus ancien monastère…",
       "descriptionDetaillee": "L’ancienne abbaye Saint-Valery est située à Saint-Valery-sur-Somme. Fondée vers 615 et supprimée à la Révolution, elle était rattachée à l’ordre bénédictin. Elle fut, selon toute vraisemblance, le plus ancien monastère du diocèse d’Amiens.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abbaye%20de%20Saint-Valery-sur-Somme%20%28logis%20abbatial%29.jpg?width=640",
-      "source": "Wikidata + OpenStreetMap"
+      "source": "Wikidata + Wikidata + OpenStreetMap"
     },
     {
       "id": "abbaye-de-selincourt-b0f251",
@@ -430,7 +416,7 @@
       "lon": 2.39926,
       "distanceKm": 11.2,
       "description": "Station située à Fouencamps, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/80337-Fouencamps-Sols.png/960px-80337-Fouencamps-Sols.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Cotinchy_%28Sonme%29-%C3%A9glise.JPG/960px-Cotinchy_%28Sonme%29-%C3%A9glise.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -484,7 +470,7 @@
       "lon": 2.76865,
       "distanceKm": 37.2,
       "description": "Fortin militaire à La Chavatte (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/La_Chavatte_%28Somme%29_France.JPG/960px-La_Chavatte_%28Somme%29_France.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/La_Chavatte_%28Somme%29_France_%283%29.JPG/960px-La_Chavatte_%28Somme%29_France_%283%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -511,7 +497,7 @@
       "lon": 2.17697,
       "distanceKm": 10.5,
       "description": "Camp militaire à La Chaussée-Tirancourt (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/La_Chauss%C3%A9e-Tirancourt_%2880%29%2C_la_Somme_1.jpg/960px-La_Chauss%C3%A9e-Tirancourt_%2880%29%2C_la_Somme_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Oppidum_de_La_Chauss%C3%A9e-Tirancourt%2C_chemin_sur_la_lev%C3%A9e_de_terre_01.jpg/960px-Oppidum_de_La_Chauss%C3%A9e-Tirancourt%2C_chemin_sur_la_lev%C3%A9e_de_terre_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -524,7 +510,7 @@
       "lon": 2.01249,
       "distanceKm": 25.1,
       "description": "Camp militaire à L'Étoile (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/L%27Etoile_%28Somme%2C_Fr%29%2C_monument.jpg/960px-L%27Etoile_%28Somme%2C_Fr%29%2C_monument.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/%C3%89glise_Saint-Jacques_de_L%27%C3%89toile_%28Somme%29_en_ruine_02.jpg/960px-%C3%89glise_Saint-Jacques_de_L%27%C3%89toile_%28Somme%29_en_ruine_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -578,7 +564,7 @@
       "lon": 1.82373,
       "distanceKm": 41.9,
       "description": "Carrière à Abbeville (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg/960px-Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Biface_de_Boucher_de_Perthes_MHNT.jpg/960px-Biface_de_Boucher_de_Perthes_MHNT.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -591,7 +577,7 @@
       "lon": 2.30214,
       "distanceKm": 2.3,
       "description": "Centre aquatique située à Amiens, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG/960px-Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Amiens%2C_lyc%C3%A9e_La_Providence_%28%C3%A9cole_et_lyc%C3%A9e%29_%2802%29_aile_gauche.jpg/960px-Amiens%2C_lyc%C3%A9e_La_Providence_%28%C3%A9cole_et_lyc%C3%A9e%29_%2802%29_aile_gauche.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -657,7 +643,7 @@
       "lon": 2.35096,
       "distanceKm": 29.3,
       "description": "Chapelle funéraire à Doullens (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Doullens_%288_mai_2011%29_accompagnatrices_de_Florimond_052c.jpg/960px-Doullens_%288_mai_2011%29_accompagnatrices_de_Florimond_052c.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Doullens%2C_cimeti%C3%A8re_communal_%28carr%C3%A9_militaire_britannique_A%29.jpg/960px-Doullens%2C_cimeti%C3%A8re_communal_%28carr%C3%A9_militaire_britannique_A%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -780,6 +766,7 @@
       "lon": 2.2252,
       "distanceKm": 6.4,
       "description": "Château à Argœuves (Somme)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/FC_Ailly_sur_Somme_%288683771573%29.jpg/960px-FC_Ailly_sur_Somme_%288683771573%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -874,7 +861,7 @@
       "lon": 2.23972,
       "distanceKm": 17.5,
       "description": "Église à Essertaux (Somme)",
-      "descriptionDetaillee": "Le château d'Essertaux est situé sur la commune d'Essertaux, dans la Somme. Le château fait l’objet d’une inscription au titre des monuments historiques depuis le 19 février 1926.",
+      "descriptionDetaillee": "Essertaux est une commune française située dans le département de la Somme, en région Hauts-de-France.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20d%27Essertaux.jpg?width=640",
       "source": "Wikidata"
     },
@@ -915,7 +902,7 @@
       "lon": 2.2326,
       "distanceKm": 16,
       "description": "Château à Havernas (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Havernas_34.jpg/960px-Havernas_34.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Havernas_mairie_1.jpg/960px-Havernas_mairie_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -970,7 +957,7 @@
       "lon": 1.77249,
       "distanceKm": 47.2,
       "description": "Château français situé à Port-le-Grand",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Port-le-Grand%2C_Somme%2C_Fr%2C_pompe_Dragor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/In_the_World_War_-_Fillmore_County%2C_Minnesota_%28IA_inworldwarfillmo00unse%29.pdf/page1-960px-In_the_World_War_-_Fillmore_County%2C_Minnesota_%28IA_inworldwarfillmo00unse%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -984,7 +971,7 @@
       "distanceKm": 58.5,
       "description": "Château à Yzengremer, France",
       "descriptionDetaillee": "Le château d'Yzengremer est une propriété privée située sur le territoire de la commune d'Yzengremer, dans le département de la Somme à l'ouest d'Abbeville.",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Yzengremer%2C_Somme%2C_Fr%2C_abribus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Yzengremer%2C_Fr-80%2C_la_place.jpg/960px-Yzengremer%2C_Fr-80%2C_la_place.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -1208,19 +1195,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "chateau-de-digeon-71286a",
-      "titre": "Château de Digeon",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Morvillers-Saint-Saturnin (80290)",
-      "lat": 49.7642,
-      "lon": 1.79447,
-      "distanceKm": 38.7,
-      "description": "Château à Morvillers-Saint-Saturnin (Somme)",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20de%20Digeon%20-%20WP%2020190330%2014%2037%2019%20Rich.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "chateau-de-dompierre-sur-authie-f21664",
       "titre": "Château de Dompierre-sur-Authie",
       "type": "patrimoine",
@@ -1317,19 +1291,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "chateau-de-ham-b96aec",
-      "titre": "Château de Ham",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Ham (80400)",
-      "lat": 49.7434,
-      "lon": 3.0731,
-      "distanceKm": 58.2,
-      "description": "Église située dans la Somme, en France",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/111-SC-26479%20-%20NARA%20-%2055212469%20%28cropped%29.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "chateau-de-hedauville-387a6f",
       "titre": "Château de Hédauville",
       "type": "patrimoine",
@@ -1393,7 +1354,7 @@
       "lon": 1.70738,
       "distanceKm": 43.7,
       "description": "Château français situé à Martainneville",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Martainneville%2C_Somme%2C_Fr%2C_abri-bus_%284%29.jpg/960px-Martainneville%2C_Somme%2C_Fr%2C_abri-bus_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/ISS030-E-160429_-_View_of_Earth.jpg/960px-ISS030-E-160429_-_View_of_Earth.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -1447,7 +1408,7 @@
       "lon": 2.11435,
       "distanceKm": 15.8,
       "description": "Château à Namps-Maisnil (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Gare_de_Namps_-_Quevauvillers_-_WP_20190420_11_56_54_Rich.jpg/960px-Gare_de_Namps_-_Quevauvillers_-_WP_20190420_11_56_54_Rich.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Namps-Maisnil_OSM_01.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
       "source": "Wikidata"
     },
     {
@@ -1488,7 +1449,6 @@
       "lon": 1.5459,
       "distanceKm": 59.3,
       "description": "Château à Vaudricourt (Somme)",
-      "descriptionDetaillee": "Le château de Poireauville est situé sur la commune de Vaudricourt, dans le département de la Somme.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Vaudricourt%2C%2080-Fr%2C%20ch%C3%A2teau%20de%20Poireauville%2C%20fa%C3%A7ade%20arri%C3%A8re.jpg?width=640",
       "source": "Wikidata"
     },
@@ -1571,10 +1531,9 @@
       "lat": 50.0739,
       "lon": 2.43595,
       "distanceKm": 22.4,
-      "description": "Réf. 2 • réseau lwn • balisage / gestion : CC Pays du Coquelicot.",
-      "descriptionDetaillee": "Le château de Raincheval est situé sur le territoire de la commune de Raincheval, dans le nord du département de la Somme.",
+      "description": "Le château de Raincheval est situé sur le territoire de la commune de Raincheval, dans le nord du département de la Somme.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Raincheval%20ch%C3%A2teau%201.jpg?width=640",
-      "source": "Wikidata + OpenStreetMap"
+      "source": "Wikidata + Wikidata + OpenStreetMap"
     },
     {
       "id": "chateau-de-rambures-7d0b2b",
@@ -1589,20 +1548,6 @@
       "descriptionDetaillee": "Le château de Rambures est un château fort du XVe siècle, démantelé au XVIIe siècle et restauré au XIXe siècle, qui se dresse sur la commune de Rambures dans le département de la Somme en région Hauts-de-France. C'est, avec le château de Bouillancourt, un des rares châteaux du Moyen Âge à subsister dans le département. De plan original, c'est aussi un chef-d'œuvre de l'architecture militaire médiévale tardive.\nAu titre des monuments historiques ; le château fait l’objet d’un classement par arrêté du 23 février 1927 ; les façades et les toitures des communs, le parc, avec ses allées, le saut-de-loup de l'entrée, avec les grilles et les alignements d'arbres de la route de Oisemont à Rambures, les façades et les toitures de la chapelle dans le parc ; les façades et les toitures du bûcher font l'objet d'une inscription par arrêté du 17 juin 2003.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/2012-Ch%C3%A2teau%20de%20Rambures.jpg?width=640",
       "source": "Wikidata"
-    },
-    {
-      "id": "chateau-de-regniere-ecluse-ef793d",
-      "titre": "Château de Regnière-Écluse",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Regnière-Écluse (80120)",
-      "lat": 50.2818,
-      "lon": 1.77362,
-      "distanceKm": 57,
-      "description": "Église située dans la Somme, en France",
-      "descriptionDetaillee": "Le château de Regnière-Écluse est un bâtiment constituant avec un grand parc, une réserve de chasse et une ferme-modèle, ancien domaine du comte d'Hinnisdal. L'ensemble est situé en Picardie maritime, au nord-ouest du département de la Somme, sur le territoire des communes de Regnière-Écluse, Vron et Machy.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Regniere-Ecluse%2C%20Somme%2C%20France.jpg?width=640",
-      "source": "Wikidata + OpenStreetMap"
     },
     {
       "id": "chateau-de-remaisnil-426ee0",
@@ -1641,6 +1586,7 @@
       "lon": 1.71119,
       "distanceKm": 45.7,
       "description": "Château à Tœufles (Somme)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Toeufles_%C3%A9glise_2.jpg/960px-Toeufles_%C3%A9glise_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -1683,20 +1629,6 @@
       "description": "Château à Tailly (Somme)",
       "descriptionDetaillee": "Le château de Tailly-l'Arbre-à-Mouches est une propriété privée située sur le territoire de la commune de Tailly, dans le département de la Somme à l'ouest d'Amiens.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tailly%20ch%C3%A2teau%201.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
-      "id": "chateau-de-tilloloy-aa1435",
-      "titre": "Château de Tilloloy",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Tilloloy (80700)",
-      "lat": 49.6456,
-      "lon": 2.74484,
-      "distanceKm": 42.5,
-      "description": "Château fort français situé à Tilloloy",
-      "descriptionDetaillee": "Le château de Tilloloy est situé sur la commune de Tilloloy, à 7 km au sud de Roye dans la Somme. Le château et le parc sont classés monuments historiques. Le château de Tilloloy est une propriété privée.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20de%20Tilloloy%20by%20CH.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -1981,6 +1913,7 @@
       "lon": 2.64743,
       "distanceKm": 27.1,
       "description": "Domaine à Albert et à Méaulte (Somme)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Cimeti%C3%A8re_communale_de_Dernancourt%2C_carr%C3%A9_militaire_britannique_1.jpg/960px-Cimeti%C3%A8re_communale_de_Dernancourt%2C_carr%C3%A9_militaire_britannique_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -2119,6 +2052,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "eglise-notre-dame-de-ham-e7c148",
+      "titre": "Église Notre-Dame de Ham",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Ham (80400)",
+      "lat": 49.74991,
+      "lon": 3.07202,
+      "distanceKm": 58,
+      "description": "Église située dans la Somme, en France",
+      "descriptionDetaillee": "L'église Notre-Dame de Ham est l’ancienne abbatiale des chanoines génovéfains devenue église paroissiale de la ville de Ham à la Révolution. La construction débuta au XIIe siècle, l'église plusieurs fois détruite fut restaurée aux XVIIe et XVIIIe siècles et dans l’entre-deux-guerres.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ham%20%2818%20avril%202010%29%20%C3%A9glise%20Notre-Dame%201.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "eglise-notre-dame-de-l-heure-781a5a",
       "titre": "Église Notre-Dame de l'Heure",
       "type": "patrimoine",
@@ -2161,6 +2108,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "eglise-notre-dame-de-lorette-de-tilloloy-891322",
+      "titre": "Église Notre-Dame de Lorette de Tilloloy",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Tilloloy (80700)",
+      "lat": 49.64613,
+      "lon": 2.7461,
+      "distanceKm": 42.5,
+      "description": "Église située dans la Somme, en France",
+      "descriptionDetaillee": "L'église Notre-Dame-de-Lorette de Tilloloy, dans la Somme, est un édifice élevé au XVIe siècle dont l'architecture est empreinte d'une certaine originalité.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tilloloy%20-%20%C3%A9glise%207252.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "eglise-notre-dame-de-riviere-459d61",
       "titre": "Église Notre-Dame de Rivière",
       "type": "patrimoine",
@@ -2186,6 +2147,20 @@
       "description": "Église à Ailly-le-Haut-Clocher (Somme)",
       "descriptionDetaillee": "L'église Notre-Dame-de-l'Assomption d'Ailly-le-Haut-Clocher est située sur le territoire de la commune d'Ailly-le-Haut-Clocher dans le département de la Somme, à une quinzaine de kilomètres à l'est d'Abbeville.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ailly-le-Haut-Clocher%20centre%201.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "eglise-notre-dame-de-l-assomption-d-assevillers-cf2a3e",
+      "titre": "Église Notre-Dame-de-l'Assomption d'Assevillers",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Assevillers (80200)",
+      "lat": 49.8971,
+      "lon": 2.83467,
+      "distanceKm": 38.6,
+      "description": "Église située dans la Somme, en France",
+      "descriptionDetaillee": "L'église Notre-Dame-de-l'Assomption d'Assevillers est une église catholique située à Assevillers, dans le département de la Somme, à l'est d'Amiens.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/AssevillersChurch1.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2641,6 +2616,20 @@
       "description": "Église située dans la Somme, en France",
       "descriptionDetaillee": "L'église Saint-Fursy de Pys est située sur le territoire de la commune de Pys, dans le département de la Somme, au nord-est d'Albert.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Pys.JPG?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "eglise-saint-fuscien-de-saint-fuscien-422b07",
+      "titre": "Église Saint-Fuscien de Saint-Fuscien",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Saint-Fuscien (80680)",
+      "lat": 49.83715,
+      "lon": 2.31355,
+      "distanceKm": 6.5,
+      "description": "Église détruite située dans la Somme, en France",
+      "descriptionDetaillee": "L'église Saint-Fuscien de Saint-Fuscien est une église catholique située à Saint-Fuscien, dans le département de la Somme, en France, dans la communauté d'agglomération Amiens Métropole.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Saint-Fuscien%20-%20%C3%A9glise%20restaur%C3%A9e%20en%202010.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -3256,6 +3245,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "eglise-saint-martin-de-regniere-ecluse-933e82",
+      "titre": "Église Saint-Martin de Regnière-Écluse",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Regnière-Écluse (80120)",
+      "lat": 50.27917,
+      "lon": 1.76866,
+      "distanceKm": 57,
+      "description": "Le château de Regnière-Écluse est un bâtiment constituant avec un grand parc, une réserve de chasse et une ferme-modèle, ancien domaine du comte d'Hinnisdal. L'ensemble est situé en Picardie maritime, au nord-ouest du d…",
+      "descriptionDetaillee": "Le château de Regnière-Écluse est un bâtiment constituant avec un grand parc, une réserve de chasse et une ferme-modèle, ancien domaine du comte d'Hinnisdal. L'ensemble est situé en Picardie maritime, au nord-ouest du département de la Somme, sur le territoire des communes de Regnière-Écluse, Vron et Machy.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Regni%C3%A8re-%C3%A9glise.jpg?width=640",
+      "source": "Wikidata + Wikidata + OpenStreetMap"
+    },
+    {
       "id": "eglise-saint-martin-de-roisel-a7d080",
       "titre": "Église Saint-Martin de Roisel",
       "type": "patrimoine",
@@ -3499,10 +3502,10 @@
       "lat": 50.1007,
       "lon": 1.44844,
       "distanceKm": 64.8,
-      "description": "Église située dans la Somme, en France",
+      "description": "L'église Saint-Pierre d'Ault est un édifice religieux catholique située à Ault, dans le l'ouest du département de la Somme en Picardie maritime, dans les Hauts-de-France. L'église est de style gothique des XIVe et XVe s…",
       "descriptionDetaillee": "L'église Saint-Pierre d'Ault est un édifice religieux catholique située à Ault, dans le l'ouest du département de la Somme en Picardie maritime, dans les Hauts-de-France.\nL'église est de style gothique des XIVe et XVe siècles.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Kerkault%2025-09-2008%2019-16-58.JPG?width=640",
-      "source": "Wikidata + OpenStreetMap"
+      "source": "Wikidata + Wikidata + OpenStreetMap"
     },
     {
       "id": "eglise-saint-pierre-d-estrees-mons-7d5695",
@@ -4149,7 +4152,7 @@
       "lon": 2.30271,
       "distanceKm": 0.7,
       "description": "Bâtiment de l'entre-deux-guerres à Amiens",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG/960px-Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Square_boulevard_de_Belfort_%28Amiens%29_14.jpg/960px-Square_boulevard_de_Belfort_%28Amiens%29_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4176,7 +4179,7 @@
       "lon": 2.2362,
       "distanceKm": 4.4,
       "description": "Site archéologique à Amiens (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG/960px-Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Saveuse_%C3%A9glise_1a.jpg/960px-Saveuse_%C3%A9glise_1a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4219,19 +4222,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "gres-de-saint-martin-445082",
-      "titre": "Grès de Saint-Martin",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Assevillers (80200)",
-      "lat": 49.897,
-      "lon": 2.8349,
-      "distanceKm": 38.6,
-      "description": "Église située dans la Somme, en France",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Assevillers%2C%20Polissoir%20Saint%20Martin.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "groupe-scolaire-de-roisel-b9b906",
       "titre": "Groupe scolaire de Roisel",
       "type": "patrimoine",
@@ -4253,10 +4243,9 @@
       "lat": 50.14611,
       "lon": 1.47917,
       "distanceKm": 64.7,
-      "description": "Aire protégée de France",
-      "descriptionDetaillee": "Le Hâble d'Ault est une aire protégée du littoral picard située dans le département de la Somme (France) sur le territoire des communes de Cayeux-sur-Mer, Woignarue et Brutelles.",
+      "description": "Le Hâble d'Ault est une aire protégée du littoral picard située dans le département de la Somme (France) sur le territoire des communes de Cayeux-sur-Mer, Woignarue et Brutelles.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Hable%20d%27Ault005.JPG?width=640",
-      "source": "Wikidata + OpenStreetMap"
+      "source": "Wikidata + Wikidata + OpenStreetMap"
     },
     {
       "id": "halle-d-hornoy-le-bourg-d66594",
@@ -4295,7 +4284,7 @@
       "lon": 1.83418,
       "distanceKm": 40.7,
       "description": "Hôtel particulier à Abbeville (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg/960px-Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Nobiliaire_universel_de_France%2C_1872-1877%2C_volume_14.djvu/page1-960px-Nobiliaire_universel_de_France%2C_1872-1877%2C_volume_14.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4322,7 +4311,7 @@
       "lon": 1.83637,
       "distanceKm": 40.3,
       "description": "Hôtel particulier à Abbeville (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg/960px-Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Maison_patrimoine_de_France.JPG/960px-Maison_patrimoine_de_France.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4368,6 +4357,19 @@
       "source": "Wikidata"
     },
     {
+      "id": "hotel-des-trois-cailloux-d92c6e",
+      "titre": "Hôtel des Trois-Cailloux",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Amiens (80000)",
+      "lat": 49.8935,
+      "lon": 2.3001,
+      "distanceKm": 0.3,
+      "description": "Hôtel particulier à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%2C%207%20rue%20Porion.JPG?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "hotel-du-cygne-ba22cb",
       "titre": "Hôtel du Cygne",
       "type": "patrimoine",
@@ -4377,7 +4379,7 @@
       "lon": 1.94666,
       "distanceKm": 36.6,
       "description": "Hôtel particulier à Saint-Riquier (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Hotel-Dieu-de-Saint-Riquier-DSC_0296.jpg/960px-Hotel-Dieu-de-Saint-Riquier-DSC_0296.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Somme_Saint-Riquier_Beffroi_041997_-_panoramio.jpg/960px-Somme_Saint-Riquier_Beffroi_041997_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4404,7 +4406,7 @@
       "lon": 2.34558,
       "distanceKm": 29.3,
       "description": "Hôpital à Doullens (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Mus%C3%A9e_Lombart_de_Doullens_1.jpg/960px-Mus%C3%A9e_Lombart_de_Doullens_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Inventaire_sommaire_des_Archives_d%C3%A9partementales_ant%C3%A9rieures_%C3%A0_1790._Somme_%28IA_inventairesommai05somm%29.pdf/page1-500px-Inventaire_sommaire_des_Archives_d%C3%A9partementales_ant%C3%A9rieures_%C3%A0_1790._Somme_%28IA_inventairesommai05somm%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4443,7 +4445,7 @@
       "lon": 1.76687,
       "distanceKm": 38.5,
       "description": "Immeuble à Oisemont (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Poste_d%27Oisemont_%28Somme%2880%29-France%29.jpg/960px-Poste_d%27Oisemont_%28Somme%2880%29-France%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Oisemont%2C_80-Fr%2C_peuplier_parasit%C3%A9.jpg/960px-Oisemont%2C_80-Fr%2C_peuplier_parasit%C3%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4456,20 +4458,20 @@
       "lon": 1.82939,
       "distanceKm": 40.8,
       "description": "Immeuble à Abbeville (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg/960px-Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Eglise-St-Gilles-a-Abbeville-DSC_0005.jpg/960px-Eglise-St-Gilles-a-Abbeville-DSC_0005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
-      "id": "immeuble-7-rue-porion-a7ef56",
-      "titre": "Immeuble, 7 rue Porion",
+      "id": "immeuble-6-rue-saint-jacques-22a9ec",
+      "titre": "Immeuble, 6 rue Saint-Jacques",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
-      "lat": 49.8938,
-      "lon": 2.30027,
+      "lat": 49.89569,
+      "lon": 2.29245,
       "distanceKm": 0.3,
-      "description": "Hôtel particulier à Amiens (Somme)",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%2C%207%20rue%20Porion.JPG?width=640",
+      "description": "Immeuble à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%2C%206%20r%20St-Jacques%20%285%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4495,7 +4497,7 @@
       "lon": 2.2937,
       "distanceKm": 0.3,
       "description": "Immeuble à Amiens (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG/960px-Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Bulletin_arch%C3%A9ologique_du_Comit%C3%A9_des_travaux_historiques_et_scientifiques_%28IA_bulletinarchol1914franuoft%29.pdf/page1-500px-Bulletin_arch%C3%A9ologique_du_Comit%C3%A9_des_travaux_historiques_et_scientifiques_%28IA_bulletinarchol1914franuoft%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4521,7 +4523,7 @@
       "lon": 1.6281,
       "distanceKm": 57.8,
       "description": "Jardin d'agrément situé à Saint-Valery-sur-Somme, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Porte_Guillaume_%28Saint-Valery-sur-Somme%29_%281%29.jpg/960px-Porte_Guillaume_%28Saint-Valery-sur-Somme%29_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Medieval_Dancing_%2827488210464%29.jpg/960px-Medieval_Dancing_%2827488210464%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4534,7 +4536,7 @@
       "lon": 2.17736,
       "distanceKm": 8.5,
       "description": "Jardin d'agrément situé à Ferrières, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Ferri%C3%A8res_cimeti%C3%A8re_%28croix_fer_forg%C3%A9%29_1.jpg/960px-Ferri%C3%A8res_cimeti%C3%A8re_%28croix_fer_forg%C3%A9%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Ferri%C3%A8res_ch%C3%A2teau_1.jpg/960px-Ferri%C3%A8res_ch%C3%A2teau_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4547,7 +4549,7 @@
       "lon": 2.57702,
       "distanceKm": 20.8,
       "description": "Jardin d'agrément situé à Marcelcave, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Marcelcave_%28Somme%29%2C_l%27ancienne_poste_02.jpg/960px-Marcelcave_%28Somme%29%2C_l%27ancienne_poste_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Salle_des_f%C3%AAtes_de_Marcelcave_1.jpg/960px-Salle_des_f%C3%AAtes_de_Marcelcave_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4560,7 +4562,7 @@
       "lon": 2.29639,
       "distanceKm": 0.8,
       "description": "Jardin situé en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/2026_AmiensHortillonnagesJardins.jpg/960px-2026_AmiensHortillonnagesJardins.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Quatre_Danseuses_2.jpg/960px-Quatre_Danseuses_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4573,7 +4575,20 @@
       "lon": 1.6359,
       "distanceKm": 49.6,
       "description": "Jardin d'agrément situé à Aigneville, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Aigneville%2C_Somme%2C_France_%287%29.JPG/960px-Aigneville%2C_Somme%2C_France_%287%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Ch%C3%A2teau_d%27Aigneville_fa%C3%A7ade_nord_.jpg/960px-Ch%C3%A2teau_d%27Aigneville_fa%C3%A7ade_nord_.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "Wikidata"
+    },
+    {
+      "id": "jardin-du-chateau-de-digeon-4d4117",
+      "titre": "Jardin du château de Digeon",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Morvillers-Saint-Saturnin (80290)",
+      "lat": 49.76444,
+      "lon": 1.79694,
+      "distanceKm": 38.6,
+      "description": "Château à Morvillers-Saint-Saturnin (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20de%20Digeon%20-%20WP%2020190330%2014%2037%2019%20Rich.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -4586,7 +4601,7 @@
       "lon": 2.12583,
       "distanceKm": 35.5,
       "description": "Jardin situé en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Ch%C3%A2teau_de_Maizicourt%2C_Somme%2C_Fr_%287%29.JPG/960px-Ch%C3%A2teau_de_Maizicourt%2C_Somme%2C_Fr_%287%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/%C3%89glise_Notre-Dame-de-l%27Assomption_de_Maizicourt_14.jpg/960px-%C3%89glise_Notre-Dame-de-l%27Assomption_de_Maizicourt_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4599,7 +4614,7 @@
       "lon": 1.63436,
       "distanceKm": 57.4,
       "description": "Jardin d'agrément situé à Saint-Valery-sur-Somme, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Porte_Guillaume_%28Saint-Valery-sur-Somme%29_%281%29.jpg/960px-Porte_Guillaume_%28Saint-Valery-sur-Somme%29_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Mobeye-%C3%89t%C3%A9DesVilles-Le_Crotoy-736.jpg/960px-Mobeye-%C3%89t%C3%A9DesVilles-Le_Crotoy-736.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4626,7 +4641,7 @@
       "lon": 2.32055,
       "distanceKm": 9.1,
       "description": "Jardin d'agrément situé à Sains-en-Amiénois, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Sains-en-Ami%C3%A9nois_%C3%A9glise_%28porche_et_clocher%29.jpg/960px-Sains-en-Ami%C3%A9nois_%C3%A9glise_%28porche_et_clocher%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Mairie_de_Sains-en-Ami%C3%A9nois_04.jpg/960px-Mairie_de_Sains-en-Ami%C3%A9nois_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4639,7 +4654,7 @@
       "lon": 1.94814,
       "distanceKm": 36,
       "description": "Jardin d'agrément situé à Saint-Riquier, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/M%C3%A9tais_-_Cartulaire_de_Notre-Dame_de_Josaphat%2C_tome_1.djvu/page1-960px-M%C3%A9tais_-_Cartulaire_de_Notre-Dame_de_Josaphat%2C_tome_1.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Ancien_quai_et_ruines_du_b%C3%A2timent_voyageurs.jpg/960px-Ancien_quai_et_ruines_du_b%C3%A2timent_voyageurs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4652,7 +4667,7 @@
       "lon": 2.50923,
       "distanceKm": 15.5,
       "description": "Jardin d'agrément situé à Villers-Bretonneux, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Villers-Bretonneux_%28Somme%29%2C_la_rue_des_Tavernes_avant_1914%2C_01.jpg/960px-Villers-Bretonneux_%28Somme%29%2C_la_rue_des_Tavernes_avant_1914%2C_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Annuaire_%28IA_annuaire1843amieuoft%29.pdf/page1-500px-Annuaire_%28IA_annuaire1843amieuoft%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4732,7 +4747,7 @@
       "lon": 3.0979,
       "distanceKm": 57.7,
       "description": "Siège municipal de Roisel, dans la Somme, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Roisel_h%C3%B4tel-de-ville_1.jpg/960px-Roisel_h%C3%B4tel-de-ville_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Gare_de_Roisel_OCT_2026_02.jpg/960px-Gare_de_Roisel_OCT_2026_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4772,7 +4787,7 @@
       "lon": 1.8353,
       "distanceKm": 40.6,
       "description": "Maison à Abbeville (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg/960px-Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Pilori2.jpg/960px-Pilori2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4827,7 +4842,7 @@
       "lon": 1.83001,
       "distanceKm": 40.9,
       "description": "Maison à Abbeville (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg/960px-Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Abbeville_Courbet_Carmes.jpg/960px-Abbeville_Courbet_Carmes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4840,7 +4855,7 @@
       "lon": 2.3256,
       "distanceKm": 2.7,
       "description": "Maison située à Amiens, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Saint-Acheul_3_2017-06-11.jpg/960px-Saint-Acheul_3_2017-06-11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/France_Rail_071_Longueau.jpg/960px-France_Rail_071_Longueau.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4853,7 +4868,7 @@
       "lon": 1.83202,
       "distanceKm": 40.8,
       "description": "Maison à Abbeville (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg/960px-Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Eglise-St-Gilles-a-Abbeville-DSC_0005.jpg/960px-Eglise-St-Gilles-a-Abbeville-DSC_0005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4905,7 +4920,7 @@
       "lon": 2.3234,
       "distanceKm": 2.5,
       "description": "Maison à Amiens (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Verne_-_La_Maison_%C3%A0_vapeur%2C_Hetzel%2C_1902.djvu/page1-960px-Verne_-_La_Maison_%C3%A0_vapeur%2C_Hetzel%2C_1902.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Le_Lys_bris%C3%A9_d%27Auguqte_Rodin_2.jpg/960px-Le_Lys_bris%C3%A9_d%27Auguqte_Rodin_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4918,7 +4933,7 @@
       "lon": 1.8264,
       "distanceKm": 41,
       "description": "Maison à Abbeville (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg/960px-Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Inventaire_sommaire_des_Archives_d%C3%A9partementales_ant%C3%A9rieures_%C3%A0_1790._Somme_%28IA_inventairesommai04somm%29.pdf/page1-500px-Inventaire_sommaire_des_Archives_d%C3%A9partementales_ant%C3%A9rieures_%C3%A0_1790._Somme_%28IA_inventairesommai04somm%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4957,7 +4972,7 @@
       "lon": 1.88104,
       "distanceKm": 29.8,
       "description": "Manoir à Heucourt-Croquoison (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Heucourt-Croquoison%2C_Somme%2C_Fr%2C_chateau_%C3%A0_Croquoison%282%29.jpg/960px-Heucourt-Croquoison%2C_Somme%2C_Fr%2C_chateau_%C3%A0_Croquoison%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Etrejust_church_-_2011-06-24.jpg/960px-Etrejust_church_-_2011-06-24.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4996,7 +5011,7 @@
       "lon": 1.75598,
       "distanceKm": 39,
       "description": "Manoir à Neuville-Coppegueule (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Neuville-Coppegueule%2C_Somme%2C_Fr%2C_larris%2C_chenilles_de_Damier_de_la_Succise.jpg/960px-Neuville-Coppegueule%2C_Somme%2C_Fr%2C_larris%2C_chenilles_de_Damier_de_la_Succise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/5/57/Neuville-Coppegueule_OSM_01.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
       "source": "Wikidata"
     },
     {
@@ -5022,7 +5037,7 @@
       "lon": 1.76694,
       "distanceKm": 41.3,
       "description": "Manoir à Béhen (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/B%C3%A9hen%2C_Somme%2C_Fr%2C_mairie.jpg/960px-B%C3%A9hen%2C_Somme%2C_Fr%2C_mairie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/EUD_2000-339.pdf/page1-960px-EUD_2000-339.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -5063,7 +5078,7 @@
       "lon": 2.31263,
       "distanceKm": 2.3,
       "description": "Structure architecturale située à Amiens, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG/960px-Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/N%C3%A9cropole_nationale_de_Saint-Acheul_6.jpg/960px-N%C3%A9cropole_nationale_de_Saint-Acheul_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -5225,10 +5240,9 @@
       "lat": 49.98907,
       "lon": 1.80765,
       "distanceKm": 36.5,
-      "description": "Moulin à vent à Frucourt (Somme)",
-      "descriptionDetaillee": "Le moulin à vent de Frucourt est situé sur le territoire de la commune de Frucourt, dans le département de la Somme, à l'ouest d'Amiens.",
+      "description": "Le moulin à vent de Frucourt est situé sur le territoire de la commune de Frucourt, dans le département de la Somme, à l'ouest d'Amiens.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Frucourt%20moulin%206.jpg?width=640",
-      "source": "Wikidata + OpenStreetMap"
+      "source": "Wikidata + Wikidata + OpenStreetMap"
     },
     {
       "id": "moulin-d-yonville-00c2eb",
@@ -5253,10 +5267,9 @@
       "lat": 50.0122,
       "lon": 1.60889,
       "distanceKm": 50.9,
-      "description": "Moulin à Maisnières (Somme)",
-      "descriptionDetaillee": "Le moulin de Visse est situé sur le territoire de la commune de Maisnières à l'ouest du département de la Somme dans le pays du Vimeu. Il est mu par les eaux de la Vimeuse.",
+      "description": "Le moulin de Visse est situé sur le territoire de la commune de Maisnières à l'ouest du département de la Somme dans le pays du Vimeu. Il est mu par les eaux de la Vimeuse.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Maisni%C3%A8res%20moulin%20de%20Visse%204.jpg?width=640",
-      "source": "Wikidata + OpenStreetMap"
+      "source": "Wikidata + Wikidata + OpenStreetMap"
     },
     {
       "id": "moulin-du-belcan-84b4f0",
@@ -5342,17 +5355,17 @@
       "source": "Wikidata"
     },
     {
-      "id": "parc-jean-rostand-7b90cc",
-      "titre": "Parc Jean-Rostand",
+      "id": "parc-delicourt-de-ham-6a76bd",
+      "titre": "Parc Delicourt de Ham",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.9,
-      "lon": 2.3,
-      "distanceKm": 0.7,
-      "description": "Jardin public situé à Amiens, en France",
-      "descriptionDetaillee": "Le parc Jean-Rostand est un jardin public de la ville d'Amiens, situé dans la faubourg de Noyon.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Parc%20Jean%20Rostand%20d%27Amiens%201.jpg?width=640",
+      "commune": "Ham (80400)",
+      "lat": 49.7472,
+      "lon": 3.07361,
+      "distanceKm": 58.2,
+      "description": "Château, abbaye & monument à Ham.",
+      "descriptionDetaillee": "Le parc Delicourt est un jardin public situé à Ham dans le département de la Somme à la limite du département de l’Aisne.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Peltier%20Monument%20in%20Ham.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5392,7 +5405,7 @@
       "lon": 2.3054,
       "distanceKm": 1.2,
       "description": "Octroi à Amiens (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG/960px-Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Parc_Jean_Rostand_d%27Amiens_7.jpg/960px-Parc_Jean_Rostand_d%27Amiens_7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -5529,7 +5542,7 @@
       "lon": 1.83996,
       "distanceKm": 40.5,
       "description": "Château, abbaye & monument à Abbeville.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Abbeville_%28Fr-80%29%2C_saule_pleureur%2C_piscine_municipale.jpg/960px-Abbeville_%28Fr-80%29%2C_saule_pleureur%2C_piscine_municipale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Parc_de_la_Bouvaque.jpg/960px-Parc_de_la_Bouvaque.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -5555,10 +5568,9 @@
       "lat": 50.18876,
       "lon": 1.62623,
       "distanceKm": 58,
-      "description": "Porte à Saint-Valery-sur-Somme (Somme)",
-      "descriptionDetaillee": "La porte Guillaume est une des portes de l'enceinte de la ville de Saint-Valery-sur-Somme dans l'ouest du département de la Somme.",
+      "description": "La porte Guillaume est une des portes de l'enceinte de la ville de Saint-Valery-sur-Somme dans l'ouest du département de la Somme.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Porte%20Guillaume%20de%20Saint-Valery-sur-Somme.jpg?width=640",
-      "source": "Wikidata + OpenStreetMap"
+      "source": "Wikidata + Wikidata + OpenStreetMap"
     },
     {
       "id": "presbytere-de-domqueur-ac632a",
@@ -5610,7 +5622,7 @@
       "lat": 49.89316,
       "lon": 2.28355,
       "distanceKm": 0.9,
-      "description": "Église située dans la Somme, en France",
+      "description": "Gare ferroviaire française",
       "descriptionDetaillee": "La ligne de Saint-Roch à Darnétal-Bifurcation est une ligne de chemin de fer française, à écartement standard et à double voie électrifiée, qui relie le quartier Saint-Roch, faisant partie de la ville d'Amiens, à Darnétal, commune de l'agglomération de Rouen.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20St%20Roch%20%28ext%C3%A9rieur%29.jpg?width=640",
       "source": "Wikidata"
@@ -5651,7 +5663,7 @@
       "lon": 2.34115,
       "distanceKm": 29.4,
       "description": "Salle à Doullens (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/H%C3%B4tel_de_ville_de_Doullens_%28salle_du_commandement_unique%29_10.jpg/960px-H%C3%B4tel_de_ville_de_Doullens_%28salle_du_commandement_unique%29_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/H%C3%B4tel_de_ville_de_Doullens_%28salle_du_commandement_unique%29_12.jpg/960px-H%C3%B4tel_de_ville_de_Doullens_%28salle_du_commandement_unique%29_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -5719,7 +5731,7 @@
       "distanceKm": 40.7,
       "description": "Tour à Abbeville, en France",
       "descriptionDetaillee": "La tour Maillefeu est un monument historique d'Abbeville dans le département de la Somme, unique vestige des fortifications d'Abbeville démantelées sur ordre de Napoléon III .",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Abbeville%2C_Somme%2C_la_tour_Maillefeu%2C_notice.jpg/960px-Abbeville%2C_Somme%2C_la_tour_Maillefeu%2C_notice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/4/40/Monument_labarre_abbeville.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
       "source": "Wikidata"
     },
     {
@@ -5733,7 +5745,7 @@
       "distanceKm": 36.6,
       "description": "Tour à Saint-Riquier (Somme)",
       "descriptionDetaillee": "La Tour Margot est un élément des anciens remparts de Saint-Riquier, commune située au nord d'Abbeville, dans le département de la Somme.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/%C3%89glise_Saint-Riquier_de_Fontaine-sur-Somme_et_son_cimeti%C3%A8re.jpg/960px-%C3%89glise_Saint-Riquier_de_Fontaine-sur-Somme_et_son_cimeti%C3%A8re.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/18830317_Le_Figaro.pdf/page1-960px-18830317_Le_Figaro.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -5786,7 +5798,7 @@
       "lon": 2.3411,
       "distanceKm": 24.4,
       "description": "Ancienne usine textile à Beauval (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/%C3%89glise_Saint-Nicolas_de_Beauval_%28Somme%29_1.jpg/960px-%C3%89glise_Saint-Nicolas_de_Beauval_%28Somme%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Beauval_panorama-1.jpg/960px-Beauval_panorama-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -5799,7 +5811,7 @@
       "lon": 2.07881,
       "distanceKm": 20.8,
       "description": "Usine à Flixecourt et Ville-le-Marclet (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Flixecourt%2C_usine_Saint_Fr%C3%A8res_2.jpg/960px-Flixecourt%2C_usine_Saint_Fr%C3%A8res_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/La_Ville_de_Mirmont_-_L%E2%80%99Horizon_chim%C3%A9rique.djvu/page1-960px-La_Ville_de_Mirmont_-_L%E2%80%99Horizon_chim%C3%A9rique.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -5812,7 +5824,7 @@
       "lon": 1.38171,
       "distanceKm": 68.1,
       "description": "Villa à Mers-les-Bains (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Villas_%28Mers-les-Bains%29_%281%29.jpg/960px-Villas_%28Mers-les-Bains%29_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Mers-les-Bains.JPG/960px-Mers-les-Bains.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -5936,10 +5948,10 @@
       "lat": 50.0156,
       "lon": 2.69736,
       "distanceKm": 31.7,
-      "description": "Théâtre militaire à Ovillers-la-Boisselle (Somme)",
+      "description": "Le Trou de mine de La Boisselle appelé encore La Grande Mine et en anglais, Lochnagar Crater est un lieu de mémoire de la bataille de la Somme, pendant la Grande Guerre situé sur le territoire de la commune d'Ovillers-l…",
       "descriptionDetaillee": "Le Trou de mine de La Boisselle appelé encore La Grande Mine et en anglais, Lochnagar Crater est un lieu de mémoire de la bataille de la Somme, pendant la Grande Guerre situé sur le territoire de la commune d'Ovillers-la-Boisselle à 600 m au sud-est du village de La Boisselle sur le Circuit du Souvenir.\nAujourd'hui, il a un diamètre d'au moins 90 mètres, et fait 22 m de profondeur. Il résulte de l'explosion d'une mine créée par les Royal Engineer tunnelling companies. Le trou a été formé par près de 35 tonnes d'explosif.\nLe cratère a fait l'objet d'une inscription au titre des monuments historiques par arrêté 28 novembre 1997, annulée lors du classement par arrêté du 13 août 1998.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Lochnagar%20Crater%20Ovillers.JPG?width=640",
-      "source": "Wikidata + OpenStreetMap"
+      "source": "Wikidata + Wikidata + OpenStreetMap"
     },
     {
       "id": "memorial-a-la-38e-division-galloise-7842b4",
@@ -6102,7 +6114,7 @@
       "lon": 3.15938,
       "distanceKm": 62.1,
       "description": "Monument commémoratif à Hesbécourt (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Hesb%C3%A9court_mairie_1.jpg/960px-Hesb%C3%A9court_mairie_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/AQPS2573.JPG/960px-AQPS2573.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -7990,6 +8002,20 @@
       "source": "OpenStreetMap"
     },
     {
+      "id": "parc-du-grand-marais-d-amiens-1a0ae4",
+      "titre": "Parc du Grand Marais d'Amiens",
+      "type": "balade",
+      "categorie": "Site naturel & réserve",
+      "commune": "Amiens (80000)",
+      "lat": 49.9,
+      "lon": 2.3,
+      "distanceKm": 0.7,
+      "description": "Jardin public situé à Amiens, en France",
+      "descriptionDetaillee": "Le parc du Grand Marais est un jardin public créé en 2003 par la municipalité d'Amiens. Il est situé à l'ouest d'Amiens dans le quartier d'Étouvie.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Parc%20du%20Grand%20Marais%20d%27Amiens%201.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "parc-naturel-regional-baie-de-somme-picardie-maritime-976305",
       "titre": "Parc naturel régional Baie de Somme - Picardie maritime",
       "type": "balade",
@@ -8025,10 +8051,10 @@
       "lat": 49.85583,
       "lon": 2.37806,
       "distanceKm": 7.3,
-      "description": "Réserve naturelle nationale de France située en Picardie",
+      "description": "La réserve naturelle nationale de l'étang Saint-Ladre (RNN40) est une réserve naturelle nationale située sur le territoire de la commune de Boves, dans le département de la Somme, dans les Hauts-de-France. Créée en 1979…",
       "descriptionDetaillee": "La réserve naturelle nationale de l'étang Saint-Ladre (RNN40) est une réserve naturelle nationale située sur le territoire de la commune de Boves, dans le département de la Somme, dans les Hauts-de-France. Créée en 1979, elle occupe une surface de 13,4 ha et protège un étang et ses milieux périphériques en amont de la ville d'Amiens.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/R%C3%A9serve%20naturelle%20nationale%20de%20l%27%C3%A9tang%20Saint-Ladre%2C%20les%20tremblants.JPG?width=640",
-      "source": "Wikidata + OpenStreetMap"
+      "source": "Wikidata + Wikidata + OpenStreetMap"
     },
     {
       "id": "reserve-naturelle-regionale-du-bois-des-agneux-989ceb",
@@ -8039,10 +8065,10 @@
       "lat": 50.293,
       "lon": 1.67533,
       "distanceKm": 62.6,
-      "description": "Réserve naturelle régionale",
+      "description": "La réserve naturelle régionale du bois des Agneux (RNR 311) est une réserve naturelle régionale située sur le territoire de la commune de Rue, au nord-ouest du département de la Somme, dans les Hauts-de-France. Classée…",
       "descriptionDetaillee": "La réserve naturelle régionale du bois des Agneux (RNR 311) est une réserve naturelle régionale située sur le territoire de la commune de Rue, au nord-ouest du département de la Somme, dans les Hauts-de-France. Classée en 2015, elle occupe une surface de 25,55 hectares.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/RNR%20Bois%20des%20Agneux%20-%20img%2045686.jpg?width=640",
-      "source": "Wikidata + OpenStreetMap"
+      "source": "Wikidata + Wikidata + OpenStreetMap"
     },
     {
       "id": "reserve-ornithologique-de-grand-laviers-baie-de-somme-02fa06",
