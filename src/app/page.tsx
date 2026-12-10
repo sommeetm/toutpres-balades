@@ -1,7 +1,48 @@
 import fs from "node:fs";
 import path from "node:path";
 import BaladesExplorer from "@/components/BaladesExplorer";
-import type { DonneesBaladesSomme } from "@/types/balade";
+import type { DonneesBaladesSomme, LieuOuBalade, TypeEntite } from "@/types/balade";
+
+const CATEGORIES_BALADE_KEYWORDS = [
+  "sentier",
+  "randonnée",
+  "randonnee",
+  "vélo",
+  "velo",
+  "vtt",
+  "voie verte",
+  "nautique",
+  "sur l'eau",
+  "site naturel",
+  "réserve",
+  "reserve",
+  "marais",
+  "forêt",
+  "foret",
+  "balade",
+];
+
+function inferType(rawType?: string, categorie = ""): TypeEntite {
+  const t = (rawType || "").trim().toLowerCase();
+  if (t === "balade" || t === "balades") return "balade";
+  if (t === "patrimoine") return "patrimoine";
+
+  const catLower = categorie.toLowerCase();
+  if (CATEGORIES_BALADE_KEYWORDS.some((kw) => catLower.includes(kw))) {
+    return "balade";
+  }
+  return "patrimoine";
+}
+
+function normalizeImageUrl(url?: string): string | undefined {
+  if (!url) return undefined;
+  const trimmed = url.trim();
+  if (!trimmed) return undefined;
+  if (trimmed.startsWith("http://commons.wikimedia.org/")) {
+    return trimmed.replace("http://", "https://");
+  }
+  return trimmed;
+}
 
 function loadInitialData(): DonneesBaladesSomme {
   const filePath = path.join(
@@ -19,7 +60,36 @@ function loadInitialData(): DonneesBaladesSomme {
     };
   }
   const raw = fs.readFileSync(filePath, "utf8");
-  return JSON.parse(raw) as DonneesBaladesSomme;
+  const parsed = JSON.parse(raw) as DonneesBaladesSomme;
+
+  const items: LieuOuBalade[] = (parsed.items || [])
+    .filter(
+      (it) =>
+        it &&
+        typeof it.lat === "number" &&
+        typeof it.lon === "number" &&
+        Number.isFinite(it.lat) &&
+        Number.isFinite(it.lon)
+    )
+    .map((it) => {
+      const categorie = (it.categorie || "Curiosité & patrimoine").trim();
+      const type = inferType(it.type, categorie);
+      return {
+        ...it,
+        type,
+        categorie,
+        commune: (it.commune || "Somme").trim(),
+        image: normalizeImageUrl(it.image),
+        source: (it.source || "Somme (80)").trim(),
+      };
+    });
+
+  return {
+    departement: parsed.departement || "Somme (80)",
+    misAJourLe: parsed.misAJourLe || new Date().toISOString(),
+    total: items.length,
+    items,
+  };
 }
 
 export default function BaladesPage() {
