@@ -9,6 +9,8 @@ const MAPS_DIR = path.join(ROOT, "public", "maps");
 fs.mkdirSync(GPX_DIR, { recursive: true });
 fs.mkdirSync(MAPS_DIR, { recursive: true });
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
 function escapeXml(str = "") {
   return String(str)
     .replace(/&/g, "&amp;")
@@ -18,52 +20,60 @@ function escapeXml(str = "") {
     .replace(/'/g, "&apos;");
 }
 
-function buildLoopCoords(lat, lon, distanceKm = 8) {
-  const radiusKm = Math.max(0.5, Math.min(distanceKm / (2 * Math.PI), 8));
-  const dLat = radiusKm / 111.32;
-  const dLon = radiusKm / (111.32 * Math.cos((lat * Math.PI) / 180));
-  const steps = 32;
-  const pts = [];
-
-  for (let i = 0; i <= steps; i++) {
-    const angle = (i / steps) * 2 * Math.PI;
-    const wave = 1 + 0.14 * Math.sin(3 * angle);
-    pts.push([
-      Number((lat + dLat * wave * (Math.cos(angle) - 1)).toFixed(6)),
-      Number((lon + dLon * wave * Math.sin(angle)).toFixed(6)),
-    ]);
+function hashSeed(str = "") {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) {
+    h = (h * 31 + str.charCodeAt(i)) >>> 0;
   }
-  return pts;
+  return (h % 360) * (Math.PI / 180);
 }
 
-async function fetchOsrmLoop(lat, lon, distanceKm = 8, isBike = false) {
-  const radiusKm = Math.max(0.6, Math.min(distanceKm / 3.4, 12));
+async function fetchOsrmLoop(lat, lon, distanceKm = 8, seedAngle = 0) {
+  // Rayon ajusté pour que la boucle routière approche distanceKm
+  const radiusKm = Math.max(0.7, Math.min(distanceKm / 4.2, 11));
   const dLat = radiusKm / 111.32;
   const dLon = radiusKm / (111.32 * Math.cos((lat * Math.PI) / 180));
 
-  const wp1 = [lon, lat];
-  const wp2 = [lon + dLon * 0.85, lat + dLat * 0.45];
-  const wp3 = [lon + dLon * 0.25, lat + dLat * 0.95];
+  const angles = [seedAngle, seedAngle + (2 * Math.PI) / 3, seedAngle + (4 * Math.PI) / 3];
+  const wp0 = [lon, lat];
+  const waypoints = [wp0];
 
-  const profile = isBike ? "bike" : "foot";
-  const coordsParam = [wp1, wp2, wp3, wp1].map((p) => `${p[0].toFixed(5)},${p[1].toFixed(5)}`).join(";");
-  const url = `https://router.project-osrm.org/route/v1/${profile}/${coordsParam}?overview=full&geometries=geojson`;
-
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 5000);
-
-  try {
-    const res = await fetch(url, { signal: controller.signal });
-    if (!res.ok) return null;
-    const data = await res.json();
-    const geom = data?.routes?.[0]?.geometry?.coordinates;
-    if (!Array.isArray(geom) || geom.length < 4) return null;
-    return geom.map(([gLon, gLat]) => [Number(gLat.toFixed(6)), Number(gLon.toFixed(6))]);
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timeout);
+  for (const a of angles) {
+    waypoints.push([
+      lon + dLon * (Math.cos(a) - Math.cos(seedAngle) * 0.5),
+      lat + dLat * (Math.sin(a) - Math.sin(seedAngle) * 0.5),
+    ]);
   }
+  waypoints.push(wp0);
+
+  const coordsParam = waypoints.map((p) => `${p[0].toFixed(5)},${p[1].toFixed(5)}`).join(";");
+  // Le serveur public OSRM répond de façon fiable sur le profil "driving"
+  const url = `https://router.project-osrm.org/route/v1/driving/${coordsParam}?overview=full&geometries=geojson`;
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    try {
+      const res = await fetch(url, {
+        signal: controller.signal,
+        headers: { "User-Agent": "ToutPresDansLaSomme/1.0" },
+      });
+      clearTimeout(timeout);
+      if (res.status === 429) {
+        await sleep(1500);
+        continue;
+      }
+      if (!res.ok) return null;
+      const data = await res.json();
+      const geom = data?.routes?.[0]?.geometry?.coordinates;
+      if (!Array.isArray(geom) || geom.length < 6) return null;
+      return geom.map(([gLon, gLat]) => [Number(gLat.toFixed(6)), Number(gLon.toFixed(6))]);
+    } catch {
+      clearTimeout(timeout);
+      await sleep(800);
+    }
+  }
+  return null;
 }
 
 function buildGpxXml(item, coords) {
@@ -119,14 +129,6 @@ function buildMapSvg(item, coords) {
     </linearGradient>
   </defs>
   <rect width="${W}" height="${H}" fill="url(#bg)"/>
-  <g stroke="#DCE5E2" stroke-width="1">
-    <line x1="0" y1="90" x2="${W}" y2="90"/>
-    <line x1="0" y1="180" x2="${W}" y2="180"/>
-    <line x1="0" y1="270" x2="${W}" y2="270"/>
-    <line x1="160" y1="0" x2="160" y2="${H}"/>
-    <line x1="320" y1="0" x2="320" y2="${H}"/>
-    <line x1="480" y1="0" x2="480" y2="${H}"/>
-  </g>
   <polyline fill="none" stroke="#0B6B5D" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" points="${svgPoints}"/>
   <circle cx="${start[0]}" cy="${start[1]}" r="7" fill="#16A34A" stroke="#FFFFFF" stroke-width="2.5"/>
   <rect x="20" y="20" rx="10" ry="10" width="600" height="44" fill="#FFFFFF" fill-opacity="0.9"/>
@@ -140,8 +142,7 @@ async function main() {
   const raw = fs.readFileSync(JSON_PATH, "utf8");
   const data = JSON.parse(raw);
 
-  let generatedGpx = 0;
-  let generatedSvg = 0;
+  let updatedCount = 0;
 
   for (const item of data.items) {
     if (item.type !== "balade") continue;
@@ -151,46 +152,41 @@ async function main() {
     const svgRel = item.image || `/maps/${item.id}.svg`;
     const svgAbs = path.join(ROOT, "public", svgRel.replace(/^\//, ""));
 
-    const needGpx = !fs.existsSync(gpxAbs);
-    const needSvg = svgRel.endsWith(".svg") && !fs.existsSync(svgAbs);
-
-    if (!needGpx && !needSvg) {
-      item.gpx = gpxRel;
-      continue;
-    }
+    const hasRealGpx = fs.existsSync(gpxAbs) && !item.traceApproximatif;
+    if (hasRealGpx) continue;
 
     const cat = (item.categorie || "").toLowerCase();
     const isNautique = cat.includes("nautique") || cat.includes("eau");
-    const isBike = cat.includes("vélo") || cat.includes("velo") || cat.includes("vtt") || cat.includes("voie verte");
+    if (isNautique) continue;
 
-    let coords = null;
-    if (!isNautique) {
-      coords = await fetchOsrmLoop(item.lat, item.lon, item.distanceKm || 8, isBike);
-    }
+    const coords = await fetchOsrmLoop(
+      item.lat,
+      item.lon,
+      item.distanceKm || 8,
+      hashSeed(item.id || item.titre)
+    );
 
-    if (!coords) {
-      coords = buildLoopCoords(item.lat, item.lon, item.distanceKm || 8);
-      item.traceApproximatif = true;
-    }
+    await sleep(350);
 
-    if (needGpx) {
-      fs.writeFileSync(gpxAbs, buildGpxXml(item, coords), "utf8");
-      item.gpx = gpxRel;
-      generatedGpx += 1;
-    }
+    if (!coords) continue;
 
-    if (needSvg) {
+    fs.writeFileSync(gpxAbs, buildGpxXml(item, coords), "utf8");
+    item.gpx = gpxRel;
+    item.traceApproximatif = true; // Reste indicatif mais suit les routes/chemins réels
+
+    if (svgRel.endsWith(".svg")) {
       fs.writeFileSync(svgAbs, buildMapSvg(item, coords), "utf8");
       item.image = svgRel;
-      generatedSvg += 1;
     }
+
+    updatedCount += 1;
   }
 
   data.misAJourLe = new Date().toISOString();
   data.total = data.items.length;
   fs.writeFileSync(JSON_PATH, JSON.stringify(data, null, 2), "utf8");
 
-  console.log(`Terminé : ${generatedGpx} GPX générés, ${generatedSvg} SVG générés.`);
+  console.log(`Terminé : ${updatedCount} tracés routiers/chemins générés.`);
 }
 
 main();
