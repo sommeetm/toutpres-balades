@@ -159,5 +159,3 @@ export default function BaladesPage() {
   );
 }
 
-
-Envoie-moi le `page.tsx` et le `layout.tsx` de la brique **agenda** quand tu es prêt pour la suivante !
