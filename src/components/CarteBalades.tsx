@@ -27,22 +27,23 @@ function parseGpxPoints(xmlText: string): [number, number][] {
   return coords;
 }
 
-function buildFallbackLoop(lat: number, lon: number, distanceKm = 5): [number, number][] {
-  const radiusKm = Math.max(0.4, Math.min(distanceKm / (2 * Math.PI), 6));
-  const dLat = radiusKm / 111.32;
-  const dLon = radiusKm / (111.32 * Math.cos((lat * Math.PI) / 180));
-  const steps = 28;
-  const pts: [number, number][] = [];
+function isArtificialCircle(pts: [number, number][]): boolean {
+  if (pts.length < 6) return true;
+  if (pts.length > 60) return false;
 
-  for (let i = 0; i <= steps; i++) {
-    const angle = (i / steps) * 2 * Math.PI;
-    const wave = 1 + 0.15 * Math.sin(3 * angle);
-    pts.push([
-      lat + dLat * wave * (Math.cos(angle) - 1),
-      lon + dLon * wave * Math.sin(angle),
-    ]);
-  }
-  return pts;
+  const avgLat = pts.reduce((s, p) => s + p[0], 0) / pts.length;
+  const avgLon = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+  const cosLat = Math.cos((avgLat * Math.PI) / 180);
+
+  const radii = pts.map(([lat, lon]) =>
+    Math.hypot(lat - avgLat, (lon - avgLon) * cosLat)
+  );
+  const meanR = radii.reduce((s, r) => s + r, 0) / radii.length;
+  if (meanR === 0) return true;
+
+  const variance =
+    radii.reduce((s, r) => s + Math.pow((r - meanR) / meanR, 2), 0) / radii.length;
+  return Math.sqrt(variance) < 0.18;
 }
 
 export default function CarteBalades({ items, selectedId, onSelect }: CarteBaladesProps) {
@@ -141,34 +142,50 @@ export default function CarteBalades({ items, selectedId, onSelect }: CarteBalad
       }
 
       let coords: [number, number][] | null = null;
-      let isApprox = Boolean(found.traceApproximatif);
+      const isApprox = Boolean(found.traceApproximatif);
 
       if (found.gpx) {
         if (gpxCacheRef.current[found.gpx]) {
           coords = gpxCacheRef.current[found.gpx];
         } else {
           try {
-            const res = await fetch(found.gpx);
+            const gpxUrl = found.gpx.startsWith("http")
+              ? found.gpx
+              : new URL(found.gpx.replace(/^\//, ""), window.location.href).toString();
+            const res = await fetch(gpxUrl);
             if (res.ok) {
               const xml = await res.text();
               const parsed = parseGpxPoints(xml);
-              if (parsed.length >= 2) {
+              if (parsed.length >= 2 && !isArtificialCircle(parsed)) {
                 gpxCacheRef.current[found.gpx] = parsed;
                 coords = parsed;
               }
             }
           } catch {
-            // Repli géométrique si le GPX n'est pas encore généré
+            // Pas de tracé exploitable disponible
           }
         }
       }
 
-      if (!coords || coords.length < 2) {
-        coords = buildFallbackLoop(found.lat, found.lon, found.distanceKm);
-        isApprox = true;
-      }
-
       if (cancelled) return;
+
+      if (!coords || coords.length < 2) {
+        L.circleMarker([found.lat, found.lon], {
+          radius: 9,
+          fillColor: "#16A34A",
+          color: "#FFFFFF",
+          weight: 2.5,
+          fillOpacity: 1,
+        })
+          .bindTooltip("Point de départ")
+          .addTo(routeLayer);
+
+        setTraceNotice(
+          `Point de départ affiché pour « ${found.titre} » (tracé GPX détaillé non disponible).`
+        );
+        map.setView([found.lat, found.lon], 13, { animate: true });
+        return;
+      }
 
       const polyline = L.polyline(coords, {
         color: "#0B6B5D",
