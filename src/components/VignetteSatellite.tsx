@@ -34,23 +34,6 @@ function parseGpxCoords(xmlText: string): [number, number][] {
   return coords;
 }
 
-function buildFallbackLoop(lat: number, lon: number, distanceKm = 8): [number, number][] {
-  const radiusKm = Math.max(0.5, Math.min(distanceKm / (2 * Math.PI), 7));
-  const dLat = radiusKm / 111.32;
-  const dLon = radiusKm / (111.32 * Math.cos((lat * Math.PI) / 180));
-  const steps = 32;
-  const pts: [number, number][] = [];
-  for (let i = 0; i <= steps; i++) {
-    const angle = (i / steps) * 2 * Math.PI;
-    const wave = 1 + 0.14 * Math.sin(3 * angle);
-    pts.push([
-      lat + dLat * wave * (Math.cos(angle) - 1),
-      lon + dLon * wave * Math.sin(angle),
-    ]);
-  }
-  return pts;
-}
-
 export default function VignetteSatellite({
   item,
   className = "aspect-[16/9] w-full",
@@ -71,72 +54,63 @@ export default function VignetteSatellite({
 
   useEffect(() => {
     let cancelled = false;
+    setTraceCoords(null);
 
-    const loadCoords = async () => {
-      if (item.gpx) {
-        try {
-          const res = await fetch(item.gpx);
-          if (res.ok) {
-            const xml = await res.text();
-            const parsed = parseGpxCoords(xml);
-            if (!cancelled && parsed.length >= 2) {
-              setTraceCoords(parsed);
-              return;
-            }
-          }
-        } catch {
-          // Repli sur boucle géométrique
+    if (!item.gpx) return;
+
+    fetch(item.gpx)
+      .then((res) => (res.ok ? res.text() : null))
+      .then((xml) => {
+        if (cancelled || !xml) return;
+        const parsed = parseGpxCoords(xml);
+        if (parsed.length >= 2) {
+          setTraceCoords(parsed);
         }
-      }
+      })
+      .catch(() => {});
 
-      if (!cancelled && item.type === "balade") {
-        setTraceCoords(buildFallbackLoop(item.lat, item.lon, item.distanceKm));
-      } else if (!cancelled) {
-        setTraceCoords(null);
-      }
-    };
-
-    loadCoords();
     return () => {
       cancelled = true;
     };
-  }, [item.id, item.gpx, item.type, item.lat, item.lon, item.distanceKm]);
+  }, [item.id, item.gpx]);
 
-  // Scène de référence en 640x360 (ratio 16/9) alignée sur Web Mercator
   const scene = useMemo(() => {
     const VIEW_W = 640;
     const VIEW_H = 360;
     const PAD_X = 48;
     const PAD_Y = 38;
 
-    const sourcePoints: [number, number][] =
-      traceCoords && traceCoords.length >= 2 ? traceCoords : [[item.lat, item.lon]];
+    const hasPolyline = Boolean(traceCoords && traceCoords.length >= 2);
+    const sourcePoints: [number, number][] = hasPolyline
+      ? traceCoords!
+      : [[item.lat, item.lon]];
 
-    // Choix du meilleur zoom entier pour que le tracé tienne dans (VIEW_W - 2*PAD_X, VIEW_H - 2*PAD_Y)
-    let bestZoom = 13;
-    for (let z = 15; z >= 9; z--) {
-      let minX = Infinity;
-      let maxX = -Infinity;
-      let minY = Infinity;
-      let maxY = -Infinity;
+    let bestZoom = hasPolyline ? 13 : 14;
+    if (hasPolyline) {
+      for (let z = 15; z >= 9; z--) {
+        let minX = Infinity;
+        let maxX = -Infinity;
+        let minY = Infinity;
+        let maxY = -Infinity;
 
-      for (const [lat, lon] of sourcePoints) {
-        const wx = lonToWorldX(lon, z);
-        const wy = latToWorldY(lat, z);
-        if (wx < minX) minX = wx;
-        if (wx > maxX) maxX = wx;
-        if (wy < minY) minY = wy;
-        if (wy > maxY) maxY = wy;
-      }
+        for (const [lat, lon] of sourcePoints) {
+          const wx = lonToWorldX(lon, z);
+          const wy = latToWorldY(lat, z);
+          if (wx < minX) minX = wx;
+          if (wx > maxX) maxX = wx;
+          if (wy < minY) minY = wy;
+          if (wy > maxY) maxY = wy;
+        }
 
-      const spanW = Math.max(maxX - minX, 1);
-      const spanH = Math.max(maxY - minY, 1);
-
-      if (spanW <= VIEW_W - PAD_X * 2 && spanH <= VIEW_H - PAD_Y * 2) {
+        if (
+          Math.max(maxX - minX, 1) <= VIEW_W - PAD_X * 2 &&
+          Math.max(maxY - minY, 1) <= VIEW_H - PAD_Y * 2
+        ) {
+          bestZoom = z;
+          break;
+        }
         bestZoom = z;
-        break;
       }
-      bestZoom = z;
     }
 
     let minWx = Infinity;
@@ -154,10 +128,8 @@ export default function VignetteSatellite({
       return [wx, wy] as const;
     });
 
-    // Centre exact de la boîte englobante du tracé en coordonnées monde au zoom bestZoom
     const centerWx = (minWx + maxWx) / 2;
     const centerWy = (minWy + maxWy) / 2;
-
     const topLeftWx = centerWx - VIEW_W / 2;
     const topLeftWy = centerWy - VIEW_H / 2;
 
@@ -177,13 +149,11 @@ export default function VignetteSatellite({
 
     for (let ty = startTileY; ty <= endTileY; ty++) {
       for (let tx = startTileX; tx <= endTileX; tx++) {
-        const tileLeftPx = tx * TILE_SIZE - topLeftWx;
-        const tileTopPx = ty * TILE_SIZE - topLeftWy;
         tiles.push({
           key: `${bestZoom}-${tx}-${ty}`,
           url: `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${bestZoom}/${ty}/${tx}`,
-          leftPct: (tileLeftPx / VIEW_W) * 100,
-          topPct: (tileTopPx / VIEW_H) * 100,
+          leftPct: ((tx * TILE_SIZE - topLeftWx) / VIEW_W) * 100,
+          topPct: ((ty * TILE_SIZE - topLeftWy) / VIEW_H) * 100,
           widthPct: (TILE_SIZE / VIEW_W) * 100,
           heightPct: (TILE_SIZE / VIEW_H) * 100,
         });
@@ -191,20 +161,12 @@ export default function VignetteSatellite({
     }
 
     const svgPoints = worldPoints.map(([wx, wy]) => [wx - topLeftWx, wy - topLeftWy] as const);
-    const hasPolyline = traceCoords && traceCoords.length >= 2 && svgPoints.length >= 2;
     const pointsStr = hasPolyline
       ? svgPoints.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ")
       : null;
-
     const startPt = svgPoints[0] ?? [VIEW_W / 2, VIEW_H / 2];
 
-    return {
-      viewW: VIEW_W,
-      viewH: VIEW_H,
-      tiles,
-      pointsStr,
-      startPt,
-    };
+    return { viewW: VIEW_W, viewH: VIEW_H, tiles, pointsStr, startPt };
   }, [traceCoords, item.lat, item.lon]);
 
   const canShowSatellite = !tileError;
@@ -249,7 +211,6 @@ export default function VignetteSatellite({
         <div className="h-full w-full bg-gradient-to-br from-[#0B6B5D]/30 via-[#1B3A4B]/25 to-[#E8F3F0]" />
       )}
 
-      {/* Tracé centré et calé exactement sur la projection des tuiles */}
       <svg
         viewBox={`0 0 ${scene.viewW} ${scene.viewH}`}
         preserveAspectRatio="none"
@@ -290,10 +251,10 @@ export default function VignetteSatellite({
           <circle
             cx={scene.startPt[0]}
             cy={scene.startPt[1]}
-            r="9"
+            r="10"
             fill={item.type === "balade" ? "#10B981" : "#A78BFA"}
             stroke="#FFFFFF"
-            strokeWidth="3"
+            strokeWidth="3.5"
           />
         )}
       </svg>
@@ -307,7 +268,7 @@ export default function VignetteSatellite({
           {(item.gpx || item.type === "balade") && (
             <span className="inline-flex items-center gap-1 rounded-full bg-[#0B6B5D]/90 px-2.5 py-0.5 text-[11px] font-bold text-white shadow-sm">
               <Route size={12} aria-hidden />
-              {item.distanceKm ? `${item.distanceKm.toString().replace(".", ",")} km` : "Tracé"}
+              {item.distanceKm ? `${item.distanceKm.toString().replace(".", ",")} km` : "Point de départ"}
             </span>
           )}
         </div>
