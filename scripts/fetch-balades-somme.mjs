@@ -40,21 +40,32 @@ const FALLBACK_SOMME_RING = [
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = (...a) => console.log('[balades]', ...a);
 const warn = (...a) => console.warn('[balades] ⚠', ...a);
-const num = (x) => (x === null || x === undefined || x === '' ? NaN : Number(x));
+const num = (x) => (x === null || x === undefined || x === '' ? NaN : Number(String(x).replace(',', '.')));
 const pick = (o, keys) => {
   for (const k of keys) if (o?.[k] !== undefined && o[k] !== null && o[k] !== '') return o[k];
   return undefined;
 };
 const asText = (v) => (Array.isArray(v) ? v.join(' ; ') : v == null ? '' : String(v));
-const findLatLon = (o) => {
-  if (!o || typeof o !== 'object') return null;
-  if (Number.isFinite(num(o.lat)) && Number.isFinite(num(o.lon))) return { lat: num(o.lat), lon: num(o.lon) };
+
+function findLatLonDeep(o, depth = 0) {
+  if (!o || typeof o !== 'object' || depth > 6) return null;
+  const lat = num(o['schema:latitude'] ?? o.latitude ?? o.lat);
+  const lon = num(o['schema:longitude'] ?? o.longitude ?? o.lon ?? o.lng);
+  if (Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180) {
+    return { lat, lon };
+  }
+  if (Array.isArray(o.coordinates) && o.coordinates.length >= 2) {
+    const cLon = num(o.coordinates[0]);
+    const cLat = num(o.coordinates[1]);
+    if (Number.isFinite(cLat) && Number.isFinite(cLon)) return { lat: cLat, lon: cLon };
+  }
   for (const v of Object.values(o)) {
-    const r = findLatLon(v);
+    const r = findLatLonDeep(v, depth + 1);
     if (r) return r;
   }
   return null;
-};
+}
+
 const inBbox = (lat, lon) => lat >= BBOX.s && lat <= BBOX.n && lon >= BBOX.w && lon <= BBOX.e;
 const haversine = (a, b, c, d) => {
   const R = 6371, rad = Math.PI / 180;
@@ -63,7 +74,7 @@ const haversine = (a, b, c, d) => {
   return 2 * R * Math.asin(Math.sqrt(x));
 };
 const norm = (s) =>
-  s
+  String(s || '')
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -121,7 +132,12 @@ async function request(url, { headers = {}, method = 'GET', body, retries = 3, t
   let last;
   for (let i = 0; i <= retries; i++) {
     try {
-      const res = await fetch(url, { method, body, headers: { 'User-Agent': UA, ...headers }, signal: AbortSignal.timeout(timeout) });
+      const res = await fetch(url, {
+        method,
+        body,
+        headers: { 'User-Agent': UA, Accept: 'application/json', ...headers },
+        signal: AbortSignal.timeout(timeout),
+      });
       if (res.status === 429 || res.status >= 500) {
         throw Object.assign(new Error(`HTTP ${res.status}`), { wait: (Number(res.headers.get('retry-after')) || 0) * 1000 });
       }
@@ -133,7 +149,9 @@ async function request(url, { headers = {}, method = 'GET', body, retries = 3, t
       const t = txt.trimStart();
       if (!t.startsWith('{') && !t.startsWith('[')) throw new Error('Réponse non JSON (serveur surchargé ?)');
       const json = JSON.parse(t);
-      if (json?.remark && /error|timed out|too many/i.test(json.remark) && !json.elements?.length) throw new Error(`Overpass: ${json.remark}`);
+      if (json?.remark && /error|timed out|too many/i.test(json.remark) && !json.elements?.length) {
+        throw new Error(`Overpass: ${json.remark}`);
+      }
       return json;
     } catch (e) {
       last = e;
@@ -249,7 +267,7 @@ function extractDatatourismeDescription(props = {}) {
   return cap1(cleanRichText(collected.join('\n\n')));
 }
 
-async function fetchDatatourismePageLoop(queryText, maxPages, pageSize = 250) {
+async function fetchDatatourismePageLoop(queryText, maxPages, pageSize = 100) {
   const collected = [];
   for (let page = 1; page <= maxPages; page++) {
     const url =
@@ -257,10 +275,7 @@ async function fetchDatatourismePageLoop(queryText, maxPages, pageSize = 250) {
       `?page_size=${pageSize}&page=${page}&q=${encodeURIComponent(queryText)}`;
 
     const json = await request(url, {
-      headers: {
-        'X-API-Key': DATATOURISME_API_KEY,
-        Accept: 'application/json',
-      },
+      headers: { 'X-API-Key': DATATOURISME_API_KEY },
       timeout: 60000,
       retries: 3,
     });
@@ -276,7 +291,7 @@ async function fetchDatatourismePageLoop(queryText, maxPages, pageSize = 250) {
     collected.push(...batch);
     log(`DATAtourisme [${queryText}] page ${page} : +${batch.length} fiches`);
     if (batch.length < pageSize) break;
-    await sleep(300);
+    await sleep(250);
   }
   return collected;
 }
@@ -294,11 +309,8 @@ function getDatatourismeEntryKey(entry, props) {
   const titre = extractFrLabel(
     props?.['rdfs:label'] ?? props?.label ?? props?.nom ?? props?.title ?? props?.name
   );
-  const loc = Array.isArray(props?.isLocatedAt) ? props.isLocatedAt[0] : props?.isLocatedAt;
-  const geo = loc?.['schema:geo'] ?? props?.geo ?? props;
-  const lat = num(geo?.['schema:latitude'] ?? geo?.latitude ?? geo?.lat);
-  const lon = num(geo?.['schema:longitude'] ?? geo?.longitude ?? geo?.lon);
-  return `${norm(titre)}|${Number.isFinite(lat) ? lat.toFixed(4) : ''}|${Number.isFinite(lon) ? lon.toFixed(4) : ''}`;
+  const ll = findLatLonDeep(props);
+  return `${norm(titre)}|${ll ? ll.lat.toFixed(4) : ''}|${ll ? ll.lon.toFixed(4) : ''}`;
 }
 
 async function fetchDatatourisme() {
@@ -308,14 +320,16 @@ async function fetchDatatourisme() {
   }
 
   const queries = [
-    { q: 'Somme', maxPages: 16 },
+    { q: 'Somme', maxPages: 12 },
     { q: 'randonnée Somme', maxPages: 8 },
+    { q: 'circuit Somme', maxPages: 8 },
+    { q: 'Baie de Somme', maxPages: 8 },
   ];
 
   const uniqueEntries = new Map();
   for (const { q, maxPages } of queries) {
     try {
-      const batch = await fetchDatatourismePageLoop(q, maxPages, 250);
+      const batch = await fetchDatatourismePageLoop(q, maxPages, 100);
       for (const entry of batch) {
         const props = entry?.properties ?? entry;
         const key = getDatatourismeEntryKey(entry, props);
@@ -328,23 +342,18 @@ async function fetchDatatourisme() {
     }
   }
 
-  const rawObjects = [...uniqueEntries.values()];
   const out = [];
-  for (const entry of rawObjects) {
+  for (const entry of uniqueEntries.values()) {
     const props = entry?.properties ?? entry;
     const titre = cap1(
       extractFrLabel(props?.['rdfs:label'] ?? props?.label ?? props?.nom ?? props?.title ?? props?.name)
     );
     if (!titre || NOISE.test(titre) || !isFrenchTitle(titre)) continue;
 
-    const loc = Array.isArray(props?.isLocatedAt) ? props.isLocatedAt[0] : props?.isLocatedAt;
-    const geo = loc?.['schema:geo'] ?? props?.geo ?? props;
-    const lat = num(geo?.['schema:latitude'] ?? geo?.latitude ?? geo?.lat);
-    const lon = num(geo?.['schema:longitude'] ?? geo?.longitude ?? geo?.lon);
-    if (!Number.isFinite(lat) || !Number.isFinite(lon) || !inBbox(lat, lon)) continue;
+    const ll = findLatLonDeep(props) ?? findLatLonDeep(entry);
+    if (!ll || !inBbox(ll.lat, ll.lon)) continue;
 
     const desc = extractDatatourismeDescription(props);
-
     const rep = Array.isArray(props?.hasMainRepresentation)
       ? props.hasMainRepresentation[0]
       : props?.hasMainRepresentation;
@@ -367,8 +376,8 @@ async function fetchDatatourisme() {
 
     out.push({
       titre,
-      lat,
-      lon,
+      lat: ll.lat,
+      lon: ll.lon,
       cat: categorize({ text, base }),
       desc: desc || undefined,
       image,
@@ -398,7 +407,7 @@ const WD_QUERIES = {
     { ?item wdt:P757 ?unesco } UNION { ?item wdt:P380 ?mer } UNION { ?item wdt:P539 ?muse } ${TAIL} }`,
   classes: `SELECT ?item ?titre ?desc ?loc ?img ?wp ?clsLabel WHERE { ${BOX}
     VALUES ?k { wd:Q9259 wd:Q23413 wd:Q16560 wd:Q160742 wd:Q2977 wd:Q33506 wd:Q5003624 wd:Q575759 wd:Q4989906
-                wd:Q179049 wd:Q46169 wd:Q22698 wd:Q39715 wd:Q473972 wd:Q40080 wd:Q46831 wd:Q2143825 wd:Q12284 }
+                wd:Q179049 wd:Q46169 wd:Q22698 wd:Q39715 wd:Q473972 wd:Q40080 wd:Q46831 wd:Q2143825 wd:Q1762467 wd:Q12284 }
     ?item wdt:P31 ?k . ${TAIL} }`,
 };
 const sparql = (q) => request(`${WD}?format=json&query=${encodeURIComponent(q)}`, { headers: { Accept: 'application/sparql-results+json' }, timeout: 90000, retries: 4 });
@@ -426,12 +435,13 @@ async function fetchWikidata() {
   return [...byItem.values()].map((e) => {
     const clsText = [...e.cls].join(' ');
     const isWater = /canal|rivière|fleuve|baie|estuaire/i.test(clsText);
+    const isTrail = /sentier|randonnée|véloroute|voie verte/i.test(clsText);
     const natural = /réserve naturelle|parc national|parc naturel|parc|marais|forêt|larris|falaise/i.test(clsText);
     const cat = categorize({
       text: `${e.titre} ${clsText}`,
       unesco: e.unesco,
       museum: e.muse || /musée/i.test(clsText),
-      base: isWater ? 'eau' : natural ? 'nature' : '',
+      base: isWater ? 'eau' : isTrail ? 'sentier' : natural ? 'nature' : '',
     });
     return { titre: cap1(e.titre), lat: e.lat, lon: e.lon, cat, desc: e.desc, image: e.image, src: 'Wikidata', prio: 1, wiki: e.wiki, major: e.unesco || e.wiki || e.muse };
   });
@@ -461,7 +471,7 @@ async function fetchMerimee() {
   const rows = await odsAll('liste-des-immeubles-proteges-au-titre-des-monuments-historiques', ['departement_en_lettres="Somme"', 'search("Somme")']);
   const out = [];
   for (const r of rows) {
-    const ll = findLatLon(pick(r, ['coordonnees_au_format_wgs84', 'coordonnees', 'geo_point_2d'])) ?? findLatLon(r);
+    const ll = findLatLonDeep(pick(r, ['coordonnees_au_format_wgs84', 'coordonnees', 'geo_point_2d'])) ?? findLatLonDeep(r);
     const titre = cap1(asText(pick(r, ['titre_editorial_de_la_notice', 'appellation_courante', 'titre_courant', 'denomination_de_l_edifice'])).split(' ; ')[0]);
     if (!ll || !titre || !inBbox(ll.lat, ll.lon)) continue;
     const denom = asText(pick(r, ['denomination_de_l_edifice', 'denomination']));
@@ -480,7 +490,7 @@ async function fetchMuseofile() {
   const rows = await odsAll('musees-de-france-base-museofile', ['departement="Somme"', 'search("Somme")']);
   const out = [];
   for (const r of rows) {
-    const ll = findLatLon(pick(r, ['coordonnees', 'geo_point_2d', 'coordonnees_geographiques'])) ?? findLatLon(r)
+    const ll = findLatLonDeep(pick(r, ['coordonnees', 'geo_point_2d', 'coordonnees_geographiques'])) ?? findLatLonDeep(r)
       ?? (Number.isFinite(num(r.latitude)) ? { lat: num(r.latitude), lon: num(r.longitude) } : null);
     const titre = cap1(asText(pick(r, ['nom_officiel', 'nom_usuel', 'nom_du_musee'])));
     if (!ll || !titre || !inBbox(ll.lat, ll.lon)) continue;
@@ -489,16 +499,33 @@ async function fetchMuseofile() {
   return out;
 }
 
-/* ------------------------- Overpass (léger + géométrie à la demande) ---- */
-const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
-const OP_QUERY = `[out:json][timeout:120];
-area["boundary"="administrative"]["admin_level"="6"]["ref:INSEE"="${DEPT}"]->.s;
-( relation["route"~"^(hiking|foot|bicycle|mtb|canoe)$"]["name"](area.s);
-  nwr["leisure"="nature_reserve"]["name"](area.s);
-  nwr["boundary"="protected_area"]["name"]["protect_class"~"^(1|2|4|5)$"](area.s);
-  nwr["tourism"="viewpoint"]["name"](area.s);
+/* ------------------------- Overpass (ID direct Somme + bbox) ------------ */
+const OVERPASS = [
+  'https://overpass-api.de/api/interpreter',
+  'https://overpass.kumi.systems/api/interpreter',
+  'https://maps.mail.ru/osm/tools/overpass/api/interpreter',
+];
+
+// ID relation OSM de la Somme = 7431 -> area(3600007431) (résolution instantanée sans recherche par nom)
+const OP_QUERIES = [
+  `[out:json][timeout:60];
+area(3600007431)->.s;
+(
+  relation["route"~"^(hiking|foot|bicycle|mtb|canoe)$"]["name"](area.s);
+  way["leisure"="nature_reserve"]["name"](area.s);
+  relation["leisure"="nature_reserve"]["name"](area.s);
+  node["tourism"="viewpoint"]["name"](area.s);
+  way["tourism"="viewpoint"]["name"](area.s);
 );
-out center tags 800;`;
+out center tags 800;`,
+  `[out:json][timeout:60];
+(
+  relation["route"~"^(hiking|foot|bicycle|mtb|canoe)$"]["name"](${BBOX.s},${BBOX.w},${BBOX.n},${BBOX.e});
+  way["leisure"="nature_reserve"]["name"](${BBOX.s},${BBOX.w},${BBOX.n},${BBOX.e});
+  node["tourism"="viewpoint"]["name"](${BBOX.s},${BBOX.w},${BBOX.n},${BBOX.e});
+);
+out center tags 500;`,
+];
 
 const osmGeomCache = await readJson(path.join(CACHE_DIR, 'osm-geom.json'), {});
 
@@ -535,14 +562,14 @@ async function fetchOsmRelationGeometry(osmId) {
   const key = String(osmId);
   if (key in osmGeomCache) return osmGeomCache[key] || undefined;
 
-  const q = `[out:json][timeout:25];relation(${osmId});out geom;`;
+  const q = `[out:json][timeout:20];relation(${osmId});out geom;`;
   for (const url of OVERPASS) {
     try {
       const json = await request(url, {
         method: 'POST',
         body: `data=${encodeURIComponent(q)}`,
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        timeout: 30000,
+        timeout: 25000,
         retries: 1,
       });
       const el = json?.elements?.[0];
@@ -577,11 +604,26 @@ function buildOsmDescription(t = {}) {
 
 async function fetchOverpass() {
   let json, lastErr;
-  for (const url of OVERPASS) {
-    try { json = await request(url, { method: 'POST', body: `data=${encodeURIComponent(OP_QUERY)}`, headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, timeout: 130000, retries: 1 }); break; }
-    catch (e) { lastErr = e; warn(`Overpass ${url} : ${e.message}`); }
+  for (const query of OP_QUERIES) {
+    for (const url of OVERPASS) {
+      try {
+        json = await request(url, {
+          method: 'POST',
+          body: `data=${encodeURIComponent(query)}`,
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          timeout: 70000,
+          retries: 1,
+        });
+        if (json?.elements?.length) break;
+      } catch (e) {
+        lastErr = e;
+        warn(`Overpass ${url} : ${e.message}`);
+      }
+    }
+    if (json?.elements?.length) break;
   }
-  if (!json) throw lastErr;
+  if (!json?.elements?.length) throw lastErr || new Error('Overpass : aucun élément retourné');
+
   const out = [];
   for (const el of json.elements) {
     const t = el.tags ?? {};
@@ -857,8 +899,8 @@ async function resolveWikiExtract(titre, commune) {
 }
 
 /* ---------------- Enrichissement vignette Wikimedia Commons -------------- */
-const commonsMatchCache = await readJson(path.join(CACHE_DIR, 'commons-match-v8.json'), {});
-const BAD_COMMONS_FILE = /(map|carte|plan|logo|blason|coat of arms|flag|drapeau|diagram|schema|locator|grave|tomb|headstone|plaque|panneau|sign|certificate|document|stamp|dscn|img_|p\d{6,}|capture|monument aux morts|war memorial|cemetery|cimetiere|musée|musee|intérieur|interieur|gallery|galerie)/i;
+const commonsMatchCache = await readJson(path.join(CACHE_DIR, 'commons-match-v10.json'), {});
+const BAD_COMMONS_FILE = /(map|carte|plan|logo|blason|coat of arms|flag|drapeau|diagram|schema|locator|grave|tomb|headstone|plaque|panneau|sign|certificate|document|stamp|coin|monnaie|médaille|medaille|dscn|img_|p\d{6,}|capture)/i;
 const MATCH_STOP = new Set([
   'de', 'du', 'des', 'les', 'la', 'le', 'd', 'l', 'au', 'aux', 'et', 'a', 'en', 'sur', 'dans',
   'sentier', 'chemin', 'voie', 'parcours', 'circuit', 'balade', 'randonnee', 'itineraire',
@@ -869,20 +911,20 @@ const MATCH_STOP = new Set([
 function significantTokens(text = '') {
   return norm(text)
     .split(' ')
-    .filter((w) => w.length >= 4 && !MATCH_STOP.has(w));
+    .filter((w) => w.length >= 3 && !MATCH_STOP.has(w));
 }
 
 async function fetchCommonsSearchThumb(searchQuery) {
   const srchUrl =
     `https://commons.wikimedia.org/w/api.php` +
     `?action=query&format=json&origin=*` +
-    `&list=search&srnamespace=6&srlimit=8&srsearch=${encodeURIComponent(searchQuery)}`;
+    `&list=search&srnamespace=6&srlimit=10&srsearch=${encodeURIComponent(searchQuery)}`;
   const srchJson = await request(srchUrl, { retries: 2, timeout: 20000 });
   const candidates = (srchJson?.query?.search ?? [])
     .map((r) => String(r?.title || ''))
     .filter((t) => t && !BAD_COMMONS_FILE.test(t));
 
-  for (const fileTitle of candidates.slice(0, 4)) {
+  for (const fileTitle of candidates.slice(0, 5)) {
     const infoUrl =
       `https://commons.wikimedia.org/w/api.php` +
       `?action=query&format=json&origin=*&titles=${encodeURIComponent(fileTitle)}` +
@@ -893,7 +935,7 @@ async function fetchCommonsSearchThumb(searchQuery) {
     const thumb = ii?.thumburl || ii?.url;
     const w = Number(ii?.thumbwidth || ii?.width || 0);
     const h = Number(ii?.thumbheight || ii?.height || 0);
-    if (thumb && w >= 300 && h >= 180) {
+    if (thumb && w >= 240 && h >= 150) {
       const clean = toThumbUrl(thumb);
       if (clean) return clean;
     }
@@ -906,7 +948,22 @@ async function resolveCommonsThumb(titre, communeNom, lat, lon, isBalade = false
   if (key in commonsMatchCache && commonsMatchCache[key]) return commonsMatchCache[key];
 
   try {
-    const radius = isBalade ? 3000 : 1500;
+    const cleanCommune = communeNom.replace(/\b(le|la|les|l')\b/gi, ' ').trim();
+    const keys = significantTokens(titre);
+    const candidateQueries = [
+      `${titre} ${cleanCommune}`,
+      keys.length ? `${keys.slice(0, 3).join(' ')} ${cleanCommune}` : '',
+    ].filter(Boolean);
+
+    for (const q of candidateQueries) {
+      const found = await fetchCommonsSearchThumb(q);
+      if (found) {
+        commonsMatchCache[key] = found;
+        return found;
+      }
+    }
+
+    const radius = isBalade ? 3000 : 1200;
     const geoUrl =
       `https://commons.wikimedia.org/w/api.php` +
       `?action=query&format=json&origin=*` +
@@ -921,27 +978,12 @@ async function resolveCommonsThumb(titre, communeNom, lat, lon, isBalade = false
       const thumb = ii?.thumburl || ii?.url;
       const w = Number(ii?.thumbwidth || ii?.width || 0);
       const h = Number(ii?.thumbheight || ii?.height || 0);
-      if (thumb && w >= 300 && h >= 180) {
+      if (thumb && w >= 240 && h >= 150) {
         const clean = toThumbUrl(thumb);
         if (clean) {
           commonsMatchCache[key] = clean;
           return clean;
         }
-      }
-    }
-
-    const cleanCommune = communeNom.replace(/\b(le|la|les|l')\b/gi, ' ').trim();
-    const keys = significantTokens(titre);
-    const candidateQueries = [
-      keys.length ? `${keys.slice(0, 3).join(' ')} ${cleanCommune} Somme` : '',
-      `${cleanCommune} Somme`,
-    ].filter(Boolean);
-
-    for (const q of candidateQueries) {
-      const found = await fetchCommonsSearchThumb(q);
-      if (found) {
-        commonsMatchCache[key] = found;
-        return found;
       }
     }
 
@@ -1124,7 +1166,7 @@ await writeJsonAtomic(path.join(CACHE_DIR, 'communes.json'), communeCache);
 await writeJsonAtomic(path.join(CACHE_DIR, 'communes-by-name.json'), communeByNameCache);
 await writeJsonAtomic(path.join(CACHE_DIR, 'osm-geom.json'), osmGeomCache);
 await writeJsonAtomic(path.join(CACHE_DIR, 'waypoint-geo.json'), waypointGeoCache);
-await writeJsonAtomic(path.join(CACHE_DIR, 'commons-match-v8.json'), commonsMatchCache);
+await writeJsonAtomic(path.join(CACHE_DIR, 'commons-match-v10.json'), commonsMatchCache);
 await writeJsonAtomic(path.join(CACHE_DIR, 'wiki-extracts-v3.json'), wikiExtractCache);
 
 const seenIds = new Set();
