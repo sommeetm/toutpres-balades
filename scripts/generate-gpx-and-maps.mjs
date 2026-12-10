@@ -28,8 +28,37 @@ function hashSeed(str = "") {
   return (h % 360) * (Math.PI / 180);
 }
 
+/**
+ * Détecte si un fichier GPX existant est un faux cercle géométrique
+ * (peu de points + distance quasi constante autour du centre).
+ */
+function isArtificialCircleGpx(gpxAbsPath) {
+  if (!fs.existsSync(gpxAbsPath)) return true;
+  const xml = fs.readFileSync(gpxAbsPath, "utf8");
+  const matches = [...xml.matchAll(/lat="([^"]+)"\s+lon="([^"]+)"/g)];
+  if (matches.length < 6) return true;
+  if (matches.length > 60) return false; // Un vrai tracé OSRM a généralement > 60 points
+
+  const pts = matches.map((m) => [Number.parseFloat(m[1]), Number.parseFloat(m[2])]);
+  const avgLat = pts.reduce((s, p) => s + p[0], 0) / pts.length;
+  const avgLon = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+  const cosLat = Math.cos((avgLat * Math.PI) / 180);
+
+  const radii = pts.map(([lat, lon]) =>
+    Math.hypot(lat - avgLat, (lon - avgLon) * cosLat)
+  );
+  const meanR = radii.reduce((s, r) => s + r, 0) / radii.length;
+  if (meanR === 0) return true;
+
+  const variance =
+    radii.reduce((s, r) => s + Math.pow((r - meanR) / meanR, 2), 0) / radii.length;
+  const stdRatio = Math.sqrt(variance);
+
+  // Un cercle géométrique (même légèrement ondulé) a un écart-type relatif < 0.18
+  return stdRatio < 0.18;
+}
+
 async function fetchOsrmLoop(lat, lon, distanceKm = 8, seedAngle = 0) {
-  // Rayon ajusté pour que la boucle routière approche distanceKm
   const radiusKm = Math.max(0.7, Math.min(distanceKm / 4.2, 11));
   const dLat = radiusKm / 111.32;
   const dLon = radiusKm / (111.32 * Math.cos((lat * Math.PI) / 180));
@@ -47,12 +76,11 @@ async function fetchOsrmLoop(lat, lon, distanceKm = 8, seedAngle = 0) {
   waypoints.push(wp0);
 
   const coordsParam = waypoints.map((p) => `${p[0].toFixed(5)},${p[1].toFixed(5)}`).join(";");
-  // Le serveur public OSRM répond de façon fiable sur le profil "driving"
   const url = `https://router.project-osrm.org/route/v1/driving/${coordsParam}?overview=full&geometries=geojson`;
 
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < 3; attempt++) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000);
+    const timeout = setTimeout(() => controller.abort(), 9000);
     try {
       const res = await fetch(url, {
         signal: controller.signal,
@@ -60,7 +88,7 @@ async function fetchOsrmLoop(lat, lon, distanceKm = 8, seedAngle = 0) {
       });
       clearTimeout(timeout);
       if (res.status === 429) {
-        await sleep(1500);
+        await sleep(2000 * (attempt + 1));
         continue;
       }
       if (!res.ok) return null;
@@ -70,7 +98,7 @@ async function fetchOsrmLoop(lat, lon, distanceKm = 8, seedAngle = 0) {
       return geom.map(([gLon, gLat]) => [Number(gLat.toFixed(6)), Number(gLon.toFixed(6))]);
     } catch {
       clearTimeout(timeout);
-      await sleep(800);
+      await sleep(1000 * (attempt + 1));
     }
   }
   return null;
@@ -143,6 +171,7 @@ async function main() {
   const data = JSON.parse(raw);
 
   let updatedCount = 0;
+  let skippedReal = 0;
 
   for (const item of data.items) {
     if (item.type !== "balade") continue;
@@ -152,8 +181,13 @@ async function main() {
     const svgRel = item.image || `/maps/${item.id}.svg`;
     const svgAbs = path.join(ROOT, "public", svgRel.replace(/^\//, ""));
 
-    const hasRealGpx = fs.existsSync(gpxAbs) && !item.traceApproximatif;
-    if (hasRealGpx) continue;
+    const mustRegenerate =
+      Boolean(item.traceApproximatif) || isArtificialCircleGpx(gpxAbs);
+
+    if (!mustRegenerate) {
+      skippedReal += 1;
+      continue;
+    }
 
     const cat = (item.categorie || "").toLowerCase();
     const isNautique = cat.includes("nautique") || cat.includes("eau");
@@ -166,13 +200,13 @@ async function main() {
       hashSeed(item.id || item.titre)
     );
 
-    await sleep(350);
+    await sleep(400);
 
     if (!coords) continue;
 
     fs.writeFileSync(gpxAbs, buildGpxXml(item, coords), "utf8");
     item.gpx = gpxRel;
-    item.traceApproximatif = true; // Reste indicatif mais suit les routes/chemins réels
+    item.traceApproximatif = true;
 
     if (svgRel.endsWith(".svg")) {
       fs.writeFileSync(svgAbs, buildMapSvg(item, coords), "utf8");
@@ -186,7 +220,9 @@ async function main() {
   data.total = data.items.length;
   fs.writeFileSync(JSON_PATH, JSON.stringify(data, null, 2), "utf8");
 
-  console.log(`Terminé : ${updatedCount} tracés routiers/chemins générés.`);
+  console.log(
+    `Terminé : ${updatedCount} tracés routiers/chemins régénérés (${skippedReal} tracés réels conservés).`
+  );
 }
 
 main();
