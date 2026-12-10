@@ -12,6 +12,8 @@ export interface LieuOuBalade {
   description?: string;
   descriptionDetaillee?: string;
   image?: string;
+  gpx?: string;
+  traceApproximatif?: boolean;
   source: string;
 }
 
