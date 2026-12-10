@@ -56,7 +56,7 @@ export default function CarteBalades({ items, selectedId, onSelect }: CarteBalad
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const planLayerRef = useRef<L.TileLayer | null>(null);
-  const satelliteGroupRef = useRef<L.LayerGroup | null>(null);
+  const satelliteLayerRef = useRef<L.TileLayer | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
   const villagesLayerRef = useRef<L.LayerGroup | null>(null);
   const routeLayerRef = useRef<L.LayerGroup | null>(null);
@@ -66,7 +66,7 @@ export default function CarteBalades({ items, selectedId, onSelect }: CarteBalad
   const [showVillages, setShowVillages] = useState<boolean>(true);
   const [traceNotice, setTraceNotice] = useState<string | null>(null);
 
-  // Initialisation de la carte et des fonds de carte
+  // Initialisation de la carte et des fonds de carte (sans clé API)
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
@@ -76,39 +76,23 @@ export default function CarteBalades({ items, selectedId, onSelect }: CarteBalad
       scrollWheelZoom: false,
     });
 
-    // Fond Plan clair et détaillé (noms de villages, routes, relief doux)
-    const planLayer = L.tileLayer(
-      "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-      {
-        attribution:
-          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
-        subdomains: "abcd",
-        maxZoom: 19,
-      }
-    );
+    const planLayer = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      maxZoom: 18,
+    });
 
-    // Fond Satellite + calque hybride noms de communes/villages et routes
-    const satelliteBase = L.tileLayer(
+    const satelliteLayer = L.tileLayer(
       "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
       {
         attribution: "Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics",
         maxZoom: 18,
       }
     );
-    const hybridLabels = L.tileLayer(
-      "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png",
-      {
-        subdomains: "abcd",
-        maxZoom: 19,
-        pane: "overlayPane",
-      }
-    );
-    const satelliteGroup = L.layerGroup([satelliteBase, hybridLabels]);
 
     planLayer.addTo(map);
 
     planLayerRef.current = planLayer;
-    satelliteGroupRef.current = satelliteGroup;
+    satelliteLayerRef.current = satelliteLayer;
     villagesLayerRef.current = L.layerGroup().addTo(map);
     routeLayerRef.current = L.layerGroup().addTo(map);
     markersLayerRef.current = L.layerGroup().addTo(map);
@@ -120,18 +104,18 @@ export default function CarteBalades({ items, selectedId, onSelect }: CarteBalad
     };
   }, []);
 
-  // Bascule entre Plan et Satellite
+  // Bascule entre Plan (OpenStreetMap) et Satellite (Esri)
   useEffect(() => {
     const map = mapRef.current;
     const planLayer = planLayerRef.current;
-    const satelliteGroup = satelliteGroupRef.current;
-    if (!map || !planLayer || !satelliteGroup) return;
+    const satelliteLayer = satelliteLayerRef.current;
+    if (!map || !planLayer || !satelliteLayer) return;
 
     if (mapMode === "satellite") {
       if (map.hasLayer(planLayer)) map.removeLayer(planLayer);
-      if (!map.hasLayer(satelliteGroup)) satelliteGroup.addTo(map);
+      if (!map.hasLayer(satelliteLayer)) satelliteLayer.addTo(map);
     } else {
-      if (map.hasLayer(satelliteGroup)) map.removeLayer(satelliteGroup);
+      if (map.hasLayer(satelliteLayer)) map.removeLayer(satelliteLayer);
       if (!map.hasLayer(planLayer)) planLayer.addTo(map);
     }
   }, [mapMode]);
@@ -158,7 +142,7 @@ export default function CarteBalades({ items, selectedId, onSelect }: CarteBalad
     }
 
     const placed: [number, number][] = [];
-    const minDegDist = 0.032; // Évite la superposition des noms de villages trop proches
+    const minDegDist = 0.032;
 
     for (const [name, info] of byCommune.entries()) {
       const lat = info.latSum / info.count;
@@ -172,13 +156,13 @@ export default function CarteBalades({ items, selectedId, onSelect }: CarteBalad
 
       const labelStyle =
         mapMode === "satellite"
-          ? "background:rgba(15,23,42,0.72);color:#FFFFFF;border:1px solid rgba(255,255,255,0.28);"
-          : "background:rgba(255,255,255,0.88);color:#1B2A3A;border:1px solid rgba(27,42,58,0.16);";
+          ? "background:rgba(15,23,42,0.78);color:#FFFFFF;border:1px solid rgba(255,255,255,0.32);"
+          : "background:rgba(255,255,255,0.92);color:#1B2A3A;border:1px solid rgba(27,42,58,0.18);";
 
       const icon = L.divIcon({
         className: "",
         iconSize: [0, 0],
-        html: `<div style="transform:translate(-50%,-135%);white-space:nowrap;pointer-events:none;font-size:11px;font-weight:700;padding:1px 6px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.14);${labelStyle}">${name}</div>`,
+        html: `<div style="transform:translate(-50%,-135%);white-space:nowrap;pointer-events:none;font-size:11px;font-weight:700;padding:1px 6px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.16);${labelStyle}">${name}</div>`,
       });
 
       L.marker([lat, lon], { icon, interactive: false, keyboard: false }).addTo(vLayer);
@@ -296,7 +280,6 @@ export default function CarteBalades({ items, selectedId, onSelect }: CarteBalad
         return;
       }
 
-      // Contour blanc sous la ligne pour une lisibilité parfaite aussi en vue satellite
       L.polyline(coords, {
         color: "#FFFFFF",
         weight: 7,
@@ -311,7 +294,6 @@ export default function CarteBalades({ items, selectedId, onSelect }: CarteBalad
         dashArray: isApprox ? "8 6" : undefined,
       }).addTo(routeLayer);
 
-      // Marqueur départ
       L.circleMarker(coords[0], {
         radius: 6,
         fillColor: "#16A34A",
@@ -322,7 +304,6 @@ export default function CarteBalades({ items, selectedId, onSelect }: CarteBalad
         .bindTooltip("Départ")
         .addTo(routeLayer);
 
-      // Marqueur arrivée si parcours linéaire
       const endPt = coords[coords.length - 1];
       const distEnd = Math.hypot(endPt[0] - coords[0][0], endPt[1] - coords[0][1]);
       if (distEnd > 0.002) {
@@ -362,7 +343,6 @@ export default function CarteBalades({ items, selectedId, onSelect }: CarteBalad
       )}
 
       <div className="relative">
-        {/* Sélecteur de calques façon Google Maps en haut à droite */}
         <div
           className="absolute right-3 top-3 z-[800] flex flex-wrap items-center gap-1.5 rounded-control border border-line bg-surface/95 p-1 shadow-card backdrop-blur-sm"
           role="group"
