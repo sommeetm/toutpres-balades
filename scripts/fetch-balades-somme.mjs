@@ -3,7 +3,7 @@
 // Node 20+, aucune dépendance externe.
 //
 // Variables : DATATOURISME_API_KEY, REF_LAT, REF_LON, MIN_ITEMS (40), MAX_ITEMS (600),
-//             CACHE_TTL_H (144), CONTACT (URL ou e-mail placé dans le User-Agent)
+//             MAX_ROUTES (220), CACHE_TTL_H (144), CONTACT (URL ou e-mail dans le User-Agent)
 
 import { mkdir, readFile, writeFile, rename, unlink } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -21,8 +21,9 @@ const REF = { lat: Number(env.REF_LAT || 49.8942), lon: Number(env.REF_LON || 2.
 const BBOX = { s: 49.55, w: 1.37, n: 50.4, e: 3.25 };
 const MIN_ITEMS = Number(env.MIN_ITEMS || 40);
 const MAX_ITEMS = Number(env.MAX_ITEMS || 600);
+const MAX_ROUTES = Number(env.MAX_ROUTES || 220);
 const TTL = Number(env.CACHE_TTL_H || 144) * 3600e3;
-const UA = `ToutPresSomme/2.0 (${env.CONTACT || 'https://toutpres.org'}) node/${process.versions.node}`;
+const UA = `ToutPresSomme/2.1 (${env.CONTACT || 'https://toutpres.org'}) node/${process.versions.node}`;
 
 const CAT = {
   unesco: 'Site UNESCO & patrimoine majeur',
@@ -38,7 +39,6 @@ const CAT = {
 const CAT_ORDER = Object.values(CAT);
 const BALADE = new Set([CAT.rando, CAT.velo, CAT.eau, CAT.nature]);
 
-// Contour simplifié de la Somme (source : gregoiredavid/france-geojson), utilisé si le réseau échoue.
 const FALLBACK_CONTOUR = [[[1.382,50.066],[1.453,50.108],[1.483,50.172],[1.527,50.208],[1.565,50.217],[1.596,50.185],[1.684,50.183],[1.663,50.214],[1.616,50.22],[1.592,50.256],[1.549,50.26],[1.538,50.283],[1.556,50.361],[1.626,50.366],[1.665,50.33],[1.779,50.362],[1.908,50.312],[1.954,50.329],[1.962,50.312],[1.931,50.299],[2.076,50.252],[2.064,50.234],[2.088,50.2],[2.129,50.21],[2.15,50.19],[2.27,50.229],[2.328,50.213],[2.315,50.235],[2.333,50.238],[2.359,50.206],[2.403,50.234],[2.451,50.231],[2.496,50.195],[2.389,50.155],[2.375,50.109],[2.419,50.088],[2.455,50.131],[2.515,50.141],[2.533,50.114],[2.557,50.143],[2.587,50.137],[2.576,50.113],[2.705,50.081],[2.719,50.088],[2.696,50.102],[2.717,50.128],[2.78,50.111],[2.743,50.048],[2.753,50.039],[2.848,50.078],[2.878,50.042],[2.85,50.029],[2.864,50.02],[2.945,50.054],[2.972,50.042],[3.014,50.059],[3.09,50.054],[3.119,50.026],[3.167,50.021],[3.156,49.992],[3.193,49.977],[3.123,49.924],[3.113,49.878],[3.07,49.873],[3.086,49.844],[3.055,49.832],[3.085,49.818],[3.086,49.792],[3.061,49.781],[3.1,49.766],[3.121,49.706],[3.084,49.691],[3.083,49.712],[3.052,49.714],[3.055,49.694],[3.026,49.68],[2.977,49.705],[2.948,49.694],[2.955,49.665],[2.913,49.71],[2.894,49.699],[2.882,49.714],[2.866,49.702],[2.889,49.671],[2.861,49.685],[2.846,49.659],[2.797,49.661],[2.787,49.612],[2.688,49.625],[2.65,49.572],[2.629,49.582],[2.626,49.611],[2.571,49.597],[2.566,49.619],[2.505,49.639],[2.478,49.621],[2.436,49.656],[2.371,49.656],[2.247,49.702],[2.065,49.683],[2.035,49.711],[1.971,49.72],[1.949,49.701],[1.933,49.72],[1.894,49.699],[1.849,49.702],[1.821,49.723],[1.839,49.739],[1.758,49.781],[1.713,49.886],[1.678,49.918],[1.603,49.943],[1.455,50.038],[1.449,50.069],[1.382,50.066]]];
 
 /* ───────────────────────── Utilitaires ───────────────────────── */
@@ -54,6 +54,20 @@ const makeId = (title, key) => `${norm(title).replace(/ /g, '-').slice(0, 60) ||
 const xml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
 const inBox = ([lon, lat]) => lat >= BBOX.s && lat <= BBOX.n && lon >= BBOX.w && lon <= BBOX.e;
 const summarize = (s) => (s.length <= 220 ? s : `${s.slice(0, 219).replace(/\s+\S*$/, '')}…`);
+
+async function runPool(list, concurrency, fn) {
+  const results = new Array(list.length);
+  let idx = 0;
+  await Promise.all(
+    Array.from({ length: Math.min(concurrency, list.length) }, async () => {
+      while (idx < list.length) {
+        const cur = idx++;
+        results[cur] = await fn(list[cur], cur);
+      }
+    })
+  );
+  return results;
+}
 
 function parseNum(v) {
   if (typeof v === 'number') return Number.isFinite(v) ? v : NaN;
@@ -80,7 +94,7 @@ async function writeAtomic(file, content) {
 
 const lastCall = new Map();
 
-async function http(url, { method = 'GET', headers = {}, body, timeout = 30000, retries = 2, gap = 200 } = {}) {
+async function http(url, { method = 'GET', headers = {}, body, timeout = 25000, retries = 1, gap = 120 } = {}) {
   const host = new URL(url).host;
   let error;
   for (let i = 0; i <= retries; i++) {
@@ -104,7 +118,7 @@ async function http(url, { method = 'GET', headers = {}, body, timeout = 30000, 
     } catch (e) {
       error = e;
       if (e.fatal || i === retries) break;
-      await sleep(1500 * 2 ** i);
+      await sleep(900 * 2 ** i);
     } finally {
       lastCall.set(host, Date.now());
     }
@@ -122,7 +136,7 @@ async function cached(url, opts = {}, ttl = TTL) {
     await writeAtomic(file, JSON.stringify({ at: Date.now(), data }));
     return data;
   } catch (e) {
-    if (old) { console.warn(`  cache périmé réutilisé (${new URL(url).host}) : ${e.message}`); return old.data; }
+    if (old) { return old.data; }
     throw e;
   }
 }
@@ -181,14 +195,15 @@ function labelCommuneNear({ lat, lon }) {
 }
 
 async function communeAt(lat, lon) {
+  const near = nearestCommune(lat, lon);
+  if (near.c && near.d < 3.5 && inSomme([lon, lat])) return labelCommune(near.c);
   const url = `https://geo.api.gouv.fr/communes?lat=${lat.toFixed(4)}&lon=${lon.toFixed(4)}&fields=nom,code,codesPostaux`;
-  const res = await attempt('Géocodage inverse', () => cached(url, { gap: 40 }, TTL * 5), null);
+  const res = await attempt('Géocodage inverse', () => cached(url, { gap: 40, retries: 0, timeout: 12000 }, TTL * 5), null);
   if (res) {
     const c = res[0];
     return c?.code?.startsWith('80') ? labelCommune({ nom: c.nom, code: c.code, cps: c.codesPostaux || [] }) : null;
   }
-  const near = nearestCommune(lat, lon);
-  return near.d < 4 && inSomme([lon, lat]) ? labelCommune(near.c) : null;
+  return near.c && near.d < 7 ? labelCommune(near.c) : null;
 }
 
 async function geocodeName(name) {
@@ -198,7 +213,7 @@ async function geocodeName(name) {
   if (local) return [local.lon, local.lat];
   if (n.length < 4) return null;
   const url = `https://geo.api.gouv.fr/communes?nom=${encodeURIComponent(name)}&fields=nom,centre&boost=population&limit=5`;
-  const res = await attempt('Géocodage', () => cached(url, { gap: 40 }), []);
+  const res = await attempt('Géocodage', () => cached(url, { gap: 40, retries: 0, timeout: 12000 }), []);
   const hit = arr(res).find((c) => norm(c.nom) === n && c.centre);
   return hit && km(REF, { lon: hit.centre.coordinates[0], lat: hit.centre.coordinates[1] }) < 130
     ? hit.centre.coordinates : null;
@@ -310,7 +325,7 @@ async function wikipediaImages(items) {
     const url = 'https://fr.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1'
       + `&prop=pageimages&piprop=thumbnail%7Cname&pithumbsize=${WIDTH}&pilimit=50`
       + `&titles=${encodeURIComponent(batch.map((b) => b.wpTitle).join('|'))}`;
-    const res = await attempt('Pageimages', () => cached(url, { gap: 500 }), null);
+    const res = await attempt('Pageimages', () => cached(url, { gap: 300, retries: 0 }), null);
     if (!res?.query) continue;
     const alias = new Map([...arr(res.query.normalized), ...arr(res.query.redirects)].map((r) => [r.from, r.to]));
     const pages = new Map(arr(res.query.pages).map((p) => [p.title, p]));
@@ -332,7 +347,7 @@ async function commonsImage(item) {
   const q = `"${item.titre.replace(/"/g, '')}" ${commune}`;
   const url = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search'
     + `&gsrnamespace=6&gsrlimit=6&prop=imageinfo&iiprop=url&iiurlwidth=${WIDTH}&gsrsearch=${encodeURIComponent(q)}`;
-  const res = await attempt('Commons', () => cached(url, { gap: 600 }), null);
+  const res = await attempt('Commons', () => cached(url, { gap: 350, retries: 0, timeout: 15000 }), null);
   const hit = arr(res?.query?.pages).sort((a, b) => a.index - b.index).find((p) => {
     const n = norm(p.title);
     return PHOTO_RE.test(p.title) && words.every((w) => n.includes(w)) && n.includes(norm(commune));
@@ -347,7 +362,7 @@ const DT = 'https://api.datatourisme.fr/v1';
 async function fromDatatourisme() {
   const key = env.DATATOURISME_API_KEY;
   if (!key) { console.warn('⚠ DATATOURISME_API_KEY absente : source ignorée'); return []; }
-  const opts = { headers: { 'X-API-Key': key }, gap: 200 };
+  const opts = { headers: { 'X-API-Key': key }, gap: 120, retries: 1 };
   const filters = [
     `filters=${encodeURIComponent('isLocatedAt.address.hasAddressCity.isPartOfDepartment.insee[eq]=80')}`,
     `filters=${encodeURIComponent('isLocatedAt.address.postalCode[prefix]=80')}`,
@@ -375,7 +390,6 @@ async function fromDatatourisme() {
 
   const items = [];
   const rejected = { titre: 0, type: 0, lieu: 0 };
-  let details = 0;
   for (const o of objects) {
     const titre = cap(text(o.label ?? o['rdfs:label'] ?? o.nom ?? o.title ?? o.name));
     if (!titre) { rejected.titre++; continue; }
@@ -388,32 +402,45 @@ async function fromDatatourisme() {
     const pos = findCoords(o.isLocatedAt ?? o) ?? (place && { lat: place.lat, lon: place.lon });
     if (!pos || !inBox([pos.lon, pos.lat])) { rejected.lieu++; continue; }
 
-    let full = o;
-    if (route && o.uuid && details < 200) {
-      details++;
-      full = await attempt(`Détail ${titre}`, () => cached(`${DT}/catalog/${o.uuid}?lang=fr`, opts), o);
-    }
-    const descs = arr(full.hasDescription ?? full['dc:description']);
+    const descs = arr(o.hasDescription ?? o['dc:description']);
     const long = descs.map((d) => text(d.description ?? d)).find(Boolean) || '';
     const short = descs.map((d) => text(d.shortDescription)).find(Boolean) || long;
 
     let image = null, gpxUrl = null;
-    walk(full.hasMainRepresentation ?? full.hasRepresentation, (n) => {
+    walk(o.hasMainRepresentation ?? o.hasRepresentation, (n) => {
       if (typeof n === 'string' && /^https:\/\/.*\.(jpe?g|png|webp)(\?|$)/i.test(n)) image ||= n;
     });
-    walk(full, (n) => { if (typeof n === 'string' && /^https?:\/\/.*\.gpx(\?|$)/i.test(n)) gpxUrl ||= n; });
+    walk(o, (n) => { if (typeof n === 'string' && /^https?:\/\/.*\.gpx(\?|$)/i.test(n)) gpxUrl ||= n; });
 
-    const meters = parseNum(arr(full.tourDistance)[0]);
+    const meters = parseNum(arr(o.tourDistance)[0]);
     items.push({
-      key: `dt:${o.uuid ?? o.uri ?? o['@id'] ?? titre}`, titre, route,
+      key: `dt:${o.uuid ?? o.uri ?? o['@id'] ?? titre}`,
+      uuid: o.uuid,
+      titre,
+      route,
       categorie: route ? routeCategory(`${types} ${titre}`) : placeCategory(titre, types),
       lat: pos.lat, lon: pos.lon, short, long, image: route ? null : image, gpxUrl,
       longueurKm: meters > 0 ? meters / 1000 : null,
       sources: ['DATAtourisme / Offices de Tourisme'], rank: 80,
     });
   }
+
+  // Détail DATAtourisme uniquement pour les itinéraires retenus (par petits lots)
+  const routeItems = items.filter((i) => i.route && i.uuid).slice(0, 120);
+  await runPool(routeItems, 6, async (item) => {
+    const full = await attempt(`Détail ${item.titre}`, () => cached(`${DT}/catalog/${item.uuid}?lang=fr`, { ...opts, retries: 0, timeout: 15000 }), null);
+    if (!full) return;
+    const descs = arr(full.hasDescription ?? full['dc:description']);
+    const long = descs.map((d) => text(d.description ?? d)).find(Boolean) || '';
+    const short = descs.map((d) => text(d.shortDescription)).find(Boolean) || long;
+    if (long) item.long ||= long;
+    if (short) item.short ||= short;
+    walk(full, (n) => { if (typeof n === 'string' && /^https?:\/\/.*\.gpx(\?|$)/i.test(n)) item.gpxUrl ||= n; });
+    const meters = parseNum(arr(full.tourDistance)[0]);
+    if (meters > 0 && !item.longueurKm) item.longueurKm = meters / 1000;
+  });
+
   console.log(`DATAtourisme : ${items.length} retenus · rejets ${JSON.stringify(rejected)}`);
-  if (!items.length && objects[0]) console.warn(`  Structure reçue : ${JSON.stringify(objects[0]).slice(0, 900)}`);
   return items;
 }
 
@@ -427,10 +454,10 @@ const fromMerc = ([x, y]) => (Math.abs(x) <= 180 && Math.abs(y) <= 90 ? [x, y]
 async function wmtList(theme, box, depth, found) {
   const [x1, y1] = toMerc(box.w, box.s), [x2, y2] = toMerc(box.e, box.n);
   const url = `https://${theme}.waymarkedtrails.org/api/v1/list/by_area?limit=100&bbox=${[x1, y1, x2, y2].map(Math.round).join(',')}`;
-  const res = await attempt(`Waymarked ${theme}`, () => cached(url, { gap: 600 }), null);
+  const res = await attempt(`Waymarked ${theme}`, () => cached(url, { gap: 300, retries: 0 }), null);
   const results = arr(res?.results);
   for (const r of results) found.set(r.id, { ...r, theme });
-  if (results.length >= 100 && depth < 3) {
+  if (results.length >= 100 && depth < 2) {
     const mx = (box.w + box.e) / 2, my = (box.s + box.n) / 2;
     for (const q of [{ w: box.w, s: box.s, e: mx, n: my }, { w: mx, s: box.s, e: box.e, n: my },
       { w: box.w, s: my, e: mx, n: box.n }, { w: mx, s: my, e: box.e, n: box.n }]) {
@@ -469,7 +496,7 @@ function lineStrings(node) {
 
 async function wmtGeometry(item) {
   const base = `https://${item.theme}.waymarkedtrails.org/api/v1/details/relation/${item.relationId}`;
-  const info = await attempt(`Détail ${item.relationId}`, () => cached(base, { gap: 400, retries: 1 }), null);
+  const info = await attempt(`Détail ${item.relationId}`, () => cached(base, { gap: 250, retries: 0, timeout: 15000 }), null);
   if (info) {
     const meters = parseNum(info.official_length ?? info.route?.length);
     if (meters > 0) item.longueurKm = meters / 1000;
@@ -477,7 +504,7 @@ async function wmtGeometry(item) {
     const segs = lineStrings(info.route);
     if (segs.length) return segs;
   }
-  const geo = await attempt(`Géométrie ${item.relationId}`, () => cached(`${base}/geometry/geojson`, { gap: 400, retries: 0 }), null);
+  const geo = await attempt(`Géométrie ${item.relationId}`, () => cached(`${base}/geometry/geojson`, { gap: 250, retries: 0, timeout: 15000 }), null);
   return geo ? lineStrings(geo) : [];
 }
 
@@ -494,8 +521,8 @@ async function overpass(query) {
   for (const url of OVERPASS) {
     try {
       const res = await cached(url, {
-        method: 'POST', body: `data=${encodeURIComponent(`[out:json][timeout:30];${query}`)}`,
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, timeout: 45000, retries: 0, gap: 1500,
+        method: 'POST', body: `data=${encodeURIComponent(`[out:json][timeout:25];${query}`)}`,
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, timeout: 35000, retries: 0, gap: 1200,
       });
       if (res.remark && /error|timed out/i.test(res.remark) && !res.elements?.length) throw new Error(res.remark);
       return res.elements || [];
@@ -507,8 +534,8 @@ async function overpass(query) {
 async function fromOverpass() {
   const b = `(${BBOX.s},${BBOX.w},${BBOX.n},${BBOX.e})`;
   const queries = [
-    ['route', `relation["route"~"^(hiking|foot)$"]["name"]${b};out center tags 300;`],
-    ['route', `relation["route"~"^(bicycle|mtb|canoe)$"]["name"]${b};out center tags 200;`],
+    ['route', `relation["route"~"^(hiking|foot)$"]["name"]${b};out center tags 200;`],
+    ['route', `relation["route"~"^(bicycle|mtb|canoe)$"]["name"]${b};out center tags 150;`],
     ['nature', `nwr["leisure"="nature_reserve"]["name"]${b};out center tags 150;`],
     ['vue', `node["tourism"="viewpoint"]["name"]${b};out tags center 150;`],
   ];
@@ -562,7 +589,7 @@ async function sparql(clause) {
     OPTIONAL { ?wp schema:about ?item ; schema:isPartOf <https://fr.wikipedia.org/> }
   }`;
   const res = await cached('https://query.wikidata.org/sparql', {
-    method: 'POST', body: `query=${encodeURIComponent(query)}`, timeout: 90000, gap: 2000,
+    method: 'POST', body: `query=${encodeURIComponent(query)}`, timeout: 75000, gap: 1500,
     headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/sparql-results+json' },
   });
   return res.results.bindings;
@@ -615,7 +642,7 @@ async function fromCulture() {
   ]) {
     for (let offset = 0; offset < 2000; offset += 100) {
       const url = `https://data.culture.gouv.fr/api/explore/v2.1/catalog/datasets/${dataset}/records?limit=100&offset=${offset}&where=${encodeURIComponent('"Somme"')}`;
-      const res = await attempt(source, () => cached(url, { headers, retries: 1, gap: 1000 }), null);
+      const res = await attempt(source, () => cached(url, { headers, retries: 0, gap: 600, timeout: 15000 }), null);
       for (const r of arr(res?.results)) {
         const titre = cap(r.titre_editorial_de_la_notice || r.appellation_courante || r.nom_officiel || r.denomination_de_l_edifice || r.tico);
         const geo = r.coordonnees_au_format_wgs84 || r.coordonnees || r.geolocalisation || r.geo_point_2d;
@@ -705,7 +732,7 @@ async function buildTrace(item) {
   let segs = [];
   if (item.theme) segs = await wmtGeometry(item);
   if (!segs.length && item.gpxUrl) segs = await attempt('GPX DATAtourisme', async () => {
-    const res = await fetch(item.gpxUrl, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(20000) });
+    const res = await fetch(item.gpxUrl, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(15000) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return (await res.text()).split(/<\/trkseg>|<\/rte>/).map((block) =>
       [...block.matchAll(/<(?:trkpt|rtept)\b[^>]*>/g)].map(([tag]) =>
@@ -789,6 +816,7 @@ function dedupe(items) {
 }
 
 async function main() {
+  const t0 = Date.now();
   await Promise.all([path.dirname(OUT), MAPS, GPX, CACHE].map((d) => mkdir(d, { recursive: true })));
   await loadGeo();
 
@@ -796,29 +824,40 @@ async function main() {
   for (const [name, source] of [['DATAtourisme', fromDatatourisme], ['Waymarked', fromWaymarked], ['Overpass', fromOverpass], ['Wikidata', fromWikidata], ['Culture', fromCulture]]) {
     raw.push(...await attempt(name, source, []));
   }
-  const candidates = dedupe(raw).sort((a, b) => Number(b.route) - Number(a.route) || b.rank - a.rank);
 
-  const items = [];
-  for (const c of candidates) {
-    if (items.length >= MAX_ITEMS) break;
-    if (c.route) {
-      const trace = await buildTrace(c);
-      const start = trace.segs.flat().find(inSomme);
-      if (!start) continue;
-      Object.assign(c, { trace, lon: start[0], lat: start[1] });
-    }
-    const commune = await communeAt(c.lat, c.lon)
-      || (c.route ? labelCommuneNear(c) : null);
-    if (!commune) continue;
-    c.commune = commune;
-    items.push(c);
-  }
+  const deduped = dedupe(raw);
+  const routeCandidates = deduped.filter((c) => c.route).sort((a, b) => b.rank - a.rank).slice(0, MAX_ROUTES);
+  const placeCandidates = deduped.filter((c) => !c.route).sort((a, b) => b.rank - a.rank);
+  const candidates = [...routeCandidates, ...placeCandidates];
+  console.log(`Candidats retenus : ${routeCandidates.length} itinéraires + ${placeCandidates.length} lieux (${Math.round((Date.now() - t0) / 1000)}s)`);
+
+  const resolvedRoutes = await runPool(routeCandidates, 6, async (c) => {
+    const trace = await buildTrace(c);
+    const start = trace.segs.flat().find(inSomme);
+    if (!start) return null;
+    const commune = await communeAt(start[1], start[0]) || labelCommuneNear({ lat: start[1], lon: start[0] });
+    if (!commune) return null;
+    return { ...c, trace, lon: start[0], lat: start[1], commune };
+  });
+
+  const resolvedPlaces = await runPool(placeCandidates, 10, async (c) => {
+    if (c.lat == null || c.lon == null || !inBox([c.lon, c.lat])) return null;
+    const commune = await communeAt(c.lat, c.lon);
+    if (!commune) return null;
+    return { ...c, commune };
+  });
+
+  const items = [...resolvedRoutes.filter(Boolean), ...resolvedPlaces.filter(Boolean)].slice(0, MAX_ITEMS);
+  console.log(`Résolus dans la Somme : ${items.length} fiches (${Math.round((Date.now() - t0) / 1000)}s)`);
 
   await wikipediaImages(items.filter((i) => !i.route));
   let searches = 0;
-  for (const i of items) {
-    if (!i.route && !i.image && searches < 150) { searches++; i.image = await commonsImage(i); }
-  }
+  const needCommons = items.filter((i) => !i.route && !i.image).slice(0, 150);
+  await runPool(needCommons, 6, async (item) => {
+    if (searches >= 150) return;
+    searches++;
+    item.image = await commonsImage(item);
+  });
 
   const files = [];
   const output = items.map((c) => {
@@ -868,7 +907,7 @@ async function main() {
   }
 
   const stats = Object.values(CAT).map((c) => `  ${c} : ${output.filter((i) => i.categorie === c).length}`);
-  console.log(`✔ ${output.length} fiches écrites (${output.filter((i) => i.traceApproximatif).length} tracés indicatifs)\n${stats.join('\n')}`);
+  console.log(`✔ ${output.length} fiches écrites en ${Math.round((Date.now() - t0) / 1000)}s (${output.filter((i) => i.traceApproximatif).length} tracés indicatifs)\n${stats.join('\n')}`);
 }
 
 main().catch((e) => { console.error(e); process.exitCode = 1; });
