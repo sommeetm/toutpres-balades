@@ -4,32 +4,19 @@ import { useEffect, useMemo, useState } from "react";
 import { Route, Satellite } from "lucide-react";
 import type { LieuOuBalade } from "@/types/balade";
 
-function lonToTileX(lon: number, z: number): number {
-  return ((lon + 180) / 360) * Math.pow(2, z);
+const TILE_SIZE = 256;
+
+function lonToWorldX(lon: number, z: number): number {
+  return ((lon + 180) / 360) * TILE_SIZE * Math.pow(2, z);
 }
 
-function latToTileY(lat: number, z: number): number {
+function latToWorldY(lat: number, z: number): number {
   const rad = (lat * Math.PI) / 180;
   return (
     ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) *
+    TILE_SIZE *
     Math.pow(2, z)
   );
-}
-
-function tileXToLon(x: number, z: number): number {
-  return (x / Math.pow(2, z)) * 360 - 180;
-}
-
-function tileYToLat(y: number, z: number): number {
-  const n = Math.PI - (2 * Math.PI * y) / Math.pow(2, z);
-  return (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
-}
-
-function chooseZoom(distanceKm = 8): number {
-  if (distanceKm >= 45) return 11;
-  if (distanceKm >= 20) return 12;
-  if (distanceKm >= 8) return 13;
-  return 14;
 }
 
 function parseGpxCoords(xmlText: string): [number, number][] {
@@ -77,37 +64,6 @@ export default function VignetteSatellite({
   const [tileError, setTileError] = useState(false);
   const [fallbackError, setFallbackError] = useState(false);
 
-  const zoom = useMemo(() => chooseZoom(item.distanceKm), [item.distanceKm]);
-
-  const grid = useMemo(() => {
-    const centerX = lonToTileX(item.lon, zoom);
-    const centerY = latToTileY(item.lat, zoom);
-    const startX = Math.floor(centerX - 1);
-    const startY = Math.floor(centerY - 1);
-
-    const tiles: { x: number; y: number; leftPct: number; topPct: number; url: string }[] = [];
-    for (let dy = 0; dy < 2; dy++) {
-      for (let dx = 0; dx < 2; dx++) {
-        const tx = startX + dx;
-        const ty = startY + dy;
-        tiles.push({
-          x: tx,
-          y: ty,
-          leftPct: dx * 50,
-          topPct: dy * 50,
-          url: `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${zoom}/${ty}/${tx}`,
-        });
-      }
-    }
-
-    const minLon = tileXToLon(startX, zoom);
-    const maxLon = tileXToLon(startX + 2, zoom);
-    const maxLat = tileYToLat(startY, zoom);
-    const minLat = tileYToLat(startY + 2, zoom);
-
-    return { tiles, minLon, maxLon, minLat, maxLat };
-  }, [item.lat, item.lon, zoom]);
-
   useEffect(() => {
     setTileError(false);
     setFallbackError(false);
@@ -146,28 +102,110 @@ export default function VignetteSatellite({
     };
   }, [item.id, item.gpx, item.type, item.lat, item.lon, item.distanceKm]);
 
-  const svgOverlay = useMemo(() => {
-    const project = (lat: number, lon: number) => {
-      const x = ((lon - grid.minLon) / Math.max(grid.maxLon - grid.minLon, 1e-6)) * 512;
-      const y = ((grid.maxLat - lat) / Math.max(grid.maxLat - grid.minLat, 1e-6)) * 512;
-      return [x, y] as const;
+  // Scène de référence en 640x360 (ratio 16/9) alignée sur Web Mercator
+  const scene = useMemo(() => {
+    const VIEW_W = 640;
+    const VIEW_H = 360;
+    const PAD_X = 48;
+    const PAD_Y = 38;
+
+    const sourcePoints: [number, number][] =
+      traceCoords && traceCoords.length >= 2 ? traceCoords : [[item.lat, item.lon]];
+
+    // Choix du meilleur zoom entier pour que le tracé tienne dans (VIEW_W - 2*PAD_X, VIEW_H - 2*PAD_Y)
+    let bestZoom = 13;
+    for (let z = 15; z >= 9; z--) {
+      let minX = Infinity;
+      let maxX = -Infinity;
+      let minY = Infinity;
+      let maxY = -Infinity;
+
+      for (const [lat, lon] of sourcePoints) {
+        const wx = lonToWorldX(lon, z);
+        const wy = latToWorldY(lat, z);
+        if (wx < minX) minX = wx;
+        if (wx > maxX) maxX = wx;
+        if (wy < minY) minY = wy;
+        if (wy > maxY) maxY = wy;
+      }
+
+      const spanW = Math.max(maxX - minX, 1);
+      const spanH = Math.max(maxY - minY, 1);
+
+      if (spanW <= VIEW_W - PAD_X * 2 && spanH <= VIEW_H - PAD_Y * 2) {
+        bestZoom = z;
+        break;
+      }
+      bestZoom = z;
+    }
+
+    let minWx = Infinity;
+    let maxWx = -Infinity;
+    let minWy = Infinity;
+    let maxWy = -Infinity;
+
+    const worldPoints = sourcePoints.map(([lat, lon]) => {
+      const wx = lonToWorldX(lon, bestZoom);
+      const wy = latToWorldY(lat, bestZoom);
+      if (wx < minWx) minWx = wx;
+      if (wx > maxWx) maxWx = wx;
+      if (wy < minWy) minWy = wy;
+      if (wy > maxWy) maxWy = wy;
+      return [wx, wy] as const;
+    });
+
+    // Centre exact de la boîte englobante du tracé en coordonnées monde au zoom bestZoom
+    const centerWx = (minWx + maxWx) / 2;
+    const centerWy = (minWy + maxWy) / 2;
+
+    const topLeftWx = centerWx - VIEW_W / 2;
+    const topLeftWy = centerWy - VIEW_H / 2;
+
+    const startTileX = Math.floor(topLeftWx / TILE_SIZE);
+    const endTileX = Math.floor((topLeftWx + VIEW_W) / TILE_SIZE);
+    const startTileY = Math.floor(topLeftWy / TILE_SIZE);
+    const endTileY = Math.floor((topLeftWy + VIEW_H) / TILE_SIZE);
+
+    const tiles: {
+      key: string;
+      url: string;
+      leftPct: number;
+      topPct: number;
+      widthPct: number;
+      heightPct: number;
+    }[] = [];
+
+    for (let ty = startTileY; ty <= endTileY; ty++) {
+      for (let tx = startTileX; tx <= endTileX; tx++) {
+        const tileLeftPx = tx * TILE_SIZE - topLeftWx;
+        const tileTopPx = ty * TILE_SIZE - topLeftWy;
+        tiles.push({
+          key: `${bestZoom}-${tx}-${ty}`,
+          url: `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${bestZoom}/${ty}/${tx}`,
+          leftPct: (tileLeftPx / VIEW_W) * 100,
+          topPct: (tileTopPx / VIEW_H) * 100,
+          widthPct: (TILE_SIZE / VIEW_W) * 100,
+          heightPct: (TILE_SIZE / VIEW_H) * 100,
+        });
+      }
+    }
+
+    const svgPoints = worldPoints.map(([wx, wy]) => [wx - topLeftWx, wy - topLeftWy] as const);
+    const hasPolyline = traceCoords && traceCoords.length >= 2 && svgPoints.length >= 2;
+    const pointsStr = hasPolyline
+      ? svgPoints.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ")
+      : null;
+
+    const startPt = svgPoints[0] ?? [VIEW_W / 2, VIEW_H / 2];
+
+    return {
+      viewW: VIEW_W,
+      viewH: VIEW_H,
+      tiles,
+      pointsStr,
+      startPt,
     };
-
-    const [cx, cy] = project(item.lat, item.lon);
-    const pointsStr =
-      traceCoords && traceCoords.length >= 2
-        ? traceCoords
-            .map(([lat, lon]) => {
-              const [px, py] = project(lat, lon);
-              return `${px.toFixed(1)},${py.toFixed(1)}`;
-            })
-            .join(" ")
-        : null;
-
-    const startPt = traceCoords && traceCoords.length >= 1 ? project(traceCoords[0][0], traceCoords[0][1]) : [cx, cy];
-
-    return { cx, cy, pointsStr, startPt };
-  }, [grid, item.lat, item.lon, traceCoords]);
+  }, [traceCoords, item.lat, item.lon]);
 
   const canShowSatellite = !tileError;
   const canShowFallbackImage = Boolean(item.image && !fallbackError);
@@ -176,9 +214,9 @@ export default function VignetteSatellite({
     <div className={`relative overflow-hidden bg-[#1D2D2A] ${className}`}>
       {canShowSatellite ? (
         <div className="relative h-full w-full">
-          {grid.tiles.map((t) => (
+          {scene.tiles.map((t) => (
             <img
-              key={`${zoom}-${t.x}-${t.y}`}
+              key={t.key}
               src={t.url}
               alt=""
               aria-hidden
@@ -189,13 +227,13 @@ export default function VignetteSatellite({
               style={{
                 left: `${t.leftPct}%`,
                 top: `${t.topPct}%`,
-                width: "50%",
-                height: "50%",
+                width: `${t.widthPct}%`,
+                height: `${t.heightPct}%`,
               }}
-              className="absolute object-cover"
+              className="absolute max-w-none object-cover"
             />
           ))}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/25" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-black/20" />
         </div>
       ) : canShowFallbackImage ? (
         <img
@@ -211,52 +249,51 @@ export default function VignetteSatellite({
         <div className="h-full w-full bg-gradient-to-br from-[#0B6B5D]/30 via-[#1B3A4B]/25 to-[#E8F3F0]" />
       )}
 
-      {/* Superposition du tracé et du repère */}
+      {/* Tracé centré et calé exactement sur la projection des tuiles */}
       <svg
-        viewBox="0 0 512 512"
+        viewBox={`0 0 ${scene.viewW} ${scene.viewH}`}
         preserveAspectRatio="none"
         className="pointer-events-none absolute inset-0 h-full w-full"
         aria-hidden
       >
-        {svgOverlay.pointsStr && (
+        {scene.pointsStr ? (
           <>
             <polyline
               fill="none"
               stroke="#FFFFFF"
-              strokeWidth="9"
+              strokeWidth="8.5"
               strokeLinecap="round"
               strokeLinejoin="round"
               strokeDasharray={item.traceApproximatif ? "12 10" : undefined}
-              points={svgOverlay.pointsStr}
-              opacity="0.85"
+              points={scene.pointsStr}
+              opacity="0.88"
             />
             <polyline
               fill="none"
               stroke={item.type === "balade" ? "#10B981" : "#A78BFA"}
-              strokeWidth="5"
+              strokeWidth="4.5"
               strokeLinecap="round"
               strokeLinejoin="round"
               strokeDasharray={item.traceApproximatif ? "12 10" : undefined}
-              points={svgOverlay.pointsStr}
+              points={scene.pointsStr}
             />
             <circle
-              cx={svgOverlay.startPt[0]}
-              cy={svgOverlay.startPt[1]}
-              r="8"
+              cx={scene.startPt[0]}
+              cy={scene.startPt[1]}
+              r="7.5"
               fill="#22C55E"
               stroke="#FFFFFF"
-              strokeWidth="3"
+              strokeWidth="2.8"
             />
           </>
-        )}
-        {!svgOverlay.pointsStr && (
+        ) : (
           <circle
-            cx={svgOverlay.cx}
-            cy={svgOverlay.cy}
-            r="10"
+            cx={scene.startPt[0]}
+            cy={scene.startPt[1]}
+            r="9"
             fill={item.type === "balade" ? "#10B981" : "#A78BFA"}
             stroke="#FFFFFF"
-            strokeWidth="3.5"
+            strokeWidth="3"
           />
         )}
       </svg>
