@@ -28,6 +28,14 @@ const CAT = {
 const BALADE_CATS = new Set([CAT.SENTIER, CAT.VELO, CAT.EAU, CAT.NATURE]);
 const CAT_ORDER = Object.values(CAT);
 
+// Contour simplifié de la Somme (80) utilisé en repli si l'API GeoJSON est indisponible
+const FALLBACK_SOMME_RING = [
+  [1.43, 50.22], [1.56, 50.28], [1.74, 50.25], [1.92, 50.32], [2.15, 50.36],
+  [2.42, 50.33], [2.68, 50.24], [2.95, 50.14], [3.18, 50.02], [3.12, 49.84],
+  [2.88, 49.72], [2.62, 49.64], [2.32, 49.61], [2.02, 49.68], [1.76, 49.86],
+  [1.55, 50.03], [1.43, 50.22],
+];
+
 /* ------------------------------ utilitaires ------------------------------ */
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = (...a) => console.log('[balades]', ...a);
@@ -145,13 +153,42 @@ async function pool(items, size, fn) {
   return out;
 }
 
-/* --------------------------- filtres qualité ---------------------------- */
+/* --------------------------- filtres & détection itinéraire ------------ */
 const NOISE = /\b(calvaire|croix|plaque|st[èe]le|borne|lavoir|puits|transformateur|bo[iî]te|cabine|abri|monument aux morts|poteau|panneau|mémorial de régiment|mémorial de bataillon|mémorial de division)\b/i;
 const GENERIC = /^(l[’']?)?(église|eglise|chapelle|château|chateau|maison|ferme|hôtel|hotel|manoir|moulin|usine|immeuble|cimetière|monument|mémorial|memorial|musée|musee|site|sentier|chemin|parc|bois|marais|pont|ancien(ne)?s?|vestiges?|ruines?)( [a-zé]+)?$/i;
 const EN_ONLY = /\b(the|of|and|cemetery|war|hill|road|trail|farm|wood|church|memorial park|trench|crater|south|north|british|canadian|australian|battalion|regiment|division)\b/i;
 const FR_MARK = /\b(de|du|des|la|le|les|d['’]|saint|sainte|notre|mémorial|cimetière|château|abbaye|musée|baie|marais|parc|réserve|voie|sentier|vallée|belvédère|nécropole|canal|barque)\b/i;
 const isFrenchTitle = (t) => /[a-zà-ÿ]/i.test(t) && !(EN_ONLY.test(t) && !FR_MARK.test(t));
 const GENERIC_DESC = /homonymie|page d.aide|^$/i;
+
+const ITINERARY_RE =
+  /\b(circuit|boucle|itin[ée]raire|sentier|randonn[ée]e|balade|parcours|voie verte|cyclable|vtt|vélo|velo|\bgr\s*\d+|\bpr\b|r[ée]f\.\s*\d+|r[ée]seau\s+(lcn|lwn|nwn|rcn|rwn))\b|\b(de\s+.+\s+[àa]\s+.+|reliant\s+.+\s+[àa]\s+.+)\b|\s+[-–—]\s+/i;
+
+function isItineraryItem(titre = '', desc = '', isRoute = false, cat = '') {
+  if (isRoute || cat === CAT.SENTIER || cat === CAT.VELO) return true;
+  return ITINERARY_RE.test(`${titre} ${desc}`);
+}
+
+function extractWaypointsFromText(titre = '', desc = '') {
+  const candidates = [];
+  const combined = `${titre} • ${desc}`;
+
+  const patterns = [
+    /\b(?:de|depuis|reliant)\s+([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'’ -]{2,35}?)\s+(?:à|a|vers|jusqu'à|jusqu'a)\s+([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'’ -]{2,35}?)(?=[.,;•\n]|$)/i,
+    /\b([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'’ -]{2,30}?)\s*(?:–|—|-)\s*([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'’ -]{2,30}?)(?=[.,;•\n]|$)/,
+  ];
+
+  for (const re of patterns) {
+    const m = re.exec(combined);
+    if (m?.[1]) candidates.push(m[1].trim());
+    if (m?.[2]) candidates.push(m[2].trim());
+  }
+
+  return [...new Set(candidates)]
+    .map((s) => s.replace(/^(la|le|les|l'|d'|du|des)\s+/i, '').trim())
+    .filter((s) => s.length >= 3 && !/variante|réseau|circuit|boucle|sentier|randonnée|balade/i.test(s))
+    .slice(0, 6);
+}
 
 function categorize({ text, unesco, museum, base }) {
   if (unesco) return CAT.UNESCO;
@@ -483,8 +520,8 @@ function extractRelationCoords(el = {}) {
       }
     }
   }
-  if (pts.length <= 160) return pts;
-  const step = Math.ceil(pts.length / 160);
+  if (pts.length <= 180) return pts;
+  const step = Math.ceil(pts.length / 180);
   const sampled = pts.filter((_, idx) => idx % step === 0);
   const last = pts[pts.length - 1];
   if (sampled[sampled.length - 1] !== last) sampled.push(last);
@@ -534,17 +571,11 @@ async function fetchOverpass() {
         : '';
 
     const coords = el.type === 'relation' ? extractRelationCoords(el) : [];
-    const startPt = coords[0] ?? ll;
-    const endPt = coords[coords.length - 1] ?? ll;
 
     out.push({
       titre,
       lat: ll.lat,
       lon: ll.lon,
-      startLat: startPt.lat,
-      startLon: startPt.lon,
-      endLat: endPt.lat,
-      endLon: endPt.lon,
       coords: coords.length >= 2 ? coords : undefined,
       cat,
       desc: buildOsmDescription(t),
@@ -557,124 +588,164 @@ async function fetchOverpass() {
   return out;
 }
 
-/* --------------------- Génération de carte d'itinéraire ---------------- */
-async function generateRouteMapSvg(itemId, { titre, commune, categorie, distanceKm, lat, lon, startLat, startLon, endLat, endLon, coords }) {
+/* --------------------- Contour de la Somme + Tracé rouge --------------- */
+let sommeRingCache = null;
+
+async function getSommeContourRing() {
+  if (sommeRingCache) return sommeRingCache;
+  try {
+    const gj = await request(
+      `https://geo.api.gouv.fr/departements/${DEPT}?fields=nom,code,contour&format=geojson`,
+      { retries: 2, timeout: 15000 }
+    );
+    const geom = gj?.geometry ?? gj?.features?.[0]?.geometry;
+    let bestRing = null;
+    if (geom?.type === 'Polygon' && Array.isArray(geom.coordinates?.[0])) {
+      bestRing = geom.coordinates[0];
+    } else if (geom?.type === 'MultiPolygon' && Array.isArray(geom.coordinates)) {
+      for (const poly of geom.coordinates) {
+        const ring = poly?.[0];
+        if (Array.isArray(ring) && (!bestRing || ring.length > bestRing.length)) {
+          bestRing = ring;
+        }
+      }
+    }
+    if (bestRing && bestRing.length >= 4) {
+      sommeRingCache = bestRing;
+      return sommeRingCache;
+    }
+  } catch {
+    // repli sur contour simplifié
+  }
+  sommeRingCache = FALLBACK_SOMME_RING;
+  return sommeRingCache;
+}
+
+const waypointGeoCache = await readJson(path.join(CACHE_DIR, 'waypoint-geo.json'), {});
+
+async function resolveWaypointCoords(names = [], fallbackPt) {
+  const pts = [];
+  for (const name of names) {
+    const k = norm(name);
+    if (!k) continue;
+    if (k in waypointGeoCache) {
+      if (waypointGeoCache[k]) pts.push(waypointGeoCache[k]);
+      continue;
+    }
+    try {
+      const arr = await request(
+        `https://geo.api.gouv.fr/communes?nom=${encodeURIComponent(name)}&codeDepartement=${DEPT}&fields=nom,centre&boost=population&limit=1`,
+        { retries: 2, timeout: 12000 }
+      );
+      const coords = arr?.[0]?.centre?.coordinates;
+      if (Array.isArray(coords) && coords.length === 2) {
+        const pt = { lat: Number(coords[1]), lon: Number(coords[0]) };
+        waypointGeoCache[k] = pt;
+        pts.push(pt);
+      } else {
+        waypointGeoCache[k] = null;
+      }
+    } catch {
+      waypointGeoCache[k] = null;
+    }
+  }
+
+  if (pts.length >= 2) return pts;
+  if (pts.length === 1 && fallbackPt) return [pts[0], fallbackPt];
+  if (fallbackPt) {
+    // Trace une boucle / tracé indicatif centré sur le lieu dans la Somme
+    const dLat = 0.045;
+    const dLon = 0.07;
+    return [
+      { lat: fallbackPt.lat - dLat * 0.4, lon: fallbackPt.lon - dLon * 0.6 },
+      { lat: fallbackPt.lat + dLat * 0.6, lon: fallbackPt.lon - dLon * 0.2 },
+      { lat: fallbackPt.lat + dLat * 0.4, lon: fallbackPt.lon + dLon * 0.65 },
+      { lat: fallbackPt.lat - dLat * 0.5, lon: fallbackPt.lon + dLon * 0.25 },
+    ];
+  }
+  return [];
+}
+
+async function generateSommeItineraryMapSvg(itemId, { titre, commune, categorie, distanceKm, lat, lon, coords, desc }) {
   const w = 800;
   const h = 450;
-  const padX = 95;
-  const padY = 72;
 
-  const rawPoints = Array.isArray(coords) && coords.length >= 2
-    ? coords
-    : [
-        { lat: startLat ?? lat, lon: startLon ?? lon },
-        { lat: endLat ?? lat, lon: endLon ?? lon },
-      ];
-
-  let minLat = Infinity, maxLat = -Infinity, minLon = Infinity, maxLon = -Infinity;
-  for (const p of rawPoints) {
-    if (!Number.isFinite(p.lat) || !Number.isFinite(p.lon)) continue;
-    if (p.lat < minLat) minLat = p.lat;
-    if (p.lat > maxLat) maxLat = p.lat;
-    if (p.lon < minLon) minLon = p.lon;
-    if (p.lon > maxLon) maxLon = p.lon;
-  }
-  if (!Number.isFinite(minLat)) {
-    minLat = lat - 0.04; maxLat = lat + 0.04;
-    minLon = lon - 0.06; maxLon = lon + 0.06;
+  let routePts = Array.isArray(coords) && coords.length >= 2 ? coords : [];
+  if (routePts.length < 2) {
+    const waypoints = extractWaypointsFromText(titre, desc);
+    routePts = await resolveWaypointCoords(waypoints, { lat, lon });
   }
 
-  // Garantit un cadre lisible même pour une boucle très compacte
-  const latSpan = Math.max(maxLat - minLat, 0.025);
-  const lonSpan = Math.max(maxLon - minLon, 0.04);
+  const sommeRing = await getSommeContourRing();
+
+  // Cadrage sur l'ensemble de la Somme pour montrer le circuit dans le département
+  const minLon = BBOX.w - 0.05;
+  const maxLon = BBOX.e + 0.05;
+  const minLat = BBOX.s - 0.04;
+  const maxLat = BBOX.n + 0.04;
   const cLat = (minLat + maxLat) / 2;
   const cLon = (minLon + maxLon) / 2;
   const cosLat = Math.cos((cLat * Math.PI) / 180) || 0.64;
 
-  const usableW = w - padX * 2;
-  const usableH = h - padY * 2 - 22;
-  const scale = Math.min(usableW / (lonSpan * cosLat), usableH / latSpan);
+  const mapTop = 22;
+  const mapBottom = h - 74;
+  const mapLeft = 24;
+  const mapRight = w - 24;
+  const scale = Math.min(
+    (mapRight - mapLeft) / ((maxLon - minLon) * cosLat),
+    (mapBottom - mapTop) / (maxLat - minLat)
+  );
 
-  const project = (pt) => {
-    const x = w / 2 + (pt.lon - cLon) * cosLat * scale;
-    const y = padY + 14 + usableH / 2 - (pt.lat - cLat) * scale;
+  const projectLonLat = (pLon, pLat) => {
+    const x = w / 2 + (pLon - cLon) * cosLat * scale;
+    const y = (mapTop + mapBottom) / 2 - (pLat - cLat) * scale;
     return [Number(x.toFixed(1)), Number(y.toFixed(1))];
   };
 
-  const projPts = rawPoints.map(project);
-  const pathD = projPts.map(([x, y], idx) => `${idx === 0 ? 'M' : 'L'}${x} ${y}`).join(' ');
-  const [sx, sy] = projPts[0];
-  const [ex, ey] = projPts[projPts.length - 1];
-  const isLoop = Math.hypot(ex - sx, ey - sy) < 12 && projPts.length > 3;
+  const sommePoly = sommeRing
+    .map(([pLon, pLat]) => projectLonLat(pLon, pLat).join(','))
+    .join(' ');
 
-  // Grille cartographique discrète
-  const gridLines = [];
-  for (let gx = 40; gx < w; gx += 60) {
-    gridLines.push(`<line x1="${gx}" y1="0" x2="${gx}" y2="${h}" stroke="#DCE5EC" stroke-width="1" stroke-dasharray="3 4"/>`);
-  }
-  for (let gy = 40; gy < h; gy += 60) {
-    gridLines.push(`<line x1="0" y1="${gy}" x2="${w}" y2="${gy}" stroke="#DCE5EC" stroke-width="1" stroke-dasharray="3 4"/>`);
-  }
+  const linePts = routePts.map((pt) => projectLonLat(pt.lon, pt.lat));
+  const polylinePoints = linePts.map(([x, y]) => `${x},${y}`).join(' ');
+  const [sx, sy] = linePts[0];
+  const [ex, ey] = linePts[linePts.length - 1];
 
-  const metaLine = [commune, distanceKm != null ? `${String(distanceKm).replace('.', ',')} km de Amiens` : '']
+  const metaLine = [commune, distanceKm != null ? `${String(distanceKm).replace('.', ',')} km` : '']
     .filter(Boolean)
     .join(' • ');
 
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${escXml(titre)}">
   <defs>
-    <linearGradient id="bgSomme" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#F3F7F4"/>
-      <stop offset="55%" stop-color="#EEF4F8"/>
-      <stop offset="100%" stop-color="#E7EFEA"/>
+    <linearGradient id="sommeFill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E6F0EC"/>
+      <stop offset="100%" stop-color="#DCE9F2"/>
     </linearGradient>
-    <filter id="routeGlow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#991B1B" flood-opacity="0.28"/>
-    </filter>
   </defs>
 
-  <rect width="${w}" height="${h}" fill="url(#bgSomme)"/>
-  <g opacity="0.75">${gridLines.join('\n    ')}</g>
+  <rect width="${w}" height="${h}" fill="#F8FAFC"/>
 
-  <!-- Cadre de zone -->
-  <rect x="20" y="18" width="${w - 40}" height="${h - 36}" rx="14" fill="none" stroke="#CBD5E1" stroke-width="1.5"/>
-
-  <!-- Bandeau supérieur catégorie & département -->
-  <rect x="34" y="30" width="220" height="28" rx="14" fill="#14243A"/>
-  <text x="48" y="49" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">
-    Somme (80) • Tracé itinéraire
+  <!-- Département de la Somme (80) -->
+  <polygon points="${sommePoly}" fill="url(#sommeFill)" stroke="#64748B" stroke-width="2" stroke-linejoin="round"/>
+  <text x="42" y="46" fill="#334155" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">
+    Département de la Somme (80)
   </text>
 
-  <!-- Tracé de l'itinéraire en rouge vif avec liseré blanc -->
-  <g filter="url(#routeGlow)" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="${pathD}" stroke="#FFFFFF" stroke-width="8.5" opacity="0.92"/>
-    <path d="${pathD}" stroke="#DC2626" stroke-width="4.5"/>
-  </g>
+  <!-- Tracé de l'itinéraire dessiné en rouge -->
+  <polyline points="${polylinePoints}" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="${polylinePoints}" fill="none" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Point de départ -->
-  <circle cx="${sx}" cy="${sy}" r="8" fill="#0F766E" stroke="#FFFFFF" stroke-width="2.5"/>
-  <rect x="${Math.min(w - 110, Math.max(28, sx + 12))}" y="${Math.max(66, sy - 11)}" width="66" height="20" rx="5" fill="#0F766E"/>
-  <text x="${Math.min(w - 77, Math.max(61, sx + 45))}" y="${Math.max(80, sy + 3)}" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700">
-    Départ
+  <!-- Marqueurs départ / arrivée -->
+  <circle cx="${sx}" cy="${sy}" r="6" fill="#0F766E" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="${ex}" cy="${ey}" r="6" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+
+  <!-- Bandeau bas -->
+  <rect x="24" y="${h - 62}" width="${w - 48}" height="44" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="38" y="${h - 43}" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700">
+    ${escXml(truncateText(titre, 72))}
   </text>
-
-  <!-- Point d'arrivée / boucle -->
-  ${
-    isLoop
-      ? `<circle cx="${sx}" cy="${sy}" r="13" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="3 2"/>`
-      : `<circle cx="${ex}" cy="${ey}" r="8" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.5"/>
-         <rect x="${Math.min(w - 118, Math.max(28, ex + 12))}" y="${Math.max(66, ey - 11)}" width="74" height="20" rx="5" fill="#991B1B"/>
-         <text x="${Math.min(w - 81, Math.max(65, ex + 49))}" y="${Math.max(80, ey + 3)}" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700">
-           ${isLoop ? 'Boucle' : 'Arrivée'}
-         </text>`
-  }
-
-  <!-- Cartouche bas avec titre et localisation -->
-  <rect x="34" y="${h - 76}" width="${w - 68}" height="46" rx="10" fill="#FFFFFF" fill-opacity="0.92" stroke="#E2E8F0"/>
-  <text x="48" y="${h - 55}" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">
-    ${escXml(truncateText(titre, 68))}
-  </text>
-  <text x="48" y="${h - 37}" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="12">
+  <text x="38" y="${h - 25}" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">
     ${escXml(`${categorie} • ${metaLine}`)}
   </text>
 </svg>
@@ -742,7 +813,7 @@ async function resolveWikiExtract(titre, commune) {
 }
 
 /* ---------------- Enrichissement vignette Wikimedia Commons -------------- */
-const commonsMatchCache = await readJson(path.join(CACHE_DIR, 'commons-match-v6.json'), {});
+const commonsMatchCache = await readJson(path.join(CACHE_DIR, 'commons-match-v7.json'), {});
 const BAD_COMMONS_FILE = /(map|carte|plan|logo|blason|coat of arms|flag|drapeau|diagram|schema|locator|grave|tomb|headstone|plaque|panneau|sign|certificate|document|stamp|dscn|img_|p\d{6,}|capture|monument aux morts|war memorial|cemetery|cimetiere|musée|musee|intérieur|interieur|gallery|galerie)/i;
 const MATCH_STOP = new Set([
   'de', 'du', 'des', 'les', 'la', 'le', 'd', 'l', 'au', 'aux', 'et', 'a', 'en', 'sur', 'dans',
@@ -786,7 +857,7 @@ async function fetchCommonsSearchThumb(searchQuery) {
   return undefined;
 }
 
-async function resolveCommonsThumb(titre, communeNom, _cat, lat, lon, isBalade = false) {
+async function resolveCommonsThumb(titre, communeNom, lat, lon, isBalade = false) {
   const key = `${norm(titre)}|${norm(communeNom)}|${isBalade ? 'balade' : 'patrimoine'}|${lat.toFixed(3)},${lon.toFixed(3)}`;
   if (key in commonsMatchCache && commonsMatchCache[key]) return commonsMatchCache[key];
 
@@ -817,19 +888,10 @@ async function resolveCommonsThumb(titre, communeNom, _cat, lat, lon, isBalade =
 
     const cleanCommune = communeNom.replace(/\b(le|la|les|l')\b/gi, ' ').trim();
     const keys = significantTokens(titre);
-    const candidateQueries = isBalade
-      ? [
-          keys.length ? `${keys.slice(0, 3).join(' ')} ${cleanCommune} randonnée OR balade Somme` : '',
-          `balade ${cleanCommune} Somme`,
-          `balades ${cleanCommune} Somme`,
-          `randonnée ${cleanCommune} Somme`,
-          `randonnées ${cleanCommune} Somme`,
-          `${cleanCommune} Somme`,
-        ].filter(Boolean)
-      : [
-          keys.length ? `${keys.slice(0, 3).join(' ')} ${cleanCommune} Somme` : '',
-          `${cleanCommune} Somme`,
-        ].filter(Boolean);
+    const candidateQueries = [
+      keys.length ? `${keys.slice(0, 3).join(' ')} ${cleanCommune} Somme` : '',
+      `${cleanCommune} Somme`,
+    ].filter(Boolean);
 
     for (const q of candidateQueries) {
       const found = await fetchCommonsSearchThumb(q);
@@ -929,6 +991,7 @@ function dedupe(list) {
     if (c.prio < twin.prio && c.titre.length > twin.titre.length) twin.titre = c.titre;
     if ((!twin.desc || (c.desc && c.desc.length > twin.desc.length)) && c.desc) twin.desc = c.desc;
     if (!twin.image && c.image) twin.image = c.image;
+    if (!twin.coords && c.coords) twin.coords = c.coords;
     if (c.cat === CAT.UNESCO) twin.cat = CAT.UNESCO;
     twin.mh ||= c.mh; twin.siecle ||= c.siecle; twin.classe ||= c.classe;
   }
@@ -979,26 +1042,24 @@ const resolved = await pool(unique, 6, async (c) => {
   const lat = +c.lat.toFixed(5), lon = +c.lon.toFixed(5);
   const distanceKm = +haversine(REF.lat, REF.lon, lat, lon).toFixed(1);
   const isBalade = BALADE_CATS.has(c.cat);
+  const itinerary = isItineraryItem(titre, rawDesc, c.isRoute, c.cat);
   const itemId = `${slug(titre)}-${createHash('sha1').update(`${norm(titre)}|${lat.toFixed(3)}|${lon.toFixed(3)}`).digest('hex').slice(0, 6)}`;
   const communeLabel = `${com.nom} (${com.cp})`;
 
-  let image = c.image;
-  if (!image && c.isRoute) {
-    image = await generateRouteMapSvg(itemId, {
+  let image;
+  if (itinerary) {
+    image = await generateSommeItineraryMapSvg(itemId, {
       titre,
       commune: communeLabel,
       categorie: c.cat,
       distanceKm,
       lat,
       lon,
-      startLat: c.startLat,
-      startLon: c.startLon,
-      endLat: c.endLat,
-      endLon: c.endLon,
       coords: c.coords,
+      desc: detailedDesc,
     });
-  } else if (!image) {
-    image = await resolveCommonsThumb(titre, com.nom, c.cat, lat, lon, isBalade);
+  } else {
+    image = c.image || (await resolveCommonsThumb(titre, com.nom, lat, lon, isBalade));
   }
 
   return {
@@ -1017,7 +1078,8 @@ const resolved = await pool(unique, 6, async (c) => {
 });
 await writeJsonAtomic(path.join(CACHE_DIR, 'communes.json'), communeCache);
 await writeJsonAtomic(path.join(CACHE_DIR, 'communes-by-name.json'), communeByNameCache);
-await writeJsonAtomic(path.join(CACHE_DIR, 'commons-match-v6.json'), commonsMatchCache);
+await writeJsonAtomic(path.join(CACHE_DIR, 'waypoint-geo.json'), waypointGeoCache);
+await writeJsonAtomic(path.join(CACHE_DIR, 'commons-match-v7.json'), commonsMatchCache);
 await writeJsonAtomic(path.join(CACHE_DIR, 'wiki-extracts-v3.json'), wikiExtractCache);
 
 const seenIds = new Set();
