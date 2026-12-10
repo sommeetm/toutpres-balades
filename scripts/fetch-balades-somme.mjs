@@ -579,8 +579,7 @@ async function resolveWikiExtract(titre, commune) {
 }
 
 /* ---------------- Enrichissement vignette Wikimedia Commons -------------- */
-const commonsMatchCache = await readJson(path.join(CACHE_DIR, 'commons-match-v4.json'), {});
-const communeThumbCache = await readJson(path.join(CACHE_DIR, 'commune-thumbs-v1.json'), {});
+const commonsMatchCache = await readJson(path.join(CACHE_DIR, 'commons-match-v6.json'), {});
 const BAD_COMMONS_FILE = /(map|carte|plan|logo|blason|coat of arms|flag|drapeau|diagram|schema|locator|grave|tomb|headstone|plaque|panneau|sign|certificate|document|stamp|dscn|img_|p\d{6,}|capture|monument aux morts|war memorial|cemetery|cimetiere)/i;
 const MATCH_STOP = new Set([
   'de', 'du', 'des', 'les', 'la', 'le', 'd', 'l', 'au', 'aux', 'et', 'a', 'en', 'sur', 'dans',
@@ -595,14 +594,7 @@ function significantTokens(text = '') {
     .filter((w) => w.length >= 4 && !MATCH_STOP.has(w));
 }
 
-function hasTitleMatch(titre, fileTitle) {
-  const keys = significantTokens(titre);
-  if (!keys.length) return false;
-  const fNorm = norm(fileTitle);
-  return keys.some((k) => fNorm.includes(k));
-}
-
-async function fetchCommonsSearchThumb(searchQuery, checkFn) {
+async function fetchCommonsSearchThumb(searchQuery) {
   const srchUrl =
     `https://commons.wikimedia.org/w/api.php` +
     `?action=query&format=json&origin=*` +
@@ -610,7 +602,7 @@ async function fetchCommonsSearchThumb(searchQuery, checkFn) {
   const srchJson = await request(srchUrl, { retries: 2, timeout: 20000 });
   const candidates = (srchJson?.query?.search ?? [])
     .map((r) => String(r?.title || ''))
-    .filter((t) => t && !BAD_COMMONS_FILE.test(t) && checkFn(t));
+    .filter((t) => t && !BAD_COMMONS_FILE.test(t));
 
   for (const fileTitle of candidates.slice(0, 4)) {
     const infoUrl =
@@ -631,38 +623,13 @@ async function fetchCommonsSearchThumb(searchQuery, checkFn) {
   return undefined;
 }
 
-async function resolveCommuneThumb(communeNom, cat = '') {
-  const cKey = `${norm(communeNom)}|${BALADE_CATS.has(cat) ? 'nature' : 'patrimoine'}`;
-  if (cKey in communeThumbCache) return communeThumbCache[cKey] || undefined;
+async function resolveCommonsThumb(titre, communeNom, _cat, lat, lon, isBalade = false) {
+  const key = `${norm(titre)}|${norm(communeNom)}|${isBalade ? 'balade' : 'patrimoine'}|${lat.toFixed(3)},${lon.toFixed(3)}`;
+  if (key in commonsMatchCache && commonsMatchCache[key]) return commonsMatchCache[key];
 
   try {
-    const cNorm = norm(communeNom);
-    const checkCommune = (fileTitle) => norm(fileTitle).includes(cNorm);
-    const themeWords = BALADE_CATS.has(cat)
-      ? [`"${communeNom}" Somme paysage OR marais OR vallée OR sentier`, `"${communeNom}" Somme`]
-      : [`"${communeNom}" Somme`];
-
-    for (const q of themeWords) {
-      const found = await fetchCommonsSearchThumb(q, checkCommune);
-      if (found) {
-        communeThumbCache[cKey] = found;
-        return found;
-      }
-    }
-    communeThumbCache[cKey] = '';
-    return undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-async function resolveCommonsThumb(titre, communeNom, cat, lat, lon, isBalade = false) {
-  const key = `${norm(titre)}|${norm(communeNom)}|${lat.toFixed(3)},${lon.toFixed(3)}`;
-  if (key in commonsMatchCache) return commonsMatchCache[key] || undefined;
-
-  try {
-    // 1. Géorecherche autour du point avec correspondance sur le titre du lieu
-    const radius = isBalade ? 2500 : 1200;
+    // 1. Géorecherche locale autour du point
+    const radius = isBalade ? 3000 : 1500;
     const geoUrl =
       `https://commons.wikimedia.org/w/api.php` +
       `?action=query&format=json&origin=*` +
@@ -673,7 +640,6 @@ async function resolveCommonsThumb(titre, communeNom, cat, lat, lon, isBalade = 
     for (const p of geoPages) {
       const fileTitle = String(p?.title || '');
       if (BAD_COMMONS_FILE.test(fileTitle)) continue;
-      if (!hasTitleMatch(titre, fileTitle)) continue;
       const ii = p?.imageinfo?.[0];
       const thumb = ii?.thumburl || ii?.url;
       const w = Number(ii?.thumbwidth || ii?.width || 0);
@@ -687,25 +653,29 @@ async function resolveCommonsThumb(titre, communeNom, cat, lat, lon, isBalade = 
       }
     }
 
-    // 2. Recherche par phrase-clé composée : Titre + Commune + Somme
+    // 2. Requêtes combinant mots-clés balade/randonnée et lieu
+    const cleanCommune = communeNom.replace(/\b(le|la|les|l')\b/gi, ' ').trim();
     const keys = significantTokens(titre);
-    if (keys.length) {
-      const phraseQuery = `"${titre}" "${communeNom}" Somme`;
-      const keywordsQuery = `${keys.slice(0, 3).join(' ')} "${communeNom}" Somme`;
-      for (const q of [phraseQuery, keywordsQuery]) {
-        const found = await fetchCommonsSearchThumb(q, (t) => hasTitleMatch(titre, t));
-        if (found) {
-          commonsMatchCache[key] = found;
-          return found;
-        }
-      }
-    }
+    const candidateQueries = isBalade
+      ? [
+          keys.length ? `${keys.slice(0, 3).join(' ')} ${cleanCommune} randonnée OR balade Somme` : '',
+          `balade ${cleanCommune} Somme`,
+          `balades ${cleanCommune} Somme`,
+          `randonnée ${cleanCommune} Somme`,
+          `randonnées ${cleanCommune} Somme`,
+          `${cleanCommune} Somme`,
+        ].filter(Boolean)
+      : [
+          keys.length ? `${keys.slice(0, 3).join(' ')} ${cleanCommune} Somme` : '',
+          `${cleanCommune} Somme`,
+        ].filter(Boolean);
 
-    // 3. Repli maîtrisé sur une vue emblématique de la commune (hors monuments aux morts/blasons)
-    const fallbackCommune = await resolveCommuneThumb(communeNom, cat);
-    if (fallbackCommune) {
-      commonsMatchCache[key] = fallbackCommune;
-      return fallbackCommune;
+    for (const q of candidateQueries) {
+      const found = await fetchCommonsSearchThumb(q);
+      if (found) {
+        commonsMatchCache[key] = found;
+        return found;
+      }
     }
 
     commonsMatchCache[key] = '';
@@ -865,8 +835,7 @@ const resolved = await pool(unique, 6, async (c) => {
 });
 await writeJsonAtomic(path.join(CACHE_DIR, 'communes.json'), communeCache);
 await writeJsonAtomic(path.join(CACHE_DIR, 'communes-by-name.json'), communeByNameCache);
-await writeJsonAtomic(path.join(CACHE_DIR, 'commons-match-v4.json'), commonsMatchCache);
-await writeJsonAtomic(path.join(CACHE_DIR, 'commune-thumbs-v1.json'), communeThumbCache);
+await writeJsonAtomic(path.join(CACHE_DIR, 'commons-match-v6.json'), commonsMatchCache);
 await writeJsonAtomic(path.join(CACHE_DIR, 'wiki-extracts-v3.json'), wikiExtractCache);
 
 const seenIds = new Set();
