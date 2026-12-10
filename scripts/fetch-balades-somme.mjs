@@ -579,8 +579,9 @@ async function resolveWikiExtract(titre, commune) {
 }
 
 /* ---------------- Enrichissement vignette Wikimedia Commons -------------- */
-const commonsMatchCache = await readJson(path.join(CACHE_DIR, 'commons-match-v3.json'), {});
-const BAD_COMMONS_FILE = /(map|carte|plan|logo|blason|coat of arms|flag|drapeau|diagram|schema|locator|grave|tomb|headstone|plaque|panneau|sign|certificate|document|stamp|dscn|img_|p\d{6,}|capture)/i;
+const commonsMatchCache = await readJson(path.join(CACHE_DIR, 'commons-match-v4.json'), {});
+const communeThumbCache = await readJson(path.join(CACHE_DIR, 'commune-thumbs-v1.json'), {});
+const BAD_COMMONS_FILE = /(map|carte|plan|logo|blason|coat of arms|flag|drapeau|diagram|schema|locator|grave|tomb|headstone|plaque|panneau|sign|certificate|document|stamp|dscn|img_|p\d{6,}|capture|monument aux morts|war memorial|cemetery|cimetiere)/i;
 const MATCH_STOP = new Set([
   'de', 'du', 'des', 'les', 'la', 'le', 'd', 'l', 'au', 'aux', 'et', 'a', 'en', 'sur', 'dans',
   'sentier', 'chemin', 'voie', 'parcours', 'circuit', 'balade', 'randonnee', 'itineraire',
@@ -601,12 +602,66 @@ function hasTitleMatch(titre, fileTitle) {
   return keys.some((k) => fNorm.includes(k));
 }
 
-async function resolveCommonsThumb(titre, commune, lat, lon, isBalade = false, isRoute = false) {
-  if (isRoute) return undefined;
-  const key = `${norm(titre)}|${lat.toFixed(3)},${lon.toFixed(3)}`;
+async function fetchCommonsSearchThumb(searchQuery, checkFn) {
+  const srchUrl =
+    `https://commons.wikimedia.org/w/api.php` +
+    `?action=query&format=json&origin=*` +
+    `&list=search&srnamespace=6&srlimit=8&srsearch=${encodeURIComponent(searchQuery)}`;
+  const srchJson = await request(srchUrl, { retries: 2, timeout: 20000 });
+  const candidates = (srchJson?.query?.search ?? [])
+    .map((r) => String(r?.title || ''))
+    .filter((t) => t && !BAD_COMMONS_FILE.test(t) && checkFn(t));
+
+  for (const fileTitle of candidates.slice(0, 4)) {
+    const infoUrl =
+      `https://commons.wikimedia.org/w/api.php` +
+      `?action=query&format=json&origin=*&titles=${encodeURIComponent(fileTitle)}` +
+      `&prop=imageinfo&iiprop=url|size&iiurlwidth=640`;
+    const infoJson = await request(infoUrl, { retries: 2, timeout: 20000 });
+    const page = Object.values(infoJson?.query?.pages ?? {})[0];
+    const ii = page?.imageinfo?.[0];
+    const thumb = ii?.thumburl || ii?.url;
+    const w = Number(ii?.thumbwidth || ii?.width || 0);
+    const h = Number(ii?.thumbheight || ii?.height || 0);
+    if (thumb && w >= 300 && h >= 180) {
+      const clean = toThumbUrl(thumb);
+      if (clean) return clean;
+    }
+  }
+  return undefined;
+}
+
+async function resolveCommuneThumb(communeNom, cat = '') {
+  const cKey = `${norm(communeNom)}|${BALADE_CATS.has(cat) ? 'nature' : 'patrimoine'}`;
+  if (cKey in communeThumbCache) return communeThumbCache[cKey] || undefined;
+
+  try {
+    const cNorm = norm(communeNom);
+    const checkCommune = (fileTitle) => norm(fileTitle).includes(cNorm);
+    const themeWords = BALADE_CATS.has(cat)
+      ? [`"${communeNom}" Somme paysage OR marais OR vallée OR sentier`, `"${communeNom}" Somme`]
+      : [`"${communeNom}" Somme`];
+
+    for (const q of themeWords) {
+      const found = await fetchCommonsSearchThumb(q, checkCommune);
+      if (found) {
+        communeThumbCache[cKey] = found;
+        return found;
+      }
+    }
+    communeThumbCache[cKey] = '';
+    return undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+async function resolveCommonsThumb(titre, communeNom, cat, lat, lon, isBalade = false) {
+  const key = `${norm(titre)}|${norm(communeNom)}|${lat.toFixed(3)},${lon.toFixed(3)}`;
   if (key in commonsMatchCache) return commonsMatchCache[key] || undefined;
 
   try {
+    // 1. Géorecherche autour du point avec correspondance sur le titre du lieu
     const radius = isBalade ? 2500 : 1200;
     const geoUrl =
       `https://commons.wikimedia.org/w/api.php` +
@@ -632,37 +687,25 @@ async function resolveCommonsThumb(titre, commune, lat, lon, isBalade = false, i
       }
     }
 
+    // 2. Recherche par phrase-clé composée : Titre + Commune + Somme
     const keys = significantTokens(titre);
     if (keys.length) {
-      const searchQuery = `${keys.slice(0, 3).join(' ')} ${significantTokens(commune)[0] || 'Somme'}`.trim();
-      const srchUrl =
-        `https://commons.wikimedia.org/w/api.php` +
-        `?action=query&format=json&origin=*` +
-        `&list=search&srnamespace=6&srlimit=6&srsearch=${encodeURIComponent(searchQuery)}`;
-      const srchJson = await request(srchUrl, { retries: 2, timeout: 20000 });
-      const candidates = (srchJson?.query?.search ?? [])
-        .map((r) => String(r?.title || ''))
-        .filter((t) => t && !BAD_COMMONS_FILE.test(t) && hasTitleMatch(titre, t));
-
-      for (const fileTitle of candidates.slice(0, 3)) {
-        const infoUrl =
-          `https://commons.wikimedia.org/w/api.php` +
-          `?action=query&format=json&origin=*&titles=${encodeURIComponent(fileTitle)}` +
-          `&prop=imageinfo&iiprop=url|size&iiurlwidth=640`;
-        const infoJson = await request(infoUrl, { retries: 2, timeout: 20000 });
-        const page = Object.values(infoJson?.query?.pages ?? {})[0];
-        const ii = page?.imageinfo?.[0];
-        const thumb = ii?.thumburl || ii?.url;
-        const w = Number(ii?.thumbwidth || ii?.width || 0);
-        const h = Number(ii?.thumbheight || ii?.height || 0);
-        if (thumb && w >= 300 && h >= 180) {
-          const clean = toThumbUrl(thumb);
-          if (clean) {
-            commonsMatchCache[key] = clean;
-            return clean;
-          }
+      const phraseQuery = `"${titre}" "${communeNom}" Somme`;
+      const keywordsQuery = `${keys.slice(0, 3).join(' ')} "${communeNom}" Somme`;
+      for (const q of [phraseQuery, keywordsQuery]) {
+        const found = await fetchCommonsSearchThumb(q, (t) => hasTitleMatch(titre, t));
+        if (found) {
+          commonsMatchCache[key] = found;
+          return found;
         }
       }
+    }
+
+    // 3. Repli maîtrisé sur une vue emblématique de la commune (hors monuments aux morts/blasons)
+    const fallbackCommune = await resolveCommuneThumb(communeNom, cat);
+    if (fallbackCommune) {
+      commonsMatchCache[key] = fallbackCommune;
+      return fallbackCommune;
     }
 
     commonsMatchCache[key] = '';
@@ -804,7 +847,7 @@ const resolved = await pool(unique, 6, async (c) => {
 
   const lat = +c.lat.toFixed(5), lon = +c.lon.toFixed(5);
   const isBalade = BALADE_CATS.has(c.cat);
-  const image = c.image || (await resolveCommonsThumb(titre, com.nom, lat, lon, isBalade, c.isRoute));
+  const image = c.image || (await resolveCommonsThumb(titre, com.nom, c.cat, lat, lon, isBalade));
 
   return {
     id: `${slug(titre)}-${createHash('sha1').update(`${norm(titre)}|${lat.toFixed(3)}|${lon.toFixed(3)}`).digest('hex').slice(0, 6)}`,
@@ -822,7 +865,8 @@ const resolved = await pool(unique, 6, async (c) => {
 });
 await writeJsonAtomic(path.join(CACHE_DIR, 'communes.json'), communeCache);
 await writeJsonAtomic(path.join(CACHE_DIR, 'communes-by-name.json'), communeByNameCache);
-await writeJsonAtomic(path.join(CACHE_DIR, 'commons-match-v3.json'), commonsMatchCache);
+await writeJsonAtomic(path.join(CACHE_DIR, 'commons-match-v4.json'), commonsMatchCache);
+await writeJsonAtomic(path.join(CACHE_DIR, 'commune-thumbs-v1.json'), communeThumbCache);
 await writeJsonAtomic(path.join(CACHE_DIR, 'wiki-extracts-v3.json'), wikiExtractCache);
 
 const seenIds = new Set();
