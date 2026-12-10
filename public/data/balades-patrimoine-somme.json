@@ -1,6 +1,6 @@
 {
   "departement": "Somme (80)",
-  "misAJourLe": "2026-12-10T11:29:50.727Z",
+  "misAJourLe": "2026-12-10T12:44:33.897Z",
   "total": 600,
   "items": [
     {
@@ -8054,7 +8054,8 @@
       "descriptionDetaillee": "Découvrez l’unique spot d’eau vive en milieu naturel au Nord de la France ! Idéal pour s’exercer au slalom et découvrir le rafting ! Embarquez rive gauche en amont de l’écluse et remontez le courant. Débarquez rive gauche (sur votre droite) puis portez votre embarcation pour embarquer en aval du barrage rive droite sur la vieille Somme. Vous traversez la pointe de l’île de la trève sur laquelle a été signé le traité de la guerre de 100 ans. Attention aux mouvements d’eau instable sous le pont. Puis orientez votre bateau entre les îles dans le courant principal au milieu du parcours de slalom. Possibilité de débarquer ou d’embarquer pour parcourir uniquement le slalom. Après le passage du pont, remonter le fleuve à droite. Vous pouvez aussi poursuivre votre navigation en tournant à gauche sur le fleuve et en suivant la fiche randonnées vers Hangest-sur-Somme. Pour franchir l’écluse, débarquez et embarquez rive gauche. Soyez prudent en traversant la route.",
       "image": "/maps/boucle-de-picquigny-sur-l-eau-cd372c.svg",
       "gpx": "/gpx/boucle-de-picquigny-sur-l-eau-cd372c.gpx",
-      "source": "DATAtourisme / Offices de Tourisme"
+      "source": "DATAtourisme / Offices de Tourisme",
+      "traceApproximatif": true
     },
     {
       "id": "boucle-sainte-aragone-269a8b",
@@ -8069,7 +8070,8 @@
       "descriptionDetaillee": "Aux portes d’Amiens, remontez le canal face à la cathédrale et après le portage, vous aurez bien mérité d’accéder à l’eau vive de la Vieille Somme ! Embarquez rive gauche en amont de l’écluse n°18 et remontez le canal vers Amiens. Débarquez rive gauche (sur votre droite) après le pont. Il faut porter le canoë sur le chemin en traversant la pointe de l’île. Embarquez rive droite sur la vieille Somme en aval du barrage, soyez prudents, aucun aménagement n'est prévu pour embarquer. Débarquez rive droite au niveau du Club Chés Barboteux d’Amiens. Vous pouvez poursuivre votre navigation en embarquant en aval de l’écluse, rive gauche jusqu'à Ailly-sur-Somme",
       "image": "/maps/boucle-sainte-aragone-269a8b.svg",
       "gpx": "/gpx/boucle-sainte-aragone-269a8b.gpx",
-      "source": "DATAtourisme / Offices de Tourisme"
+      "source": "DATAtourisme / Offices de Tourisme",
+      "traceApproximatif": true
     },
     {
       "id": "d-abbeville-a-saint-valery-sur-somme-24b360",
@@ -8084,7 +8086,8 @@
       "descriptionDetaillee": "Parcours calme sur la Somme pour atteindre la Baie de Somme Deux points de départs possible à Abbeville, première rue Henri Picquet à la descente de bateaux rive gauche ou sur le boulevard Voltaire rive gauche. Débarquez rive droite en amont de l'écluse n°24, puis embarquez en aval de l'écluse rive droite. Après le passage sous le pont chinois, prenez à gauche. Suivez la Somme, en passant par Petit-Laviers et son pont tournant, puis Petit-Port et son pont tournant et enfin le pont tournant de Boismont. Un ponton se trouve rive gauche avant l'entrée dans Saint-Valery-sur-Somme, et le passage de son pont levis. Le débarquement est obligatoire en rive droite sur le quai Jules Verne, en amont du barrage.",
       "image": "/maps/d-abbeville-a-saint-valery-sur-somme-24b360.svg",
       "gpx": "/gpx/d-abbeville-a-saint-valery-sur-somme-24b360.gpx",
-      "source": "DATAtourisme / Offices de Tourisme"
+      "source": "DATAtourisme / Offices de Tourisme",
+      "traceApproximatif": true
     },
     {
       "id": "de-ailly-sur-somme-a-picquigny-2d430a",
@@ -8099,7 +8102,8 @@
       "descriptionDetaillee": "Au fil de l’eau, découvrez les milieux naturels d’exception, accédez au parc de Samara et admirez le patrimoine bâti. Embarquez en aval de l’écluse n°19, rive gauche. A cet endroit le parcours s’ouvre sur une nature riche et préservée. Vous pourrez observer de grandes étendues d’eau, appelées “intailles” en picard car elles représentent des entailles dans la vallée. Ces étangs sont le témoignage de l’extraction de la tourbe. Un ponton est installé, rive droite, pour accéder au parc de Samara. Ce parc de loisirs traite de la préhistoire et des origines. Un barrage se situe rive gauche, poursuivez votre navigation tout droit. Débarquez en amont de l’écluse n°20 rive gauche. Vous pouvez poursuivre votre navigation en embarquant en aval de l’écluse, rive gauche afin de rejoindre Long.",
       "image": "/maps/de-ailly-sur-somme-a-picquigny-2d430a.svg",
       "gpx": "/gpx/de-ailly-sur-somme-a-picquigny-2d430a.gpx",
-      "source": "DATAtourisme / Offices de Tourisme"
+      "source": "DATAtourisme / Offices de Tourisme",
+      "traceApproximatif": true
     },
     {
       "id": "de-aubigny-a-lamotte-brebiere-35199e",
@@ -8130,7 +8134,8 @@
       "descriptionDetaillee": "Le départ se fait depuis le club de canoë-kayak de Boves, vous pouvez réserver votre embarcation auprès de ce club. Naviguez sur l'Avre, le principal affluent de la Somme que vous rejoindrez du côté de Camon. Plus loin, vous arrivez à la confluence avec la Noye qui prends sa source dans l'Oise avant de se jeter dans l'Avre. Sur votre droite se trouve la réserve naturelle nationale de l'étang Saint-Ladre. Le parcours se fait plus sinueux par la suite pour se diriger vers Amiens, en passant par les ponts SNCF près de Longueau. Sur votre droite, c’est la confluence avec la Somme et vous êtes déjà au cœur des hortillonnages ! Il est possible de rejoindre le port à fumier de Camon pour écourter la balade. Sinon longez le parc Saint-Pierre et tournez à droite. La navigation au delà du pont en pierre est à éviter car dangereuse (nombreux barrages). Restez sur le cours principal de la Somme. Débarquez en amont de l’écluse d'Amiens n°17, rive droite. Vous pouvez poursuivre votre navigation en embarquant en aval de l’écluse, rive droite pour aller jusqu'à la prochaine étape Ailly-sur-Somme.",
       "image": "/maps/de-boves-a-amiens-bdb34b.svg",
       "gpx": "/gpx/de-boves-a-amiens-bdb34b.gpx",
-      "source": "DATAtourisme / Offices de Tourisme"
+      "source": "DATAtourisme / Offices de Tourisme",
+      "traceApproximatif": true
     },
     {
       "id": "de-bray-sur-somme-ou-froissy-a-sailly-laurette-5b7fc1",
@@ -8161,7 +8166,8 @@
       "descriptionDetaillee": "Point de départ proche de l’écluse de Corbie n°14, sur la rive gauche de la Somme. Aubigny est équipé de table pique-nique, idéal pour faire une pause. Près de Daours, deux barrages se succèdent sur votre droite, soyez prudent et ne les franchissez pas. A l’écluse de Daours n°15, débarquer rive droite et vous pouvez faire une halte. Vous pouvez poursuivre votre navigation en embarquant rive gauche de la vieille Somme pour aller jusqu'à la prochaine étape Lamotte-Brebière.",
       "image": "/maps/de-corbie-a-daours-63fe9a.svg",
       "gpx": "/gpx/de-corbie-a-daours-63fe9a.gpx",
-      "source": "DATAtourisme / Offices de Tourisme"
+      "source": "DATAtourisme / Offices de Tourisme",
+      "traceApproximatif": true
     },
     {
       "id": "de-daours-a-lamotte-brebiere-db57a4",
@@ -8176,7 +8182,8 @@
       "descriptionDetaillee": "Point de départ proche de l’écluse de Daours n°15, sur la rive gauche de la vieille Somme. A BlangyTronville, se trouve une descente à bateau, vous pouvez débarquer pour une halte. Arrivé à Lamotte-Brebière, un barrage se tient rive gauche, continuez tout droit. L'arrivée se fait rive droite en amont de l’écluse n°16. Sur place, vous trouverez une aire aménagée pour faire un pique-nique. Vous pouvez poursuivre votre navigation en embarquant en aval de l’écluse pour aller jusqu'à la prochaine étape Amiens.",
       "image": "/maps/de-daours-a-lamotte-brebiere-db57a4.svg",
       "gpx": "/gpx/de-daours-a-lamotte-brebiere-db57a4.gpx",
-      "source": "DATAtourisme / Offices de Tourisme"
+      "source": "DATAtourisme / Offices de Tourisme",
+      "traceApproximatif": true
     },
     {
       "id": "de-lamotte-brebiere-a-amiens-8fede8",
@@ -8207,7 +8214,8 @@
       "descriptionDetaillee": "Randonnée au coeur de la vallée de Somme, en passant par des villages riches de patrimoine. Départ à la centrale hydoélectrique de Long, 2 options sont possibles. La première, embarquez en aval du barrage (embarquement non aménagé) en passant près du camping sur la vieille Somme. Ou embarquez en amont à la descente à bateaux face au camping, vous passez alors par le village sur la Somme canalisée, en longeant les abords du château et de son parc. Débarquez ensuite en amont de l'écluse de Long n°22 et portez jusque dans le jardin de la maison éclusière pour embarquer. Arrivée à Pont-Rémy, poursuivez sur la droite, à gauche se trouve un danger : la vieille Somme, où il y a un risque de coincement. Deux débarquements possibles : à la descente à bateaux rue des flaques. Si vous voulez admirer le village, débarquez plus loin, au ponton rive gauche à l'écluse de Pont Rémy n°23. Vous longerez alors les ruines du château rive gauche et l'église rive droite",
       "image": "/maps/de-long-a-pont-remy-07c0e3.svg",
       "gpx": "/gpx/de-long-a-pont-remy-07c0e3.gpx",
-      "source": "DATAtourisme / Offices de Tourisme"
+      "source": "DATAtourisme / Offices de Tourisme",
+      "traceApproximatif": true
     },
     {
       "id": "de-picquigny-a-hangest-sur-somme-34545d",
@@ -8222,7 +8230,8 @@
       "descriptionDetaillee": "Une promenade aux allures d’un long fleuve tranquille : calme et verdure dominent la balade ! Embarquez en aval de l’écluse de Picquigny n°20, rive gauche. A 3 km du départ environ, vous pourrez apercevoir rive gauche, les très beaux vestiges de l’Abbaye du Gard fondée en 1137. A l'entrée d'Hangest se trouve un barrage, continuez tout droit. Au niveau de la coopérative agricole vous pouvez débarquez rive gauche . Vous pouvez poursuivre votre navigation continuant jusqu'à l'écluse de la Breilloire à Flixecourt ou en embarquant, après un portage, en aval du barrage, rive droite sur la vieille Somme.",
       "image": "/maps/de-picquigny-a-hangest-sur-somme-34545d.svg",
       "gpx": "/gpx/de-picquigny-a-hangest-sur-somme-34545d.gpx",
-      "source": "DATAtourisme / Offices de Tourisme"
+      "source": "DATAtourisme / Offices de Tourisme",
+      "traceApproximatif": true
     },
     {
       "id": "de-pont-remy-a-abbeville-952dc2",
@@ -8315,7 +8324,8 @@
       "distanceKm": 28.3,
       "description": "Jardin en France",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ancre_28-09-2008_14-01-31.JPG?width=500",
-      "source": "Wikidata + Base Mérimée"
+      "source": "Wikidata + Base Mérimée",
+      "gpx": "/gpx/jardin-public-d-albert-e720cc.gpx"
     },
     {
       "id": "jardins-de-maizicourt-0cee21",
@@ -8329,7 +8339,8 @@
       "description": "Jardin en France",
       "descriptionDetaillee": "Autour d'un château brique et pierre XVIIIème s'articulent 8 ha de jardins à l'anglaise, un parc, un potager... le tout animé de bassins, fontaines et gloriettes.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau_de_Maizicourt%2C_Somme%2C_Fr_(7).JPG?width=500",
-      "source": "Wikidata + Base Mérimée + DATAtourisme / Offices de Tourisme"
+      "source": "Wikidata + Base Mérimée + DATAtourisme / Offices de Tourisme",
+      "gpx": "/gpx/jardins-de-maizicourt-0cee21.gpx"
     },
     {
       "id": "marais-des-trois-vaches-0dab1c",
@@ -8342,7 +8353,8 @@
       "distanceKm": 3.5,
       "description": "Site naturel & réserve à Longueau.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%2C_marais_des_Trois_Vaches_10.jpg?width=500",
-      "source": "Wikidata"
+      "source": "Wikidata",
+      "gpx": "/gpx/marais-des-trois-vaches-0dab1c.gpx"
     },
     {
       "id": "marais-et-tourbieres-des-vallees-de-la-somme-et-de-l-avre-8f8fc6",
@@ -8355,7 +8367,8 @@
       "distanceKm": 5.1,
       "description": "Site Ramsar en France",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89clusier-Vaux_(Somme)_-_Vue_depuis_le_belv%C3%A9d%C3%A8re_de_Vaux.JPG?width=500",
-      "source": "Wikidata"
+      "source": "Wikidata",
+      "gpx": "/gpx/marais-et-tourbieres-des-vallees-de-la-somme-et-de-l-avre-8f8fc6.gpx"
     }
   ]
 }

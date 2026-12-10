@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Tout pres ! dans la Somme" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>Sentiers Nautiques de Loeuilly - La Richesse Historique de la Selle</name>
+    <desc>Ô-de-Selle (80160) - Balade nautique &amp; sur l&apos;eau</desc>
+  </metadata>
+  <trk>
+    <name>Sentiers Nautiques de Loeuilly - La Richesse Historique de la Selle</name>
+    <trkseg>
+      <trkpt lat="49.77282" lon="2.16701"></trkpt>
+      <trkpt lat="49.772334" lon="2.174644"></trkpt>
+      <trkpt lat="49.770804" lon="2.182701"></trkpt>
+      <trkpt lat="49.768326" lon="2.18995"></trkpt>
+      <trkpt lat="49.765273" lon="2.195224"></trkpt>
+      <trkpt lat="49.762115" lon="2.198022"></trkpt>
+      <trkpt lat="49.759121" lon="2.198755"></trkpt>
+      <trkpt lat="49.756144" lon="2.198473"></trkpt>
+      <trkpt lat="49.752655" lon="2.198233"></trkpt>
+      <trkpt lat="49.74806" lon="2.198473"></trkpt>
+      <trkpt lat="49.742137" lon="2.198755"></trkpt>
+      <trkpt lat="49.73535" lon="2.198022"></trkpt>
+      <trkpt lat="49.728831" lon="2.195224"></trkpt>
+      <trkpt lat="49.723981" lon="2.18995"></trkpt>
+      <trkpt lat="49.721876" lon="2.182701"></trkpt>
+      <trkpt lat="49.722764" lon="2.174644"></trkpt>
+      <trkpt lat="49.725926" lon="2.16701"></trkpt>
+      <trkpt lat="49.729989" lon="2.160478"></trkpt>
+      <trkpt lat="49.733545" lon="2.154913"></trkpt>
+      <trkpt lat="49.735774" lon="2.149609"></trkpt>
+      <trkpt lat="49.736756" lon="2.143879"></trkpt>
+      <trkpt lat="49.737342" lon="2.137647"></trkpt>
+      <trkpt lat="49.738663" lon="2.13167"></trkpt>
+      <trkpt lat="49.741537" lon="2.127257"></trkpt>
+      <trkpt lat="49.74609" lon="2.125621"></trkpt>
+      <trkpt lat="49.75175" lon="2.127257"></trkpt>
+      <trkpt lat="49.75757" lon="2.13167"></trkpt>
+      <trkpt lat="49.762684" lon="2.137647"></trkpt>
+      <trkpt lat="49.766632" lon="2.143879"></trkpt>
+      <trkpt lat="49.769411" lon="2.149609"></trkpt>
+      <trkpt lat="49.771266" lon="2.154913"></trkpt>
+      <trkpt lat="49.772405" lon="2.160478"></trkpt>
+      <trkpt lat="49.77282" lon="2.16701"></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Tout pres ! dans la Somme" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>De Daours à Lamotte Brebière</name>
+    <desc>Daours (80800) - Balade nautique &amp; sur l&apos;eau</desc>
+  </metadata>
+  <trk>
+    <name>De Daours à Lamotte Brebière</name>
+    <trkseg>
+      <trkpt lat="49.89816" lon="2.45512"></trkpt>
+      <trkpt lat="49.897822" lon="2.46044"></trkpt>
+      <trkpt lat="49.896759" lon="2.466055"></trkpt>
+      <trkpt lat="49.895036" lon="2.471108"></trkpt>
+      <trkpt lat="49.892914" lon="2.474783"></trkpt>
+      <trkpt lat="49.890719" lon="2.476733"></trkpt>
+      <trkpt lat="49.888638" lon="2.477244"></trkpt>
+      <trkpt lat="49.886568" lon="2.477048"></trkpt>
+      <trkpt lat="49.884143" lon="2.47688"></trkpt>
+      <trkpt lat="49.880949" lon="2.477048"></trkpt>
+      <trkpt lat="49.876831" lon="2.477244"></trkpt>
+      <trkpt lat="49.872114" lon="2.476733"></trkpt>
+      <trkpt lat="49.867582" lon="2.474783"></trkpt>
+      <trkpt lat="49.864211" lon="2.471108"></trkpt>
+      <trkpt lat="49.862748" lon="2.466055"></trkpt>
+      <trkpt lat="49.863365" lon="2.46044"></trkpt>
+      <trkpt lat="49.865563" lon="2.45512"></trkpt>
+      <trkpt lat="49.868387" lon="2.450568"></trkpt>
+      <trkpt lat="49.870859" lon="2.44669"></trkpt>
+      <trkpt lat="49.872408" lon="2.442993"></trkpt>
+      <trkpt lat="49.873091" lon="2.439"></trkpt>
+      <trkpt lat="49.873499" lon="2.434656"></trkpt>
+      <trkpt lat="49.874417" lon="2.430491"></trkpt>
+      <trkpt lat="49.876414" lon="2.427415"></trkpt>
+      <trkpt lat="49.87958" lon="2.426275"></trkpt>
+      <trkpt lat="49.883514" lon="2.427415"></trkpt>
+      <trkpt lat="49.88756" lon="2.430491"></trkpt>
+      <trkpt lat="49.891114" lon="2.434656"></trkpt>
+      <trkpt lat="49.893859" lon="2.439"></trkpt>
+      <trkpt lat="49.89579" lon="2.442993"></trkpt>
+      <trkpt lat="49.89708" lon="2.44669"></trkpt>
+      <trkpt lat="49.897871" lon="2.450568"></trkpt>
+      <trkpt lat="49.89816" lon="2.45512"></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

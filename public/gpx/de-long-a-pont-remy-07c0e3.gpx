@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Tout pres ! dans la Somme" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>De Long à Pont-Rémy</name>
+    <desc>Long (80510) - Balade nautique &amp; sur l&apos;eau</desc>
+  </metadata>
+  <trk>
+    <name>De Long à Pont-Rémy</name>
+    <trkseg>
+      <trkpt lat="50.03566" lon="1.98261"></trkpt>
+      <trkpt lat="50.034849" lon="1.995434"></trkpt>
+      <trkpt lat="50.032292" lon="2.008968"></trkpt>
+      <trkpt lat="50.028151" lon="2.021146"></trkpt>
+      <trkpt lat="50.02305" lon="2.030005"></trkpt>
+      <trkpt lat="50.017774" lon="2.034706"></trkpt>
+      <trkpt lat="50.012773" lon="2.035938"></trkpt>
+      <trkpt lat="50.007799" lon="2.035464"></trkpt>
+      <trkpt lat="50.00197" lon="2.035061"></trkpt>
+      <trkpt lat="49.994293" lon="2.035464"></trkpt>
+      <trkpt lat="49.984397" lon="2.035938"></trkpt>
+      <trkpt lat="49.973058" lon="2.034706"></trkpt>
+      <trkpt lat="49.962166" lon="2.030005"></trkpt>
+      <trkpt lat="49.954063" lon="2.021146"></trkpt>
+      <trkpt lat="49.950546" lon="2.008968"></trkpt>
+      <trkpt lat="49.952029" lon="1.995434"></trkpt>
+      <trkpt lat="49.957312" lon="1.98261"></trkpt>
+      <trkpt lat="49.9641" lon="1.971637"></trkpt>
+      <trkpt lat="49.970042" lon="1.962289"></trkpt>
+      <trkpt lat="49.973766" lon="1.953379"></trkpt>
+      <trkpt lat="49.975406" lon="1.943753"></trkpt>
+      <trkpt lat="49.976387" lon="1.933284"></trkpt>
+      <trkpt lat="49.978593" lon="1.923245"></trkpt>
+      <trkpt lat="49.983394" lon="1.91583"></trkpt>
+      <trkpt lat="49.991002" lon="1.913082"></trkpt>
+      <trkpt lat="50.000458" lon="1.91583"></trkpt>
+      <trkpt lat="50.010182" lon="1.923245"></trkpt>
+      <trkpt lat="50.018725" lon="1.933284"></trkpt>
+      <trkpt lat="50.025322" lon="1.943753"></trkpt>
+      <trkpt lat="50.029965" lon="1.953379"></trkpt>
+      <trkpt lat="50.033064" lon="1.962289"></trkpt>
+      <trkpt lat="50.034966" lon="1.971637"></trkpt>
+      <trkpt lat="50.03566" lon="1.98261"></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

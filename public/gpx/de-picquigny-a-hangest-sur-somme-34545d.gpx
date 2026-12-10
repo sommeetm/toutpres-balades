@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Tout pres ! dans la Somme" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>De Picquigny à Hangest-sur-Somme</name>
+    <desc>Picquigny (80310) - Balade nautique &amp; sur l&apos;eau</desc>
+  </metadata>
+  <trk>
+    <name>De Picquigny à Hangest-sur-Somme</name>
+    <trkseg>
+      <trkpt lat="49.94642" lon="2.14323"></trkpt>
+      <trkpt lat="49.946053" lon="2.149023"></trkpt>
+      <trkpt lat="49.944896" lon="2.155136"></trkpt>
+      <trkpt lat="49.943022" lon="2.160637"></trkpt>
+      <trkpt lat="49.940713" lon="2.164639"></trkpt>
+      <trkpt lat="49.938326" lon="2.166762"></trkpt>
+      <trkpt lat="49.936062" lon="2.167319"></trkpt>
+      <trkpt lat="49.933811" lon="2.167105"></trkpt>
+      <trkpt lat="49.931174" lon="2.166923"></trkpt>
+      <trkpt lat="49.927699" lon="2.167105"></trkpt>
+      <trkpt lat="49.923221" lon="2.167319"></trkpt>
+      <trkpt lat="49.918089" lon="2.166762"></trkpt>
+      <trkpt lat="49.91316" lon="2.164639"></trkpt>
+      <trkpt lat="49.909493" lon="2.160637"></trkpt>
+      <trkpt lat="49.907901" lon="2.155136"></trkpt>
+      <trkpt lat="49.908573" lon="2.149023"></trkpt>
+      <trkpt lat="49.910963" lon="2.14323"></trkpt>
+      <trkpt lat="49.914035" lon="2.138273"></trkpt>
+      <trkpt lat="49.916724" lon="2.134051"></trkpt>
+      <trkpt lat="49.918409" lon="2.130026"></trkpt>
+      <trkpt lat="49.919152" lon="2.125678"></trkpt>
+      <trkpt lat="49.919596" lon="2.120949"></trkpt>
+      <trkpt lat="49.920594" lon="2.116414"></trkpt>
+      <trkpt lat="49.922767" lon="2.113064"></trkpt>
+      <trkpt lat="49.92621" lon="2.111823"></trkpt>
+      <trkpt lat="49.930489" lon="2.113064"></trkpt>
+      <trkpt lat="49.93489" lon="2.116414"></trkpt>
+      <trkpt lat="49.938756" lon="2.120949"></trkpt>
+      <trkpt lat="49.941742" lon="2.125678"></trkpt>
+      <trkpt lat="49.943842" lon="2.130026"></trkpt>
+      <trkpt lat="49.945245" lon="2.134051"></trkpt>
+      <trkpt lat="49.946106" lon="2.138273"></trkpt>
+      <trkpt lat="49.94642" lon="2.14323"></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

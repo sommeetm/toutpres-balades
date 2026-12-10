@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Tout pres ! dans la Somme" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>De Boves à Amiens</name>
+    <desc>Boves (80440) - Balade nautique &amp; sur l&apos;eau</desc>
+  </metadata>
+  <trk>
+    <name>De Boves à Amiens</name>
+    <trkseg>
+      <trkpt lat="49.84171" lon="2.39612"></trkpt>
+      <trkpt lat="49.841435" lon="2.400455"></trkpt>
+      <trkpt lat="49.840567" lon="2.405031"></trkpt>
+      <trkpt lat="49.839161" lon="2.409147"></trkpt>
+      <trkpt lat="49.83743" lon="2.412142"></trkpt>
+      <trkpt lat="49.835639" lon="2.413731"></trkpt>
+      <trkpt lat="49.833942" lon="2.414148"></trkpt>
+      <trkpt lat="49.832254" lon="2.413987"></trkpt>
+      <trkpt lat="49.830275" lon="2.413851"></trkpt>
+      <trkpt lat="49.827669" lon="2.413987"></trkpt>
+      <trkpt lat="49.82431" lon="2.414148"></trkpt>
+      <trkpt lat="49.820462" lon="2.413731"></trkpt>
+      <trkpt lat="49.816765" lon="2.412142"></trkpt>
+      <trkpt lat="49.814015" lon="2.409147"></trkpt>
+      <trkpt lat="49.812821" lon="2.405031"></trkpt>
+      <trkpt lat="49.813324" lon="2.400455"></trkpt>
+      <trkpt lat="49.815117" lon="2.39612"></trkpt>
+      <trkpt lat="49.817421" lon="2.392411"></trkpt>
+      <trkpt lat="49.819438" lon="2.389251"></trkpt>
+      <trkpt lat="49.820702" lon="2.386238"></trkpt>
+      <trkpt lat="49.821259" lon="2.382984"></trkpt>
+      <trkpt lat="49.821592" lon="2.379445"></trkpt>
+      <trkpt lat="49.822341" lon="2.376051"></trkpt>
+      <trkpt lat="49.82397" lon="2.373545"></trkpt>
+      <trkpt lat="49.826552" lon="2.372616"></trkpt>
+      <trkpt lat="49.829762" lon="2.373545"></trkpt>
+      <trkpt lat="49.833062" lon="2.376051"></trkpt>
+      <trkpt lat="49.835962" lon="2.379445"></trkpt>
+      <trkpt lat="49.838201" lon="2.382984"></trkpt>
+      <trkpt lat="49.839777" lon="2.386238"></trkpt>
+      <trkpt lat="49.840829" lon="2.389251"></trkpt>
+      <trkpt lat="49.841474" lon="2.392411"></trkpt>
+      <trkpt lat="49.84171" lon="2.39612"></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

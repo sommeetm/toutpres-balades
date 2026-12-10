@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Tout pres ! dans la Somme" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>D&apos;Abbeville à Saint-Valery-sur-Somme</name>
+    <desc>Abbeville (80100) - Balade nautique &amp; sur l&apos;eau</desc>
+  </metadata>
+  <trk>
+    <name>D&apos;Abbeville à Saint-Valery-sur-Somme</name>
+    <trkseg>
+      <trkpt lat="50.09985" lon="1.83065"></trkpt>
+      <trkpt lat="50.098657" lon="1.849537"></trkpt>
+      <trkpt lat="50.094897" lon="1.86947"></trkpt>
+      <trkpt lat="50.088806" lon="1.887405"></trkpt>
+      <trkpt lat="50.081304" lon="1.900452"></trkpt>
+      <trkpt lat="50.073544" lon="1.907375"></trkpt>
+      <trkpt lat="50.066188" lon="1.90919"></trkpt>
+      <trkpt lat="50.058872" lon="1.908492"></trkpt>
+      <trkpt lat="50.050299" lon="1.907898"></trkpt>
+      <trkpt lat="50.039008" lon="1.908492"></trkpt>
+      <trkpt lat="50.024452" lon="1.90919"></trkpt>
+      <trkpt lat="50.007774" lon="1.907375"></trkpt>
+      <trkpt lat="49.991754" lon="1.900452"></trkpt>
+      <trkpt lat="49.979836" lon="1.887405"></trkpt>
+      <trkpt lat="49.974664" lon="1.86947"></trkpt>
+      <trkpt lat="49.976846" lon="1.849537"></trkpt>
+      <trkpt lat="49.984616" lon="1.83065"></trkpt>
+      <trkpt lat="49.9946" lon="1.814489"></trkpt>
+      <trkpt lat="50.003339" lon="1.800722"></trkpt>
+      <trkpt lat="50.008815" lon="1.787599"></trkpt>
+      <trkpt lat="50.011228" lon="1.773423"></trkpt>
+      <trkpt lat="50.01267" lon="1.758005"></trkpt>
+      <trkpt lat="50.015916" lon="1.743218"></trkpt>
+      <trkpt lat="50.022977" lon="1.732298"></trkpt>
+      <trkpt lat="50.034166" lon="1.728252"></trkpt>
+      <trkpt lat="50.048075" lon="1.732298"></trkpt>
+      <trkpt lat="50.062376" lon="1.743218"></trkpt>
+      <trkpt lat="50.074943" lon="1.758005"></trkpt>
+      <trkpt lat="50.084645" lon="1.773423"></trkpt>
+      <trkpt lat="50.091473" lon="1.787599"></trkpt>
+      <trkpt lat="50.096031" lon="1.800722"></trkpt>
+      <trkpt lat="50.098829" lon="1.814489"></trkpt>
+      <trkpt lat="50.09985" lon="1.83065"></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

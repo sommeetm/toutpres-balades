@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Tout pres ! dans la Somme" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>De Ailly-sur-Somme à Picquigny</name>
+    <desc>Ailly-sur-Somme (80470) - Balade nautique &amp; sur l&apos;eau</desc>
+  </metadata>
+  <trk>
+    <name>De Ailly-sur-Somme à Picquigny</name>
+    <trkseg>
+      <trkpt lat="49.93001" lon="2.20053"></trkpt>
+      <trkpt lat="49.929776" lon="2.204219"></trkpt>
+      <trkpt lat="49.929039" lon="2.208113"></trkpt>
+      <trkpt lat="49.927845" lon="2.211616"></trkpt>
+      <trkpt lat="49.926374" lon="2.214165"></trkpt>
+      <trkpt lat="49.924853" lon="2.215517"></trkpt>
+      <trkpt lat="49.923411" lon="2.215872"></trkpt>
+      <trkpt lat="49.921977" lon="2.215736"></trkpt>
+      <trkpt lat="49.920297" lon="2.215619"></trkpt>
+      <trkpt lat="49.918083" lon="2.215736"></trkpt>
+      <trkpt lat="49.91523" lon="2.215872"></trkpt>
+      <trkpt lat="49.91196" lon="2.215517"></trkpt>
+      <trkpt lat="49.90882" lon="2.214165"></trkpt>
+      <trkpt lat="49.906484" lon="2.211616"></trkpt>
+      <trkpt lat="49.90547" lon="2.208113"></trkpt>
+      <trkpt lat="49.905898" lon="2.204219"></trkpt>
+      <trkpt lat="49.907421" lon="2.20053"></trkpt>
+      <trkpt lat="49.909378" lon="2.197373"></trkpt>
+      <trkpt lat="49.911091" lon="2.194684"></trkpt>
+      <trkpt lat="49.912165" lon="2.192121"></trkpt>
+      <trkpt lat="49.912638" lon="2.189351"></trkpt>
+      <trkpt lat="49.91292" lon="2.18634"></trkpt>
+      <trkpt lat="49.913556" lon="2.183451"></trkpt>
+      <trkpt lat="49.914941" lon="2.181318"></trkpt>
+      <trkpt lat="49.917134" lon="2.180528"></trkpt>
+      <trkpt lat="49.919861" lon="2.181318"></trkpt>
+      <trkpt lat="49.922664" lon="2.183451"></trkpt>
+      <trkpt lat="49.925127" lon="2.18634"></trkpt>
+      <trkpt lat="49.927029" lon="2.189351"></trkpt>
+      <trkpt lat="49.928368" lon="2.192121"></trkpt>
+      <trkpt lat="49.929261" lon="2.194684"></trkpt>
+      <trkpt lat="49.92981" lon="2.197373"></trkpt>
+      <trkpt lat="49.93001" lon="2.20053"></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

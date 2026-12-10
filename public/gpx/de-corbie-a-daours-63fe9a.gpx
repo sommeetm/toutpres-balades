@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Tout pres ! dans la Somme" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>De Corbie à Daours</name>
+    <desc>Fouilloy (80800) - Balade nautique &amp; sur l&apos;eau</desc>
+  </metadata>
+  <trk>
+    <name>De Corbie à Daours</name>
+    <trkseg>
+      <trkpt lat="49.90488" lon="2.50866"></trkpt>
+      <trkpt lat="49.904427" lon="2.515801"></trkpt>
+      <trkpt lat="49.903" lon="2.523338"></trkpt>
+      <trkpt lat="49.900687" lon="2.53012"></trkpt>
+      <trkpt lat="49.897839" lon="2.535053"></trkpt>
+      <trkpt lat="49.894893" lon="2.537671"></trkpt>
+      <trkpt lat="49.8921" lon="2.538357"></trkpt>
+      <trkpt lat="49.889323" lon="2.538093"></trkpt>
+      <trkpt lat="49.886068" lon="2.537869"></trkpt>
+      <trkpt lat="49.881781" lon="2.538093"></trkpt>
+      <trkpt lat="49.876255" lon="2.538357"></trkpt>
+      <trkpt lat="49.869923" lon="2.537671"></trkpt>
+      <trkpt lat="49.863841" lon="2.535053"></trkpt>
+      <trkpt lat="49.859317" lon="2.53012"></trkpt>
+      <trkpt lat="49.857353" lon="2.523338"></trkpt>
+      <trkpt lat="49.858181" lon="2.515801"></trkpt>
+      <trkpt lat="49.861131" lon="2.50866"></trkpt>
+      <trkpt lat="49.864921" lon="2.502549"></trkpt>
+      <trkpt lat="49.868239" lon="2.497344"></trkpt>
+      <trkpt lat="49.870318" lon="2.492382"></trkpt>
+      <trkpt lat="49.871235" lon="2.487022"></trkpt>
+      <trkpt lat="49.871782" lon="2.481192"></trkpt>
+      <trkpt lat="49.873014" lon="2.475601"></trkpt>
+      <trkpt lat="49.875695" lon="2.471471"></trkpt>
+      <trkpt lat="49.879943" lon="2.469942"></trkpt>
+      <trkpt lat="49.885223" lon="2.471471"></trkpt>
+      <trkpt lat="49.890653" lon="2.475601"></trkpt>
+      <trkpt lat="49.895424" lon="2.481192"></trkpt>
+      <trkpt lat="49.899107" lon="2.487022"></trkpt>
+      <trkpt lat="49.9017" lon="2.492382"></trkpt>
+      <trkpt lat="49.90343" lon="2.497344"></trkpt>
+      <trkpt lat="49.904492" lon="2.502549"></trkpt>
+      <trkpt lat="49.90488" lon="2.50866"></trkpt>
+    </trkseg>
+  </trk>
+</gpx>
