@@ -469,8 +469,12 @@ function buildOsmDescription(t = {}) {
   if (rawDesc) return cap1(cleanRichText(rawDesc));
 
   const parts = [];
-  if (t.from && t.to) parts.push(`Parcours reliant ${t.from} à ${t.to}`);
+  if (t.ref) parts.push(`Réf. ${t.ref}`);
+  if (t.network && isFrenchTitle(t.network)) parts.push(`réseau ${t.network}`);
+  if (t.from && t.to) parts.push(`itinéraire reliant ${t.from} à ${t.to}`);
+  else if (t.from) parts.push(`départ indiqué : ${t.from}`);
   if (t.distance) parts.push(`distance estimée : ${String(t.distance).replace('.', ',')} km`);
+  if (t.ascent) parts.push(`dénivelé positif : ${t.ascent} m`);
   if (t.operator) parts.push(`balisage / gestion : ${t.operator}`);
   if (t.note && isFrenchTitle(t.note)) parts.push(t.note);
   return parts.length ? cap1(parts.join(' • ')) + '.' : undefined;
@@ -495,6 +499,13 @@ async function fetchOverpass() {
     else if (t.route) cat = CAT.SENTIER;
     else if (t.tourism === 'viewpoint') cat = CAT.BELVEDERE;
     else cat = CAT.NATURE;
+
+    const startHint = t.from
+      ? String(t.from).split(/[,;/]/)[0].trim()
+      : titre.includes(' - ')
+        ? titre.split(' - ')[0].trim()
+        : '';
+
     out.push({
       titre,
       lat: ll.lat,
@@ -502,6 +513,8 @@ async function fetchOverpass() {
       cat,
       desc: buildOsmDescription(t),
       image: osmTagToThumb(t),
+      startHint: startHint || undefined,
+      isRoute: Boolean(t.route),
       src: 'OpenStreetMap',
       prio: 3,
     });
@@ -510,7 +523,7 @@ async function fetchOverpass() {
 }
 
 /* ------------- Enrichissement description via Wikipédia FR ------------- */
-const wikiExtractCache = await readJson(path.join(CACHE_DIR, 'wiki-extracts-v2.json'), {});
+const wikiExtractCache = await readJson(path.join(CACHE_DIR, 'wiki-extracts-v3.json'), {});
 const WIKI_STOP = new Set([
   'de', 'du', 'des', 'les', 'la', 'le', 'd', 'l', 'au', 'aux', 'et', 'a', 'en', 'sur', 'dans',
   'sentier', 'chemin', 'voie', 'parcours', 'circuit', 'balade', 'randonnee', 'itineraire',
@@ -566,7 +579,7 @@ async function resolveWikiExtract(titre, commune) {
 }
 
 /* ---------------- Enrichissement vignette Wikimedia Commons -------------- */
-const commonsMatchCache = await readJson(path.join(CACHE_DIR, 'commons-match-v2.json'), {});
+const commonsMatchCache = await readJson(path.join(CACHE_DIR, 'commons-match-v3.json'), {});
 const BAD_COMMONS_FILE = /(map|carte|plan|logo|blason|coat of arms|flag|drapeau|diagram|schema|locator|grave|tomb|headstone|plaque|panneau|sign|certificate|document|stamp|dscn|img_|p\d{6,}|capture)/i;
 const MATCH_STOP = new Set([
   'de', 'du', 'des', 'les', 'la', 'le', 'd', 'l', 'au', 'aux', 'et', 'a', 'en', 'sur', 'dans',
@@ -581,19 +594,20 @@ function significantTokens(text = '') {
     .filter((w) => w.length >= 4 && !MATCH_STOP.has(w));
 }
 
-function hasTitleMatch(titre, commune, fileTitle) {
-  const keys = significantTokens(`${titre} ${commune}`);
+function hasTitleMatch(titre, fileTitle) {
+  const keys = significantTokens(titre);
   if (!keys.length) return false;
   const fNorm = norm(fileTitle);
   return keys.some((k) => fNorm.includes(k));
 }
 
-async function resolveCommonsThumb(titre, commune, lat, lon, isBalade = false) {
-  const key = `${norm(titre)}|${norm(commune)}|${lat.toFixed(3)},${lon.toFixed(3)}`;
+async function resolveCommonsThumb(titre, commune, lat, lon, isBalade = false, isRoute = false) {
+  if (isRoute) return undefined;
+  const key = `${norm(titre)}|${lat.toFixed(3)},${lon.toFixed(3)}`;
   if (key in commonsMatchCache) return commonsMatchCache[key] || undefined;
 
   try {
-    const radius = isBalade ? 3000 : 1200;
+    const radius = isBalade ? 2500 : 1200;
     const geoUrl =
       `https://commons.wikimedia.org/w/api.php` +
       `?action=query&format=json&origin=*` +
@@ -604,7 +618,7 @@ async function resolveCommonsThumb(titre, commune, lat, lon, isBalade = false) {
     for (const p of geoPages) {
       const fileTitle = String(p?.title || '');
       if (BAD_COMMONS_FILE.test(fileTitle)) continue;
-      if (!hasTitleMatch(titre, commune, fileTitle)) continue;
+      if (!hasTitleMatch(titre, fileTitle)) continue;
       const ii = p?.imageinfo?.[0];
       const thumb = ii?.thumburl || ii?.url;
       const w = Number(ii?.thumbwidth || ii?.width || 0);
@@ -628,7 +642,7 @@ async function resolveCommonsThumb(titre, commune, lat, lon, isBalade = false) {
       const srchJson = await request(srchUrl, { retries: 2, timeout: 20000 });
       const candidates = (srchJson?.query?.search ?? [])
         .map((r) => String(r?.title || ''))
-        .filter((t) => t && !BAD_COMMONS_FILE.test(t) && hasTitleMatch(titre, '', t));
+        .filter((t) => t && !BAD_COMMONS_FILE.test(t) && hasTitleMatch(titre, t));
 
       for (const fileTitle of candidates.slice(0, 3)) {
         const infoUrl =
@@ -681,7 +695,30 @@ async function source(key, matchSrc, fn) {
 
 /* -------------------------------- commune -------------------------------- */
 const communeCache = await readJson(path.join(CACHE_DIR, 'communes.json'), {});
-async function resolveCommune(lat, lon) {
+const communeByNameCache = await readJson(path.join(CACHE_DIR, 'communes-by-name.json'), {});
+
+async function resolveCommune(lat, lon, startHint = '') {
+  if (startHint) {
+    const hKey = norm(startHint);
+    if (hKey in communeByNameCache) {
+      if (communeByNameCache[hKey]) return communeByNameCache[hKey];
+    } else if (hKey.length >= 3) {
+      try {
+        const arr = await request(
+          `https://geo.api.gouv.fr/communes?nom=${encodeURIComponent(startHint)}&codeDepartement=${DEPT}&fields=nom,code,codesPostaux,codeDepartement&boost=population&limit=1`,
+          { retries: 2, timeout: 15000 }
+        );
+        const c = arr?.[0];
+        communeByNameCache[hKey] = c
+          ? { nom: c.nom, cp: c.codesPostaux?.[0] ?? c.code, dep: c.codeDepartement }
+          : null;
+        if (communeByNameCache[hKey]) return communeByNameCache[hKey];
+      } catch {
+        // repli sur géocodage inversé par coordonnées
+      }
+    }
+  }
+
   const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
   if (key in communeCache) return communeCache[key];
   try {
@@ -741,7 +778,7 @@ log(`${unique.length} après dédoublonnage`);
 
 const resolved = await pool(unique, 6, async (c) => {
   if (c.preresolved) return { ...c.preresolved, titre: cap1(c.preresolved.titre) };
-  const com = await resolveCommune(c.lat, c.lon);
+  const com = await resolveCommune(c.lat, c.lon, c.startHint);
   if (!com || com.dep !== DEPT) return null;
   let titre = cap1(c.titre);
   if (GENERIC.test(titre)) {
@@ -758,8 +795,7 @@ const resolved = await pool(unique, 6, async (c) => {
   }
 
   let detailedDesc = rawDesc;
-  const allowWiki = c.src !== 'OpenStreetMap' && (c.wiki || c.major || c.mh);
-  if (detailedDesc.length < 110 && allowWiki) {
+  if (detailedDesc.length < 110 && c.wiki === true) {
     const wikiExtract = await resolveWikiExtract(titre, com.nom);
     if (wikiExtract && wikiExtract.length > detailedDesc.length) {
       detailedDesc = wikiExtract;
@@ -768,7 +804,7 @@ const resolved = await pool(unique, 6, async (c) => {
 
   const lat = +c.lat.toFixed(5), lon = +c.lon.toFixed(5);
   const isBalade = BALADE_CATS.has(c.cat);
-  const image = c.image || (await resolveCommonsThumb(titre, com.nom, lat, lon, isBalade));
+  const image = c.image || (await resolveCommonsThumb(titre, com.nom, lat, lon, isBalade, c.isRoute));
 
   return {
     id: `${slug(titre)}-${createHash('sha1').update(`${norm(titre)}|${lat.toFixed(3)}|${lon.toFixed(3)}`).digest('hex').slice(0, 6)}`,
@@ -785,8 +821,9 @@ const resolved = await pool(unique, 6, async (c) => {
   };
 });
 await writeJsonAtomic(path.join(CACHE_DIR, 'communes.json'), communeCache);
-await writeJsonAtomic(path.join(CACHE_DIR, 'commons-match-v2.json'), commonsMatchCache);
-await writeJsonAtomic(path.join(CACHE_DIR, 'wiki-extracts-v2.json'), wikiExtractCache);
+await writeJsonAtomic(path.join(CACHE_DIR, 'communes-by-name.json'), communeByNameCache);
+await writeJsonAtomic(path.join(CACHE_DIR, 'commons-match-v3.json'), commonsMatchCache);
+await writeJsonAtomic(path.join(CACHE_DIR, 'wiki-extracts-v3.json'), wikiExtractCache);
 
 const seenIds = new Set();
 const seenTitleCommune = new Set();
