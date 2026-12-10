@@ -34,6 +34,28 @@ function parseGpxCoords(xmlText: string): [number, number][] {
   return coords;
 }
 
+/**
+ * Évite d'afficher d'anciens tracés circulaires géométriques tant qu'ils n'ont pas été régénérés.
+ */
+function isArtificialCircle(pts: [number, number][]): boolean {
+  if (pts.length < 6) return true;
+  if (pts.length > 60) return false;
+
+  const avgLat = pts.reduce((s, p) => s + p[0], 0) / pts.length;
+  const avgLon = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+  const cosLat = Math.cos((avgLat * Math.PI) / 180);
+
+  const radii = pts.map(([lat, lon]) =>
+    Math.hypot(lat - avgLat, (lon - avgLon) * cosLat)
+  );
+  const meanR = radii.reduce((s, r) => s + r, 0) / radii.length;
+  if (meanR === 0) return true;
+
+  const variance =
+    radii.reduce((s, r) => s + Math.pow((r - meanR) / meanR, 2), 0) / radii.length;
+  return Math.sqrt(variance) < 0.18;
+}
+
 export default function VignetteSatellite({
   item,
   className = "aspect-[16/9] w-full",
@@ -58,12 +80,16 @@ export default function VignetteSatellite({
 
     if (!item.gpx) return;
 
-    fetch(item.gpx)
+    const gpxUrl = item.gpx.startsWith("http")
+      ? item.gpx
+      : new URL(item.gpx.replace(/^\//, ""), window.location.href).toString();
+
+    fetch(gpxUrl)
       .then((res) => (res.ok ? res.text() : null))
       .then((xml) => {
         if (cancelled || !xml) return;
         const parsed = parseGpxCoords(xml);
-        if (parsed.length >= 2) {
+        if (parsed.length >= 2 && !isArtificialCircle(parsed)) {
           setTraceCoords(parsed);
         }
       })
