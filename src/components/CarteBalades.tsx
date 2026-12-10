@@ -11,6 +11,8 @@ interface CarteBaladesProps {
   onSelect?: (id: string) => void;
 }
 
+type MapMode = "plan" | "satellite";
+
 function parseGpxPoints(xmlText: string): [number, number][] {
   const parser = new DOMParser();
   const doc = parser.parseFromString(xmlText, "application/xml");
@@ -46,14 +48,25 @@ function isArtificialCircle(pts: [number, number][]): boolean {
   return Math.sqrt(variance) < 0.18;
 }
 
+function cleanCommuneName(commune = ""): string {
+  return commune.replace(/\s*\(\d{5}\)\s*$/, "").trim();
+}
+
 export default function CarteBalades({ items, selectedId, onSelect }: CarteBaladesProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
+  const planLayerRef = useRef<L.TileLayer | null>(null);
+  const satelliteGroupRef = useRef<L.LayerGroup | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
+  const villagesLayerRef = useRef<L.LayerGroup | null>(null);
   const routeLayerRef = useRef<L.LayerGroup | null>(null);
   const gpxCacheRef = useRef<Record<string, [number, number][]>>({});
+
+  const [mapMode, setMapMode] = useState<MapMode>("plan");
+  const [showVillages, setShowVillages] = useState<boolean>(true);
   const [traceNotice, setTraceNotice] = useState<string | null>(null);
 
+  // Initialisation de la carte et des fonds de carte
   useEffect(() => {
     if (!containerRef.current || mapRef.current) return;
 
@@ -63,11 +76,40 @@ export default function CarteBalades({ items, selectedId, onSelect }: CarteBalad
       scrollWheelZoom: false,
     });
 
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-      maxZoom: 18,
-    }).addTo(map);
+    // Fond Plan clair et détaillé (noms de villages, routes, relief doux)
+    const planLayer = L.tileLayer(
+      "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
+      {
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>',
+        subdomains: "abcd",
+        maxZoom: 19,
+      }
+    );
 
+    // Fond Satellite + calque hybride noms de communes/villages et routes
+    const satelliteBase = L.tileLayer(
+      "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      {
+        attribution: "Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics",
+        maxZoom: 18,
+      }
+    );
+    const hybridLabels = L.tileLayer(
+      "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png",
+      {
+        subdomains: "abcd",
+        maxZoom: 19,
+        pane: "overlayPane",
+      }
+    );
+    const satelliteGroup = L.layerGroup([satelliteBase, hybridLabels]);
+
+    planLayer.addTo(map);
+
+    planLayerRef.current = planLayer;
+    satelliteGroupRef.current = satelliteGroup;
+    villagesLayerRef.current = L.layerGroup().addTo(map);
     routeLayerRef.current = L.layerGroup().addTo(map);
     markersLayerRef.current = L.layerGroup().addTo(map);
     mapRef.current = map;
@@ -78,6 +120,72 @@ export default function CarteBalades({ items, selectedId, onSelect }: CarteBalad
     };
   }, []);
 
+  // Bascule entre Plan et Satellite
+  useEffect(() => {
+    const map = mapRef.current;
+    const planLayer = planLayerRef.current;
+    const satelliteGroup = satelliteGroupRef.current;
+    if (!map || !planLayer || !satelliteGroup) return;
+
+    if (mapMode === "satellite") {
+      if (map.hasLayer(planLayer)) map.removeLayer(planLayer);
+      if (!map.hasLayer(satelliteGroup)) satelliteGroup.addTo(map);
+    } else {
+      if (map.hasLayer(satelliteGroup)) map.removeLayer(satelliteGroup);
+      if (!map.hasLayer(planLayer)) planLayer.addTo(map);
+    }
+  }, [mapMode]);
+
+  // Étiquettes des communes / villages repères
+  useEffect(() => {
+    const map = mapRef.current;
+    const vLayer = villagesLayerRef.current;
+    if (!map || !vLayer) return;
+
+    vLayer.clearLayers();
+    if (!showVillages) return;
+
+    const byCommune = new Map<string, { latSum: number; lonSum: number; count: number }>();
+    for (const it of items) {
+      if (typeof it.lat !== "number" || typeof it.lon !== "number") continue;
+      const name = cleanCommuneName(it.commune);
+      if (!name || name.toLowerCase() === "somme") continue;
+      const entry = byCommune.get(name) || { latSum: 0, lonSum: 0, count: 0 };
+      entry.latSum += it.lat;
+      entry.lonSum += it.lon;
+      entry.count += 1;
+      byCommune.set(name, entry);
+    }
+
+    const placed: [number, number][] = [];
+    const minDegDist = 0.032; // Évite la superposition des noms de villages trop proches
+
+    for (const [name, info] of byCommune.entries()) {
+      const lat = info.latSum / info.count;
+      const lon = info.lonSum / info.count;
+
+      const tooClose = placed.some(
+        ([pLat, pLon]) => Math.hypot(lat - pLat, lon - pLon) < minDegDist
+      );
+      if (tooClose) continue;
+      placed.push([lat, lon]);
+
+      const labelStyle =
+        mapMode === "satellite"
+          ? "background:rgba(15,23,42,0.72);color:#FFFFFF;border:1px solid rgba(255,255,255,0.28);"
+          : "background:rgba(255,255,255,0.88);color:#1B2A3A;border:1px solid rgba(27,42,58,0.16);";
+
+      const icon = L.divIcon({
+        className: "",
+        iconSize: [0, 0],
+        html: `<div style="transform:translate(-50%,-135%);white-space:nowrap;pointer-events:none;font-size:11px;font-weight:700;padding:1px 6px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.14);${labelStyle}">${name}</div>`,
+      });
+
+      L.marker([lat, lon], { icon, interactive: false, keyboard: false }).addTo(vLayer);
+    }
+  }, [items, showVillages, mapMode]);
+
+  // Marqueurs des lieux & balades
   useEffect(() => {
     const map = mapRef.current;
     const layer = markersLayerRef.current;
@@ -121,6 +229,7 @@ export default function CarteBalades({ items, selectedId, onSelect }: CarteBalad
     }
   }, [items, selectedId, onSelect]);
 
+  // Tracé de l'itinéraire sélectionné
   useEffect(() => {
     const map = mapRef.current;
     const routeLayer = routeLayerRef.current;
@@ -187,10 +296,18 @@ export default function CarteBalades({ items, selectedId, onSelect }: CarteBalad
         return;
       }
 
+      // Contour blanc sous la ligne pour une lisibilité parfaite aussi en vue satellite
+      L.polyline(coords, {
+        color: "#FFFFFF",
+        weight: 7,
+        opacity: 0.85,
+        dashArray: isApprox ? "8 6" : undefined,
+      }).addTo(routeLayer);
+
       const polyline = L.polyline(coords, {
-        color: "#0B6B5D",
-        weight: 4,
-        opacity: 0.9,
+        color: mapMode === "satellite" ? "#10B981" : "#0B6B5D",
+        weight: 4.5,
+        opacity: 0.95,
         dashArray: isApprox ? "8 6" : undefined,
       }).addTo(routeLayer);
 
@@ -234,7 +351,7 @@ export default function CarteBalades({ items, selectedId, onSelect }: CarteBalad
     return () => {
       cancelled = true;
     };
-  }, [selectedId, items]);
+  }, [selectedId, items, mapMode]);
 
   return (
     <div className="space-y-2">
@@ -243,11 +360,56 @@ export default function CarteBalades({ items, selectedId, onSelect }: CarteBalad
           {traceNotice}
         </div>
       )}
-      <div
-        ref={containerRef}
-        className="h-[340px] w-full overflow-hidden rounded-card border border-line bg-surface shadow-card sm:h-[420px]"
-        aria-label="Carte des balades et sites patrimoniaux de la Somme"
-      />
+
+      <div className="relative">
+        {/* Sélecteur de calques façon Google Maps en haut à droite */}
+        <div
+          className="absolute right-3 top-3 z-[800] flex flex-wrap items-center gap-1.5 rounded-control border border-line bg-surface/95 p-1 shadow-card backdrop-blur-sm"
+          role="group"
+          aria-label="Calques de la carte"
+        >
+          <button
+            type="button"
+            onClick={() => setMapMode("plan")}
+            className={`rounded-[10px] px-3 py-1.5 text-xs font-bold transition ${
+              mapMode === "plan"
+                ? "bg-primary text-white"
+                : "text-ink-soft hover:bg-sable hover:text-ink"
+            }`}
+          >
+            Plan
+          </button>
+          <button
+            type="button"
+            onClick={() => setMapMode("satellite")}
+            className={`rounded-[10px] px-3 py-1.5 text-xs font-bold transition ${
+              mapMode === "satellite"
+                ? "bg-primary text-white"
+                : "text-ink-soft hover:bg-sable hover:text-ink"
+            }`}
+          >
+            Satellite
+          </button>
+          <span className="h-4 w-px bg-line" aria-hidden />
+          <button
+            type="button"
+            onClick={() => setShowVillages((prev) => !prev)}
+            className={`rounded-[10px] px-2.5 py-1.5 text-xs font-bold transition ${
+              showVillages
+                ? "bg-territoire-tint text-territoire"
+                : "text-ink-soft hover:bg-sable hover:text-ink"
+            }`}
+          >
+            Villages
+          </button>
+        </div>
+
+        <div
+          ref={containerRef}
+          className="h-[360px] w-full overflow-hidden rounded-card border border-line bg-surface shadow-card sm:h-[440px]"
+          aria-label="Carte des balades et sites patrimoniaux de la Somme"
+        />
+      </div>
     </div>
   );
 }
