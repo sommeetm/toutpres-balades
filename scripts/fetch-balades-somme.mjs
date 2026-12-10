@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public/data/balades-patrimoine-somme.json');
 const MAPS_DIR = path.join(ROOT, 'public/maps');
+const GPX_DIR = path.join(ROOT, 'public/gpx');
 const CACHE_DIR = path.join(ROOT, 'scripts/.cache');
 const DEPT = '80';
 const BBOX = { s: 49.55, w: 1.37, n: 50.4, e: 3.25 };
@@ -162,7 +163,7 @@ const isFrenchTitle = (t) => /[a-zà-ÿ]/i.test(t) && !(EN_ONLY.test(t) && !FR_M
 const GENERIC_DESC = /homonymie|page d.aide|^$/i;
 
 const ITINERARY_RE =
-  /\b(circuit|boucle|itin[ée]raire|sentier|randonn[ée]e|balade|parcours|voie verte|cyclable|vtt|vélo|velo|\bgr\s*\d+|\bpr\b|r[ée]f\.\s*\d+|r[ée]seau\s+(lcn|lwn|nwn|rcn|rwn))\b|\b(de\s+.+\s+[àa]\s+.+|reliant\s+.+\s+[àa]\s+.+)\b|\s+[-–—]\s+/i;
+  /\b(circuit|boucle|itin[ée]raire|sentier|randonn[ée]e|balade|parcours|voie verte|cyclable|vtt|vélo|velo|chemin|\bgr\s*\d+|\bpr\b|r[ée]f\.\s*\d+|r[ée]seau\s*(lcn|lwn|nwn|rcn|rwn)?)\b|\b(de\s+.+\s+[àa]\s+.+|reliant\s+.+\s+[àa]\s+.+|d['’]\s*.+\s+[àa]\s+.+)\b|\s+[-–—]\s+/i;
 
 function isItineraryItem(titre = '', desc = '', isRoute = false, cat = '') {
   if (isRoute || cat === CAT.SENTIER || cat === CAT.VELO) return true;
@@ -174,7 +175,7 @@ function extractWaypointsFromText(titre = '', desc = '') {
   const combined = `${titre} • ${desc}`;
 
   const patterns = [
-    /\b(?:de|depuis|reliant)\s+([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'’ -]{2,35}?)\s+(?:à|a|vers|jusqu'à|jusqu'a)\s+([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'’ -]{2,35}?)(?=[.,;•\n]|$)/i,
+    /\b(?:de|depuis|reliant|chemin\s+d['’])\s+([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'’ -]{2,35}?)\s+(?:à|a|vers|jusqu'à|jusqu'a)\s+([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'’ -]{2,35}?)(?=[.,;•\n]|$)/i,
     /\b([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'’ -]{2,30}?)\s*(?:–|—|-)\s*([A-ZÀ-Ÿ][A-Za-zÀ-ÿ'’ -]{2,30}?)(?=[.,;•\n]|$)/,
   ];
 
@@ -186,7 +187,7 @@ function extractWaypointsFromText(titre = '', desc = '') {
 
   return [...new Set(candidates)]
     .map((s) => s.replace(/^(la|le|les|l'|d'|du|des)\s+/i, '').trim())
-    .filter((s) => s.length >= 3 && !/variante|réseau|circuit|boucle|sentier|randonnée|balade/i.test(s))
+    .filter((s) => s.length >= 3 && !/variante|réseau|circuit|boucle|sentier|randonnée|balade|chemin/i.test(s))
     .slice(0, 6);
 }
 
@@ -520,8 +521,8 @@ function extractRelationCoords(el = {}) {
       }
     }
   }
-  if (pts.length <= 180) return pts;
-  const step = Math.ceil(pts.length / 180);
+  if (pts.length <= 220) return pts;
+  const step = Math.ceil(pts.length / 220);
   const sampled = pts.filter((_, idx) => idx % step === 0);
   const last = pts[pts.length - 1];
   if (sampled[sampled.length - 1] !== last) sampled.push(last);
@@ -588,7 +589,7 @@ async function fetchOverpass() {
   return out;
 }
 
-/* --------------------- Contour de la Somme + Tracé rouge --------------- */
+/* --------------------- Contour de la Somme + GPX + Tracé rouge ------- */
 let sommeRingCache = null;
 
 async function getSommeContourRing() {
@@ -634,7 +635,7 @@ async function resolveWaypointCoords(names = [], fallbackPt) {
     }
     try {
       const arr = await request(
-        `https://geo.api.gouv.fr/communes?nom=${encodeURIComponent(name)}&codeDepartement=${DEPT}&fields=nom,centre&boost=population&limit=1`,
+        `https://geo.api.gouv.fr/communes?nom=${encodeURIComponent(name)}&fields=nom,centre&boost=population&limit=1`,
         { retries: 2, timeout: 12000 }
       );
       const coords = arr?.[0]?.centre?.coordinates;
@@ -653,17 +654,36 @@ async function resolveWaypointCoords(names = [], fallbackPt) {
   if (pts.length >= 2) return pts;
   if (pts.length === 1 && fallbackPt) return [pts[0], fallbackPt];
   if (fallbackPt) {
-    // Trace une boucle / tracé indicatif centré sur le lieu dans la Somme
-    const dLat = 0.045;
-    const dLon = 0.07;
+    const dLat = 0.035;
+    const dLon = 0.055;
     return [
-      { lat: fallbackPt.lat - dLat * 0.4, lon: fallbackPt.lon - dLon * 0.6 },
-      { lat: fallbackPt.lat + dLat * 0.6, lon: fallbackPt.lon - dLon * 0.2 },
-      { lat: fallbackPt.lat + dLat * 0.4, lon: fallbackPt.lon + dLon * 0.65 },
-      { lat: fallbackPt.lat - dLat * 0.5, lon: fallbackPt.lon + dLon * 0.25 },
+      { lat: fallbackPt.lat - dLat * 0.4, lon: fallbackPt.lon - dLon * 0.5 },
+      { lat: fallbackPt.lat + dLat * 0.5, lon: fallbackPt.lon - dLon * 0.15 },
+      { lat: fallbackPt.lat + dLat * 0.35, lon: fallbackPt.lon + dLon * 0.55 },
+      { lat: fallbackPt.lat - dLat * 0.45, lon: fallbackPt.lon + dLon * 0.2 },
     ];
   }
   return [];
+}
+
+async function writeItineraryGpx(itemId, titre, routePts = []) {
+  const trkpts = routePts
+    .filter((p) => Number.isFinite(p.lat) && Number.isFinite(p.lon))
+    .map((p) => `      <trkpt lat="${p.lat.toFixed(6)}" lon="${p.lon.toFixed(6)}"></trkpt>`)
+    .join('\n');
+
+  const gpx = `<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="territoire-tout-pres" xmlns="http://www.topografix.com/GPX/1/1">
+  <trk>
+    <name>${escXml(titre)}</name>
+    <trkseg>
+${trkpts}
+    </trkseg>
+  </trk>
+</gpx>
+`;
+  await writeFileAtomic(path.join(GPX_DIR, `${itemId}.gpx`), gpx);
+  return `/gpx/${itemId}.gpx`;
 }
 
 async function generateSommeItineraryMapSvg(itemId, { titre, commune, categorie, distanceKm, lat, lon, coords, desc }) {
@@ -676,9 +696,12 @@ async function generateSommeItineraryMapSvg(itemId, { titre, commune, categorie,
     routePts = await resolveWaypointCoords(waypoints, { lat, lon });
   }
 
+  if (routePts.length >= 2) {
+    await writeItineraryGpx(itemId, titre, routePts);
+  }
+
   const sommeRing = await getSommeContourRing();
 
-  // Cadrage sur l'ensemble de la Somme pour montrer le circuit dans le département
   const minLon = BBOX.w - 0.05;
   const maxLon = BBOX.e + 0.05;
   const minLat = BBOX.s - 0.04;
@@ -702,6 +725,7 @@ async function generateSommeItineraryMapSvg(itemId, { titre, commune, categorie,
     return [Number(x.toFixed(1)), Number(y.toFixed(1))];
   };
 
+  // Contour neutre du département de la Somme (jamais coloré en rouge)
   const sommePoly = sommeRing
     .map(([pLon, pLat]) => projectLonLat(pLon, pLat).join(','))
     .join(' ');
@@ -717,28 +741,20 @@ async function generateSommeItineraryMapSvg(itemId, { titre, commune, categorie,
 
   const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${escXml(titre)}">
-  <defs>
-    <linearGradient id="sommeFill" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#E6F0EC"/>
-      <stop offset="100%" stop-color="#DCE9F2"/>
-    </linearGradient>
-  </defs>
-
   <rect width="${w}" height="${h}" fill="#F8FAFC"/>
 
-  <!-- Département de la Somme (80) -->
-  <polygon points="${sommePoly}" fill="url(#sommeFill)" stroke="#64748B" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Contour de la Somme (80) -->
+  <polygon points="${sommePoly}" fill="#E2E8F0" stroke="#64748B" stroke-width="2" stroke-linejoin="round"/>
   <text x="42" y="46" fill="#334155" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">
-    Département de la Somme (80)
+    Somme (80) • Tracé itinéraire
   </text>
 
-  <!-- Tracé de l'itinéraire dessiné en rouge -->
-  <polyline points="${polylinePoints}" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Tracé linéaire en rouge de l'itinéraire -->
   <polyline points="${polylinePoints}" fill="none" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Marqueurs départ / arrivée -->
-  <circle cx="${sx}" cy="${sy}" r="6" fill="#0F766E" stroke="#FFFFFF" stroke-width="2"/>
-  <circle cx="${ex}" cy="${ey}" r="6" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
+  <!-- Repères départ / arrivée -->
+  <circle cx="${sx}" cy="${sy}" r="5.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="2"/>
+  <circle cx="${ex}" cy="${ey}" r="5.5" fill="#DC2626" stroke="#FFFFFF" stroke-width="2"/>
 
   <!-- Bandeau bas -->
   <rect x="24" y="${h - 62}" width="${w - 48}" height="44" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
@@ -813,7 +829,7 @@ async function resolveWikiExtract(titre, commune) {
 }
 
 /* ---------------- Enrichissement vignette Wikimedia Commons -------------- */
-const commonsMatchCache = await readJson(path.join(CACHE_DIR, 'commons-match-v7.json'), {});
+const commonsMatchCache = await readJson(path.join(CACHE_DIR, 'commons-match-v8.json'), {});
 const BAD_COMMONS_FILE = /(map|carte|plan|logo|blason|coat of arms|flag|drapeau|diagram|schema|locator|grave|tomb|headstone|plaque|panneau|sign|certificate|document|stamp|dscn|img_|p\d{6,}|capture|monument aux morts|war memorial|cemetery|cimetiere|musée|musee|intérieur|interieur|gallery|galerie)/i;
 const MATCH_STOP = new Set([
   'de', 'du', 'des', 'les', 'la', 'le', 'd', 'l', 'au', 'aux', 'et', 'a', 'en', 'sur', 'dans',
@@ -1014,7 +1030,6 @@ const unique = dedupe(clean);
 log(`${unique.length} après dédoublonnage`);
 
 const resolved = await pool(unique, 6, async (c) => {
-  if (c.preresolved) return { ...c.preresolved, titre: cap1(c.preresolved.titre) };
   const com = await resolveCommune(c.lat, c.lon, c.startHint);
   if (!com || com.dep !== DEPT) return null;
   let titre = cap1(c.titre);
@@ -1042,7 +1057,7 @@ const resolved = await pool(unique, 6, async (c) => {
   const lat = +c.lat.toFixed(5), lon = +c.lon.toFixed(5);
   const distanceKm = +haversine(REF.lat, REF.lon, lat, lon).toFixed(1);
   const isBalade = BALADE_CATS.has(c.cat);
-  const itinerary = isItineraryItem(titre, rawDesc, c.isRoute, c.cat);
+  const itinerary = isItineraryItem(titre, detailedDesc, c.isRoute, c.cat);
   const itemId = `${slug(titre)}-${createHash('sha1').update(`${norm(titre)}|${lat.toFixed(3)}|${lon.toFixed(3)}`).digest('hex').slice(0, 6)}`;
   const communeLabel = `${com.nom} (${com.cp})`;
 
@@ -1079,7 +1094,7 @@ const resolved = await pool(unique, 6, async (c) => {
 await writeJsonAtomic(path.join(CACHE_DIR, 'communes.json'), communeCache);
 await writeJsonAtomic(path.join(CACHE_DIR, 'communes-by-name.json'), communeByNameCache);
 await writeJsonAtomic(path.join(CACHE_DIR, 'waypoint-geo.json'), waypointGeoCache);
-await writeJsonAtomic(path.join(CACHE_DIR, 'commons-match-v7.json'), commonsMatchCache);
+await writeJsonAtomic(path.join(CACHE_DIR, 'commons-match-v8.json'), commonsMatchCache);
 await writeJsonAtomic(path.join(CACHE_DIR, 'wiki-extracts-v3.json'), wikiExtractCache);
 
 const seenIds = new Set();
