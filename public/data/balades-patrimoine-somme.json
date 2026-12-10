@@ -1,7 +1,7 @@
 {
   "departement": "Somme (80)",
-  "misAJourLe": "2026-12-10T08:26:05.730Z",
-  "total": 597,
+  "misAJourLe": "2026-12-10T09:00:42.519Z",
+  "total": 598,
   "items": [
     {
       "id": "abbaye-royale-de-saint-riquier-90d72e",
@@ -97,7 +97,7 @@
       "lon": 2.3021,
       "distanceKm": 0.5,
       "description": "Cathédrale située dans la Somme, en France",
-      "descriptionDetaillee": "La Vierge dorée est une sculpture du trumeau du portail du bras sud du transept de la cathédrale d'Amiens qui représente une Vierge à l'Enfant. Son nom lui vient de la polychromie dorée dont les traces sont encore visibles de nos jours.",
+      "descriptionDetaillee": "Le labyrinthe de la cathédrale d'Amiens, ou simplement labyrinthe d'Amiens, est un labyrinthe d'église octogonal formé par le pavement de la nef de la cathédrale Notre-Dame d'Amiens. Il s'agit de l'un des éléments remarquables de cette cathédrale catholique située à Amiens, en France. Il est posé en 1288 au milieu de la nef par le maître d'œuvre Renaud de Cormont.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/0%20Amiens%20-%20Cath%C3%A9drale%20Notre-Dame%20%281%29.JPG?width=640",
       "source": "Wikidata"
     },
@@ -354,19 +354,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "ancien-couvent-de-la-visitation-sainte-marie-d-amiens-b7f8ff",
-      "titre": "Ancien couvent de la Visitation-Sainte-Marie d'Amiens",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.88386,
-      "lon": 2.30422,
-      "distanceKm": 1.3,
-      "description": "Structure architecturale à Amiens (Somme)",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Chapelle%20de%20l%27ancien%20couvent%20Sainte-Philom%C3%A8ne%20%28oct%202026%29.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "ancien-siege-du-courrier-picard-193274",
       "titre": "Ancien siège du Courrier picard",
       "type": "patrimoine",
@@ -443,6 +430,7 @@
       "lon": 2.39926,
       "distanceKm": 11.2,
       "description": "Station située à Fouencamps, en France",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/80337-Fouencamps-Sols.png/960px-80337-Fouencamps-Sols.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -496,6 +484,7 @@
       "lon": 2.76865,
       "distanceKm": 37.2,
       "description": "Fortin militaire à La Chavatte (Somme)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/La_Chavatte_%28Somme%29_France.JPG/960px-La_Chavatte_%28Somme%29_France.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -522,7 +511,7 @@
       "lon": 2.17697,
       "distanceKm": 10.5,
       "description": "Camp militaire à La Chaussée-Tirancourt (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Du_Camp_-_Souvenirs_litt%C3%A9raires%2C_t._2%2C_1892.djvu/page1-960px-Du_Camp_-_Souvenirs_litt%C3%A9raires%2C_t._2%2C_1892.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/La_Chauss%C3%A9e-Tirancourt_%2880%29%2C_la_Somme_1.jpg/960px-La_Chauss%C3%A9e-Tirancourt_%2880%29%2C_la_Somme_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -535,7 +524,7 @@
       "lon": 2.01249,
       "distanceKm": 25.1,
       "description": "Camp militaire à L'Étoile (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Jules_Cesar_%28IA_julescesar00shakrich%29.pdf/page1-500px-Jules_Cesar_%28IA_julescesar00shakrich%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/L%27Etoile_%28Somme%2C_Fr%29%2C_monument.jpg/960px-L%27Etoile_%28Somme%2C_Fr%29%2C_monument.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -589,7 +578,7 @@
       "lon": 1.82373,
       "distanceKm": 41.9,
       "description": "Carrière à Abbeville (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Os_de_rhinoc%C3%A9ros_trouv%C3%A9s_%C3%A0_la_carri%C3%A8re_Menchecourt_%28Abbeville%29_01.jpg/960px-Os_de_rhinoc%C3%A9ros_trouv%C3%A9s_%C3%A0_la_carri%C3%A8re_Menchecourt_%28Abbeville%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg/960px-Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -602,6 +591,20 @@
       "lon": 2.30214,
       "distanceKm": 2.3,
       "description": "Centre aquatique située à Amiens, en France",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG/960px-Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "Wikidata"
+    },
+    {
+      "id": "chapelle-de-l-ancien-couvent-sainte-philomene-d-amiens-8aa02d",
+      "titre": "Chapelle de l'ancien couvent Sainte-Philomène d'Amiens",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Amiens (80000)",
+      "lat": 49.89444,
+      "lon": 2.3053,
+      "distanceKm": 0.7,
+      "description": "Structure architecturale à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20-%20Chapelle%20de%20l%27ancien%20couvent%20Sainte-Philom%C3%A8ne%20%28oct%202026%29.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -654,6 +657,7 @@
       "lon": 2.35096,
       "distanceKm": 29.3,
       "description": "Chapelle funéraire à Doullens (Somme)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Doullens_%288_mai_2011%29_accompagnatrices_de_Florimond_052c.jpg/960px-Doullens_%288_mai_2011%29_accompagnatrices_de_Florimond_052c.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -776,7 +780,6 @@
       "lon": 2.2252,
       "distanceKm": 6.4,
       "description": "Château à Argœuves (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/UVES_beam_splitter_%28uves-beam-splitter2-07-02%29.jpg/960px-UVES_beam_splitter_%28uves-beam-splitter2-07-02%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -912,7 +915,7 @@
       "lon": 2.2326,
       "distanceKm": 16,
       "description": "Château à Havernas (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Havernas_mairie_1.jpg/960px-Havernas_mairie_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Havernas_34.jpg/960px-Havernas_34.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -967,6 +970,7 @@
       "lon": 1.77249,
       "distanceKm": 47.2,
       "description": "Château français situé à Port-le-Grand",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Port-le-Grand%2C_Somme%2C_Fr%2C_pompe_Dragor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
       "source": "Wikidata"
     },
     {
@@ -980,7 +984,7 @@
       "distanceKm": 58.5,
       "description": "Château à Yzengremer, France",
       "descriptionDetaillee": "Le château d'Yzengremer est une propriété privée située sur le territoire de la commune d'Yzengremer, dans le département de la Somme à l'ouest d'Abbeville.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Yzengremer%2C_Fr-80%2C_la_place.jpg/960px-Yzengremer%2C_Fr-80%2C_la_place.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Yzengremer%2C_Somme%2C_Fr%2C_abribus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
       "source": "Wikidata"
     },
     {
@@ -1162,20 +1166,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "chateau-de-chaulnes-826394",
-      "titre": "Château de Chaulnes",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Chaulnes (80320)",
-      "lat": 49.817,
-      "lon": 2.7967,
-      "distanceKm": 36.9,
-      "description": "Siège municipal de Chaulnes, dans la Somme, en France",
-      "descriptionDetaillee": "Le château de Chaulnes est situé à Noyarey, commune du département de l'Isère, dans la région Auvergne-Rhône-Alpes.\nCette ancienne maison seigneuriale doit son nom à une branche de la famille des Chaulnes, originaire, selon certains ouvrages, de l'ancienne province de Picardie, voire selon d'autres sources, directement du Tonnerrois en Bourgogne, et dont un membre est venu s'installer dans le Dauphiné à la fin du XVIe siècle ou au début du XVIIe siècle.\nLe château et son domaine ont notamment appartenu à deux évêques qui se sont succédé au XVIIIe siècle au diocèse de Grenoble.\nL'édifice se présente dans un bon état général en 2020. Il appartient à un propriétaire privé qui l'utilise commercialement pour des réceptions des expositions et autres projets événementiels.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/CHATEAU%20DE%20CHAULNES%20sch%C3%A9ma.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "chateau-de-contay-2bedf4",
       "titre": "Château de Contay",
       "type": "patrimoine",
@@ -1215,6 +1205,19 @@
       "description": "Château à Creuse (Somme)",
       "descriptionDetaillee": "Le château de Creuse est situé sur le territoire de la commune de Creuse, dans le département de la Somme au sud-ouest d'Amiens.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Creuse%20-%20ch%C3%A2teau%205456a.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "chateau-de-digeon-71286a",
+      "titre": "Château de Digeon",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Morvillers-Saint-Saturnin (80290)",
+      "lat": 49.7642,
+      "lon": 1.79447,
+      "distanceKm": 38.7,
+      "description": "Château à Morvillers-Saint-Saturnin (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20de%20Digeon%20-%20WP%2020190330%2014%2037%2019%20Rich.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1314,6 +1317,19 @@
       "source": "Wikidata"
     },
     {
+      "id": "chateau-de-ham-b96aec",
+      "titre": "Château de Ham",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Ham (80400)",
+      "lat": 49.7434,
+      "lon": 3.0731,
+      "distanceKm": 58.2,
+      "description": "Église située dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/111-SC-26479%20-%20NARA%20-%2055212469%20%28cropped%29.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "chateau-de-hedauville-387a6f",
       "titre": "Château de Hédauville",
       "type": "patrimoine",
@@ -1377,7 +1393,7 @@
       "lon": 1.70738,
       "distanceKm": 43.7,
       "description": "Château français situé à Martainneville",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Martainneville_%289%29.JPG/960px-Martainneville_%289%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Martainneville%2C_Somme%2C_Fr%2C_abri-bus_%284%29.jpg/960px-Martainneville%2C_Somme%2C_Fr%2C_abri-bus_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -2103,20 +2119,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "eglise-notre-dame-de-ham-e7c148",
-      "titre": "Église Notre-Dame de Ham",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Ham (80400)",
-      "lat": 49.74991,
-      "lon": 3.07202,
-      "distanceKm": 58,
-      "description": "Église située dans la Somme, en France",
-      "descriptionDetaillee": "L'église Notre-Dame de Ham est l’ancienne abbatiale des chanoines génovéfains devenue église paroissiale de la ville de Ham à la Révolution. La construction débuta au XIIe siècle, l'église plusieurs fois détruite fut restaurée aux XVIIe et XVIIIe siècles et dans l’entre-deux-guerres.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ham%20%2818%20avril%202010%29%20%C3%A9glise%20Notre-Dame%201.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "eglise-notre-dame-de-l-heure-781a5a",
       "titre": "Église Notre-Dame de l'Heure",
       "type": "patrimoine",
@@ -2503,6 +2505,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "eglise-saint-didier-de-chaulnes-a26a6b",
+      "titre": "Église Saint-Didier de Chaulnes",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Chaulnes (80320)",
+      "lat": 49.81861,
+      "lon": 2.80083,
+      "distanceKm": 37.2,
+      "description": "Église située dans la Somme, en France",
+      "descriptionDetaillee": "L'église Saint-Didier de Chaulnes est située dans le centre du bourg de Chaulnes, dans le département de la Somme au sud de Péronne.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eglise%20Saint-Didier%20de%20Chaulnes%20%281%29.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "eglise-saint-eloi-de-beaucourt-sur-l-hallue-723c75",
       "titre": "Église Saint-Éloi de Beaucourt-sur-l'Hallue",
       "type": "patrimoine",
@@ -2763,7 +2779,7 @@
       "lon": 2.40908,
       "distanceKm": 11.3,
       "description": "Église située dans la Somme, en France",
-      "descriptionDetaillee": "Église Saint-Gratien de Saint-Gratien (Somme)\nÉglise Saint-Gratien de Saint-Gratien (Val-d'Oise)",
+      "descriptionDetaillee": "L'église Saint-Gratien est l'église paroissiale de la ville de Saint-Gratien (Val-d'Oise) au nord-ouest de Paris. Elle dépend du doyenné d'Enghien du diocèse de Pontoise. L'église est consacrée à Gratien d'Amiens, converti d'une famille sénatoriale devenu berger, martyrisé en l'an 303.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C3%89glise%20de%20Saint-Gratien.JPG?width=640",
       "source": "Wikidata"
     },
@@ -4133,7 +4149,7 @@
       "lon": 2.30271,
       "distanceKm": 0.7,
       "description": "Bâtiment de l'entre-deux-guerres à Amiens",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Garage_Gueudet%2C_Amiens.jpg/960px-Garage_Gueudet%2C_Amiens.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG/960px-Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4160,6 +4176,7 @@
       "lon": 2.2362,
       "distanceKm": 4.4,
       "description": "Site archéologique à Amiens (Somme)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG/960px-Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4278,6 +4295,7 @@
       "lon": 1.83418,
       "distanceKm": 40.7,
       "description": "Hôtel particulier à Abbeville (Somme)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg/960px-Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4304,7 +4322,7 @@
       "lon": 1.83637,
       "distanceKm": 40.3,
       "description": "Hôtel particulier à Abbeville (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Abbeville%2C_80%2C_Fr_H%C3%B4tel_de_Rambures.jpg/960px-Abbeville%2C_80%2C_Fr_H%C3%B4tel_de_Rambures.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg/960px-Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4350,19 +4368,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "hotel-des-trois-cailloux-d92c6e",
-      "titre": "Hôtel des Trois-Cailloux",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.8935,
-      "lon": 2.3001,
-      "distanceKm": 0.3,
-      "description": "Hôtel particulier à Amiens (Somme)",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%2C%207%20rue%20Porion.JPG?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "hotel-du-cygne-ba22cb",
       "titre": "Hôtel du Cygne",
       "type": "patrimoine",
@@ -4372,7 +4377,7 @@
       "lon": 1.94666,
       "distanceKm": 36.6,
       "description": "Hôtel particulier à Saint-Riquier (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Saint-Riquier%2C_hotel_on_the_Place_de_l%27%C3%A9glise.JPG/960px-Saint-Riquier%2C_hotel_on_the_Place_de_l%27%C3%A9glise.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Hotel-Dieu-de-Saint-Riquier-DSC_0296.jpg/960px-Hotel-Dieu-de-Saint-Riquier-DSC_0296.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4438,6 +4443,7 @@
       "lon": 1.76687,
       "distanceKm": 38.5,
       "description": "Immeuble à Oisemont (Somme)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Poste_d%27Oisemont_%28Somme%2880%29-France%29.jpg/960px-Poste_d%27Oisemont_%28Somme%2880%29-France%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4450,19 +4456,20 @@
       "lon": 1.82939,
       "distanceKm": 40.8,
       "description": "Immeuble à Abbeville (Somme)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg/960px-Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
-      "id": "immeuble-6-rue-saint-jacques-22a9ec",
-      "titre": "Immeuble, 6 rue Saint-Jacques",
+      "id": "immeuble-7-rue-porion-a7ef56",
+      "titre": "Immeuble, 7 rue Porion",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
-      "lat": 49.89569,
-      "lon": 2.29245,
+      "lat": 49.8938,
+      "lon": 2.30027,
       "distanceKm": 0.3,
-      "description": "Immeuble à Amiens (Somme)",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%2C%206%20r%20St-Jacques%20%285%29.jpg?width=640",
+      "description": "Hôtel particulier à Amiens (Somme)",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%2C%207%20rue%20Porion.JPG?width=640",
       "source": "Wikidata"
     },
     {
@@ -4488,6 +4495,7 @@
       "lon": 2.2937,
       "distanceKm": 0.3,
       "description": "Immeuble à Amiens (Somme)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG/960px-Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4513,6 +4521,7 @@
       "lon": 1.6281,
       "distanceKm": 57.8,
       "description": "Jardin d'agrément situé à Saint-Valery-sur-Somme, en France",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Porte_Guillaume_%28Saint-Valery-sur-Somme%29_%281%29.jpg/960px-Porte_Guillaume_%28Saint-Valery-sur-Somme%29_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4525,6 +4534,7 @@
       "lon": 2.17736,
       "distanceKm": 8.5,
       "description": "Jardin d'agrément situé à Ferrières, en France",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Ferri%C3%A8res_cimeti%C3%A8re_%28croix_fer_forg%C3%A9%29_1.jpg/960px-Ferri%C3%A8res_cimeti%C3%A8re_%28croix_fer_forg%C3%A9%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4537,6 +4547,7 @@
       "lon": 2.57702,
       "distanceKm": 20.8,
       "description": "Jardin d'agrément situé à Marcelcave, en France",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Marcelcave_%28Somme%29%2C_l%27ancienne_poste_02.jpg/960px-Marcelcave_%28Somme%29%2C_l%27ancienne_poste_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4549,6 +4560,7 @@
       "lon": 2.29639,
       "distanceKm": 0.8,
       "description": "Jardin situé en France",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/2026_AmiensHortillonnagesJardins.jpg/960px-2026_AmiensHortillonnagesJardins.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4561,19 +4573,7 @@
       "lon": 1.6359,
       "distanceKm": 49.6,
       "description": "Jardin d'agrément situé à Aigneville, en France",
-      "source": "Wikidata"
-    },
-    {
-      "id": "jardin-du-chateau-de-digeon-4d4117",
-      "titre": "Jardin du château de Digeon",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Morvillers-Saint-Saturnin (80290)",
-      "lat": 49.76444,
-      "lon": 1.79694,
-      "distanceKm": 38.6,
-      "description": "Château à Morvillers-Saint-Saturnin (Somme)",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20de%20Digeon%20-%20WP%2020190330%2014%2037%2019%20Rich.jpg?width=640",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Aigneville%2C_Somme%2C_France_%287%29.JPG/960px-Aigneville%2C_Somme%2C_France_%287%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4586,7 +4586,7 @@
       "lon": 2.12583,
       "distanceKm": 35.5,
       "description": "Jardin situé en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/%C3%89glise_Notre-Dame-de-l%27Assomption_de_Maizicourt_14.jpg/960px-%C3%89glise_Notre-Dame-de-l%27Assomption_de_Maizicourt_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Ch%C3%A2teau_de_Maizicourt%2C_Somme%2C_Fr_%287%29.JPG/960px-Ch%C3%A2teau_de_Maizicourt%2C_Somme%2C_Fr_%287%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4599,6 +4599,7 @@
       "lon": 1.63436,
       "distanceKm": 57.4,
       "description": "Jardin d'agrément situé à Saint-Valery-sur-Somme, en France",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Porte_Guillaume_%28Saint-Valery-sur-Somme%29_%281%29.jpg/960px-Porte_Guillaume_%28Saint-Valery-sur-Somme%29_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4625,7 +4626,7 @@
       "lon": 2.32055,
       "distanceKm": 9.1,
       "description": "Jardin d'agrément situé à Sains-en-Amiénois, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Le_Jardin_%28IA_lejardin1898pari%29.pdf/page1-960px-Le_Jardin_%28IA_lejardin1898pari%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Sains-en-Ami%C3%A9nois_%C3%A9glise_%28porche_et_clocher%29.jpg/960px-Sains-en-Ami%C3%A9nois_%C3%A9glise_%28porche_et_clocher%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4638,7 +4639,7 @@
       "lon": 1.94814,
       "distanceKm": 36,
       "description": "Jardin d'agrément situé à Saint-Riquier, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Jardin_Monast%C3%A8re_Saint_Michel_-_Chevilly-Larue_%28FR94%29_-_2022-05-25_-_1.jpg/960px-Jardin_Monast%C3%A8re_Saint_Michel_-_Chevilly-Larue_%28FR94%29_-_2022-05-25_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/M%C3%A9tais_-_Cartulaire_de_Notre-Dame_de_Josaphat%2C_tome_1.djvu/page1-960px-M%C3%A9tais_-_Cartulaire_de_Notre-Dame_de_Josaphat%2C_tome_1.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4651,6 +4652,7 @@
       "lon": 2.50923,
       "distanceKm": 15.5,
       "description": "Jardin d'agrément situé à Villers-Bretonneux, en France",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Villers-Bretonneux_%28Somme%29%2C_la_rue_des_Tavernes_avant_1914%2C_01.jpg/960px-Villers-Bretonneux_%28Somme%29%2C_la_rue_des_Tavernes_avant_1914%2C_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4708,6 +4710,32 @@
       "source": "Wikidata"
     },
     {
+      "id": "mairie-de-chaulnes-91ba1e",
+      "titre": "Mairie de Chaulnes",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Chaulnes (80320)",
+      "lat": 49.81864,
+      "lon": 2.7988,
+      "distanceKm": 37,
+      "description": "Siège municipal de Chaulnes, dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaulnes%20Place%20de%20l%27H%C3%B4tel-de-ville.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "mairie-de-roisel-d85bf2",
+      "titre": "Mairie de Roisel",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Roisel (80240)",
+      "lat": 49.94663,
+      "lon": 3.0979,
+      "distanceKm": 57.7,
+      "description": "Siège municipal de Roisel, dans la Somme, en France",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Roisel_h%C3%B4tel-de-ville_1.jpg/960px-Roisel_h%C3%B4tel-de-ville_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "Wikidata"
+    },
+    {
       "id": "maison-de-l-atlante-d483a1",
       "titre": "Maison de l'Atlante",
       "type": "patrimoine",
@@ -4744,6 +4772,7 @@
       "lon": 1.8353,
       "distanceKm": 40.6,
       "description": "Maison à Abbeville (Somme)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg/960px-Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4798,7 +4827,7 @@
       "lon": 1.83001,
       "distanceKm": 40.9,
       "description": "Maison à Abbeville (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/La_maison_de_Croy_-_etude_heraldique%2C_historique_et_critique_%28IA_lamaisondecroyet00adel%29.pdf/page1-960px-La_maison_de_Croy_-_etude_heraldique%2C_historique_et_critique_%28IA_lamaisondecroyet00adel%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg/960px-Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4824,7 +4853,7 @@
       "lon": 1.83202,
       "distanceKm": 40.8,
       "description": "Maison à Abbeville (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Abbeville_%2880%29%2C_maison_%C3%A0_colombages_du_XVIe_si%C3%A8cle%2C_rue_des_Capucins_-_rue_des_Teinturiers%2C_poutres_et_encorbellements_sculpt%C3%A9s_rue_des_Capucins_1.jpg/960px-Abbeville_%2880%29%2C_maison_%C3%A0_colombages_du_XVIe_si%C3%A8cle%2C_rue_des_Capucins_-_rue_des_Teinturiers%2C_poutres_et_encorbellements_sculpt%C3%A9s_rue_des_Capucins_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg/960px-Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4863,7 +4892,7 @@
       "lon": 1.83512,
       "distanceKm": 40.4,
       "description": "Maison à Abbeville (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Chemin_de_fer_du_Nord._Ligne_de_Paris_%C3%A0_Boulogne._Album_de_vues_photographiques_-_btv1b52507139d_%2859_of_63%29.jpg/960px-Chemin_de_fer_du_Nord._Ligne_de_Paris_%C3%A0_Boulogne._Album_de_vues_photographiques_-_btv1b52507139d_%2859_of_63%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Chemin_de_fer_du_Nord._Ligne_de_Paris_%C3%A0_Boulogne._Album_de_vues_photographiques_-_btv1b52507139d_%2843_of_63%29.jpg/960px-Chemin_de_fer_du_Nord._Ligne_de_Paris_%C3%A0_Boulogne._Album_de_vues_photographiques_-_btv1b52507139d_%2843_of_63%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4876,7 +4905,7 @@
       "lon": 2.3234,
       "distanceKm": 2.5,
       "description": "Maison à Amiens (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Amiens%2C_chauss%C3%A9e_Jules_Ferry%2C_oriels_2.jpg/960px-Amiens%2C_chauss%C3%A9e_Jules_Ferry%2C_oriels_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Verne_-_La_Maison_%C3%A0_vapeur%2C_Hetzel%2C_1902.djvu/page1-960px-Verne_-_La_Maison_%C3%A0_vapeur%2C_Hetzel%2C_1902.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4889,6 +4918,7 @@
       "lon": 1.8264,
       "distanceKm": 41,
       "description": "Maison à Abbeville (Somme)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg/960px-Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4966,6 +4996,7 @@
       "lon": 1.75598,
       "distanceKm": 39,
       "description": "Manoir à Neuville-Coppegueule (Somme)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Neuville-Coppegueule%2C_Somme%2C_Fr%2C_larris%2C_chenilles_de_Damier_de_la_Succise.jpg/960px-Neuville-Coppegueule%2C_Somme%2C_Fr%2C_larris%2C_chenilles_de_Damier_de_la_Succise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -4991,6 +5022,7 @@
       "lon": 1.76694,
       "distanceKm": 41.3,
       "description": "Manoir à Béhen (Somme)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/B%C3%A9hen%2C_Somme%2C_Fr%2C_mairie.jpg/960px-B%C3%A9hen%2C_Somme%2C_Fr%2C_mairie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -5031,6 +5063,7 @@
       "lon": 2.31263,
       "distanceKm": 2.3,
       "description": "Structure architecturale située à Amiens, en France",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG/960px-Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -5099,6 +5132,20 @@
       "description": "Château, abbaye & monument à Chipilly.",
       "descriptionDetaillee": "Le Monument à la 58e division britannique, également connu sous le nom de L'Artilleur britannique, est un monument commémoratif de la Première Guerre mondiale inauguré en 1922, sculpté par Henri Gauquié, situé à Chipilly, dans le département de la Somme.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chipilly%20a.JPG?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "monument-allemand-de-chaulnes-56ec29",
+      "titre": "Monument allemand de Chaulnes",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Chaulnes (80320)",
+      "lat": 49.8164,
+      "lon": 2.8047,
+      "distanceKm": 37.5,
+      "description": "Monument situé dans la Somme, en France",
+      "descriptionDetaillee": "Le monument allemand de Chaulnes est un monument commémoratif de la Première Guerre mondiale situé sur le territoire de la commune de Chaulnes, dans le département de la Somme.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaulnes%2C%20monument%20allemand.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5194,6 +5241,7 @@
       "distanceKm": 36.1,
       "description": "Moulin à Citerne (Somme)",
       "descriptionDetaillee": "Le moulin d'Yonville est un moulin à vent, situé sur le territoire de la commune de Citerne, dans le département de la Somme.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Ch%C3%A2teau_de_Citerne_%28Somme%2C_France%29.jpg/960px-Ch%C3%A2teau_de_Citerne_%28Somme%2C_France%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -5294,20 +5342,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "parc-delicourt-de-ham-6a76bd",
-      "titre": "Parc Delicourt de Ham",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Ham (80400)",
-      "lat": 49.7472,
-      "lon": 3.07361,
-      "distanceKm": 58.2,
-      "description": "Château, abbaye & monument à Ham.",
-      "descriptionDetaillee": "Le parc Delicourt est un jardin public situé à Ham dans le département de la Somme à la limite du département de l’Aisne.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Peltier%20Monument%20in%20Ham.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "parc-jean-rostand-7b90cc",
       "titre": "Parc Jean-Rostand",
       "type": "patrimoine",
@@ -5358,6 +5392,7 @@
       "lon": 2.3054,
       "distanceKm": 1.2,
       "description": "Octroi à Amiens (Somme)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG/960px-Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -5575,7 +5610,7 @@
       "lat": 49.89316,
       "lon": 2.28355,
       "distanceKm": 0.9,
-      "description": "Gare ferroviaire française",
+      "description": "Église située dans la Somme, en France",
       "descriptionDetaillee": "La ligne de Saint-Roch à Darnétal-Bifurcation est une ligne de chemin de fer française, à écartement standard et à double voie électrifiée, qui relie le quartier Saint-Roch, faisant partie de la ville d'Amiens, à Darnétal, commune de l'agglomération de Rouen.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20St%20Roch%20%28ext%C3%A9rieur%29.jpg?width=640",
       "source": "Wikidata"
@@ -5607,19 +5642,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "salle-des-fetes-et-cinema-de-roisel-94266d",
-      "titre": "Salle des fêtes et cinéma de Roisel",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Roisel (80240)",
-      "lat": 49.94694,
-      "lon": 3.09797,
-      "distanceKm": 57.7,
-      "description": "Siège municipal de Roisel, dans la Somme, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Gare_de_Roisel_OCT_2026_02.jpg/960px-Gare_de_Roisel_OCT_2026_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "source": "Wikidata"
-    },
-    {
       "id": "salle-du-commandement-unique-604b7c",
       "titre": "Salle du Commandement unique",
       "type": "patrimoine",
@@ -5644,6 +5666,19 @@
       "description": "Entreprise sucrière de la Somme",
       "descriptionDetaillee": "La sucrerie d’Eppeville est une usine sucrière française située à Eppeville (Somme) emblématique de la reconstruction de la Haute-Somme par suite des destructions de la Première Guerre mondiale, notamment dans la région naturelle du Santerre, et inventoriée à ce titre . La sucrerie d'Eppeville a fermé ses portes en février 2020.\nC'est un établissement de la société Saint Louis Sucre.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eppeville-suikerfabriek.JPG?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "terrain-de-longue-paume-de-chaulnes-3b92ad",
+      "titre": "Terrain de longue paume de Chaulnes",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Chaulnes (80320)",
+      "lat": 49.8191,
+      "lon": 2.80131,
+      "distanceKm": 37.2,
+      "description": "Installation sportive à Chaulnes (Somme)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Eglise_Saint-Didier_de_Chaulnes_%2811%29.jpg/960px-Eglise_Saint-Didier_de_Chaulnes_%2811%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -5698,7 +5733,7 @@
       "distanceKm": 36.6,
       "description": "Tour à Saint-Riquier (Somme)",
       "descriptionDetaillee": "La Tour Margot est un élément des anciens remparts de Saint-Riquier, commune située au nord d'Abbeville, dans le département de la Somme.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Margot_Pompanon_2022.jpg/960px-Margot_Pompanon_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/%C3%89glise_Saint-Riquier_de_Fontaine-sur-Somme_et_son_cimeti%C3%A8re.jpg/960px-%C3%89glise_Saint-Riquier_de_Fontaine-sur-Somme_et_son_cimeti%C3%A8re.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -5781,20 +5816,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "historial-de-la-grande-guerre-776710",
-      "titre": "Historial de la Grande Guerre",
-      "type": "patrimoine",
-      "categorie": "Musée & lieu culturel",
-      "commune": "Péronne (80200)",
-      "lat": 49.92917,
-      "lon": 2.93083,
-      "distanceKm": 45.6,
-      "description": "Musée d'Histoire comparée (Somme)",
-      "descriptionDetaillee": "L'Historial de la Grande Guerre est situé à Péronne, dans le département de la Somme. C’est à la fois un musée d'histoire de la Première Guerre mondiale, un centre international de recherches et un centre de documentation. C'est un « Musée de France ».",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/P%C3%A9ronne%20foss%C3%A9%20du%20ch%C3%A2teau%20avec%20vue%20vers%20%C3%A9glise.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "maison-de-jules-verne-c0d808",
       "titre": "Maison de Jules Verne",
       "type": "patrimoine",
@@ -5806,6 +5827,20 @@
       "description": "Cirque d'hiver à Amiens (Somme)",
       "descriptionDetaillee": "La Maison de Jules Verne ou Maison à la Tour est une demeure-musée d'Amiens, dans laquelle Jules Verne a vécu de 1882 à 1900. Ce musée, à l'intersection du 2 rue Charles-Dubois et du boulevard Jules-Verne, commémore la vie, l'œuvre et l'action publique de l'écrivain, qui y a composé une quarantaine des romans à succès de ses « Voyages extraordinaires ». Certains éléments de la maison sont inscrits au titre des monuments historiques depuis 1998 ; elle est labellisée Maisons des Illustres depuis 2011.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Amiens%20Maison%20Jules%20Verne%201.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "musee-alfred-danicourt-5ef018",
+      "titre": "Musée Alfred-Danicourt",
+      "type": "patrimoine",
+      "categorie": "Musée & lieu culturel",
+      "commune": "Péronne (80200)",
+      "lat": 49.92917,
+      "lon": 2.93083,
+      "distanceKm": 45.6,
+      "description": "Musée d'Histoire comparée (Somme)",
+      "descriptionDetaillee": "Le Musée Alfred-Danicourt est un musée municipal labellisé Musée de France situé à Péronne, dans le département de la Somme, qui rassemble des collections archéologiques pour l’essentiel, et des œuvres d’art venant d'achats mais aussi de dons et legs privés. L'intégralité des dépôts de l'État fut perdue pendant la Grande Guerre. Le musée est situé dans l’hôtel de ville de Péronne.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/P%C3%A9ronne%20H%C3%B4tel-de-ville%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -6067,6 +6102,7 @@
       "lon": 3.15938,
       "distanceKm": 62.1,
       "description": "Monument commémoratif à Hesbécourt (Somme)",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Hesb%C3%A9court_mairie_1.jpg/960px-Hesb%C3%A9court_mairie_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -6186,6 +6222,7 @@
       "lon": 2.80956,
       "distanceKm": 37.7,
       "description": "Belvédère & point de vue à Curlu.",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/0/06/Pompe_de_village%2C_Curlu%2C_Somme%2C_Fr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
       "source": "OpenStreetMap"
     },
     {
@@ -6211,6 +6248,7 @@
       "lon": 2.72204,
       "distanceKm": 34.4,
       "description": "Belvédère & point de vue à Pozières.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Entrance_to_Pozieres_Village_-_Somme_Battlefields_-_panoramio.jpg/960px-Entrance_to_Pozieres_Village_-_Somme_Battlefields_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6236,7 +6274,7 @@
       "lon": 2.65116,
       "distanceKm": 32.6,
       "description": "Belvédère & point de vue à Beaumont-Hamel.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/L%27Eucalyptus_au_point_de_vue_de_l%27hygiene_en_Algerie_%28IA_Eucalyptusaupoi00Bert%29.pdf/page1-500px-L%27Eucalyptus_au_point_de_vue_de_l%27hygiene_en_Algerie_%28IA_Eucalyptusaupoi00Bert%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/N%C3%A9cropole_nationale_de_Beaumont-Hamel%2C_Serre-H%C3%A9buterne%2C_Somme.jpg/960px-N%C3%A9cropole_nationale_de_Beaumont-Hamel%2C_Serre-H%C3%A9buterne%2C_Somme.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6262,7 +6300,7 @@
       "lon": 2.64871,
       "distanceKm": 32.2,
       "description": "Belvédère & point de vue à Beaumont-Hamel.",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/M%C3%A9morial_terre-neuvien_de_Beaumont-Hamel%2C_tranch%C3%A9es.jpg/960px-M%C3%A9morial_terre-neuvien_de_Beaumont-Hamel%2C_tranch%C3%A9es.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/N%C3%A9cropole_nationale_de_Beaumont-Hamel%2C_Serre-H%C3%A9buterne%2C_Somme.jpg/960px-N%C3%A9cropole_nationale_de_Beaumont-Hamel%2C_Serre-H%C3%A9buterne%2C_Somme.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6275,6 +6313,7 @@
       "lon": 2.4207,
       "distanceKm": 9.2,
       "description": "Réseau nwn • itinéraire reliant Ailly-sur-Noye à Pommera.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Ailly-sur-Noye_rue_St-Martin_et_porche_de_l%27%C3%A9glise.jpg/960px-Ailly-sur-Noye_rue_St-Martin_et_porche_de_l%27%C3%A9glise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6287,6 +6326,7 @@
       "lon": 2.18751,
       "distanceKm": 16.6,
       "description": "Réseau nwn • itinéraire reliant Amiens à La Houssoye.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG/960px-Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6299,6 +6339,7 @@
       "lon": 1.97117,
       "distanceKm": 28.4,
       "description": "Réseau nwn • itinéraire reliant Amiens à Saint-Valéry-sur-Somme.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/%C3%89glise_Saint-Jean-Baptiste_de_Long_2.jpg/960px-%C3%89glise_Saint-Jean-Baptiste_de_Long_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6311,6 +6352,7 @@
       "lon": 1.90563,
       "distanceKm": 35.2,
       "description": "Réseau nwn • itinéraire reliant Cocquerel à Rouvroy.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Cocquerel_%28Somme%2C_France%29%2C_abribus.jpg/960px-Cocquerel_%28Somme%2C_France%29%2C_abribus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6324,6 +6366,7 @@
       "distanceKm": 53.3,
       "description": "Un fleuve, la Bresle. Une rivière, la Vimeuse. Un canal, le Doliger. Des étangs. L’eau sillonne Gamaches de part en part, offrant des visages et ambiances multiples. Marcher à son rythme permet une découverte originale…",
       "descriptionDetaillee": "Un fleuve, la Bresle. Une rivière, la Vimeuse. Un canal, le Doliger. Des étangs. L’eau sillonne Gamaches de part en part, offrant des visages et ambiances multiples. Marcher à son rythme permet une découverte originale de la ville et de son environnement.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Somme_-_Canton_Gamaches_2015.svg/960px-Somme_-_Canton_Gamaches_2015.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6336,6 +6379,7 @@
       "lon": 1.666,
       "distanceKm": 61.6,
       "description": "Réseau lcn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Espaces_libres_et_Fortifications_-_Albert_THOMAS.pdf/page1-960px-Espaces_libres_et_Fortifications_-_Albert_THOMAS.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6348,6 +6392,7 @@
       "lon": 2.57718,
       "distanceKm": 20.4,
       "description": "Réf. 30 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Sailly-le-Sec_Ete2017_%287%29.jpg/960px-Sailly-le-Sec_Ete2017_%287%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6360,6 +6405,7 @@
       "lon": 1.85614,
       "distanceKm": 34.3,
       "description": "Réf. 36 • réseau lwn.",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Three_members_of_3_Squadron%2C_Australian_Flying_Corps%2C_waiting_to_free_a_bogged_Leyland_truck%2C_Bailleul%2C_France%2C_1917_-_John_Joshua_%2816985048571%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
       "source": "OpenStreetMap"
     },
     {
@@ -6372,6 +6418,7 @@
       "lon": 2.4755,
       "distanceKm": 28.4,
       "description": "Réf. 6 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Authie_%28Somme%29_en_avril_2014_05.JPG/960px-Authie_%28Somme%29_en_avril_2014_05.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6384,6 +6431,7 @@
       "lon": 1.61058,
       "distanceKm": 61.6,
       "description": "Réf. 18 • balisage / gestion : Dept de la Somme.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Baie_de_Somme_-_Le_Crotoy_%28_Les_molli%C3%A8res%29.jpg/960px-Baie_de_Somme_-_Le_Crotoy_%28_Les_molli%C3%A8res%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6396,6 +6444,7 @@
       "lon": 1.94547,
       "distanceKm": 36.3,
       "description": "Réf. 10 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/%C3%89glise_Saint-Riquier_de_Fontaine-sur-Somme_et_son_cimeti%C3%A8re.jpg/960px-%C3%89glise_Saint-Riquier_de_Fontaine-sur-Somme_et_son_cimeti%C3%A8re.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6408,6 +6457,7 @@
       "lon": 2.9005,
       "distanceKm": 44.1,
       "description": "Réf. 14 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Cl%C3%A9ry-sur-Somme_Vue_des_%C3%A9tangs3.jpg/960px-Cl%C3%A9ry-sur-Somme_Vue_des_%C3%A9tangs3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6420,6 +6470,7 @@
       "lon": 1.82559,
       "distanceKm": 49.9,
       "description": "Réseau lwn • balisage / gestion : ONF;Conseil départemental de la Somme.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Cr%C3%A9cy-en-Ponthieu_%C3%A9glise_%28portail_Nord%29_5a.jpg/960px-Cr%C3%A9cy-en-Ponthieu_%C3%A9glise_%28portail_Nord%29_5a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6432,6 +6483,7 @@
       "lon": 2.33806,
       "distanceKm": 4.3,
       "description": "Réseau iwn • itinéraire reliant Amiens à Compiègne.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Amiens_%28Somme%29_-_Mus%C3%A9e_de_Picardie_-_Rotonde_%2854107889292%29.jpg/960px-Amiens_%28Somme%29_-_Mus%C3%A9e_de_Picardie_-_Rotonde_%2854107889292%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6444,6 +6496,7 @@
       "lon": 1.81624,
       "distanceKm": 38.3,
       "description": "Réf. 35 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Huchenneville_%28Fr-Somme%29%2C_town_hall.jpg/960px-Huchenneville_%28Fr-Somme%29%2C_town_hall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6456,6 +6509,7 @@
       "lon": 2.3814,
       "distanceKm": 30.9,
       "description": "Réseau lwn • balisage / gestion : CC Nord Picardie.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Paysages-de-la-vall%C3%A9e-de-l%27Authie-vers-Doullens-DSC_0350.jpg/960px-Paysages-de-la-vall%C3%A9e-de-l%27Authie-vers-Doullens-DSC_0350.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6468,6 +6522,7 @@
       "lon": 1.63452,
       "distanceKm": 55.7,
       "description": "Réf. 24 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Estr%C3%A9boeuf%2C_Somme%2C_Drancourt%2C_calvaire.jpg/960px-Estr%C3%A9boeuf%2C_Somme%2C_Drancourt%2C_calvaire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6480,6 +6535,7 @@
       "lon": 1.50019,
       "distanceKm": 59.1,
       "description": "Réf. 17 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Bouvaincourt-sur-Bresle%2C_Somme%2C_France.JPG/960px-Bouvaincourt-sur-Bresle%2C_Somme%2C_France.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6492,6 +6548,7 @@
       "lon": 1.98448,
       "distanceKm": 26.5,
       "description": "Réseau lwn • distance estimée : 1,8 km.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Longpr%C3%A9-les-Corps-Saints%2C_marais%2C_panorama%2C_belv%C3%A9d%C3%A8re.jpg/960px-Longpr%C3%A9-les-Corps-Saints%2C_marais%2C_panorama%2C_belv%C3%A9d%C3%A8re.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6504,6 +6561,7 @@
       "lon": 2.41188,
       "distanceKm": 18,
       "description": "Réf. 5 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/H%C3%A9rissart.JPG/960px-H%C3%A9rissart.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6516,6 +6574,7 @@
       "lon": 1.44406,
       "distanceKm": 64.5,
       "description": "Réf. 14 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Charles_Desavary_-_Vue_anim%C3%A9e_de_la_falaise_et_du_bourg_d%27Ault_dans_la_Somme.-_%281884%29.jpg/960px-Charles_Desavary_-_Vue_anim%C3%A9e_de_la_falaise_et_du_bourg_d%27Ault_dans_la_Somme.-_%281884%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6528,6 +6587,7 @@
       "lon": 1.67933,
       "distanceKm": 57.3,
       "description": "Réf. 17 • réseau lwn • balisage / gestion : Dept de la Somme.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Favi%C3%A8res_%28Somme%29%2C_saule_t%C3%AAtard.jpg/960px-Favi%C3%A8res_%28Somme%29%2C_saule_t%C3%AAtard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6540,6 +6600,7 @@
       "lon": 1.71446,
       "distanceKm": 45.4,
       "description": "Réf. 31 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Toeufles%2C_Somme%2C_Fr%2C_%C3%A9cole.jpg/960px-Toeufles%2C_Somme%2C_Fr%2C_%C3%A9cole.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6552,6 +6613,7 @@
       "lon": 1.92583,
       "distanceKm": 29.7,
       "description": "Réf. 38 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/80736-Sorel-en-Vimeu-Sols.png/960px-80736-Sorel-en-Vimeu-Sols.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6564,6 +6626,7 @@
       "lon": 1.58609,
       "distanceKm": 51.8,
       "description": "Réf. 1 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Tilloy-Floriville%2C_Somme%2C_Fr%2C_vieux_puits.jpg/960px-Tilloy-Floriville%2C_Somme%2C_Fr%2C_vieux_puits.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6576,6 +6639,7 @@
       "lon": 2.17936,
       "distanceKm": 19.5,
       "description": "Réf. 2 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/BD_-_PERNOIS_-_Le_Moulin_l%27Eveque_sur_la_Ni%C3%A8vre_%28environs_d%27Amiens%29.jpg/960px-BD_-_PERNOIS_-_Le_Moulin_l%27Eveque_sur_la_Ni%C3%A8vre_%28environs_d%27Amiens%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6600,6 +6664,7 @@
       "lon": 2.486,
       "distanceKm": 26,
       "description": "Réf. 8 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Louvencourt_%286%29.jpg/960px-Louvencourt_%286%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6612,6 +6677,7 @@
       "lon": 2.26698,
       "distanceKm": 15.5,
       "description": "Réf. 3 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Naours_%C3%A9glise_1.jpg/960px-Naours_%C3%A9glise_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6624,6 +6690,7 @@
       "lon": 2.42776,
       "distanceKm": 12.6,
       "description": "Réf. GR 123 • réseau nwn • balisage / gestion : FFRP.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Fr%C3%A9chencourt_%285%29.JPG/960px-Fr%C3%A9chencourt_%285%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6649,6 +6716,7 @@
       "lon": 1.9127,
       "distanceKm": 27.7,
       "description": "Réf. 28 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/M%C3%A9tigny%2C_Somme%2C_France_%284%29.JPG/960px-M%C3%A9tigny%2C_Somme%2C_France_%284%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6662,6 +6730,7 @@
       "distanceKm": 54.4,
       "description": "Un fleuve, la Bresle. Une rivière, la Vimeuse. Un canal, le Doliger. Des étangs. L’eau sillonne Gamaches de part en part, offrant des visages et ambiances multiples. Marcher à son rythme permet une découverte originale…",
       "descriptionDetaillee": "Un fleuve, la Bresle. Une rivière, la Vimeuse. Un canal, le Doliger. Des étangs. L’eau sillonne Gamaches de part en part, offrant des visages et ambiances multiples. Marcher à son rythme permet une découverte originale de la ville et de son environnement",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Somme_-_Canton_Gamaches_2015.svg/960px-Somme_-_Canton_Gamaches_2015.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6674,6 +6743,7 @@
       "lon": 3.05613,
       "distanceKm": 54.9,
       "description": "Réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Notre-Dame_de_Moyenpont%2C_fa%C3%A7ade_de_la_chapelle.jpg/960px-Notre-Dame_de_Moyenpont%2C_fa%C3%A7ade_de_la_chapelle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6686,6 +6756,7 @@
       "lon": 2.14755,
       "distanceKm": 20.8,
       "description": "Réf. 22 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Localisation_EPCI_du_canton_de_Conty_dans_la_Somme%2C_France.svg/960px-Localisation_EPCI_du_canton_de_Conty_dans_la_Somme%2C_France.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6698,6 +6769,7 @@
       "lon": 2.93372,
       "distanceKm": 45.8,
       "description": "Réf. 15 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/France%2C_P%C3%A9ronne%2C_Les_marais_de_la_Somme_au_Sud_Est_de_P%C3%A9ronne_-_A23345.jpg/960px-France%2C_P%C3%A9ronne%2C_Les_marais_de_la_Somme_au_Sud_Est_de_P%C3%A9ronne_-_A23345.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6710,6 +6782,7 @@
       "lon": 2.27909,
       "distanceKm": 7,
       "description": "Réf. 16 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Saint-Fuscien_%28Somme%29%2C_croix_de_pierre_01.jpg/960px-Saint-Fuscien_%28Somme%29%2C_croix_de_pierre_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6722,6 +6795,7 @@
       "lon": 1.78763,
       "distanceKm": 36.5,
       "description": "Réf. 26 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Le_Liger_%C3%A0_Saint-Aubin-Rivi%C3%A8re.jpg/960px-Le_Liger_%C3%A0_Saint-Aubin-Rivi%C3%A8re.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6734,6 +6808,7 @@
       "lon": 2.96996,
       "distanceKm": 50.3,
       "description": "Réf. 2 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Ecole_mairie_voyennes.jpg/960px-Ecole_mairie_voyennes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6746,6 +6821,7 @@
       "lon": 1.38846,
       "distanceKm": 67.7,
       "description": "Réf. 27 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Falaise_de_Mers-les-Bains.jpg/960px-Falaise_de_Mers-les-Bains.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6758,6 +6834,7 @@
       "lon": 2.58796,
       "distanceKm": 30.9,
       "description": "Réf. 12 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Figni%C3%A8res_%28Somme%29_France.JPG/960px-Figni%C3%A8res_%28Somme%29_France.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6770,6 +6847,7 @@
       "lon": 1.99958,
       "distanceKm": 27.3,
       "description": "Réf. 11 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Guizancourt_-_Balisage_-_IMG_20210314_112809.jpg/960px-Guizancourt_-_Balisage_-_IMG_20210314_112809.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6782,6 +6860,7 @@
       "lon": 2.01863,
       "distanceKm": 20.5,
       "description": "Réf. 14 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Saint-Aubin-Montenoy%2C_Somme%2C_France_%282%29.JPG/960px-Saint-Aubin-Montenoy%2C_Somme%2C_France_%282%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6794,6 +6873,7 @@
       "lon": 2.30068,
       "distanceKm": 11.9,
       "description": "Réf. 13 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Grattepanche_%C3%A9glise.jpg/960px-Grattepanche_%C3%A9glise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6806,6 +6886,7 @@
       "lon": 2.46904,
       "distanceKm": 23.5,
       "description": "Réf. 32 • réseau lwn • balisage / gestion : CC Pays du Coquelicot • Is this route signposted?.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Arqu%C3%A8ves.JPG/960px-Arqu%C3%A8ves.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6818,6 +6899,7 @@
       "lon": 1.83079,
       "distanceKm": 40.5,
       "description": "Réf. 1 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg/960px-Abbeville%2C_Somme%2C_Fr%2C_pont_sur_la_Somme%2C_rocade_ouest.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6830,6 +6912,7 @@
       "lon": 2.17896,
       "distanceKm": 10.5,
       "description": "Réf. 6 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/La_Chauss%C3%A9e-Tirancourt_%2880%29%2C_la_Somme_2.jpg/960px-La_Chauss%C3%A9e-Tirancourt_%2880%29%2C_la_Somme_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6842,6 +6925,7 @@
       "lon": 2.14287,
       "distanceKm": 23.2,
       "description": "Réf. 23 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Monsures_-_Ch%C3%A2teau_-_Vue_sur_la_vall%C3%A9e_de_la_Selle_-_IMG_20250920_141939.jpg/960px-Monsures_-_Ch%C3%A2teau_-_Vue_sur_la_vall%C3%A9e_de_la_Selle_-_IMG_20250920_141939.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6854,6 +6938,7 @@
       "lon": 1.82167,
       "distanceKm": 38.5,
       "description": "Réf. 5 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Fritillaria_meleagris_marais-mareuil-caubert_80_12042008_38.jpg/960px-Fritillaria_meleagris_marais-mareuil-caubert_80_12042008_38.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6866,6 +6951,7 @@
       "lon": 2.05912,
       "distanceKm": 24.3,
       "description": "Réf. 24 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Contre_%28Somme%29_France.JPG/960px-Contre_%28Somme%29_France.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6878,6 +6964,7 @@
       "lon": 1.82331,
       "distanceKm": 34.3,
       "description": "Réf. 29 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Fontaine-le-Sec%2C_Somme%2C_Fr%2C_%C3%A9glise_%283%29.jpg/960px-Fontaine-le-Sec%2C_Somme%2C_Fr%2C_%C3%A9glise_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6890,6 +6977,7 @@
       "lon": 2.18161,
       "distanceKm": 14,
       "description": "Réf. 20 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/80485-%C3%94-de-Selle-Hydro.jpeg/960px-80485-%C3%94-de-Selle-Hydro.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6902,6 +6990,7 @@
       "lon": 2.36142,
       "distanceKm": 12.5,
       "description": "Réf. 17 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Estr%C3%A9es-sur-Noye_%C3%A9glise_2.jpg/960px-Estr%C3%A9es-sur-Noye_%C3%A9glise_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6914,6 +7003,7 @@
       "lon": 1.51166,
       "distanceKm": 60.6,
       "description": "Réf. 16 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Croix_de_chemin_de_Martaigneville_%28Bourseville%29_Templer.jpg/960px-Croix_de_chemin_de_Martaigneville_%28Bourseville%29_Templer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6926,6 +7016,7 @@
       "lon": 1.99675,
       "distanceKm": 25.7,
       "description": "Réf. 17 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Longpr%C3%A9-les-Corps-Saints%2C_marais%2C_panorama%2C_belv%C3%A9d%C3%A8re.jpg/960px-Longpr%C3%A9-les-Corps-Saints%2C_marais%2C_panorama%2C_belv%C3%A9d%C3%A8re.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6938,6 +7029,7 @@
       "lon": 1.60745,
       "distanceKm": 67.2,
       "description": "Réf. 21 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Quend-Plage_%2880%29%2C_sentier_de_d%C3%A9couverte_du_Royon_2.jpg/960px-Quend-Plage_%2880%29%2C_sentier_de_d%C3%A9couverte_du_Royon_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6950,6 +7042,7 @@
       "lon": 1.99291,
       "distanceKm": 35.8,
       "description": "Réf. 12 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/80609-Oneux-Hydro.jpeg/960px-80609-Oneux-Hydro.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6962,6 +7055,7 @@
       "lon": 1.89355,
       "distanceKm": 40,
       "description": "Réf. 11 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/CAOURS_%286%29.JPG/960px-CAOURS_%286%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6974,6 +7068,7 @@
       "lon": 2.42836,
       "distanceKm": 9.6,
       "description": "Réf. 8 • réseau lwn • distance estimée : 1,6 km • balisage / gestion : Conservatoire des sites naturels de Picardie.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Grand_Marais_de_La_Queue_%28Blangy-Tronville%29_07.jpg/960px-Grand_Marais_de_La_Queue_%28Blangy-Tronville%29_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6986,6 +7081,7 @@
       "lon": 1.83794,
       "distanceKm": 48.2,
       "description": "Réf. 15b2 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Cr%C3%A9cy-en-Ponthieu_%C3%A9glise_%28portail_Nord%29_5a.jpg/960px-Cr%C3%A9cy-en-Ponthieu_%C3%A9glise_%28portail_Nord%29_5a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -6998,6 +7094,7 @@
       "lon": 1.54342,
       "distanceKm": 64.1,
       "description": "Réf. 23 • réseau lwn • distance estimée : 9,7 km • dénivelé positif : 10 m.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Baie_Somme_Hourdel_-_Cayeux-sur-Mer_%28FR80%29_-_2021-05-29_-_78.jpg/960px-Baie_Somme_Hourdel_-_Cayeux-sur-Mer_%28FR80%29_-_2021-05-29_-_78.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7010,6 +7107,7 @@
       "lon": 2.39126,
       "distanceKm": 7,
       "description": "Réseau lcn • balisage / gestion : Mairie de Glisy.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Glisy_a%C3%A9rodrome_%28alignement_pour_atterrissage%29_2.jpg/960px-Glisy_a%C3%A9rodrome_%28alignement_pour_atterrissage%29_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7022,6 +7120,7 @@
       "lon": 1.88882,
       "distanceKm": 34.7,
       "description": "Réf. 6 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Eaucourt-sur-Somme_Moulin_Eolienne_Maison_2008.jpg/960px-Eaucourt-sur-Somme_Moulin_Eolienne_Maison_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7034,6 +7133,7 @@
       "lon": 2.16901,
       "distanceKm": 11.6,
       "description": "Réf. 18 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Bacouel-sur-Selle_%28Somme%29.JPG/960px-Bacouel-sur-Selle_%28Somme%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7046,6 +7146,7 @@
       "lon": 2.44672,
       "distanceKm": 11.3,
       "description": "Réf. 31 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Vall%C3%A9e_de_l%27Hallue_de_Querrieu_%C3%A0_Bussy-l%C3%A8s-Daours.jpg/960px-Vall%C3%A9e_de_l%27Hallue_de_Querrieu_%C3%A0_Bussy-l%C3%A8s-Daours.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7058,6 +7159,7 @@
       "lon": 2.255,
       "distanceKm": 33.9,
       "description": "Réf. 4 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Eglise_Saint-Pierre_de_Barly_Fr-Somme.jpg/960px-Eglise_Saint-Pierre_de_Barly_Fr-Somme.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7070,6 +7172,7 @@
       "lon": 1.71892,
       "distanceKm": 46.1,
       "description": "Réf. 33 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Moyenneville-Somme-calvaire-12.JPG/960px-Moyenneville-Somme-calvaire-12.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7082,6 +7185,7 @@
       "lon": 2.36854,
       "distanceKm": 24,
       "description": "Réf. 5 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Paysages-de-la-vall%C3%A9e-de-l%27Authie-vers-Doullens-DSC_0350.jpg/960px-Paysages-de-la-vall%C3%A9e-de-l%27Authie-vers-Doullens-DSC_0350.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7094,6 +7198,7 @@
       "lon": 1.72077,
       "distanceKm": 53.7,
       "description": "Réf. 16 • réseau lwn • balisage / gestion : Dept de la Somme.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Noyelles_sur_Mer_25-09-2008_15-37-05.JPG/960px-Noyelles_sur_Mer_25-09-2008_15-37-05.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7106,6 +7211,7 @@
       "lon": 1.70778,
       "distanceKm": 47.2,
       "description": "Réf. 32 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Miannay%2C_Fr-80%2C_camping_-_Emplacement_Clos_Cacheleux.jpg/960px-Miannay%2C_Fr-80%2C_camping_-_Emplacement_Clos_Cacheleux.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7118,6 +7224,7 @@
       "lon": 1.64634,
       "distanceKm": 63.3,
       "description": "Réf. 20 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/La_gastronomie%2C_ou_l%27homme_des_champs_%C3%A0_table%2C_pour_servir_de_suite_%C3%A0_l%27Homme_des_champs_%28IA_b2201858x%29.pdf/page1-500px-La_gastronomie%2C_ou_l%27homme_des_champs_%C3%A0_table%2C_pour_servir_de_suite_%C3%A0_l%27Homme_des_champs_%28IA_b2201858x%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7130,6 +7237,7 @@
       "lon": 1.96432,
       "distanceKm": 28.5,
       "description": "Réf. 9 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Photo_de_Fontaine-sur-Somme%2C_80%2C_Fr.jpg/960px-Photo_de_Fontaine-sur-Somme%2C_80%2C_Fr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7142,6 +7250,7 @@
       "lon": 1.56873,
       "distanceKm": 66.8,
       "description": "Réf. 19 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Saint-Quentin-en-Tourmont%2C_Bout_des_Crocs%2C_Somme%2C_Fr%2C_calvaire.jpg/960px-Saint-Quentin-en-Tourmont%2C_Bout_des_Crocs%2C_Somme%2C_Fr%2C_calvaire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7154,6 +7263,7 @@
       "lon": 2.57897,
       "distanceKm": 20.3,
       "description": "Réf. 13 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Le_Hamel_%28Somme%29_Mairie.jpg/960px-Le_Hamel_%28Somme%29_Mairie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7166,6 +7276,7 @@
       "lon": 2.52745,
       "distanceKm": 16.7,
       "description": "Réf. 14 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Cimeti%C3%A8re_militaire_britannique_de_Corbie_2.jpg/960px-Cimeti%C3%A8re_militaire_britannique_de_Corbie_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7178,6 +7289,7 @@
       "lon": 1.83719,
       "distanceKm": 38.2,
       "description": "Réf. 4 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Bray-l%C3%A8s-Mareuil_-_bo%C3%AEte_%C3%A0_livres.jpg/960px-Bray-l%C3%A8s-Mareuil_-_bo%C3%AEte_%C3%A0_livres.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7190,6 +7302,7 @@
       "lon": 1.96456,
       "distanceKm": 29.2,
       "description": "Réf. 8 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/%C3%89glise_Saint-Jean-Baptiste_de_Long_2.jpg/960px-%C3%89glise_Saint-Jean-Baptiste_de_Long_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7202,6 +7315,7 @@
       "lon": 1.98811,
       "distanceKm": 25.9,
       "description": "Réf. 25 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Poix-de-Picardie%2C_view_to_the_church_Saint-Denis.JPG/960px-Poix-de-Picardie%2C_view_to_the_church_Saint-Denis.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7214,6 +7328,7 @@
       "lon": 1.92745,
       "distanceKm": 31.7,
       "description": "Réf. 7 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Sons_et_lumi%C3%A8res%2C_Ch%C3%A2teau_de_Pont-Remy%2C_2025.jpg/960px-Sons_et_lumi%C3%A8res%2C_Ch%C3%A2teau_de_Pont-Remy%2C_2025.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7226,6 +7341,7 @@
       "lon": 1.4659,
       "distanceKm": 64.4,
       "description": "Réf. 15 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Embranchement_des_Quatre_Villas_et_de_La_Croix_du_Hable_d%27_Onival._%28Woignarue%29..jpg/960px-Embranchement_des_Quatre_Villas_et_de_La_Croix_du_Hable_d%27_Onival._%28Woignarue%29..jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7238,6 +7354,7 @@
       "lon": 2.01872,
       "distanceKm": 25.9,
       "description": "Réf. 5 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Villers-sous-Ailly_monument-aux-morts_1.jpg/960px-Villers-sous-Ailly_monument-aux-morts_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7250,6 +7367,7 @@
       "lon": 1.78462,
       "distanceKm": 36.7,
       "description": "Réf. 10 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Les_larris_de_Saint-Aubin.jpg/960px-Les_larris_de_Saint-Aubin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7262,6 +7380,7 @@
       "lon": 2.01712,
       "distanceKm": 24.1,
       "description": "Réf. 40 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/N%C3%A9cropole_nationale_de_Cond%C3%A9-Folie_1.jpg/960px-N%C3%A9cropole_nationale_de_Cond%C3%A9-Folie_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7274,6 +7393,7 @@
       "lon": 2.6866,
       "distanceKm": 28.1,
       "description": "Réf. 4 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/80295-%C3%89tinehem-M%C3%A9ricourt-Sols.png/960px-80295-%C3%89tinehem-M%C3%A9ricourt-Sols.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7286,6 +7406,7 @@
       "lon": 2.13872,
       "distanceKm": 18.7,
       "description": "Réf. 21 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Localisation_EPCI_du_canton_de_Conty_dans_la_Somme%2C_France.svg/960px-Localisation_EPCI_du_canton_de_Conty_dans_la_Somme%2C_France.svg.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7310,6 +7431,7 @@
       "lon": 1.79962,
       "distanceKm": 41.2,
       "description": "Réf. 3 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Moyenneville-Somme-calvaire-12.JPG/960px-Moyenneville-Somme-calvaire-12.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7322,6 +7444,7 @@
       "lon": 1.94139,
       "distanceKm": 29.9,
       "description": "Réf. 39 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Photo_de_Fontaine-sur-Somme%2C_80%2C_Fr.jpg/960px-Photo_de_Fontaine-sur-Somme%2C_80%2C_Fr.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7334,6 +7457,7 @@
       "lon": 2.064,
       "distanceKm": 19.5,
       "description": "Réf. 15 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Bourdon_%28Somme%29%2C_marais_des_Cavins_04.jpg/960px-Bourdon_%28Somme%29%2C_marais_des_Cavins_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7346,6 +7470,7 @@
       "lon": 2.39637,
       "distanceKm": 36.4,
       "description": "Réseau nwn • itinéraire reliant Molliens-au-Bois à Rebreuviette.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Molliens-au-Bois_%283%29.JPG/960px-Molliens-au-Bois_%283%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7358,6 +7483,7 @@
       "lon": 2.34532,
       "distanceKm": 6,
       "description": "Réseau iwn • itinéraire reliant Molliens-au-Bois à Amiens.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Molliens-au-Bois_%283%29.JPG/960px-Molliens-au-Bois_%283%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7370,6 +7496,7 @@
       "lon": 2.61772,
       "distanceKm": 23.2,
       "description": "Réseau nwn • itinéraire reliant Péronne à Amiens.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Peronne_%28East_of_Amiens%2C_1918%29_%2819270007364%29.jpg/960px-Peronne_%28East_of_Amiens%2C_1918%29_%2819270007364%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7382,6 +7509,7 @@
       "lon": 2.43728,
       "distanceKm": 22.9,
       "description": "Réseau nwn • itinéraire reliant Pommera à Molliens-au-Bois.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Raincheval%2C_Fr-80%2C_town_hall_%285%29.jpg/960px-Raincheval%2C_Fr-80%2C_town_hall_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7406,6 +7534,7 @@
       "lon": 2.39861,
       "distanceKm": 9.8,
       "description": "Réf. 15 • réseau lwn.",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/38/Boves_%28Somme%29%2C_ruines_du_ch%C3%A2teau%2C_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
       "source": "OpenStreetMap"
     },
     {
@@ -7418,6 +7547,7 @@
       "lon": 1.56682,
       "distanceKm": 72.7,
       "description": "Réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Impatiens_balfourii_sentier-decouverte-fort-mahon-plage_11092007_4.jpg/960px-Impatiens_balfourii_sentier-decouverte-fort-mahon-plage_11092007_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7430,6 +7560,7 @@
       "lon": 2.42134,
       "distanceKm": 9.1,
       "description": "Réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Grand_Marais_de_La_Queue_%28Blangy-Tronville%29_07.jpg/960px-Grand_Marais_de_La_Queue_%28Blangy-Tronville%29_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7442,6 +7573,7 @@
       "lon": 1.76917,
       "distanceKm": 42.3,
       "description": "Réf. 34 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Moyenneville-Somme-calvaire-12.JPG/960px-Moyenneville-Somme-calvaire-12.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7454,6 +7586,7 @@
       "lon": 1.81886,
       "distanceKm": 60.5,
       "description": "Réf. 13 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/2018_orgue_de_l%27abbaye_de_Valloire.jpg/960px-2018_orgue_de_l%27abbaye_de_Valloire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7466,6 +7599,7 @@
       "lon": 1.59349,
       "distanceKm": 51.5,
       "description": "Réf. 30 • réseau lwn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Maisni%C3%A8res_rivi%C3%A8re_%28Vimeuse%29_1.jpg/960px-Maisni%C3%A8res_rivi%C3%A8re_%28Vimeuse%29_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7478,6 +7612,7 @@
       "lon": 2.27399,
       "distanceKm": 2.4,
       "description": "Réf. 2 • réseau lcn.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG/960px-Amiens%2C_h%C3%B4tel_de_pr%C3%A9fecture_%287%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7490,6 +7625,7 @@
       "lon": 1.65401,
       "distanceKm": 53.2,
       "description": "Réf. La Mésange • réseau lcn • itinéraire reliant Saint-Valery-sur-somme à Saint-Valery-sur-somme • distance estimée : 28 km • 788C1.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Baie_de_Somme_%28Saint-Valery-sur-Somme%29.jpg/960px-Baie_de_Somme_%28Saint-Valery-sur-Somme%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7502,6 +7638,7 @@
       "lon": 2.14946,
       "distanceKm": 22.1,
       "description": "Réf. V32 • réseau ncn • itinéraire reliant Crèvecœur-le-Grand à Bacouel-sur-Selle.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Conty_%28Luzi%C3%A8res%29_-_La_Selle_et_l%27exutoire_du_ch%C3%A2teau_-_IMG_20210401_115403.jpg/960px-Conty_%28Luzi%C3%A8res%29_-_La_Selle_et_l%27exutoire_du_ch%C3%A2teau_-_IMG_20210401_115403.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7514,6 +7651,7 @@
       "lon": 1.59431,
       "distanceKm": 60.4,
       "description": "Réf. EV4 • réseau icn • itinéraire reliant Cayeux-sur-Mer à Le Crotoy.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Chalutier_crevettier_tr%C3%A9mailleur_%281981%29_dans_la_baie_de_Somme_%28Cayeux-sur-Mers%29.jpg/960px-Chalutier_crevettier_tr%C3%A9mailleur_%281981%29_dans_la_baie_de_Somme_%28Cayeux-sur-Mers%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7526,6 +7664,7 @@
       "lon": 1.60672,
       "distanceKm": 67.9,
       "description": "Réf. EV4 • réseau icn • itinéraire reliant Le Crotoy à Berck.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/2017-07_R%C3%A9serve_naturelle_nationale_de_la_baie_de_Somme_-_Le_Crotoy.jpg/960px-2017-07_R%C3%A9serve_naturelle_nationale_de_la_baie_de_Somme_-_Le_Crotoy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7550,6 +7689,7 @@
       "lon": 1.64174,
       "distanceKm": 61.5,
       "description": "Réf. L’Avocette (boucle B) • réseau lcn • distance estimée : 19 km • 727C2.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/St-Valery_sur_Somme_rue_gaultier_aout_2008.jpg/960px-St-Valery_sur_Somme_rue_gaultier_aout_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7562,6 +7702,7 @@
       "lon": 2.05425,
       "distanceKm": 36.5,
       "description": "Réf. V370 • réseau rcn • distance estimée : 26 km • Le tracé n'est pas adapté pour un vélo de route.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Conteville%2C_Somme%2C_France_%284%29.JPG/960px-Conteville%2C_Somme%2C_France_%284%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7574,6 +7715,7 @@
       "lon": 2.283,
       "distanceKm": 32.5,
       "description": "Réf. Le Doullennais • réseau lcn • distance estimée : 65 km • balisage / gestion : Conseil départemental de la Somme.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Occoches_%C3%A9glise_1.jpg/960px-Occoches_%C3%A9glise_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7586,6 +7728,7 @@
       "lon": 1.75,
       "distanceKm": 52.8,
       "description": "Réf. Le Geai (boucle A) • réseau lcn • distance estimée : 21 km • 830C1.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Nouvion%2C_Somme%2C_horses.jpg/960px-Nouvion%2C_Somme%2C_horses.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7598,6 +7741,7 @@
       "lon": 1.83347,
       "distanceKm": 51.2,
       "description": "Réf. Le Geai (boucle B) • réseau lcn • distance estimée : 17 km • 830C2.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Cr%C3%A9cy-en-Ponthieu_%C3%A9glise_%28portail_Nord%29_5a.jpg/960px-Cr%C3%A9cy-en-Ponthieu_%C3%A9glise_%28portail_Nord%29_5a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7610,6 +7754,7 @@
       "lon": 1.53916,
       "distanceKm": 63,
       "description": "Réf. Le Gravelot (boucle A) • réseau lcn • distance estimée : 28 km • 789C1.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Chalutier_crevettier_tr%C3%A9mailleur_%281981%29_dans_la_baie_de_Somme_%28Cayeux-sur-Mers%29.jpg/960px-Chalutier_crevettier_tr%C3%A9mailleur_%281981%29_dans_la_baie_de_Somme_%28Cayeux-sur-Mers%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7622,6 +7767,7 @@
       "lon": 1.61504,
       "distanceKm": 57.3,
       "description": "Réf. 789C2 • réseau lcn • distance estimée : 13 km.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Baie_de_Somme_%28Saint-Valery-sur-Somme%29.jpg/960px-Baie_de_Somme_%28Saint-Valery-sur-Somme%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7634,6 +7780,7 @@
       "lon": 1.69463,
       "distanceKm": 55.6,
       "description": "Réf. Le Heron (boucle A) • réseau lcn • distance estimée : 17 km.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Ponthoile%2C_marais%2C_passage_%C3%A0_n.%2C_Grande_Aigrette.jpg/960px-Ponthoile%2C_marais%2C_passage_%C3%A0_n.%2C_Grande_Aigrette.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7646,6 +7793,7 @@
       "lon": 1.65068,
       "distanceKm": 59.1,
       "description": "Réf. Le Héron (boucle B) • réseau lcn • distance estimée : 16 km • 829C2.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Favi%C3%A8res_%28Somme%29%2C_saule_t%C3%AAtard.jpg/960px-Favi%C3%A8res_%28Somme%29%2C_saule_t%C3%AAtard.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7658,6 +7806,7 @@
       "lon": 1.62543,
       "distanceKm": 66,
       "description": "Réf. Le Tadorne • réseau lcn • distance estimée : 24 km • 691C1.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Quend-Plage_%2880%29%2C_sentier_de_d%C3%A9couverte_du_Royon_2.jpg/960px-Quend-Plage_%2880%29%2C_sentier_de_d%C3%A9couverte_du_Royon_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7670,6 +7819,7 @@
       "lon": 1.52452,
       "distanceKm": 61.4,
       "description": "Réf. Le Vanneau • réseau lcn • distance estimée : 28 km • 781C1.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/80146-Brutelles-Sols.png/960px-80146-Brutelles-Sols.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7682,6 +7832,7 @@
       "lon": 2.0279,
       "distanceKm": 32.1,
       "description": "Réf. 809C1 • réseau lcn • distance estimée : 55 km.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Maison-Roland_%C3%A9glise_1.jpg/960px-Maison-Roland_%C3%A9glise_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7694,6 +7845,7 @@
       "lon": 1.85027,
       "distanceKm": 53.6,
       "description": "Réf. Les Vieux Chênes • réseau lcn • distance estimée : 51 km • 750C1.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Ch%C3%A2teau%2C_Machiel%2C_Somme%2C_France.JPG/960px-Ch%C3%A2teau%2C_Machiel%2C_Somme%2C_France.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7706,6 +7858,7 @@
       "lon": 2.64544,
       "distanceKm": 27.1,
       "description": "Réf. So • réseau rcn • balisage / gestion : CD80.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Biblioth%C3%A8que_de_l%27%C3%89cole_pratique_des_hautes_%C3%A9tudes._Section_des_sciences_historiques_et_philologiques_%28IA_bibliothquedel157ecol%29.pdf/page1-500px-Biblioth%C3%A8que_de_l%27%C3%89cole_pratique_des_hautes_%C3%A9tudes._Section_des_sciences_historiques_et_philologiques_%28IA_bibliothquedel157ecol%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7730,6 +7883,7 @@
       "lon": 2.53038,
       "distanceKm": 26.6,
       "description": "Réf. V32 • réseau ncn • itinéraire reliant Amiens à Dainville.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Fouilloy%2C_v%C3%A9loroute_de_la_Somme%2C_v%C3%A9loroute_de_la_M%C3%A9moire.jpg/960px-Fouilloy%2C_v%C3%A9loroute_de_la_Somme%2C_v%C3%A9loroute_de_la_M%C3%A9moire.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7742,6 +7896,7 @@
       "lon": 3.01785,
       "distanceKm": 53.7,
       "description": "Réf. V30 • réseau ncn • itinéraire reliant Saint-Valéry-sur-Somme à Condé-sur-Marne.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Baie_de_Somme_%28Saint-Valery-sur-Somme%29.jpg/960px-Baie_de_Somme_%28Saint-Valery-sur-Somme%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7754,6 +7909,7 @@
       "lon": 2.89269,
       "distanceKm": 48.7,
       "description": "Réf. V30 • réseau ncn • itinéraire reliant Saint-Valéry-sur-Somme à Condé-sur-Marne.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Baie_de_Somme_%28Saint-Valery-sur-Somme%29.jpg/960px-Baie_de_Somme_%28Saint-Valery-sur-Somme%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7766,6 +7922,7 @@
       "lon": 1.88598,
       "distanceKm": 31.2,
       "description": "Réf. V371 • réseau rcn • distance estimée : 20 km • balisage / gestion : Syndicat Mixte d'Aménagement de l'Ancienne Voie Ferrée.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Hallencourt_%28Wanel%29_%28Somme%29%2C_mairie.jpg/960px-Hallencourt_%28Wanel%29_%28Somme%29%2C_mairie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7778,6 +7935,7 @@
       "lon": 2.25691,
       "distanceKm": 4.3,
       "description": "Réf. V32 • réseau ncn • itinéraire reliant Beauvais à Amiens.",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Centre_ville_de_Salou%C3%ABl.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
       "source": "OpenStreetMap"
     },
     {
@@ -7802,6 +7960,7 @@
       "lon": 2.80223,
       "distanceKm": 36.5,
       "description": "Réseau lcn • itinéraire reliant Albert à Compiègne.",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/f/f8/The_Royal_Visits_To_the_Western_Front%2C_1914-1918_Q5682.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
       "source": "OpenStreetMap"
     },
     {
@@ -7814,6 +7973,7 @@
       "lon": 1.53224,
       "distanceKm": 64.4,
       "description": "Limites extrapolées du plan en page 5 de https://www.hauts-de-france.developpement-durable.gouv.fr/IMG/pdf/picardie_apb_le_cordon_de-galets_a_cayeux-sur-mer_cle7aa312.pdf, très perfectibles donc.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Chalutier_crevettier_tr%C3%A9mailleur_%281981%29_dans_la_baie_de_Somme_%28Cayeux-sur-Mers%29.jpg/960px-Chalutier_crevettier_tr%C3%A9mailleur_%281981%29_dans_la_baie_de_Somme_%28Cayeux-sur-Mers%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
@@ -7826,7 +7986,7 @@
       "lon": 1.79139,
       "distanceKm": 44.8,
       "description": "Site naturel & réserve à Grand-Laviers.",
-      "image": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Ex%C3%A9cution_des_l%C3%A9preux_et_des_juifs.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Grand-Laviers_salle.JPG/960px-Grand-Laviers_salle.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "OpenStreetMap"
     },
     {
