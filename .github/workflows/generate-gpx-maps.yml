@@ -1,0 +1,45 @@
+name: Générer tracés GPX et cartes SVG
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit_changes:
+        description: "Committer automatiquement les GPX, SVG et le JSON mis à jour"
+        required: true
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Cloner le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Exécuter le script de génération
+        run: node scripts/generate-gpx-and-maps.mjs
+
+      - name: Publier les fichiers générés sur le dépôt
+        if: inputs.commit_changes == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/balades-patrimoine-somme.json public/gpx public/maps
+          if git diff --staged --quiet; then
+            echo "Aucun nouveau fichier à committer."
+          else
+            git commit -m "chore(data): génération GPX et aperçus SVG balades Somme"
+            git push
+          fi
