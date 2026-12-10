@@ -1,36 +1,8 @@
 {
   "departement": "Somme (80)",
-  "misAJourLe": "2026-12-10T10:13:46.716Z",
-  "total": 464,
+  "misAJourLe": "2026-12-10T10:29:00.008Z",
+  "total": 466,
   "items": [
-    {
-      "id": "abbaye-royale-de-saint-riquier-90d72e",
-      "titre": "Abbaye royale de Saint-Riquier",
-      "type": "patrimoine",
-      "categorie": "Site UNESCO & patrimoine majeur",
-      "commune": "Saint-Riquier (80135)",
-      "lat": 50.13417,
-      "lon": 1.94861,
-      "distanceKm": 36.4,
-      "description": "Abbaye située dans la Somme, en France",
-      "descriptionDetaillee": "Saint Mauguille est un ermite qui vécut au VIIe siècle près de Saint-Riquier, en Picardie. Il est reconnu comme saint par l'Église catholique.",
-      "image": "/maps/abbaye-royale-de-saint-riquier-90d72e.svg",
-      "source": "Wikidata"
-    },
-    {
-      "id": "beffroi-d-abbeville-744917",
-      "titre": "Beffroi d'Abbeville",
-      "type": "patrimoine",
-      "categorie": "Site UNESCO & patrimoine majeur",
-      "commune": "Abbeville (80100)",
-      "lat": 50.10723,
-      "lon": 1.83296,
-      "distanceKm": 40.7,
-      "description": "Beffroi à Abbeville (Somme)",
-      "descriptionDetaillee": "Le beffroi d'Abbeville, construit en 1209, est l'un des plus anciens beffrois de France. Classé depuis le 15 juillet 2007 au patrimoine mondial de l’UNESCO, il est constitué d'une tour de 27 mètres de haut dont les murs ont 2,30 mètres d'épaisseur à sa base.\nLe beffroi abrite le musée Boucher-de-Perthes depuis 1954.",
-      "image": "/maps/beffroi-d-abbeville-744917.svg",
-      "source": "Wikidata"
-    },
     {
       "id": "beffroi-d-amiens-f0f7e0",
       "titre": "Beffroi d'Amiens",
@@ -116,6 +88,34 @@
       "source": "Wikidata"
     },
     {
+      "id": "hospice-de-saint-riquier-fa9cb8",
+      "titre": "Hospice de Saint-Riquier",
+      "type": "patrimoine",
+      "categorie": "Site UNESCO & patrimoine majeur",
+      "commune": "Saint-Riquier (80135)",
+      "lat": 50.13548,
+      "lon": 1.94593,
+      "distanceKm": 36.7,
+      "description": "Abbaye située dans la Somme, en France",
+      "descriptionDetaillee": "L'Hôtel-Dieu ou Hospice de Saint-Riquier est situé à Saint-Riquier, dans le département de la Somme, au nord d'Abbeville.",
+      "image": "/maps/hospice-de-saint-riquier-fa9cb8.svg",
+      "source": "Wikidata"
+    },
+    {
+      "id": "musee-boucher-de-perthes-89187b",
+      "titre": "Musée Boucher-de-Perthes",
+      "type": "patrimoine",
+      "categorie": "Site UNESCO & patrimoine majeur",
+      "commune": "Abbeville (80100)",
+      "lat": 50.1072,
+      "lon": 1.83278,
+      "distanceKm": 40.7,
+      "description": "Beffroi à Abbeville (Somme)",
+      "descriptionDetaillee": "Le musée Boucher-de-Perthes est le musée d'archéologie et des beaux-arts de la ville d'Abbeville, dans le département de la Somme, situé 24, rue Gontier-Patin, dans le centre-ville. Il est labélisé « Musée de France ».",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Mus%C3%A9e%20Boucher-de-Perthes.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "abbatiale-de-berteaucourt-les-dames-51069c",
       "titre": "Abbatiale de Berteaucourt-les-Dames",
       "type": "patrimoine",
@@ -197,20 +197,6 @@
       "description": "Abbaye située dans la Somme, en France",
       "descriptionDetaillee": "Le prieuré de Moreaucourt, parfois orthographié Moréaucourt (on trouvait aussi autrefois Moriaucourt) était un prieuré de moniales appartenant à l'Ordre de Fontevraud situé sur le territoire de la commune de L'Étoile dans la Somme en Picardie, fondé en 1146 et disparu à la Révolution française.",
       "image": "/maps/abbaye-de-moreaucourt-14f4ea.svg",
-      "source": "Wikidata"
-    },
-    {
-      "id": "abbaye-de-saint-fuscien-8ae0f7",
-      "titre": "Abbaye de Saint-Fuscien",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Saint-Fuscien (80680)",
-      "lat": 49.83833,
-      "lon": 2.31556,
-      "distanceKm": 6.4,
-      "description": "Église détruite située dans la Somme, en France",
-      "descriptionDetaillee": "Le monastère de Saint-Fuscien-aux-Bois est une ancienne abbaye de moines bénédictins fondée à la fin du VIe siècle dans le village de Saint-Fuscien, dans la Somme, et supprimée à la Révolution.",
-      "image": "/maps/abbaye-de-saint-fuscien-8ae0f7.svg",
       "source": "Wikidata"
     },
     {
@@ -351,19 +337,6 @@
       "description": "Abbaye située dans la Somme, en France",
       "descriptionDetaillee": "L’abbaye Saint-Vaast de Moreuil fut fondée en 1109 et disparut à la Révolution. Elle appartenait à l’ordre bénédictin. Elle fut supprimée en 1790.",
       "image": "/maps/abbaye-saint-vaast-de-moreuil-9b943e.svg",
-      "source": "Wikidata"
-    },
-    {
-      "id": "ancien-couvent-de-la-visitation-sainte-marie-d-amiens-b7f8ff",
-      "titre": "Ancien couvent de la Visitation-Sainte-Marie d'Amiens",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.88386,
-      "lon": 2.30422,
-      "distanceKm": 1.3,
-      "description": "Structure architecturale à Amiens (Somme)",
-      "image": "/maps/ancien-couvent-de-la-visitation-sainte-marie-d-amiens-b7f8ff.svg",
       "source": "Wikidata"
     },
     {
@@ -515,19 +488,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "camp-de-cesar-4c8df2",
-      "titre": "Camp de César",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "L'Étoile (80830)",
-      "lat": 50.02708,
-      "lon": 2.01249,
-      "distanceKm": 25.1,
-      "description": "Camp militaire à L'Étoile (Somme)",
-      "image": "/maps/camp-de-cesar-4c8df2.svg",
-      "source": "Wikidata"
-    },
-    {
       "id": "camp-de-cesar-154172",
       "titre": "Camp de César",
       "type": "patrimoine",
@@ -541,16 +501,29 @@
       "source": "Wikidata"
     },
     {
-      "id": "camp-romain-de-liercourt-erondelle-a23b65",
+      "id": "camp-de-cesar-4c8df2",
+      "titre": "Camp de César",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "L'Étoile (80830)",
+      "lat": 50.02708,
+      "lon": 2.01249,
+      "distanceKm": 25.1,
+      "description": "Camp militaire à L'Étoile (Somme)",
+      "image": "/maps/camp-de-cesar-4c8df2.svg",
+      "source": "Wikidata"
+    },
+    {
+      "id": "camp-romain-de-liercourt-erondelle-e4dd16",
       "titre": "Camp romain de Liercourt-Érondelle",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "commune": "Liercourt (80580)",
-      "lat": 50.04004,
-      "lon": 1.88877,
-      "distanceKm": 33.3,
-      "description": "Camp romain à Liercourt (Somme)",
-      "image": "/maps/camp-romain-de-liercourt-erondelle-a23b65.svg",
+      "commune": "Érondelle (80580)",
+      "lat": 50.04069,
+      "lon": 1.88441,
+      "distanceKm": 33.6,
+      "description": "Camp romain à Érondelle (Somme)",
+      "image": "/maps/camp-romain-de-liercourt-erondelle-e4dd16.svg",
       "source": "Wikidata"
     },
     {
@@ -605,6 +578,19 @@
       "distanceKm": 2.3,
       "description": "Centre aquatique située à Amiens, en France",
       "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Amiens%2C_lyc%C3%A9e_La_Providence_%28%C3%A9cole_et_lyc%C3%A9e%29_%2802%29_aile_gauche.jpg/960px-Amiens%2C_lyc%C3%A9e_La_Providence_%28%C3%A9cole_et_lyc%C3%A9e%29_%2802%29_aile_gauche.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source": "Wikidata"
+    },
+    {
+      "id": "chapelle-de-l-ancien-couvent-sainte-philomene-d-amiens-8aa02d",
+      "titre": "Chapelle de l'ancien couvent Sainte-Philomène d'Amiens",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Amiens (80000)",
+      "lat": 49.89444,
+      "lon": 2.3053,
+      "distanceKm": 0.7,
+      "description": "Structure architecturale à Amiens (Somme)",
+      "image": "/maps/chapelle-de-l-ancien-couvent-sainte-philomene-d-amiens-8aa02d.svg",
       "source": "Wikidata"
     },
     {
@@ -853,16 +839,16 @@
       "source": "Wikidata"
     },
     {
-      "id": "chateau-d-en-bas-de-belloy-sur-somme-e485de",
-      "titre": "Château d'En-Bas de Belloy-sur-Somme",
+      "id": "chateau-d-en-haut-de-belloy-sur-somme-3e1283",
+      "titre": "Château d'En-Haut de Belloy-sur-Somme",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Belloy-sur-Somme (80310)",
-      "lat": 49.962,
-      "lon": 2.13162,
-      "distanceKm": 14,
+      "lat": 49.96993,
+      "lon": 2.1381,
+      "distanceKm": 14.1,
       "description": "Château à Belloy-sur-Somme (Somme)",
-      "image": "/maps/chateau-d-en-bas-de-belloy-sur-somme-e485de.svg",
+      "image": "/maps/chateau-d-en-haut-de-belloy-sur-somme-3e1283.svg",
       "source": "Wikidata"
     },
     {
@@ -875,7 +861,7 @@
       "lon": 2.23972,
       "distanceKm": 17.5,
       "description": "Église à Essertaux (Somme)",
-      "descriptionDetaillee": "Essertaux est une commune française située dans le département de la Somme, en région Hauts-de-France.",
+      "descriptionDetaillee": "Le château d'Essertaux est situé sur la commune d'Essertaux, dans la Somme. Le château fait l’objet d’une inscription au titre des monuments historiques depuis le 19 février 1926.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A2teau%20d%27Essertaux.jpg?width=640",
       "source": "Wikidata"
     },
@@ -902,7 +888,6 @@
       "lon": 2.92049,
       "distanceKm": 44.8,
       "description": "Château à Villers-Carbonnel (Somme)",
-      "descriptionDetaillee": "Les ruines du château d'Happlaincourt sont situées sur le territoire de la commune de Villers-Carbonnel dans l'Est du département de la Somme. Plus précisément, elles se trouvent sur les bords du canal du Nord.",
       "image": "/maps/chateau-d-happlaincourt-99cc64.svg",
       "source": "Wikidata"
     },
@@ -970,7 +955,6 @@
       "lon": 1.5185,
       "distanceKm": 58.5,
       "description": "Château à Yzengremer, France",
-      "descriptionDetaillee": "Le château d'Yzengremer est une propriété privée située sur le territoire de la commune d'Yzengremer, dans le département de la Somme à l'ouest d'Abbeville.",
       "image": "/maps/chateau-d-yzengremer-1c1faa.svg",
       "source": "Wikidata"
     },
@@ -1072,20 +1056,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "chateau-de-boves-ee5bdb",
-      "titre": "Château de Boves",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Boves (80440)",
-      "lat": 49.8433,
-      "lon": 2.38083,
-      "distanceKm": 8.3,
-      "description": "Église située dans la Somme, en France",
-      "descriptionDetaillee": "Le château de Boves est un ancien château fort, de nos jours en ruines, dont les vestiges se dressent sur le territoire de la commune française de Boves à 8 km au sud-est d'Amiens, dans le département de la Somme. Il n'en subsiste aujourd'hui que la motte castrale que surmontent deux pans de murs d'une dizaine de mètres, vestiges de la tour sud-est de la dernière résidence aristocratique construite à la fin du XIVe siècle sur ce tertre entièrement anthropique. Les recherches archéologiques conduites sans discontinuité depuis 1996 à 2019 conduisent à un profond renouvellement de nos connaissances de ce site, ainsi que de manière plus globale sur l'adaptation du chef-lieu d'un centre de pouvoir majeur régional de haut niveau entre le IXe et le XVIIe siècle.",
-      "image": "/maps/chateau-de-boves-ee5bdb.svg",
-      "source": "Wikidata"
-    },
-    {
       "id": "chateau-de-brailly-cornehotte-4932d2",
       "titre": "Château de Brailly-Cornehotte",
       "type": "patrimoine",
@@ -1140,34 +1110,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "chateau-de-chaulnes-826394",
-      "titre": "Château de Chaulnes",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Chaulnes (80320)",
-      "lat": 49.817,
-      "lon": 2.7967,
-      "distanceKm": 36.9,
-      "description": "Siège municipal de Chaulnes, dans la Somme, en France",
-      "descriptionDetaillee": "Le château de Chaulnes est situé à Noyarey, commune du département de l'Isère, dans la région Auvergne-Rhône-Alpes.\nCette ancienne maison seigneuriale doit son nom à une branche de la famille des Chaulnes, originaire, selon certains ouvrages, de l'ancienne province de Picardie, voire selon d'autres sources, directement du Tonnerrois en Bourgogne, et dont un membre est venu s'installer dans le Dauphiné à la fin du XVIe siècle ou au début du XVIIe siècle.\nLe château et son domaine ont notamment appartenu à deux évêques qui se sont succédé au XVIIIe siècle au diocèse de Grenoble.\nL'édifice se présente dans un bon état général en 2020. Il appartient à un propriétaire privé qui l'utilise commercialement pour des réceptions des expositions et autres projets événementiels.",
-      "image": "/maps/chateau-de-chaulnes-826394.svg",
-      "source": "Wikidata"
-    },
-    {
-      "id": "chateau-de-contay-2bedf4",
-      "titre": "Château de Contay",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Contay (80560)",
-      "lat": 50.00614,
-      "lon": 2.48046,
-      "distanceKm": 18.2,
-      "description": "Château à Contay (Somme)",
-      "descriptionDetaillee": "Le château de Contay est situé sur le territoire de la commune de Contay, dans le département de la Somme au nord d'Amiens dans l'ancienne province de Picardie et depuis 2015 en région des Hauts-de-France.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Contay%20ch%C3%A2teau%202.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "chateau-de-courcelles-sous-moyencourt-afbb1e",
       "titre": "Château de Courcelles-sous-Moyencourt",
       "type": "patrimoine",
@@ -1193,6 +1135,19 @@
       "description": "Château à Creuse (Somme)",
       "descriptionDetaillee": "Le château de Creuse est situé sur le territoire de la commune de Creuse, dans le département de la Somme au sud-ouest d'Amiens.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Creuse%20-%20ch%C3%A2teau%205456a.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "chateau-de-digeon-71286a",
+      "titre": "Château de Digeon",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Morvillers-Saint-Saturnin (80290)",
+      "lat": 49.7642,
+      "lon": 1.79447,
+      "distanceKm": 38.7,
+      "description": "Château à Morvillers-Saint-Saturnin (Somme)",
+      "image": "/maps/chateau-de-digeon-71286a.svg",
       "source": "Wikidata"
     },
     {
@@ -1413,20 +1368,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "chateau-de-picquigny-a3e632",
-      "titre": "Château de Picquigny",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Picquigny (80310)",
-      "lat": 49.9432,
-      "lon": 2.14162,
-      "distanceKm": 12.3,
-      "description": "Collégiale située dans la Somme, en France",
-      "descriptionDetaillee": "Le château de Picquigny est un ancien château fort, de nos jours en ruines, dont les vestiges se dressent sur le territoire de la commune française de Picquigny, à proximité et à l'ouest d'Amiens, dans le département de la Somme, en région Hauts-de-France.",
-      "image": "/maps/chateau-de-picquigny-a3e632.svg",
-      "source": "Wikidata"
-    },
-    {
       "id": "chateau-de-pissy-b879c4",
       "titre": "Château de Pissy",
       "type": "patrimoine",
@@ -1494,6 +1435,20 @@
       "description": "Château à Prouzel (Somme)",
       "descriptionDetaillee": "Le château de Prouzel Inscrit MH (1963) est situé sur le territoire de la commune de Prouzel, dans le département de la Somme.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Prouzel%20-%20Ch%C3%A2teau%20-%20IMG%2020240503%20121411.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "chateau-de-querrieu-daf5c2",
+      "titre": "Château de Querrieu",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Querrieu (80115)",
+      "lat": 49.93973,
+      "lon": 2.43514,
+      "distanceKm": 11.2,
+      "description": "Château à Querrieu et à Pont-Noyelles (Somme)",
+      "descriptionDetaillee": "Le château de Querrieu et son parc sont situés sur le territoire de la commune de Querrieu ainsi que sur celui de la commune de Pont-Noyelles dans le département de la Somme.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Querrieu%20parc%20du%20ch%C3%A2teau%202.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -1646,20 +1601,6 @@
       "description": "Château à Tailly (Somme)",
       "descriptionDetaillee": "Le château de Tailly-l'Arbre-à-Mouches est une propriété privée située sur le territoire de la commune de Tailly, dans le département de la Somme à l'ouest d'Amiens.",
       "image": "/maps/chateau-de-tailly-l-arbre-a-mouches-8e1c53.svg",
-      "source": "Wikidata"
-    },
-    {
-      "id": "chateau-de-tilloloy-aa1435",
-      "titre": "Château de Tilloloy",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Tilloloy (80700)",
-      "lat": 49.6456,
-      "lon": 2.74484,
-      "distanceKm": 42.5,
-      "description": "Château fort français situé à Tilloloy",
-      "descriptionDetaillee": "Le château de Tilloloy est situé sur la commune de Tilloloy, à 7 km au sud de Roye dans la Somme. Le château et le parc sont classés monuments historiques. Le château de Tilloloy est une propriété privée.",
-      "image": "/maps/chateau-de-tilloloy-aa1435.svg",
       "source": "Wikidata"
     },
     {
@@ -1887,9 +1828,23 @@
       "lat": 49.90949,
       "lon": 2.5091,
       "distanceKm": 15.4,
-      "description": "Collégiale à Corbie (Somme)",
+      "description": "Abbaye située dans la Somme, en France",
       "descriptionDetaillee": "La collégiale Saint-Étienne de Corbie est une ancienne collégiale située dans le centre-ville de Corbie, dans le département de la Somme à une quinzaine de kilomètres à l'est d'Amiens.",
       "image": "/maps/collegiale-saint-etienne-de-corbie-6df8f5.svg",
+      "source": "Wikidata"
+    },
+    {
+      "id": "collegiale-saint-martin-de-picquigny-0d2a8d",
+      "titre": "Collégiale Saint-Martin de Picquigny",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Picquigny (80310)",
+      "lat": 49.94292,
+      "lon": 2.1423,
+      "distanceKm": 12.2,
+      "description": "Collégiale située dans la Somme, en France",
+      "descriptionDetaillee": "La collégiale Saint-Martin de Picquigny est un édifice religieux catholique construit du XIIe au XVIe siècle. La collégiale est devenue l'église paroissiale de la commune de Picquigny à la Révolution française.\nL'édifice est de style gothique.",
+      "image": "/maps/collegiale-saint-martin-de-picquigny-0d2a8d.svg",
       "source": "Wikidata"
     },
     {
@@ -1944,7 +1899,7 @@
       "lon": 2.64743,
       "distanceKm": 27.1,
       "description": "Domaine à Albert et à Méaulte (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Cimeti%C3%A8re_communale_de_Dernancourt%2C_carr%C3%A9_militaire_britannique_1.jpg/960px-Cimeti%C3%A8re_communale_de_Dernancourt%2C_carr%C3%A9_militaire_britannique_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/La_Picardie%2C_revue_litt%C3%A9raire_et_scientifique_%28IA_lapicardierevue14%29.pdf/page1-500px-La_Picardie%2C_revue_litt%C3%A9raire_et_scientifique_%28IA_lapicardierevue14%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -2139,6 +2094,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "eglise-notre-dame-de-lorette-de-tilloloy-891322",
+      "titre": "Église Notre-Dame de Lorette de Tilloloy",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Tilloloy (80700)",
+      "lat": 49.64613,
+      "lon": 2.7461,
+      "distanceKm": 42.5,
+      "description": "Église située dans la Somme, en France",
+      "descriptionDetaillee": "L'église Notre-Dame-de-Lorette de Tilloloy, dans la Somme, est un édifice élevé au XVIe siècle dont l'architecture est empreinte d'une certaine originalité.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Tilloloy%20-%20%C3%A9glise%207252.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "eglise-notre-dame-de-riviere-459d61",
       "titre": "Église Notre-Dame de Rivière",
       "type": "patrimoine",
@@ -2286,6 +2255,20 @@
       "distanceKm": 36.6,
       "description": "Église située dans la Somme, en France",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bazentin%20Eglise%2011.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
+      "id": "eglise-notre-dame-de-la-nativite-de-boves-915951",
+      "titre": "Église Notre-Dame-de-la-Nativité de Boves",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Boves (80440)",
+      "lat": 49.84451,
+      "lon": 2.38267,
+      "distanceKm": 8.3,
+      "description": "Église située dans la Somme, en France",
+      "descriptionDetaillee": "L'église Notre-Dame-de-la-Nativité de Boves est un édifice religieux catholique situé dans le centre du bourg de Boves, dans le département français de la Somme, au sud de la ville d'Amiens, au pied de la motte féodale.\nL'église relève d'une architecture néo-classique. Elle est protégée partiellement (élévation et toiture) auprès des Monuments historiques par une inscription de 1975.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Boves%20%C3%A9glise%20%28vue%20de%20face%29%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -2483,6 +2466,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "eglise-saint-didier-de-chaulnes-a26a6b",
+      "titre": "Église Saint-Didier de Chaulnes",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Chaulnes (80320)",
+      "lat": 49.81861,
+      "lon": 2.80083,
+      "distanceKm": 37.2,
+      "description": "Église située dans la Somme, en France",
+      "descriptionDetaillee": "L'église Saint-Didier de Chaulnes est située dans le centre du bourg de Chaulnes, dans le département de la Somme au sud de Péronne.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Eglise%20Saint-Didier%20de%20Chaulnes%20%281%29.jpg?width=640",
+      "source": "Wikidata"
+    },
+    {
       "id": "eglise-saint-eloi-de-beaucourt-sur-l-hallue-723c75",
       "titre": "Église Saint-Éloi de Beaucourt-sur-l'Hallue",
       "type": "patrimoine",
@@ -2608,6 +2605,20 @@
       "source": "Wikidata"
     },
     {
+      "id": "eglise-saint-fuscien-de-saint-fuscien-422b07",
+      "titre": "Église Saint-Fuscien de Saint-Fuscien",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Saint-Fuscien (80680)",
+      "lat": 49.83715,
+      "lon": 2.31355,
+      "distanceKm": 6.5,
+      "description": "Église détruite située dans la Somme, en France",
+      "descriptionDetaillee": "L'église Saint-Fuscien de Saint-Fuscien est une église catholique située à Saint-Fuscien, dans le département de la Somme, en France, dans la communauté d'agglomération Amiens Métropole.",
+      "image": "/maps/eglise-saint-fuscien-de-saint-fuscien-422b07.svg",
+      "source": "Wikidata"
+    },
+    {
       "id": "eglise-saint-fuscien-de-saleux-7ef90b",
       "titre": "Église Saint-Fuscien de Saleux",
       "type": "patrimoine",
@@ -2678,20 +2689,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "eglise-saint-gervais-et-saint-protais-de-querrieu-574e85",
-      "titre": "Église Saint-Gervais-et-Saint-Protais de Querrieu",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Querrieu (80115)",
-      "lat": 49.93758,
-      "lon": 2.43012,
-      "distanceKm": 10.8,
-      "description": "Château à Querrieu et à Pont-Noyelles (Somme)",
-      "descriptionDetaillee": "L'église Saint-Gervais-et-Saint-Protais est l'un des éléments principaux du riche patrimoine de Querrieu, commune française de la région Hauts-de-France.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Querrieu%20%C3%A9glise%20001.JPG?width=640",
-      "source": "Wikidata"
-    },
-    {
       "id": "eglise-saint-gervais-et-saint-protais-de-riencourt-f4747d",
       "titre": "Église Saint-Gervais-et-Saint-Protais de Riencourt",
       "type": "patrimoine",
@@ -2745,6 +2742,20 @@
       "description": "Église située dans la Somme, en France",
       "descriptionDetaillee": "L'église Saint-Gratien est l'église paroissiale de la ville de Saint-Gratien (Val-d'Oise) au nord-ouest de Paris. Elle dépend du doyenné d'Enghien du diocèse de Pontoise. L'église est consacrée à Gratien d'Amiens, converti d'une famille sénatoriale devenu berger, martyrisé en l'an 303.",
       "image": "/maps/eglise-saint-gratien-de-saint-gratien-6ff250.svg",
+      "source": "Wikidata"
+    },
+    {
+      "id": "eglise-saint-hilaire-de-contay-e5d79b",
+      "titre": "Église Saint-Hilaire de Contay",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Contay (80560)",
+      "lat": 50.00491,
+      "lon": 2.48023,
+      "distanceKm": 18.1,
+      "description": "Château à Contay (Somme)",
+      "descriptionDetaillee": "L'église Saint-Hilaire de Contay est située au centre du village de Contay dans le département de la Somme au nord-est d'Amiens.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/CR200804%20France%20Contay%20Eglise.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -3463,10 +3474,10 @@
       "lat": 50.1007,
       "lon": 1.44844,
       "distanceKm": 64.8,
-      "description": "Église située dans la Somme, en France",
+      "description": "L'église Saint-Pierre d'Ault est un édifice religieux catholique située à Ault, dans le l'ouest du département de la Somme en Picardie maritime, dans les Hauts-de-France. L'église est de style gothique des XIVe et XVe s…",
       "descriptionDetaillee": "L'église Saint-Pierre d'Ault est un édifice religieux catholique située à Ault, dans le l'ouest du département de la Somme en Picardie maritime, dans les Hauts-de-France.\nL'église est de style gothique des XIVe et XVe siècles.",
       "image": "/maps/eglise-saint-pierre-d-ault-e80a03.svg",
-      "source": "Wikidata + OpenStreetMap"
+      "source": "Wikidata + Wikidata + OpenStreetMap"
     },
     {
       "id": "eglise-saint-pierre-d-estrees-mons-7d5695",
@@ -4581,19 +4592,6 @@
       "source": "Wikidata"
     },
     {
-      "id": "jardin-du-chateau-de-digeon-4d4117",
-      "titre": "Jardin du château de Digeon",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Morvillers-Saint-Saturnin (80290)",
-      "lat": 49.76444,
-      "lon": 1.79694,
-      "distanceKm": 38.6,
-      "description": "Château à Morvillers-Saint-Saturnin (Somme)",
-      "image": "/maps/jardin-du-chateau-de-digeon-4d4117.svg",
-      "source": "Wikidata"
-    },
-    {
       "id": "jardin-du-chateau-de-maizicourt-415b0c",
       "titre": "Jardin du château de Maizicourt",
       "type": "patrimoine",
@@ -4724,6 +4722,19 @@
       "distanceKm": 67.7,
       "description": "Magasins de commerce à Mers-les-Bains (Somme)",
       "image": "/maps/magasins-de-la-rue-jules-barn-cb031b.svg",
+      "source": "Wikidata"
+    },
+    {
+      "id": "mairie-de-chaulnes-91ba1e",
+      "titre": "Mairie de Chaulnes",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Chaulnes (80320)",
+      "lat": 49.81864,
+      "lon": 2.7988,
+      "distanceKm": 37,
+      "description": "Siège municipal de Chaulnes, dans la Somme, en France",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaulnes%20Place%20de%20l%27H%C3%B4tel-de-ville.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5054,7 +5065,7 @@
       "lon": 2.31263,
       "distanceKm": 2.3,
       "description": "Structure architecturale située à Amiens, en France",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/N%C3%A9cropole_nationale_de_Saint-Acheul_6.jpg/960px-N%C3%A9cropole_nationale_de_Saint-Acheul_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/La_Picardie_historique_et_monumentale_%28IA_gri_33125016455178%29.pdf/page1-960px-La_Picardie_historique_et_monumentale_%28IA_gri_33125016455178%29.pdf.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -5123,6 +5134,20 @@
       "description": "Château, abbaye & monument à Chipilly.",
       "descriptionDetaillee": "Le Monument à la 58e division britannique, également connu sous le nom de L'Artilleur britannique, est un monument commémoratif de la Première Guerre mondiale inauguré en 1922, sculpté par Henri Gauquié, situé à Chipilly, dans le département de la Somme.",
       "image": "/maps/monument-a-la-58e-division-britannique-76612a.svg",
+      "source": "Wikidata"
+    },
+    {
+      "id": "monument-allemand-de-chaulnes-56ec29",
+      "titre": "Monument allemand de Chaulnes",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Chaulnes (80320)",
+      "lat": 49.8164,
+      "lon": 2.8047,
+      "distanceKm": 37.5,
+      "description": "Monument situé dans la Somme, en France",
+      "descriptionDetaillee": "Le monument allemand de Chaulnes est un monument commémoratif de la Première Guerre mondiale situé sur le territoire de la commune de Chaulnes, dans le département de la Somme.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Chaulnes%2C%20monument%20allemand.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5277,17 +5302,17 @@
       "source": "Wikidata"
     },
     {
-      "id": "palais-de-justice-d-amiens-e41ba9",
-      "titre": "Palais de justice d'Amiens",
+      "id": "palais-de-l-eveche-d-amiens-479d83",
+      "titre": "Palais de l'Évêché d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
       "commune": "Amiens (80000)",
-      "lat": 49.89275,
-      "lon": 2.3015,
-      "distanceKm": 0.4,
+      "lat": 49.8951,
+      "lon": 2.30246,
+      "distanceKm": 0.5,
       "description": "Palais épiscopal situé à Amiens, dans la Somme, en France",
-      "descriptionDetaillee": "Le Palais de justice d'Amiens est un édifice situé dans le centre-ville d'Amiens, dans le département de la Somme.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/P7210050%20Palais%20de%20justice%20Amiens.JPG?width=640",
+      "descriptionDetaillee": "Le palais de l'évêché d'Amiens, proche de la cathédrale, est l'ancienne résidence des évêques d'Amiens, situé dans le Parc de l'Evéché d'Amiens.",
+      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Palais%20%C3%A9piscopal%20d%27Amiens%2C%20%C3%89cole%20sup%C3%A9rieure%20de%20commerce%20d%27Amiens-3383.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5302,20 +5327,6 @@
       "description": "Parc public situé à Abbeville",
       "descriptionDetaillee": "Le parc d'Émonville est un jardin public situé dans le centre-ville d'Abbeville. Il est attenant au jardin du Carmel.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Parc-et-Hotel-d%27Emonville-DSC%200134.jpg?width=640",
-      "source": "Wikidata"
-    },
-    {
-      "id": "parc-de-l-eveche-d-amiens-c481a8",
-      "titre": "Parc de l'Evéché d'Amiens",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.89482,
-      "lon": 2.30371,
-      "distanceKm": 0.6,
-      "description": "Château, abbaye & monument à Amiens.",
-      "descriptionDetaillee": "Le Parc de l'Évêché est un jardin public qui borde le côté nord du chœur de la cathédrale d'Amiens.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Palais%20%C3%A9piscopal%20d%27Amiens%2C%20%C3%89cole%20sup%C3%A9rieure%20de%20commerce%20d%27Amiens-3383.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5344,20 +5355,6 @@
       "description": "Château, abbaye & monument à Ham.",
       "descriptionDetaillee": "Le parc Delicourt est un jardin public situé à Ham dans le département de la Somme à la limite du département de l’Aisne.",
       "image": "/maps/parc-delicourt-de-ham-6a76bd.svg",
-      "source": "Wikidata"
-    },
-    {
-      "id": "parc-jean-rostand-7b90cc",
-      "titre": "Parc Jean-Rostand",
-      "type": "patrimoine",
-      "categorie": "Château, abbaye & monument",
-      "commune": "Amiens (80000)",
-      "lat": 49.9,
-      "lon": 2.3,
-      "distanceKm": 0.7,
-      "description": "Jardin public situé à Amiens, en France",
-      "descriptionDetaillee": "Le parc Jean-Rostand est un jardin public de la ville d'Amiens, situé dans la faubourg de Noyon.",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Parc%20Jean%20Rostand%20d%27Amiens%201.jpg?width=640",
       "source": "Wikidata"
     },
     {
@@ -5560,10 +5557,9 @@
       "lat": 50.18876,
       "lon": 1.62623,
       "distanceKm": 58,
-      "description": "Porte à Saint-Valery-sur-Somme (Somme)",
-      "descriptionDetaillee": "La porte Guillaume est une des portes de l'enceinte de la ville de Saint-Valery-sur-Somme dans l'ouest du département de la Somme.",
+      "description": "La porte Guillaume est une des portes de l'enceinte de la ville de Saint-Valery-sur-Somme dans l'ouest du département de la Somme.",
       "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Porte%20Guillaume%20de%20Saint-Valery-sur-Somme.jpg?width=640",
-      "source": "Wikidata + OpenStreetMap"
+      "source": "Wikidata + Wikidata + OpenStreetMap"
     },
     {
       "id": "presbytere-de-domqueur-ac632a",
@@ -5684,6 +5680,19 @@
       "description": "Entreprise sucrière de la Somme",
       "descriptionDetaillee": "La sucrerie d’Eppeville est une usine sucrière française située à Eppeville (Somme) emblématique de la reconstruction de la Haute-Somme par suite des destructions de la Première Guerre mondiale, notamment dans la région naturelle du Santerre, et inventoriée à ce titre . La sucrerie d'Eppeville a fermé ses portes en février 2020.\nC'est un établissement de la société Saint Louis Sucre.",
       "image": "/maps/sucrerie-d-eppeville-99beae.svg",
+      "source": "Wikidata"
+    },
+    {
+      "id": "terrain-de-longue-paume-de-chaulnes-3b92ad",
+      "titre": "Terrain de longue paume de Chaulnes",
+      "type": "patrimoine",
+      "categorie": "Château, abbaye & monument",
+      "commune": "Chaulnes (80320)",
+      "lat": 49.8191,
+      "lon": 2.80131,
+      "distanceKm": 37.2,
+      "description": "Installation sportive à Chaulnes (Somme)",
+      "image": "/maps/terrain-de-longue-paume-de-chaulnes-3b92ad.svg",
       "source": "Wikidata"
     },
     {
@@ -5817,7 +5826,7 @@
       "lon": 1.38171,
       "distanceKm": 68.1,
       "description": "Villa à Mers-les-Bains (Somme)",
-      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Mers-les-Bains.JPG/960px-Mers-les-Bains.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Somme_et_son_marais%2C_pr%C3%A8s_de_la_Vall%C3%A9e_Tranquille%2C_Long%2C_20210918_170514.jpg/960px-Somme_et_son_marais%2C_pr%C3%A8s_de_la_Vall%C3%A9e_Tranquille%2C_Long%2C_20210918_170514.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
       "source": "Wikidata"
     },
     {
@@ -6294,6 +6303,20 @@
       "description": "Belvédère & point de vue à Beaumont-Hamel.",
       "image": "/maps/tranchees-de-premiere-ligne-des-britanniques-5e0f67.svg",
       "source": "OpenStreetMap"
+    },
+    {
+      "id": "parc-du-grand-marais-d-amiens-1a0ae4",
+      "titre": "Parc du Grand Marais d'Amiens",
+      "type": "balade",
+      "categorie": "Site naturel & réserve",
+      "commune": "Amiens (80000)",
+      "lat": 49.9,
+      "lon": 2.3,
+      "distanceKm": 0.7,
+      "description": "Jardin public situé à Amiens, en France",
+      "descriptionDetaillee": "Le parc du Grand Marais est un jardin public créé en 2003 par la municipalité d'Amiens. Il est situé à l'ouest d'Amiens dans le quartier d'Étouvie.",
+      "image": "/maps/parc-du-grand-marais-d-amiens-1a0ae4.svg",
+      "source": "Wikidata"
     },
     {
       "id": "parc-naturel-regional-baie-de-somme-picardie-maritime-976305",
