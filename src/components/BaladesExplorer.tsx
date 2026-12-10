@@ -20,6 +20,7 @@ import {
   Route,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
+import VignetteSatellite from "@/components/VignetteSatellite";
 import type { LieuOuBalade, TypeEntite } from "@/types/balade";
 
 const CarteBalades = dynamic(() => import("@/components/CarteBalades"), {
@@ -134,6 +135,7 @@ export default function BaladesExplorer({
   const [geoLoading, setGeoLoading] = useState(false);
   const [geoError, setGeoError] = useState<string | null>(null);
   const [brokenImages, setBrokenImages] = useState<Record<string, true>>({});
+  const [brokenSatellite, setBrokenSatellite] = useState<Record<string, true>>({});
   const mapSectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -277,7 +279,7 @@ export default function BaladesExplorer({
 
   const handleSelectFromMap = (id: string) => {
     setSelectedId(id);
-    const found = enrichedItems.find((it) => it.id === id);
+    const found = enrichedItems.find((it) => it.id === id) || allItems.find((it) => it.id === id);
     if (found) setDetailItem(found);
   };
 
@@ -494,6 +496,8 @@ export default function BaladesExplorer({
               const routeUrl = `https://www.google.com/maps/dir/?api=1&destination=${item.lat},${item.lon}`;
               const isSelected = item.id === selectedId;
               const showImage = Boolean(item.image && !brokenImages[item.id]);
+              const useSatellite =
+                !brokenSatellite[item.id] && (isBalade || !showImage);
 
               return (
                 <article
@@ -507,7 +511,15 @@ export default function BaladesExplorer({
                   }`}
                 >
                   <div>
-                    {showImage ? (
+                    {useSatellite ? (
+                      <div
+                        onError={() =>
+                          setBrokenSatellite((prev) => ({ ...prev, [item.id]: true }))
+                        }
+                      >
+                        <VignetteSatellite item={item} className="aspect-[16/9] w-full" />
+                      </div>
+                    ) : showImage ? (
                       <div className="relative aspect-[16/9] w-full overflow-hidden bg-sable">
                         <img
                           src={item.image}
@@ -652,10 +664,15 @@ export default function BaladesExplorer({
 
       <FicheDetailModal
         item={detailItem}
+        allItems={allItems}
         onClose={() => setDetailItem(null)}
         onShowTrace={(id) => {
           setDetailItem(null);
           handleFocusOnMap(id);
+        }}
+        onSelectPlace={(place) => {
+          setSelectedId(place.id);
+          setDetailItem(place);
         }}
       />
       <ProposerLieuModal open={openSuggest} onClose={() => setOpenSuggest(false)} />
