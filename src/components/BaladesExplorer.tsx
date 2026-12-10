@@ -13,6 +13,11 @@ import {
   Info,
   Map as MapIcon,
   CheckCircle2,
+  Bike,
+  Waves,
+  Trees,
+  Castle,
+  Route,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import type { LieuOuBalade, TypeEntite } from "@/types/balade";
@@ -20,7 +25,7 @@ import type { LieuOuBalade, TypeEntite } from "@/types/balade";
 const CarteBalades = dynamic(() => import("@/components/CarteBalades"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-[340px] w-full items-center justify-center rounded-card border border-line bg-surface text-small text-ink-soft shadow-card sm:h-[400px]">
+    <div className="flex h-[340px] w-full items-center justify-center rounded-card border border-line bg-surface text-small text-ink-soft shadow-card sm:h-[420px]">
       Chargement de la carte...
     </div>
   ),
@@ -53,6 +58,56 @@ function distanceHaversineKm(lat1: number, lon1: number, lat2: number, lon2: num
       Math.sin(dLon / 2) *
       Math.sin(dLon / 2);
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function FallbackCover({ item }: { item: LieuOuBalade }) {
+  const cat = item.categorie.toLowerCase();
+  const isBalade = item.type === "balade";
+
+  let IconComponent = isBalade ? Compass : Landmark;
+  let gradientClass = isBalade
+    ? "from-[#0B6B5D]/15 via-[#0B6B5D]/8 to-[#E8F3F0]"
+    : "from-[#6B4E9B]/15 via-[#6B4E9B]/8 to-[#F1ECF8]";
+  let accentClass = isBalade ? "text-[#0B6B5D]" : "text-[#6B4E9B]";
+
+  if (cat.includes("vélo") || cat.includes("velo") || cat.includes("vtt") || cat.includes("voie verte")) {
+    IconComponent = Bike;
+  } else if (cat.includes("nautique") || cat.includes("eau")) {
+    IconComponent = Waves;
+    gradientClass = "from-[#0E7490]/15 via-[#0E7490]/8 to-[#E6F4F8]";
+    accentClass = "text-[#0E7490]";
+  } else if (cat.includes("naturel") || cat.includes("réserve") || cat.includes("marais") || cat.includes("jardin")) {
+    IconComponent = Trees;
+    gradientClass = "from-[#15803D]/15 via-[#15803D]/8 to-[#EAF6EE]";
+    accentClass = "text-[#15803D]";
+  } else if (cat.includes("château") || cat.includes("abbaye") || cat.includes("église") || cat.includes("édifice")) {
+    IconComponent = Castle;
+  }
+
+  return (
+    <div
+      className={`relative flex aspect-[16/9] w-full flex-col justify-between overflow-hidden bg-gradient-to-br ${gradientClass} p-4`}
+    >
+      <div className="flex items-center justify-between">
+        <span className={`inline-flex items-center gap-1.5 text-xs font-bold ${accentClass}`}>
+          <IconComponent size={16} aria-hidden />
+          {item.commune}
+        </span>
+        {item.gpx && (
+          <span className="inline-flex items-center gap-1 rounded-full bg-white/80 px-2 py-0.5 text-[11px] font-bold text-[#0B6B5D]">
+            <Route size={12} aria-hidden />
+            Tracé GPX
+          </span>
+        )}
+      </div>
+      <div className="flex items-end justify-between">
+        <span className="line-clamp-1 font-display text-xs font-extrabold uppercase tracking-wide text-ink/55">
+          {item.categorie}
+        </span>
+        <IconComponent size={40} aria-hidden className={`${accentClass} opacity-20`} />
+      </div>
+    </div>
+  );
 }
 
 const RAYONS_OPTIONS = [10, 25, 50, 0] as const;
@@ -93,7 +148,7 @@ export default function BaladesExplorer({
           data.map((row) => ({
             id: `sb-${row.id}`,
             titre: capFirst(row.titre),
-            type: row.type as TypeEntite,
+            type: (row.type === "balade" ? "balade" : "patrimoine") as TypeEntite,
             categorie: row.categorie,
             commune: row.commune,
             lat: row.lat,
@@ -110,6 +165,16 @@ export default function BaladesExplorer({
     () => [...communityItems, ...initialItems],
     [communityItems, initialItems]
   );
+
+  const counts = useMemo(() => {
+    let balades = 0;
+    let patrimoine = 0;
+    for (const item of allItems) {
+      if (item.type === "balade") balades += 1;
+      else patrimoine += 1;
+    }
+    return { total: allItems.length, balades, patrimoine };
+  }, [allItems]);
 
   const categories = useMemo(() => {
     const set = new Set<string>();
@@ -130,13 +195,18 @@ export default function BaladesExplorer({
         const dist = Number(
           distanceHaversineKm(userCoords.lat, userCoords.lon, item.lat, item.lon).toFixed(1)
         );
-        return { ...item, titre, distanceKm: dist };
+        return { ...item, titre, distanceFromUserKm: dist };
       })
       .filter((item) => {
         if (typeFiltre !== "tous" && item.type !== typeFiltre) return false;
         if (categorieFiltre !== "toutes" && item.categorie !== categorieFiltre) return false;
-        if (userCoords && rayonKm > 0 && typeof item.distanceKm === "number") {
-          if (item.distanceKm > rayonKm) return false;
+        if (
+          userCoords &&
+          rayonKm > 0 &&
+          "distanceFromUserKm" in item &&
+          typeof item.distanceFromUserKm === "number"
+        ) {
+          if (item.distanceFromUserKm > rayonKm) return false;
         }
         if (!q) return true;
         return (
@@ -148,7 +218,11 @@ export default function BaladesExplorer({
       });
 
     if (userCoords) {
-      return [...list].sort((a, b) => (a.distanceKm ?? 999) - (b.distanceKm ?? 999));
+      return [...list].sort(
+        (a, b) =>
+          (("distanceFromUserKm" in a ? a.distanceFromUserKm : 999) ?? 999) -
+          (("distanceFromUserKm" in b ? b.distanceFromUserKm : 999) ?? 999)
+      );
     }
     return list;
   }, [allItems, query, typeFiltre, categorieFiltre, userCoords, rayonKm]);
@@ -205,6 +279,11 @@ export default function BaladesExplorer({
     setSelectedId(id);
     const found = enrichedItems.find((it) => it.id === id);
     if (found) setDetailItem(found);
+  };
+
+  const handleFocusOnMap = (id: string) => {
+    setSelectedId(id);
+    mapSectionRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
   const displayedItems = enrichedItems.slice(0, visibleCount);
@@ -299,7 +378,7 @@ export default function BaladesExplorer({
               typeFiltre === "tous" ? "bg-primary text-white" : "bg-sable text-ink hover:bg-line/50"
             }`}
           >
-            Tout ({allItems.length})
+            Tout ({counts.total})
           </button>
           <button
             type="button"
@@ -314,7 +393,7 @@ export default function BaladesExplorer({
             }`}
           >
             <Compass size={16} aria-hidden />
-            Balades &amp; nature
+            Balades &amp; nature ({counts.balades})
           </button>
           <button
             type="button"
@@ -327,7 +406,7 @@ export default function BaladesExplorer({
             }`}
           >
             <Landmark size={16} aria-hidden />
-            Patrimoine &amp; sites
+            Patrimoine &amp; sites ({counts.patrimoine})
           </button>
         </div>
 
@@ -428,7 +507,7 @@ export default function BaladesExplorer({
                   }`}
                 >
                   <div>
-                    {showImage && (
+                    {showImage ? (
                       <div className="relative aspect-[16/9] w-full overflow-hidden bg-sable">
                         <img
                           src={item.image}
@@ -441,7 +520,15 @@ export default function BaladesExplorer({
                           }
                           className="h-full w-full object-cover"
                         />
+                        {item.gpx && (
+                          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-bold text-[#0B6B5D] shadow-sm">
+                            <Route size={12} aria-hidden />
+                            Tracé GPX
+                          </span>
+                        )}
                       </div>
+                    ) : (
+                      <FallbackCover item={item} />
                     )}
 
                     <div className="p-4 pb-0">
@@ -480,18 +567,35 @@ export default function BaladesExplorer({
 
                   <div className="p-4 pt-3">
                     <div className="flex items-center justify-between gap-2 border-t border-line pt-3">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setSelectedId(item.id);
-                          setDetailItem(item);
-                        }}
-                        className="flex min-h-10 items-center gap-1.5 rounded-control bg-sable px-3 text-small font-bold text-ink hover:bg-line/50"
-                      >
-                        <Info size={15} aria-hidden />
-                        Détails
-                      </button>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedId(item.id);
+                            setDetailItem(item);
+                          }}
+                          className="flex min-h-10 items-center gap-1.5 rounded-control bg-sable px-3 text-small font-bold text-ink hover:bg-line/50"
+                        >
+                          <Info size={15} aria-hidden />
+                          Détails
+                        </button>
+                        {item.gpx && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleFocusOnMap(item.id);
+                            }}
+                            title="Afficher le tracé sur la carte"
+                            className="flex min-h-10 items-center gap-1 rounded-control bg-territoire-tint px-2.5 text-xs font-bold text-territoire hover:opacity-90"
+                          >
+                            <Route size={14} aria-hidden />
+                            Tracé
+                          </button>
+                        )}
+                      </div>
+
                       <a
                         href={routeUrl}
                         target="_blank"
@@ -525,9 +629,20 @@ export default function BaladesExplorer({
 
       {/* Carte interactive */}
       <section ref={mapSectionRef} aria-label="Carte des lieux" className="scroll-mt-6">
-        <h2 className="mb-3 font-display text-h2 font-extrabold text-ink">
-          Carte des lieux &amp; parcours
-        </h2>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-display text-h2 font-extrabold text-ink">
+            Carte des lieux &amp; parcours
+          </h2>
+          {selectedId && (
+            <button
+              type="button"
+              onClick={() => setSelectedId(null)}
+              className="text-small font-bold text-primary underline"
+            >
+              Réinitialiser le zoom carte
+            </button>
+          )}
+        </div>
         <CarteBalades
           items={enrichedItems}
           selectedId={selectedId}
@@ -535,7 +650,14 @@ export default function BaladesExplorer({
         />
       </section>
 
-      <FicheDetailModal item={detailItem} onClose={() => setDetailItem(null)} />
+      <FicheDetailModal
+        item={detailItem}
+        onClose={() => setDetailItem(null)}
+        onShowTrace={(id) => {
+          setDetailItem(null);
+          handleFocusOnMap(id);
+        }}
+      />
       <ProposerLieuModal open={openSuggest} onClose={() => setOpenSuggest(false)} />
     </div>
   );
