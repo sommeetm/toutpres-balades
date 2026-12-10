@@ -22,15 +22,20 @@ jobs:
         env:
           DATATOURISME_API_KEY: ${{ secrets.DATATOURISME_API_KEY }}
         run: node scripts/fetch-balades-somme.mjs
-      - name: Commit updated JSON if changed
+      - name: Generate missing GPX and SVG previews
+        run: |
+          if [ -f scripts/generate-gpx-and-maps.mjs ]; then
+            node scripts/generate-gpx-and-maps.mjs
+          fi
+      - name: Commit updated JSON and generated assets if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/balades-patrimoine-somme.json
+          git add -A
           if git diff --staged --quiet; then
             echo "Aucun changement détecté."
           else
             git commit -m "chore: mise à jour des données balades & patrimoine Somme"
             git pull --rebase origin main
-            git push
+            git push origin main
           fi
