@@ -5,6 +5,7 @@ import {
   Compass,
   Clock,
   Footprints,
+  Lightbulb,
   LocateFixed,
   MapPin,
   RefreshCw,
@@ -346,8 +347,8 @@ export default function WalkGenerator({
         onClick={() => setOpen((prev) => !prev)}
         className="min-h-12 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-control bg-primary text-white font-display font-bold text-small shadow-card hover:bg-primary/90 transition cursor-pointer"
       >
-        <Sparkles className="w-4 h-4 shrink-0" aria-hidden />
-        <span>Trouver une idée de balade</span>
+        <Lightbulb className="w-4 h-4 shrink-0" aria-hidden />
+        <span>Générer une idée de balade</span>
       </button>
 
       {open && (
