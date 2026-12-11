@@ -24,6 +24,18 @@ function capFirst(str = ""): string {
   return s.charAt(0).toLocaleUpperCase("fr") + s.slice(1);
 }
 
+function estUnCircuitOuItineraire(lieu: LieuOuBalade): boolean {
+  if (lieu.type === "balade") return true;
+
+  const titreNorm = (lieu.titre || "").trim().toLowerCase();
+  const catNorm = (lieu.categorie || "").trim().toLowerCase();
+
+  const motsItineraire =
+    /\b(circuit|circuits|boucle|boucles|itin[eé]raire|itin[eé]raires|randonn[eé]e|randonn[eé]es|rando|sentier|sentiers|parcours|voie\s+verte|gr\s*\d+|pr\s*\d+)\b/i;
+
+  return motsItineraire.test(titreNorm) || motsItineraire.test(catNorm);
+}
+
 function distanceKmBetween(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const R = 6371;
   const dLat = ((lat2 - lat1) * Math.PI) / 180;
@@ -95,7 +107,6 @@ function extraireLieuxDuTexte(texte: string, communePrincipale: string): string[
   if (!texte) return [];
   const trouves = new Set<string>();
 
-  // 1. Expressions patrimoniales / naturelles typiques
   const patterns = [
     /\b(?:château|chateau|abbaye|abbatiale|beffroi|cathédrale|cathedrale|église|eglise|chapelle|moulin|mémorial|memorial|tour|musée|musee|parc|jardin|forêt|foret|marais|étang|etang|réserve|reserve|pont|viaduc|halage|canal|voie verte)\s+(?:de\s+|du\s+|des\s+|d'|de la\s+|de l'|Saint-|Sainte-)?[A-ZÀ-ÖØ-Ý][A-Za-zÀ-ÖØ-ö-ÿ'’\-]{2,}(?:\s+[A-ZÀ-ÖØ-Ý][A-Za-zÀ-ÖØ-ö-ÿ'’\-]{2,}){0,3}/g,
     /\b(?:à|vers|par|passe par|traverse|longe|jusqu'à|jusqu’à|depuis|autour de)\s+([A-ZÀ-ÖØ-Ý][A-Za-zÀ-ÖØ-ö-ÿ'’\-]{2,}(?:-[A-Za-zÀ-ÖØ-ö-ÿ'’\-]+)*)/g,
@@ -154,7 +165,13 @@ export function FicheDetailModal({
       : 6;
 
     const lieuxProches = allItems
-      .filter((other) => other.id !== item.id && typeof other.lat === "number" && typeof other.lon === "number")
+      .filter(
+        (other) =>
+          other.id !== item.id &&
+          typeof other.lat === "number" &&
+          typeof other.lon === "number" &&
+          !estUnCircuitOuItineraire(other)
+      )
       .map((other) => ({
         lieu: other,
         distKm: distanceKmBetween(item.lat, item.lon, other.lat, other.lon),
@@ -249,7 +266,6 @@ export function FicheDetailModal({
           </p>
         </div>
 
-        {/* Villages, étapes et lieux d'intérêt sur / autour du parcours */}
         {(etapesEtLieux.mentionsTexte.length > 0 || etapesEtLieux.lieuxProches.length > 0) && (
           <div className="mt-4 rounded-control border border-line bg-surface p-4">
             <h3 className="flex items-center gap-1.5 font-display text-small font-extrabold text-ink">
