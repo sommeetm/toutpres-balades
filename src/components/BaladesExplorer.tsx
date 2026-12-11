@@ -14,6 +14,7 @@ import {
   Map as MapIcon,
   CheckCircle2,
   Bike,
+  Footprints,
   Waves,
   Trees,
   Castle,
@@ -21,7 +22,7 @@ import {
 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import VignetteSatellite from "@/components/VignetteSatellite";
-import type { LieuOuBalade, TypeEntite } from "@/types/balade";
+import type { LieuOuBalade, ModePratique, TypeEntite } from "@/types/balade";
 
 const CarteBalades = dynamic(() => import("@/components/CarteBalades"), {
   ssr: false,
@@ -46,6 +47,64 @@ function capFirst(str = ""): string {
   const s = str.trim();
   if (!s) return "";
   return s.charAt(0).toLocaleUpperCase("fr") + s.slice(1);
+}
+
+function getEffectiveModes(item: LieuOuBalade): ModePratique[] {
+  if (Array.isArray(item.modes) && item.modes.length > 0) {
+    return item.modes;
+  }
+  if (item.pratique === "mixte") return ["pedestre", "velo"];
+  if (item.pratique === "velo") return ["velo"];
+  if (item.pratique === "autre") return [];
+  const cat = item.categorie.toLowerCase();
+  if (cat.includes("vélo") || cat.includes("velo") || cat.includes("vtt") || cat.includes("voie verte")) {
+    return ["velo"];
+  }
+  if (cat.includes("nautique") || cat.includes("eau")) {
+    return [];
+  }
+  return ["pedestre"];
+}
+
+function PratiqueBadge({ item }: { item: LieuOuBalade }) {
+  const modes = getEffectiveModes(item);
+  const hasWalk = modes.includes("pedestre");
+  const hasBike = modes.includes("velo");
+
+  if (!hasWalk && !hasBike) {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-[12px] bg-sable px-2.5 py-1 text-[11px] font-bold text-ink-soft">
+        <Waves size={12} aria-hidden />
+        Sur l&apos;eau
+      </span>
+    );
+  }
+
+  if (hasWalk && hasBike) {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-[12px] bg-primary-tint px-2.5 py-1 text-[11px] font-bold text-primary">
+        <Footprints size={12} aria-hidden />
+        <Bike size={12} aria-hidden />
+        À pied &amp; vélo
+      </span>
+    );
+  }
+
+  if (hasBike) {
+    return (
+      <span className="inline-flex items-center gap-1 rounded-[12px] bg-amber-tint px-2.5 py-1 text-[11px] font-bold text-amber-ink">
+        <Bike size={12} aria-hidden />
+        À vélo
+      </span>
+    );
+  }
+
+  return (
+    <span className="inline-flex items-center gap-1 rounded-[12px] bg-sable px-2.5 py-1 text-[11px] font-bold text-ink">
+      <Footprints size={12} aria-hidden />
+      À pied
+    </span>
+  );
 }
 
 function distanceHaversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
@@ -124,6 +183,7 @@ export default function BaladesExplorer({
   const [communityItems, setCommunityItems] = useState<LieuOuBalade[]>([]);
   const [query, setQuery] = useState("");
   const [typeFiltre, setTypeFiltre] = useState<"tous" | TypeEntite>("tous");
+  const [modeFiltre, setModeFiltre] = useState<"tous" | ModePratique>("tous");
   const [categorieFiltre, setCategorieFiltre] = useState<string>("toutes");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [detailItem, setDetailItem] = useState<LieuOuBalade | null>(null);
@@ -152,6 +212,8 @@ export default function BaladesExplorer({
             titre: capFirst(row.titre),
             type: (row.type === "balade" ? "balade" : "patrimoine") as TypeEntite,
             categorie: row.categorie,
+            pratique: "pedestre",
+            modes: ["pedestre"],
             commune: row.commune,
             lat: row.lat,
             lon: row.lon,
@@ -171,11 +233,16 @@ export default function BaladesExplorer({
   const counts = useMemo(() => {
     let balades = 0;
     let patrimoine = 0;
+    let pedestre = 0;
+    let velo = 0;
     for (const item of allItems) {
       if (item.type === "balade") balades += 1;
       else patrimoine += 1;
+      const modes = getEffectiveModes(item);
+      if (modes.includes("pedestre")) pedestre += 1;
+      if (modes.includes("velo")) velo += 1;
     }
-    return { total: allItems.length, balades, patrimoine };
+    return { total: allItems.length, balades, patrimoine, pedestre, velo };
   }, [allItems]);
 
   const categories = useMemo(() => {
@@ -201,6 +268,10 @@ export default function BaladesExplorer({
       })
       .filter((item) => {
         if (typeFiltre !== "tous" && item.type !== typeFiltre) return false;
+        if (modeFiltre !== "tous") {
+          const modes = getEffectiveModes(item);
+          if (!modes.includes(modeFiltre)) return false;
+        }
         if (categorieFiltre !== "toutes" && item.categorie !== categorieFiltre) return false;
         if (
           userCoords &&
@@ -227,11 +298,11 @@ export default function BaladesExplorer({
       );
     }
     return list;
-  }, [allItems, query, typeFiltre, categorieFiltre, userCoords, rayonKm]);
+  }, [allItems, query, typeFiltre, modeFiltre, categorieFiltre, userCoords, rayonKm]);
 
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
-  }, [query, typeFiltre, categorieFiltre, userCoords, rayonKm]);
+  }, [query, typeFiltre, modeFiltre, categorieFiltre, userCoords, rayonKm]);
 
   const handleGeoloc = () => {
     if (!navigator.geolocation) {
@@ -412,6 +483,36 @@ export default function BaladesExplorer({
           </button>
         </div>
 
+        {/* Filtre par pratique (À pied / À vélo) */}
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setModeFiltre(modeFiltre === "pedestre" ? "tous" : "pedestre")}
+            aria-pressed={modeFiltre === "pedestre"}
+            className={`flex min-h-10 items-center gap-1.5 rounded-full px-3.5 text-small font-bold transition ${
+              modeFiltre === "pedestre"
+                ? "bg-primary text-white"
+                : "bg-sable text-ink border border-line hover:bg-primary-tint"
+            }`}
+          >
+            <Footprints size={15} aria-hidden />
+            À pied ({counts.pedestre})
+          </button>
+          <button
+            type="button"
+            onClick={() => setModeFiltre(modeFiltre === "velo" ? "tous" : "velo")}
+            aria-pressed={modeFiltre === "velo"}
+            className={`flex min-h-10 items-center gap-1.5 rounded-full px-3.5 text-small font-bold transition ${
+              modeFiltre === "velo"
+                ? "bg-amber text-ink"
+                : "bg-sable text-ink border border-line hover:bg-amber-tint"
+            }`}
+          >
+            <Bike size={15} aria-hidden />
+            À vélo ({counts.velo})
+          </button>
+        </div>
+
         {/* Filtre par catégorie */}
         <div className="mt-3 flex flex-wrap gap-2">
           {categories.map((cat) => (
@@ -564,10 +665,13 @@ export default function BaladesExplorer({
                       <h2 className="mt-3 font-display text-card font-extrabold text-ink">
                         {capFirst(item.titre)}
                       </h2>
-                      <p className="mt-1 flex items-center gap-1.5 text-small font-medium text-ink-soft">
-                        <MapPin size={16} aria-hidden className="flex-none text-primary" />
-                        {item.commune}
-                      </p>
+                      <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+                        <p className="flex items-center gap-1.5 text-small font-medium text-ink-soft">
+                          <MapPin size={16} aria-hidden className="flex-none text-primary" />
+                          {item.commune}
+                        </p>
+                        <PratiqueBadge item={item} />
+                      </div>
 
                       {item.description && (
                         <p className="mt-2 line-clamp-3 text-small text-ink-soft">
