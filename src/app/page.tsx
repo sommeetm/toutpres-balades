@@ -3,6 +3,7 @@ import path from "node:path";
 import { ArrowLeft } from "lucide-react";
 import BaladesExplorer from "@/components/BaladesExplorer";
 import type { DonneesBaladesSomme, LieuOuBalade, TypeEntite } from "@/types/balade";
+import WalkGenerator from "@/components/WalkGenerator";
 
 const CATEGORIES_BALADE_KEYWORDS = [
   "sentier",
