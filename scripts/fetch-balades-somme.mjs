@@ -311,6 +311,38 @@ function frenchTitle(t) {
   return cap(rule ? t.replace(rule[0], rule[1]) : t);
 }
 
+function inferPratique(item) {
+  const cat = item.categorie;
+  const hay = ` ${norm(`${item.titre || ''} ${item.short || ''} ${item.long || ''} ${item.theme || ''}`)} `;
+
+  if (cat === CAT.eau) {
+    return { pratique: 'autre', modes: [] };
+  }
+
+  const hasVelo =
+    cat === CAT.velo ||
+    item.theme === 'cycling' ||
+    item.theme === 'mtb' ||
+    /\b(velo|veloroute|voie verte|vtt|mtb|cyclable|a velo|vtc|eurovelo)\b/.test(hay);
+
+  const hasPedestre =
+    cat === CAT.rando ||
+    item.theme === 'hiking' ||
+    /\b(pedestre|randonnee|rando|sentier|a pied|marche|promenade)\b/.test(hay);
+
+  if (hasVelo && hasPedestre) {
+    return { pratique: 'mixte', modes: ['pedestre', 'velo'] };
+  }
+  if (hasVelo) {
+    return { pratique: 'velo', modes: ['velo'] };
+  }
+  if (hasPedestre) {
+    return { pratique: 'pedestre', modes: ['pedestre'] };
+  }
+
+  return { pratique: 'pedestre', modes: ['pedestre'] };
+}
+
 /* ───────────────────────── Images ───────────────────────── */
 
 const WIDTH = 500;
@@ -425,7 +457,6 @@ async function fromDatatourisme() {
     });
   }
 
-  // Détail DATAtourisme uniquement pour les itinéraires retenus (par petits lots)
   const routeItems = items.filter((i) => i.route && i.uuid).slice(0, 120);
   await runPool(routeItems, 6, async (item) => {
     const full = await attempt(`Détail ${item.titre}`, () => cached(`${DT}/catalog/${item.uuid}?lang=fr`, { ...opts, retries: 0, timeout: 15000 }), null);
@@ -677,7 +708,7 @@ function stitch(segments) {
       if (near(line.at(-1), s[0])) line = line.concat(s.slice(1));
       else if (near(line.at(-1), s.at(-1))) line = line.concat(s.reverse().slice(1));
       else if (near(line[0], s.at(-1))) line = s.concat(line.slice(1));
-      else if (near(line[0], s[0])) line = s.reverse().concat(line.slice(1));
+      else if (near(line[0], s[0])) line = line.reverse().concat(line.slice(1));
       else continue;
       rest.splice(i, 1);
       i = -1;
@@ -865,6 +896,7 @@ async function main() {
     const long = clean(c.long || c.short);
     const fallbackText = `${c.categorie} à ${c.commune.replace(/ \(.*/, '')}${c.longueurKm ? `, environ ${Math.round(c.longueurKm)} km` : ''}.`;
     const description = summarize(clean(c.short) || fallbackText);
+    const { pratique, modes } = inferPratique(c);
     let image = c.route ? null : c.image;
     if (!image) {
       files.push([path.join(MAPS, `${id}.svg`), svgMap(c.titre, c.trace || { point: [c.lon, c.lat] })]);
@@ -873,6 +905,7 @@ async function main() {
     if (c.route) files.push([path.join(GPX, `${id}.gpx`), gpxDoc(c.titre, c.trace.segs, c.trace.approx)]);
     return {
       id, titre: c.titre, type: BALADE.has(c.categorie) ? 'balade' : 'patrimoine', categorie: c.categorie,
+      pratique, modes,
       commune: c.commune, lat: Number(c.lat.toFixed(5)), lon: Number(c.lon.toFixed(5)),
       distanceKm: Number(km(REF, c).toFixed(1)),
       description,
