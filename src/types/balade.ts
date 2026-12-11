@@ -1,10 +1,14 @@
 export type TypeEntite = "balade" | "patrimoine";
+export type ModePratique = "pedestre" | "velo";
+export type TypePratique = "pedestre" | "velo" | "mixte" | "autre";
 
 export interface LieuOuBalade {
   id: string;
   titre: string;
   type: TypeEntite;
   categorie: string;
+  pratique?: TypePratique;
+  modes?: ModePratique[];
   commune: string;
   lat: number;
   lon: number;
