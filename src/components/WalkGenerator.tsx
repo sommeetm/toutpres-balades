@@ -5,11 +5,13 @@ import {
   Compass,
   Clock,
   Footprints,
+  LocateFixed,
   MapPin,
   RefreshCw,
   Navigation,
   Sparkles,
 } from "lucide-react";
+import type { LieuOuBalade } from "@/types/balade";
 
 export interface WalkIdea {
   id: string;
@@ -20,13 +22,14 @@ export interface WalkIdea {
   loopType: "Boucle" | "Aller-retour";
   ambiance: string;
   summary: string;
-  highlights: string[];
+  stops: LieuOuBalade[];
+  mapsUrl: string;
 }
 
 interface WalkGeneratorProps {
+  items: LieuOuBalade[];
   communes?: string[];
   defaultCommune?: string;
-  onSelectIdea?: (idea: WalkIdea) => void;
 }
 
 const DURATION_PRESETS = [
@@ -45,42 +48,108 @@ const DISTANCE_PRESETS = [
 
 const AMBIANCES = [
   {
+    id: "all",
+    label: "Tout mélanger",
+    keywords: [],
+    hint: "Un condensé des plus beaux spots du secteur.",
+  },
+  {
     id: "nature",
-    label: "Nature & étangs",
-    spot: "les chemins bordés d'arbres, haies et zones humides",
-    hint: "Idéal pour observer la faune locale au calme.",
+    label: "Nature & belvédères",
+    keywords: ["nature", "belvédère", "belvedere", "marais", "étang", "etang", "réserve", "reserve", "forêt", "foret", "baie", "sentier"],
+    hint: "Chemins au vert, points de vue et zones naturelles.",
   },
   {
     id: "patrimoine",
-    label: "Villages & patrimoine",
-    spot: "les ruelles, églises, lavoirs et petits chemins vicinaux",
-    hint: "Parfait pour une flânerie culturelle et locale.",
+    label: "Patrimoine & villages",
+    keywords: ["patrimoine", "château", "chateau", "abbaye", "église", "eglise", "monument", "musée", "musee", "moulin", "curiosité"],
+    hint: "Flânerie culturelle entre monuments et petits trésors locaux.",
   },
   {
-    id: "famille",
-    label: "Balade douce / famille",
-    spot: "des sentiers accessibles et peu accidentés",
-    hint: "Rythme souple, pauses faciles et retour rapide.",
-  },
-  {
-    id: "marche",
-    label: "Marche tonique",
-    spot: "un enchaînement de chemins ruraux plus soutenu",
-    hint: "Bon rythme pour se dépenser sur la durée choisie.",
+    id: "sentier",
+    label: "Sentiers & randonnée",
+    keywords: ["sentier", "randonnée", "randonnee", "balade", "voie verte", "pédestre"],
+    hint: "Un parcours pensé pour marcher d'un bon pas.",
   },
 ] as const;
 
+function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function normalizeStr(s: string): string {
+  return String(s || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
 export default function WalkGenerator({
-  communes = ["Amiens", "Saint-Valery-sur-Somme", "Corbie", "Abbeville", "Albert"],
+  items,
+  communes = [],
   defaultCommune = "",
-  onSelectIdea,
 }: WalkGeneratorProps) {
+  const availableCommunes = useMemo(() => {
+    if (communes.length > 0) return communes;
+    return Array.from(
+      new Set(
+        items
+          .map((it) => it.commune)
+          .filter((c): c is string => Boolean(c && c !== "Somme"))
+      )
+    ).sort((a, b) => a.localeCompare(b, "fr"));
+  }, [items, communes]);
+
   const [open, setOpen] = useState(false);
-  const [origin, setOrigin] = useState(defaultCommune || communes[0] || "La Somme");
+  const [origin, setOrigin] = useState(defaultCommune || availableCommunes[0] || "Amiens");
+  const [gpsCoords, setGpsCoords] = useState<{ lat: number; lon: number } | null>(null);
+  const [geoLoading, setGeoLoading] = useState(false);
+  const [geoError, setGeoError] = useState<string | null>(null);
+
   const [durationId, setDurationId] = useState<(typeof DURATION_PRESETS)[number]["id"]>("60");
   const [distanceId, setDistanceId] = useState<(typeof DISTANCE_PRESETS)[number]["id"]>("any");
-  const [ambianceId, setAmbianceId] = useState<(typeof AMBIANCES)[number]["id"]>("nature");
+  const [ambianceId, setAmbianceId] = useState<(typeof AMBIANCES)[number]["id"]>("all");
   const [seed, setSeed] = useState(0);
+
+  function handleLocateMe() {
+    setGeoError(null);
+    if (typeof window === "undefined" || !("geolocation" in navigator)) {
+      setGeoError("Géolocalisation non disponible sur ce navigateur.");
+      return;
+    }
+    setGeoLoading(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setGeoLoading(false);
+        const { latitude, longitude } = pos.coords;
+        setGpsCoords({ lat: latitude, lon: longitude });
+
+        // Trouver la commune la plus proche dans les items
+        let nearestCommune = "";
+        let minDist = Infinity;
+        for (const it of items) {
+          const d = haversineKm(latitude, longitude, it.lat, it.lon);
+          if (d < minDist && it.commune) {
+            minDist = d;
+            nearestCommune = it.commune;
+          }
+        }
+        setOrigin(nearestCommune ? `Ma position (${nearestCommune})` : "Ma position actuelle");
+      },
+      () => {
+        setGeoLoading(false);
+        setGeoError("Impossible de récupérer ta position. Choisis une commune ci-contre.");
+      },
+      { enableHighAccuracy: false, timeout: 12000 }
+    );
+  }
 
   const currentIdea = useMemo<WalkIdea>(() => {
     const durPreset =
@@ -89,48 +158,158 @@ export default function WalkGenerator({
       DISTANCE_PRESETS.find((d) => d.id === distanceId) ?? DISTANCE_PRESETS[0];
     const amb = AMBIANCES.find((a) => a.id === ambianceId) ?? AMBIANCES[0];
 
-    const rawKm = distPreset.km ?? durPreset.targetKm;
-    const jitter = ((seed % 3) - 1) * 0.4;
-    const distanceKm = Math.max(1.2, Math.round((rawKm + jitter) * 10) / 10);
+    const targetKm = distPreset.km ?? durPreset.targetKm;
+    // Rayon maximal cohérent avec la distance souhaitée (un aller-retour ou boucle d'environ targetKm)
+    const maxRadiusKm = Math.max(2.5, targetKm * 0.65);
 
-    const paceKmh = ambianceId === "marche" ? 4.8 : ambianceId === "famille" ? 3.5 : 4.1;
+    // 1. Déterminer les coordonnées de départ
+    let startLat: number | null = gpsCoords?.lat ?? null;
+    let startLon: number | null = gpsCoords?.lon ?? null;
+
+    if (startLat === null || startLon === null) {
+      const normOrigin = normalizeStr(origin);
+      const matchingItems = items.filter((it) =>
+        normalizeStr(it.commune || "").includes(normOrigin)
+      );
+      if (matchingItems.length > 0) {
+        startLat =
+          matchingItems.reduce((acc, it) => acc + it.lat, 0) / matchingItems.length;
+        startLon =
+          matchingItems.reduce((acc, it) => acc + it.lon, 0) / matchingItems.length;
+      } else if (items.length > 0) {
+        startLat = items[0].lat;
+        startLon = items[0].lon;
+      }
+    }
+
+    // 2. Scorer et filtrer les vrais lieux autour du point de départ
+    const scored = items
+      .map((it) => {
+        const dist =
+          startLat !== null && startLon !== null
+            ? haversineKm(startLat, startLon, it.lat, it.lon)
+            : 0;
+        const text = normalizeStr(`${it.categorie || ""} ${it.nom || ""} ${it.description || ""}`);
+        const matchesAmbiance =
+          amb.keywords.length === 0 ||
+          amb.keywords.some((kw) => text.includes(normalizeStr(kw)));
+        return { item: it, dist, matchesAmbiance };
+      })
+      .filter((entry) => entry.dist <= Math.max(maxRadiusKm, 12))
+      .sort((a, b) => {
+        if (a.matchesAmbiance !== b.matchesAmbiance) {
+          return a.matchesAmbiance ? -1 : 1;
+        }
+        return a.dist - b.dist;
+      });
+
+    // 3. Sélectionner 2 à 4 étapes différentes en variant selon `seed`
+    const pool = scored.slice(0, Math.min(12, scored.length));
+    const desiredStopsCount = targetKm <= 3 ? 2 : targetKm <= 6 ? 3 : 4;
+    const pickedStops: LieuOuBalade[] = [];
+
+    if (pool.length > 0) {
+      const step = pool.length > desiredStopsCount ? 2 : 1;
+      for (let i = 0; i < pool.length && pickedStops.length < desiredStopsCount; i++) {
+        const idx = (seed + i * step) % pool.length;
+        const candidate = pool[idx].item;
+        if (!pickedStops.some((s) => s.nom === candidate.nom)) {
+          pickedStops.push(candidate);
+        }
+      }
+    }
+
+    // 4. Estimer distance et durée réalistes à partir des étapes sélectionnées
+    let routeKm = targetKm;
+    if (pickedStops.length >= 2 && startLat !== null && startLon !== null) {
+      let legSum = haversineKm(startLat, startLon, pickedStops[0].lat, pickedStops[0].lon);
+      for (let i = 1; i < pickedStops.length; i++) {
+        legSum += haversineKm(
+          pickedStops[i - 1].lat,
+          pickedStops[i - 1].lon,
+          pickedStops[i].lat,
+          pickedStops[i].lon
+        );
+      }
+      legSum += haversineKm(
+        pickedStops[pickedStops.length - 1].lat,
+        pickedStops[pickedStops.length - 1].lon,
+        startLat,
+        startLon
+      );
+      // Coefficient sinuosité piétonne (~1.25) borné autour de l'objectif choisi
+      const estimated = Math.round(legSum * 1.25 * 10) / 10;
+      if (estimated >= 1.2 && estimated <= targetKm * 1.45) {
+        routeKm = estimated;
+      }
+    }
+
+    const paceKmh = ambianceId === "sentier" ? 4.4 : 3.9;
     const computedMinutes =
       distPreset.km !== null
-        ? Math.round((distanceKm / paceKmh) * 60)
+        ? Math.max(20, Math.round((routeKm / paceKmh) * 60))
         : durPreset.minutes;
 
     const loopType: "Boucle" | "Aller-retour" =
-      seed % 4 === 3 && distanceKm <= 4 ? "Aller-retour" : "Boucle";
+      pickedStops.length <= 1 ? "Aller-retour" : "Boucle";
 
-    const titles = [
-      `${amb.label} autour de ${origin}`,
-      `Escapade ${amb.label.toLowerCase()} près de ${origin}`,
-      `Itinéraire découverte à ${origin}`,
-    ];
-    const title = titles[seed % titles.length];
+    const cleanOrigin = origin.trim() || "la Somme";
+    const title =
+      pickedStops.length > 0
+        ? `Boucle découverte : ${pickedStops[0].nom}${
+            pickedStops[1] ? ` & ${pickedStops[1].nom}` : ""
+          }`
+        : `${amb.label} autour de ${cleanOrigin}`;
 
-    const startLabel = origin.trim() || "Point de départ choisi";
+    // 5. Construire l'itinéraire Google Maps à pied passant par les étapes réelles
+    let mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      `balade ${cleanOrigin}`
+    )}`;
+
+    if (pickedStops.length > 0) {
+      const originParam =
+        startLat !== null && startLon !== null
+          ? `${startLat},${startLon}`
+          : encodeURIComponent(cleanOrigin);
+      const destinationParam =
+        loopType === "Boucle" && startLat !== null && startLon !== null
+          ? `${startLat},${startLon}`
+          : `${pickedStops[pickedStops.length - 1].lat},${pickedStops[pickedStops.length - 1].lon}`;
+
+      const waypointsList =
+        loopType === "Boucle" ? pickedStops : pickedStops.slice(0, -1);
+      const waypointsParam =
+        waypointsList.length > 0
+          ? `&waypoints=${waypointsList.map((s) => `${s.lat},${s.lon}`).join("|")}`
+          : "";
+
+      mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${originParam}&destination=${destinationParam}${waypointsParam}&travelmode=walking`;
+    }
+
+    const summary =
+      pickedStops.length > 0
+        ? `${loopType} pédestre d'environ ${computedMinutes} min (${routeKm
+            .toString()
+            .replace(".", ",")} km) au départ de ${cleanOrigin}, reliant ${pickedStops.length} point${
+            pickedStops.length > 1 ? "s" : ""
+          } d'intérêt du secteur. ${amb.hint}`
+        : `${loopType} pédestre d'environ ${computedMinutes} min (${routeKm
+            .toString()
+            .replace(".", ",")} km) autour de ${cleanOrigin}. ${amb.hint}`;
 
     return {
-      id: `walk-${origin}-${durationId}-${distanceId}-${ambianceId}-${seed}`,
+      id: `walk-${cleanOrigin}-${durationId}-${distanceId}-${ambianceId}-${seed}`,
       title,
-      startLabel,
-      distanceKm,
+      startLabel: cleanOrigin,
+      distanceKm: routeKm,
       durationMinutes: computedMinutes,
       loopType,
       ambiance: amb.label,
-      summary: `${loopType} d'environ ${computedMinutes} min (${distanceKm.toString().replace(".", ",")} km) au départ de ${startLabel}, à travers ${amb.spot}. ${amb.hint}`,
-      highlights: [
-        `Départ & retour : ${startLabel}`,
-        `Format : ${loopType} • ${distanceKm.toString().replace(".", ",")} km`,
-        `Estimation : ~${computedMinutes} min`,
-      ],
+      summary,
+      stops: pickedStops,
+      mapsUrl,
     };
-  }, [origin, durationId, distanceId, ambianceId, seed]);
-
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    `balade à pied ${currentIdea.startLabel}`
-  )}`;
+  }, [items, origin, gpsCoords, durationId, distanceId, ambianceId, seed]);
 
   return (
     <div className="space-y-4">
@@ -152,10 +331,10 @@ export default function WalkGenerator({
             <div>
               <h2 className="font-display text-h2 font-extrabold text-ink flex items-center gap-2">
                 <Compass className="w-5 h-5 text-primary shrink-0" aria-hidden />
-                <span>Composer une balade autour d&apos;un lieu</span>
+                <span>Composer une balade sur mesure</span>
               </h2>
               <p className="text-small text-ink-soft mt-1">
-                Choisis ton point de départ, le temps ou la distance souhaitée et l&apos;ambiance.
+                Sélectionne un point de départ, une durée ou une distance : on assemble une boucle avec les sites naturels et le patrimoine du coin.
               </p>
             </div>
             <button
@@ -174,22 +353,40 @@ export default function WalkGenerator({
                 className="text-small font-display font-bold text-ink flex items-center gap-1.5"
               >
                 <MapPin className="w-4 h-4 text-primary shrink-0" aria-hidden />
-                <span>Point de départ (commune ou lieu)</span>
+                <span>Point de départ</span>
               </label>
-              <input
-                id="walk-origin-input"
-                type="text"
-                list="walk-communes-list"
-                value={origin}
-                onChange={(e) => setOrigin(e.target.value)}
-                placeholder="Ex : Saint-Valery-sur-Somme, Corbie..."
-                className="min-h-12 w-full px-3.5 py-2.5 rounded-control bg-sable border border-line text-body text-ink focus:outline-none focus:border-primary"
-              />
+              <div className="flex items-center gap-2">
+                <input
+                  id="walk-origin-input"
+                  type="text"
+                  list="walk-communes-list"
+                  value={origin}
+                  onChange={(e) => {
+                    setGpsCoords(null);
+                    setOrigin(e.target.value);
+                  }}
+                  placeholder="Ex : Saint-Valery-sur-Somme, Corbie..."
+                  className="min-h-12 flex-1 min-w-0 px-3.5 py-2.5 rounded-control bg-sable border border-line text-body text-ink focus:outline-none focus:border-primary"
+                />
+                <button
+                  type="button"
+                  onClick={handleLocateMe}
+                  disabled={geoLoading}
+                  title="Autour de ma position"
+                  aria-label="Autour de ma position"
+                  className="min-h-12 min-w-12 shrink-0 rounded-control bg-primary-tint text-primary border border-line flex items-center justify-center hover:bg-primary/15 transition cursor-pointer"
+                >
+                  <LocateFixed className="w-5 h-5" aria-hidden />
+                </button>
+              </div>
               <datalist id="walk-communes-list">
-                {communes.map((c) => (
+                {availableCommunes.map((c) => (
                   <option key={c} value={c} />
                 ))}
               </datalist>
+              {geoError && (
+                <p className="text-[13px] font-semibold text-danger">{geoError}</p>
+              )}
             </div>
 
             <div className="space-y-1.5">
@@ -250,7 +447,7 @@ export default function WalkGenerator({
 
             <div className="space-y-1.5">
               <span className="text-small font-display font-bold text-ink">
-                Ambiance de balade
+                Ambiance recherchée
               </span>
               <div className="flex flex-wrap gap-2">
                 {AMBIANCES.map((amb) => {
@@ -275,8 +472,8 @@ export default function WalkGenerator({
             </div>
           </div>
 
-          <div className="rounded-card bg-sable border border-line p-4 sm:p-5 space-y-3">
-            <div className="flex items-center justify-between gap-2 flex-wrap">
+          <div className="rounded-card bg-sable border border-line p-4 sm:p-5 space-y-4">
+            <div className="flex items-start justify-between gap-2 flex-wrap">
               <h3 className="font-display text-card font-extrabold text-ink">
                 {currentIdea.title}
               </h3>
@@ -290,47 +487,53 @@ export default function WalkGenerator({
               {currentIdea.summary}
             </p>
 
-            <div className="flex flex-wrap gap-2 pt-1">
-              {currentIdea.highlights.map((h) => (
-                <span
-                  key={h}
-                  className="px-3 py-1 rounded-control bg-surface border border-line text-small font-semibold text-ink"
-                >
-                  {h}
-                </span>
-              ))}
-            </div>
+            {currentIdea.stops.length > 0 && (
+              <div className="space-y-2">
+                <p className="text-small font-display font-bold text-ink">
+                  Étapes suggérées sur le parcours :
+                </p>
+                <ol className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {currentIdea.stops.map((stop, idx) => (
+                    <li
+                      key={`${stop.nom}-${idx}`}
+                      className="rounded-control bg-surface border border-line p-3 flex items-start gap-2.5"
+                    >
+                      <span className="w-6 h-6 rounded-full bg-primary text-white text-[12px] font-display font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                        {idx + 1}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="text-small font-display font-bold text-ink leading-snug">
+                          {stop.nom}
+                        </p>
+                        <p className="text-[12px] text-ink-soft truncate">
+                          {stop.categorie} • {stop.commune}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
 
-            <div className="pt-2 flex flex-wrap items-center gap-2.5">
+            <div className="pt-1 flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => setSeed((s) => s + 1)}
                 className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-surface hover:bg-primary-tint border border-line text-small font-display font-bold text-ink transition cursor-pointer"
               >
                 <RefreshCw className="w-4 h-4 text-primary shrink-0" aria-hidden />
-                <span>Autre variante</span>
+                <span>Autre idée</span>
               </button>
 
               <a
-                href={mapsUrl}
+                href={currentIdea.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-primary text-white text-small font-display font-bold hover:bg-primary/90 transition"
               >
                 <Navigation className="w-4 h-4 shrink-0" aria-hidden />
-                <span>Explorer autour du départ</span>
+                <span>Ouvrir l&apos;itinéraire piéton</span>
               </a>
-
-              {onSelectIdea && (
-                <button
-                  type="button"
-                  onClick={() => onSelectIdea(currentIdea)}
-                  className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-amber text-ink text-small font-display font-bold hover:bg-amber/90 transition cursor-pointer"
-                >
-                  <Sparkles className="w-4 h-4 shrink-0" aria-hidden />
-                  <span>Utiliser cette idée</span>
-                </button>
-              )}
             </div>
           </div>
         </section>
