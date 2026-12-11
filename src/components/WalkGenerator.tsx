@@ -250,7 +250,7 @@ export default function WalkGenerator({
       }
     }
 
-    let routeKm = targetKm;
+    let routeKm: number = targetKm;
     if (pickedStops.length >= 2 && startLat !== null && startLon !== null) {
       let legSum = haversineKm(startLat, startLon, pickedStops[0].lat, pickedStops[0].lon);
       for (let i = 1; i < pickedStops.length; i++) {
