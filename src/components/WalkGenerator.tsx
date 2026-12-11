@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import {
+  Bike,
   Compass,
   Clock,
   Footprints,
@@ -10,12 +11,12 @@ import {
   MapPin,
   RefreshCw,
   Navigation,
-  Sparkles,
 } from "lucide-react";
-import type { LieuOuBalade } from "@/types/balade";
+import type { LieuOuBalade, ModePratique } from "@/types/balade";
 
 export interface WalkIdea {
   id: string;
+  mode: ModePratique;
   title: string;
   startLabel: string;
   distanceKm: number;
@@ -33,19 +34,35 @@ interface WalkGeneratorProps {
   defaultCommune?: string;
 }
 
-const DURATION_PRESETS = [
-  { id: "30", label: "~30 min", minutes: 30, targetKm: 2.2 },
-  { id: "60", label: "~1 h", minutes: 60, targetKm: 4.2 },
-  { id: "90", label: "~1 h 30", minutes: 90, targetKm: 6.2 },
-  { id: "120", label: "~2 h+", minutes: 120, targetKm: 8.5 },
-] as const;
+const DURATION_PRESETS = {
+  pedestre: [
+    { id: "30", label: "~30 min", minutes: 30, targetKm: 2.2 },
+    { id: "60", label: "~1 h", minutes: 60, targetKm: 4.2 },
+    { id: "90", label: "~1 h 30", minutes: 90, targetKm: 6.2 },
+    { id: "120", label: "~2 h+", minutes: 120, targetKm: 8.5 },
+  ],
+  velo: [
+    { id: "30", label: "~30 min", minutes: 30, targetKm: 7.5 },
+    { id: "60", label: "~1 h", minutes: 60, targetKm: 15.0 },
+    { id: "90", label: "~1 h 30", minutes: 90, targetKm: 22.0 },
+    { id: "120", label: "~2 h+", minutes: 120, targetKm: 30.0 },
+  ],
+} as const;
 
-const DISTANCE_PRESETS = [
-  { id: "any", label: "Peu importe", km: null },
-  { id: "short", label: "≤ 3 km", km: 2.5 },
-  { id: "medium", label: "3 à 6 km", km: 4.5 },
-  { id: "long", label: "6 à 10 km", km: 8.0 },
-] as const;
+const DISTANCE_PRESETS = {
+  pedestre: [
+    { id: "any", label: "Peu importe", km: null },
+    { id: "short", label: "≤ 3 km", km: 2.5 },
+    { id: "medium", label: "3 à 6 km", km: 4.5 },
+    { id: "long", label: "6 à 10 km", km: 8.0 },
+  ],
+  velo: [
+    { id: "any", label: "Peu importe", km: null },
+    { id: "short", label: "≤ 10 km", km: 8.0 },
+    { id: "medium", label: "10 à 20 km", km: 15.0 },
+    { id: "long", label: "20 à 35 km", km: 26.0 },
+  ],
+} as const;
 
 const AMBIANCES = [
   {
@@ -89,13 +106,23 @@ const AMBIANCES = [
       "moulin",
       "curiosité",
     ],
-    hint: "Flânerie culturelle entre monuments et petits trésors locaux.",
+    hint: "Découverte culturelle entre monuments et petits trésors locaux.",
   },
   {
-    id: "sentier",
-    label: "Sentiers & randonnée",
-    keywords: ["sentier", "randonnée", "randonnee", "balade", "voie verte", "pédestre"],
-    hint: "Un parcours pensé pour marcher d'un bon pas.",
+    id: "itineraire",
+    label: "Sentiers & voies vertes",
+    keywords: [
+      "sentier",
+      "randonnée",
+      "randonnee",
+      "balade",
+      "voie verte",
+      "véloroute",
+      "veloroute",
+      "pédestre",
+      "cyclable",
+    ],
+    hint: "Un parcours fluide sur les itinéraires balisés du coin.",
   },
 ] as const;
 
@@ -126,6 +153,23 @@ function getItemTitle(item: LieuOuBalade): string {
   return String(ext.titre || ext.title || ext.name || "Lieu à découvrir").trim();
 }
 
+function getEffectiveModes(item: LieuOuBalade): ModePratique[] {
+  if (Array.isArray(item.modes) && item.modes.length > 0) {
+    return item.modes;
+  }
+  if (item.pratique === "mixte") return ["pedestre", "velo"];
+  if (item.pratique === "velo") return ["velo"];
+  if (item.pratique === "autre") return [];
+  const cat = normalizeStr(item.categorie || "");
+  if (cat.includes("velo") || cat.includes("vtt") || cat.includes("voie verte")) {
+    return ["velo"];
+  }
+  if (cat.includes("nautique") || cat.includes("eau")) {
+    return [];
+  }
+  return ["pedestre"];
+}
+
 export default function WalkGenerator({
   items,
   communes = [],
@@ -143,13 +187,14 @@ export default function WalkGenerator({
   }, [items, communes]);
 
   const [open, setOpen] = useState(false);
+  const [mode, setMode] = useState<ModePratique>("pedestre");
   const [origin, setOrigin] = useState(defaultCommune || availableCommunes[0] || "Amiens");
   const [gpsCoords, setGpsCoords] = useState<{ lat: number; lon: number } | null>(null);
   const [geoLoading, setGeoLoading] = useState(false);
   const [geoError, setGeoError] = useState<string | null>(null);
 
-  const [durationId, setDurationId] = useState<(typeof DURATION_PRESETS)[number]["id"]>("60");
-  const [distanceId, setDistanceId] = useState<(typeof DISTANCE_PRESETS)[number]["id"]>("any");
+  const [durationId, setDurationId] = useState<"30" | "60" | "90" | "120">("60");
+  const [distanceId, setDistanceId] = useState<"any" | "short" | "medium" | "long">("any");
   const [ambianceId, setAmbianceId] = useState<(typeof AMBIANCES)[number]["id"]>("all");
   const [seed, setSeed] = useState(0);
 
@@ -185,15 +230,19 @@ export default function WalkGenerator({
     );
   }
 
+  const durationPresets = DURATION_PRESETS[mode];
+  const distancePresets = DISTANCE_PRESETS[mode];
+
   const currentIdea = useMemo<WalkIdea>(() => {
     const durPreset =
-      DURATION_PRESETS.find((d) => d.id === durationId) ?? DURATION_PRESETS[1];
+      durationPresets.find((d) => d.id === durationId) ?? durationPresets[1];
     const distPreset =
-      DISTANCE_PRESETS.find((d) => d.id === distanceId) ?? DISTANCE_PRESETS[0];
+      distancePresets.find((d) => d.id === distanceId) ?? distancePresets[0];
     const amb = AMBIANCES.find((a) => a.id === ambianceId) ?? AMBIANCES[0];
 
-    const targetKm = distPreset.km ?? durPreset.targetKm;
-    const maxRadiusKm = Math.max(2.5, targetKm * 0.65);
+    const targetKm: number = distPreset.km ?? durPreset.targetKm;
+    const minSearchRadius = mode === "velo" ? 18 : 10;
+    const maxRadiusKm = Math.max(minSearchRadius, targetKm * 0.65);
 
     let startLat: number | null = gpsCoords?.lat ?? null;
     let startLon: number | null = gpsCoords?.lon ?? null;
@@ -215,28 +264,53 @@ export default function WalkGenerator({
     }
 
     const scored = items
+      .filter((it) => {
+        const itemModes = getEffectiveModes(it);
+        // Exclure uniquement les sorties nautiques pures
+        if (itemModes.length === 0) return false;
+        // À pied, éviter les circuits purement VTT/véloroute longue distance si non mixtes
+        if (mode === "pedestre" && !itemModes.includes("pedestre")) return false;
+        return true;
+      })
       .map((it) => {
         const dist =
           startLat !== null && startLon !== null
             ? haversineKm(startLat, startLon, it.lat, it.lon)
             : 0;
+        const itemModes = getEffectiveModes(it);
+        const matchesModeDirectly = itemModes.includes(mode);
         const label = getItemTitle(it);
         const text = normalizeStr(`${it.categorie || ""} ${label} ${it.description || ""}`);
         const matchesAmbiance =
           amb.keywords.length === 0 ||
           amb.keywords.some((kw) => text.includes(normalizeStr(kw)));
-        return { item: it, dist, matchesAmbiance };
+        return { item: it, dist, matchesModeDirectly, matchesAmbiance };
       })
-      .filter((entry) => entry.dist <= Math.max(maxRadiusKm, 12))
+      .filter((entry) => entry.dist <= maxRadiusKm)
       .sort((a, b) => {
+        if (a.matchesModeDirectly !== b.matchesModeDirectly) {
+          return a.matchesModeDirectly ? -1 : 1;
+        }
         if (a.matchesAmbiance !== b.matchesAmbiance) {
           return a.matchesAmbiance ? -1 : 1;
         }
         return a.dist - b.dist;
       });
 
-    const pool = scored.slice(0, Math.min(12, scored.length));
-    const desiredStopsCount = targetKm <= 3 ? 2 : targetKm <= 6 ? 3 : 4;
+    const pool = scored.slice(0, Math.min(14, scored.length));
+    const desiredStopsCount =
+      mode === "velo"
+        ? targetKm <= 12
+          ? 2
+          : targetKm <= 22
+          ? 3
+          : 4
+        : targetKm <= 3
+        ? 2
+        : targetKm <= 6
+        ? 3
+        : 4;
+
     const pickedStops: LieuOuBalade[] = [];
 
     if (pool.length > 0) {
@@ -268,13 +342,23 @@ export default function WalkGenerator({
         startLat,
         startLon
       );
-      const estimated = Math.round(legSum * 1.25 * 10) / 10;
-      if (estimated >= 1.2 && estimated <= targetKm * 1.45) {
+      const sinuosity = mode === "velo" ? 1.3 : 1.25;
+      const estimated = Math.round(legSum * sinuosity * 10) / 10;
+      const minAcceptable = mode === "velo" ? 4.0 : 1.2;
+      if (estimated >= minAcceptable && estimated <= targetKm * 1.45) {
         routeKm = estimated;
       }
     }
 
-    const paceKmh = ambianceId === "sentier" ? 4.4 : 3.9;
+    const paceKmh =
+      mode === "velo"
+        ? ambianceId === "itineraire"
+          ? 16.5
+          : 14.5
+        : ambianceId === "itineraire"
+        ? 4.4
+        : 3.9;
+
     const computedMinutes =
       distPreset.km !== null
         ? Math.max(20, Math.round((routeKm / paceKmh) * 60))
@@ -286,13 +370,15 @@ export default function WalkGenerator({
     const cleanOrigin = origin.trim() || "la Somme";
     const firstTitle = pickedStops[0] ? getItemTitle(pickedStops[0]) : "";
     const secondTitle = pickedStops[1] ? getItemTitle(pickedStops[1]) : "";
+    const modePrefix = mode === "velo" ? "Boucle vélo" : "Boucle pédestre";
     const title =
       pickedStops.length > 0
-        ? `Boucle découverte : ${firstTitle}${secondTitle ? ` & ${secondTitle}` : ""}`
-        : `${amb.label} autour de ${cleanOrigin}`;
+        ? `${modePrefix} : ${firstTitle}${secondTitle ? ` & ${secondTitle}` : ""}`
+        : `${amb.label} ${mode === "velo" ? "à vélo" : "à pied"} autour de ${cleanOrigin}`;
 
+    const travelMode = mode === "velo" ? "bicycling" : "walking";
     let mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-      `balade ${cleanOrigin}`
+      `${mode === "velo" ? "itinéraire vélo" : "balade à pied"} ${cleanOrigin}`
     )}`;
 
     if (pickedStops.length > 0) {
@@ -312,22 +398,24 @@ export default function WalkGenerator({
           ? `&waypoints=${waypointsList.map((s) => `${s.lat},${s.lon}`).join("|")}`
           : "";
 
-      mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${originParam}&destination=${destinationParam}${waypointsParam}&travelmode=walking`;
+      mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${originParam}&destination=${destinationParam}${waypointsParam}&travelmode=${travelMode}`;
     }
 
+    const modeAdj = mode === "velo" ? "à vélo" : "pédestre";
     const summary =
       pickedStops.length > 0
-        ? `${loopType} pédestre d'environ ${computedMinutes} min (${routeKm
+        ? `${loopType} ${modeAdj} d'environ ${computedMinutes} min (${routeKm
             .toString()
             .replace(".", ",")} km) au départ de ${cleanOrigin}, reliant ${pickedStops.length} point${
             pickedStops.length > 1 ? "s" : ""
           } d'intérêt du secteur. ${amb.hint}`
-        : `${loopType} pédestre d'environ ${computedMinutes} min (${routeKm
+        : `${loopType} ${modeAdj} d'environ ${computedMinutes} min (${routeKm
             .toString()
             .replace(".", ",")} km) autour de ${cleanOrigin}. ${amb.hint}`;
 
     return {
-      id: `walk-${cleanOrigin}-${durationId}-${distanceId}-${ambianceId}-${seed}`,
+      id: `walk-${mode}-${cleanOrigin}-${durationId}-${distanceId}-${ambianceId}-${seed}`,
+      mode,
       title,
       startLabel: cleanOrigin,
       distanceKm: routeKm,
@@ -338,7 +426,7 @@ export default function WalkGenerator({
       stops: pickedStops,
       mapsUrl,
     };
-  }, [items, origin, gpsCoords, durationId, distanceId, ambianceId, seed]);
+  }, [items, mode, origin, gpsCoords, durationId, distanceId, ambianceId, seed, durationPresets, distancePresets]);
 
   return (
     <div className="space-y-4">
@@ -363,7 +451,7 @@ export default function WalkGenerator({
                 <span>Composer une balade sur mesure</span>
               </h2>
               <p className="text-small text-ink-soft mt-1">
-                Sélectionne un point de départ, une durée ou une distance : on assemble une boucle avec les sites naturels et le patrimoine du coin.
+                Choisis ton mode de déplacement, ton départ et ton temps : on assemble un parcours avec les sites naturels et le patrimoine du coin.
               </p>
             </div>
             <button
@@ -373,6 +461,48 @@ export default function WalkGenerator({
             >
               Fermer
             </button>
+          </div>
+
+          {/* Choix du mode de déplacement : À pied vs À vélo */}
+          <div className="space-y-1.5">
+            <span className="text-small font-display font-bold text-ink">
+              Mode de déplacement
+            </span>
+            <div className="flex flex-wrap gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setMode("pedestre");
+                  setDistanceId("any");
+                }}
+                aria-pressed={mode === "pedestre"}
+                className={`min-h-12 inline-flex items-center gap-2 px-4 py-2.5 rounded-control text-small font-display font-bold transition cursor-pointer ${
+                  mode === "pedestre"
+                    ? "bg-primary text-white shadow-card"
+                    : "bg-sable text-ink border border-line hover:bg-primary-tint"
+                }`}
+              >
+                <Footprints className="w-4 h-4 shrink-0" aria-hidden />
+                <span>À pied</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setMode("velo");
+                  setDistanceId("any");
+                }}
+                aria-pressed={mode === "velo"}
+                className={`min-h-12 inline-flex items-center gap-2 px-4 py-2.5 rounded-control text-small font-display font-bold transition cursor-pointer ${
+                  mode === "velo"
+                    ? "bg-amber text-ink shadow-card"
+                    : "bg-sable text-ink border border-line hover:bg-amber-tint"
+                }`}
+              >
+                <Bike className="w-4 h-4 shrink-0" aria-hidden />
+                <span>À vélo</span>
+              </button>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -424,7 +554,7 @@ export default function WalkGenerator({
                 <span>Temps souhaité</span>
               </span>
               <div className="flex flex-wrap gap-2">
-                {DURATION_PRESETS.map((preset) => {
+                {durationPresets.map((preset) => {
                   const active = durationId === preset.id;
                   return (
                     <button
@@ -449,11 +579,15 @@ export default function WalkGenerator({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <span className="text-small font-display font-bold text-ink flex items-center gap-1.5">
-                <Footprints className="w-4 h-4 text-primary shrink-0" aria-hidden />
+                {mode === "velo" ? (
+                  <Bike className="w-4 h-4 text-primary shrink-0" aria-hidden />
+                ) : (
+                  <Footprints className="w-4 h-4 text-primary shrink-0" aria-hidden />
+                )}
                 <span>Distance souhaitée</span>
               </span>
               <div className="flex flex-wrap gap-2">
-                {DISTANCE_PRESETS.map((preset) => {
+                {distancePresets.map((preset) => {
                   const active = distanceId === preset.id;
                   return (
                     <button
@@ -503,8 +637,13 @@ export default function WalkGenerator({
 
           <div className="rounded-card bg-sable border border-line p-4 sm:p-5 space-y-4">
             <div className="flex items-start justify-between gap-2 flex-wrap">
-              <h3 className="font-display text-card font-extrabold text-ink">
-                {currentIdea.title}
+              <h3 className="font-display text-card font-extrabold text-ink flex items-center gap-2">
+                {currentIdea.mode === "velo" ? (
+                  <Bike className="w-5 h-5 text-amber-ink shrink-0" aria-hidden />
+                ) : (
+                  <Footprints className="w-5 h-5 text-primary shrink-0" aria-hidden />
+                )}
+                <span>{currentIdea.title}</span>
               </h3>
               <span className="px-3 py-1 rounded-full bg-primary-tint text-primary text-small font-display font-bold">
                 {currentIdea.loopType} • ~{currentIdea.durationMinutes} min •{" "}
@@ -524,22 +663,33 @@ export default function WalkGenerator({
                 <ol className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {currentIdea.stops.map((stop, idx) => {
                     const stopTitle = getItemTitle(stop);
+                    const stopModes = getEffectiveModes(stop);
                     return (
                       <li
                         key={`${stopTitle}-${idx}`}
-                        className="rounded-control bg-surface border border-line p-3 flex items-start gap-2.5"
+                        className="rounded-control bg-surface border border-line p-3 flex items-start justify-between gap-2.5"
                       >
-                        <span className="w-6 h-6 rounded-full bg-primary text-white text-[12px] font-display font-extrabold flex items-center justify-center shrink-0 mt-0.5">
-                          {idx + 1}
-                        </span>
-                        <div className="min-w-0">
-                          <p className="text-small font-display font-bold text-ink leading-snug">
-                            {stopTitle}
-                          </p>
-                          <p className="text-[12px] text-ink-soft truncate">
-                            {stop.categorie} • {stop.commune}
-                          </p>
+                        <div className="flex items-start gap-2.5 min-w-0">
+                          <span className="w-6 h-6 rounded-full bg-primary text-white text-[12px] font-display font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                            {idx + 1}
+                          </span>
+                          <div className="min-w-0">
+                            <p className="text-small font-display font-bold text-ink leading-snug">
+                              {stopTitle}
+                            </p>
+                            <p className="text-[12px] text-ink-soft truncate">
+                              {stop.categorie} • {stop.commune}
+                            </p>
+                          </div>
                         </div>
+                        <span className="shrink-0 inline-flex items-center gap-1 rounded-[10px] bg-sable px-2 py-0.5 text-[11px] font-bold text-ink-soft">
+                          {stopModes.includes("pedestre") && (
+                            <Footprints className="w-3.5 h-3.5 text-primary" aria-hidden />
+                          )}
+                          {stopModes.includes("velo") && (
+                            <Bike className="w-3.5 h-3.5 text-amber-ink" aria-hidden />
+                          )}
+                        </span>
                       </li>
                     );
                   })}
@@ -564,7 +714,11 @@ export default function WalkGenerator({
                 className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-primary text-white text-small font-display font-bold hover:bg-primary/90 transition"
               >
                 <Navigation className="w-4 h-4 shrink-0" aria-hidden />
-                <span>Ouvrir l&apos;itinéraire piéton</span>
+                <span>
+                  {currentIdea.mode === "velo"
+                    ? "Ouvrir l'itinéraire vélo"
+                    : "Ouvrir l'itinéraire piéton"}
+                </span>
               </a>
             </div>
           </div>
