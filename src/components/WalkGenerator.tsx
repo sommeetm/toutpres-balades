@@ -50,19 +50,44 @@ const AMBIANCES = [
   {
     id: "all",
     label: "Tout mélanger",
-    keywords: [],
+    keywords: [] as string[],
     hint: "Un condensé des plus beaux spots du secteur.",
   },
   {
     id: "nature",
     label: "Nature & belvédères",
-    keywords: ["nature", "belvédère", "belvedere", "marais", "étang", "etang", "réserve", "reserve", "forêt", "foret", "baie", "sentier"],
+    keywords: [
+      "nature",
+      "belvédère",
+      "belvedere",
+      "marais",
+      "étang",
+      "etang",
+      "réserve",
+      "reserve",
+      "forêt",
+      "foret",
+      "baie",
+      "sentier",
+    ],
     hint: "Chemins au vert, points de vue et zones naturelles.",
   },
   {
     id: "patrimoine",
     label: "Patrimoine & villages",
-    keywords: ["patrimoine", "château", "chateau", "abbaye", "église", "eglise", "monument", "musée", "musee", "moulin", "curiosité"],
+    keywords: [
+      "patrimoine",
+      "château",
+      "chateau",
+      "abbaye",
+      "église",
+      "eglise",
+      "monument",
+      "musée",
+      "musee",
+      "moulin",
+      "curiosité",
+    ],
     hint: "Flânerie culturelle entre monuments et petits trésors locaux.",
   },
   {
@@ -89,6 +114,15 @@ function normalizeStr(s: string): string {
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .trim();
+}
+
+function getItemTitle(item: LieuOuBalade): string {
+  const ext = item as LieuOuBalade & {
+    titre?: string;
+    title?: string;
+    name?: string;
+  };
+  return String(ext.titre || ext.title || ext.name || "Lieu à découvrir").trim();
 }
 
 export default function WalkGenerator({
@@ -131,7 +165,6 @@ export default function WalkGenerator({
         const { latitude, longitude } = pos.coords;
         setGpsCoords({ lat: latitude, lon: longitude });
 
-        // Trouver la commune la plus proche dans les items
         let nearestCommune = "";
         let minDist = Infinity;
         for (const it of items) {
@@ -159,10 +192,8 @@ export default function WalkGenerator({
     const amb = AMBIANCES.find((a) => a.id === ambianceId) ?? AMBIANCES[0];
 
     const targetKm = distPreset.km ?? durPreset.targetKm;
-    // Rayon maximal cohérent avec la distance souhaitée (un aller-retour ou boucle d'environ targetKm)
     const maxRadiusKm = Math.max(2.5, targetKm * 0.65);
 
-    // 1. Déterminer les coordonnées de départ
     let startLat: number | null = gpsCoords?.lat ?? null;
     let startLon: number | null = gpsCoords?.lon ?? null;
 
@@ -182,14 +213,14 @@ export default function WalkGenerator({
       }
     }
 
-    // 2. Scorer et filtrer les vrais lieux autour du point de départ
     const scored = items
       .map((it) => {
         const dist =
           startLat !== null && startLon !== null
             ? haversineKm(startLat, startLon, it.lat, it.lon)
             : 0;
-        const text = normalizeStr(`${it.categorie || ""} ${it.nom || ""} ${it.description || ""}`);
+        const label = getItemTitle(it);
+        const text = normalizeStr(`${it.categorie || ""} ${label} ${it.description || ""}`);
         const matchesAmbiance =
           amb.keywords.length === 0 ||
           amb.keywords.some((kw) => text.includes(normalizeStr(kw)));
@@ -203,7 +234,6 @@ export default function WalkGenerator({
         return a.dist - b.dist;
       });
 
-    // 3. Sélectionner 2 à 4 étapes différentes en variant selon `seed`
     const pool = scored.slice(0, Math.min(12, scored.length));
     const desiredStopsCount = targetKm <= 3 ? 2 : targetKm <= 6 ? 3 : 4;
     const pickedStops: LieuOuBalade[] = [];
@@ -213,13 +243,13 @@ export default function WalkGenerator({
       for (let i = 0; i < pool.length && pickedStops.length < desiredStopsCount; i++) {
         const idx = (seed + i * step) % pool.length;
         const candidate = pool[idx].item;
-        if (!pickedStops.some((s) => s.nom === candidate.nom)) {
+        const candTitle = getItemTitle(candidate);
+        if (!pickedStops.some((s) => getItemTitle(s) === candTitle)) {
           pickedStops.push(candidate);
         }
       }
     }
 
-    // 4. Estimer distance et durée réalistes à partir des étapes sélectionnées
     let routeKm = targetKm;
     if (pickedStops.length >= 2 && startLat !== null && startLon !== null) {
       let legSum = haversineKm(startLat, startLon, pickedStops[0].lat, pickedStops[0].lon);
@@ -237,7 +267,6 @@ export default function WalkGenerator({
         startLat,
         startLon
       );
-      // Coefficient sinuosité piétonne (~1.25) borné autour de l'objectif choisi
       const estimated = Math.round(legSum * 1.25 * 10) / 10;
       if (estimated >= 1.2 && estimated <= targetKm * 1.45) {
         routeKm = estimated;
@@ -254,14 +283,13 @@ export default function WalkGenerator({
       pickedStops.length <= 1 ? "Aller-retour" : "Boucle";
 
     const cleanOrigin = origin.trim() || "la Somme";
+    const firstTitle = pickedStops[0] ? getItemTitle(pickedStops[0]) : "";
+    const secondTitle = pickedStops[1] ? getItemTitle(pickedStops[1]) : "";
     const title =
       pickedStops.length > 0
-        ? `Boucle découverte : ${pickedStops[0].nom}${
-            pickedStops[1] ? ` & ${pickedStops[1].nom}` : ""
-          }`
+        ? `Boucle découverte : ${firstTitle}${secondTitle ? ` & ${secondTitle}` : ""}`
         : `${amb.label} autour de ${cleanOrigin}`;
 
-    // 5. Construire l'itinéraire Google Maps à pied passant par les étapes réelles
     let mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
       `balade ${cleanOrigin}`
     )}`;
@@ -493,24 +521,27 @@ export default function WalkGenerator({
                   Étapes suggérées sur le parcours :
                 </p>
                 <ol className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {currentIdea.stops.map((stop, idx) => (
-                    <li
-                      key={`${stop.nom}-${idx}`}
-                      className="rounded-control bg-surface border border-line p-3 flex items-start gap-2.5"
-                    >
-                      <span className="w-6 h-6 rounded-full bg-primary text-white text-[12px] font-display font-extrabold flex items-center justify-center shrink-0 mt-0.5">
-                        {idx + 1}
-                      </span>
-                      <div className="min-w-0">
-                        <p className="text-small font-display font-bold text-ink leading-snug">
-                          {stop.nom}
-                        </p>
-                        <p className="text-[12px] text-ink-soft truncate">
-                          {stop.categorie} • {stop.commune}
-                        </p>
-                      </div>
-                    </li>
-                  ))}
+                  {currentIdea.stops.map((stop, idx) => {
+                    const stopTitle = getItemTitle(stop);
+                    return (
+                      <li
+                        key={`${stopTitle}-${idx}`}
+                        className="rounded-control bg-surface border border-line p-3 flex items-start gap-2.5"
+                      >
+                        <span className="w-6 h-6 rounded-full bg-primary text-white text-[12px] font-display font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                          {idx + 1}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="text-small font-display font-bold text-ink leading-snug">
+                            {stopTitle}
+                          </p>
+                          <p className="text-[12px] text-ink-soft truncate">
+                            {stop.categorie} • {stop.commune}
+                          </p>
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ol>
               </div>
             )}
