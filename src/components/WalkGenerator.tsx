@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Bike,
   Compass,
@@ -198,6 +198,20 @@ export default function WalkGenerator({
   const [ambianceId, setAmbianceId] = useState<(typeof AMBIANCES)[number]["id"]>("all");
   const [seed, setSeed] = useState(0);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const triggerParam = params.get("generer-idee");
+    if (triggerParam === "1" || triggerParam === "true") {
+      setOpen(true);
+      setSeed((s) => s + 1);
+      params.delete("generer-idee");
+      const nextQuery = params.toString();
+      const cleanUrl = `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ""}${window.location.hash}`;
+      window.history.replaceState({}, "", cleanUrl);
+    }
+  }, []);
+
   function handleLocateMe() {
     setGeoError(null);
     if (typeof window === "undefined" || !("geolocation" in navigator)) {
@@ -266,9 +280,7 @@ export default function WalkGenerator({
     const scored = items
       .filter((it) => {
         const itemModes = getEffectiveModes(it);
-        // Exclure uniquement les sorties nautiques pures
         if (itemModes.length === 0) return false;
-        // À pied, éviter les circuits purement VTT/véloroute longue distance si non mixtes
         if (mode === "pedestre" && !itemModes.includes("pedestre")) return false;
         return true;
       })
@@ -433,7 +445,7 @@ export default function WalkGenerator({
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="min-h-12 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-control bg-primary text-white font-display font-bold text-small shadow-card hover:bg-primary/90 transition cursor-pointer"
+        className="min-h-12 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-control bg-primary text-white font-display font-bold text-small shadow-card hover:brightness-110 transition cursor-pointer"
       >
         <Lightbulb className="w-4 h-4 shrink-0" aria-hidden />
         <span>Générer une idée de balade</span>
@@ -442,12 +454,12 @@ export default function WalkGenerator({
       {open && (
         <section
           aria-label="Générateur d'idée de balade"
-          className="rounded-card bg-surface border border-line p-4 sm:p-6 shadow-card space-y-5"
+          className="rounded-card bg-surface border border-balades/40 p-4 sm:p-6 shadow-card space-y-5"
         >
           <div className="flex items-start justify-between gap-3 flex-wrap">
             <div>
               <h2 className="font-display text-h2 font-extrabold text-ink flex items-center gap-2">
-                <Compass className="w-5 h-5 text-primary shrink-0" aria-hidden />
+                <Compass className="w-5 h-5 text-balades shrink-0" aria-hidden />
                 <span>Composer une balade sur mesure</span>
               </h2>
               <p className="text-small text-ink-soft mt-1">
@@ -457,13 +469,12 @@ export default function WalkGenerator({
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="min-h-11 px-3.5 py-2 rounded-control bg-sable border border-line text-small font-display font-bold text-ink hover:bg-primary-tint transition cursor-pointer"
+              className="min-h-11 px-3.5 py-2 rounded-control bg-sable border border-line text-small font-display font-bold text-ink hover:bg-balades-tint/60 transition cursor-pointer"
             >
               Fermer
             </button>
           </div>
 
-          {/* Choix du mode de déplacement : À pied vs À vélo */}
           <div className="space-y-1.5">
             <span className="text-small font-display font-bold text-ink">
               Mode de déplacement
@@ -479,7 +490,7 @@ export default function WalkGenerator({
                 className={`min-h-12 inline-flex items-center gap-2 px-4 py-2.5 rounded-control text-small font-display font-bold transition cursor-pointer ${
                   mode === "pedestre"
                     ? "bg-primary text-white shadow-card"
-                    : "bg-sable text-ink border border-line hover:bg-primary-tint"
+                    : "bg-sable text-ink border border-line hover:bg-balades-tint/50"
                 }`}
               >
                 <Footprints className="w-4 h-4 shrink-0" aria-hidden />
@@ -533,7 +544,7 @@ export default function WalkGenerator({
                   disabled={geoLoading}
                   title="Autour de ma position"
                   aria-label="Autour de ma position"
-                  className="min-h-12 min-w-12 shrink-0 rounded-control bg-primary-tint text-primary border border-line flex items-center justify-center hover:bg-primary/15 transition cursor-pointer"
+                  className="min-h-12 min-w-12 shrink-0 rounded-control bg-balades-tint text-balades border border-balades/35 flex items-center justify-center hover:brightness-95 transition cursor-pointer"
                 >
                   <LocateFixed className="w-5 h-5" aria-hidden />
                 </button>
@@ -565,7 +576,7 @@ export default function WalkGenerator({
                       className={`min-h-11 px-3.5 py-2 rounded-full text-small font-display font-bold transition cursor-pointer ${
                         active
                           ? "bg-primary text-white shadow-card"
-                          : "bg-sable text-ink border border-line hover:bg-primary-tint"
+                          : "bg-sable text-ink border border-line hover:bg-balades-tint/50"
                       }`}
                     >
                       {preset.label}
@@ -624,7 +635,7 @@ export default function WalkGenerator({
                       className={`min-h-11 px-3.5 py-2 rounded-full text-small font-display font-bold transition cursor-pointer ${
                         active
                           ? "bg-primary text-white shadow-card"
-                          : "bg-sable text-ink border border-line hover:bg-primary-tint"
+                          : "bg-sable text-ink border border-line hover:bg-balades-tint/50"
                       }`}
                     >
                       {amb.label}
@@ -645,7 +656,7 @@ export default function WalkGenerator({
                 )}
                 <span>{currentIdea.title}</span>
               </h3>
-              <span className="px-3 py-1 rounded-full bg-primary-tint text-primary text-small font-display font-bold">
+              <span className="px-3 py-1 rounded-full bg-balades-tint text-balades text-small font-display font-bold">
                 {currentIdea.loopType} • ~{currentIdea.durationMinutes} min •{" "}
                 {currentIdea.distanceKm.toString().replace(".", ",")} km
               </span>
@@ -701,7 +712,7 @@ export default function WalkGenerator({
               <button
                 type="button"
                 onClick={() => setSeed((s) => s + 1)}
-                className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-surface hover:bg-primary-tint border border-line text-small font-display font-bold text-ink transition cursor-pointer"
+                className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-surface hover:bg-balades-tint/50 border border-line text-small font-display font-bold text-ink transition cursor-pointer"
               >
                 <RefreshCw className="w-4 h-4 text-primary shrink-0" aria-hidden />
                 <span>Autre idée</span>
@@ -711,7 +722,7 @@ export default function WalkGenerator({
                 href={currentIdea.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-primary text-white text-small font-display font-bold hover:bg-primary/90 transition"
+                className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-primary text-white text-small font-display font-bold hover:brightness-110 transition"
               >
                 <Navigation className="w-4 h-4 shrink-0" aria-hidden />
                 <span>
