@@ -2,8 +2,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { ArrowLeft } from "lucide-react";
 import BaladesExplorer from "@/components/BaladesExplorer";
-import type { DonneesBaladesSomme, LieuOuBalade, TypeEntite } from "@/types/balade";
 import WalkGenerator from "@/components/WalkGenerator";
+import type { DonneesBaladesSomme, LieuOuBalade, TypeEntite } from "@/types/balade";
 
 const CATEGORIES_BALADE_KEYWORDS = [
   "sentier",
@@ -100,6 +100,14 @@ function loadInitialData(): DonneesBaladesSomme {
 export default function BaladesPage() {
   const data = loadInitialData();
 
+  const communesDisponibles = Array.from(
+    new Set(
+      data.items
+        .map((it) => it.commune)
+        .filter((c): c is string => Boolean(c && c !== "Somme"))
+    )
+  ).sort((a, b) => a.localeCompare(b, "fr"));
+
   return (
     <>
       <header className="border-b border-line bg-balades-tint">
@@ -148,7 +156,12 @@ export default function BaladesPage() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:py-8">
+      <main className="mx-auto max-w-6xl px-4 py-6 sm:py-8 space-y-6">
+        <WalkGenerator
+          communes={communesDisponibles}
+          defaultCommune={communesDisponibles[0] || "Amiens"}
+        />
+
         <BaladesExplorer
           initialItems={data.items}
           misAJourLe={data.misAJourLe}
