@@ -542,7 +542,6 @@ export default function WalkGenerator({
   const durationPresets = DURATION_PRESETS[mode];
   const distancePresets = DISTANCE_PRESETS[mode];
 
-  // Contrôle croisé 1 : changement de durée -> recadre la distance si incompatible
   function handleDurationChange(nextDurationId: DurationPresetId) {
     setDurationId(nextDurationId);
     const nextDur = durationPresets.find((d) => d.id === nextDurationId);
@@ -553,7 +552,6 @@ export default function WalkGenerator({
     }
   }
 
-  // Contrôle croisé 2 : changement de distance -> ajuste la durée si la plage temps actuelle est incohérente
   function handleDistanceChange(nextDistanceId: DistancePresetId) {
     setDistanceId(nextDistanceId);
     if (nextDistanceId === "any") return;
@@ -619,8 +617,8 @@ export default function WalkGenerator({
         : durPreset.targetKm;
 
     const maxBirdRadiusKm = Math.max(
-      mode === "velo" ? 2.5 : 0.75,
-      (effectiveBudgetKm / (2 * sinuosity)) * 1.15
+      mode === "velo" ? 2.5 : 1.2,
+      (effectiveBudgetKm / (2 * sinuosity)) * 1.25
     );
 
     let startLat: number | null = gpsCoords?.lat ?? null;
@@ -680,7 +678,7 @@ export default function WalkGenerator({
       (entry) => entry.distFromStart <= maxBirdRadiusKm
     );
     if (reachablePool.length === 0) {
-      reachablePool = baseCandidates.slice(0, 1);
+      reachablePool = baseCandidates.slice(0, 5);
     }
 
     const maxStopsCount =
@@ -690,9 +688,14 @@ export default function WalkGenerator({
         ? 5
         : effectiveBudgetKm >= 14 || durationId === "half_day"
         ? 4
-        : effectiveBudgetKm >= 7
+        : effectiveBudgetKm >= 3.5
         ? 3
         : 2;
+
+    const minTargetKm =
+      distPreset.km !== null
+        ? Math.min(effectiveBudgetKm, Math.round(effectiveBudgetKm * 0.75 * 10) / 10)
+        : Math.round(effectiveBudgetKm * 0.65 * 10) / 10;
 
     const pickedStops: LieuOuBalade[] = [];
     if (reachablePool.length > 0 && startLat !== null && startLon !== null) {
@@ -704,8 +707,12 @@ export default function WalkGenerator({
 
       while (pickedStops.length < maxStopsCount) {
         const lastStop = pickedStops[pickedStops.length - 1];
+        const currentLoopKm = computeLoopKm(startLat, startLon, pickedStops, sinuosity);
+
+        if (currentLoopKm >= minTargetKm && pickedStops.length >= 2) break;
+
         let bestNext: LieuOuBalade | null = null;
-        let bestLegDist = Infinity;
+        let bestScore = Infinity;
 
         for (const cand of reachablePool) {
           const candTitle = getItemTitle(cand.item);
@@ -713,7 +720,7 @@ export default function WalkGenerator({
 
           const trialStops = [...pickedStops, cand.item];
           const trialLoopKm = computeLoopKm(startLat, startLon, trialStops, sinuosity);
-          if (trialLoopKm > effectiveBudgetKm * 1.15) continue;
+          if (trialLoopKm > effectiveBudgetKm * 1.2) continue;
 
           const legDist = haversineKm(
             lastStop.lat,
@@ -721,8 +728,10 @@ export default function WalkGenerator({
             cand.item.lat,
             cand.item.lon
           );
-          if (legDist < bestLegDist) {
-            bestLegDist = legDist;
+          const distanceGap = Math.abs(trialLoopKm - effectiveBudgetKm);
+          const score = distanceGap + legDist * 0.25;
+          if (score < bestScore) {
+            bestScore = score;
             bestNext = cand.item;
           }
         }
@@ -736,7 +745,9 @@ export default function WalkGenerator({
     let routeKm: number = effectiveBudgetKm;
     if (pickedStops.length >= 1 && startLat !== null && startLon !== null) {
       const estimated = computeLoopKm(startLat, startLon, pickedStops, sinuosity);
-      if (estimated >= 0.4) {
+      if (distPreset.km !== null) {
+        routeKm = Math.max(estimated, minTargetKm);
+      } else if (estimated >= 0.8) {
         routeKm = estimated;
       }
     }
@@ -744,7 +755,16 @@ export default function WalkGenerator({
     const stopPauseMinutes =
       pickedStops.length * (durPreset.minutes <= 45 ? 4 : 8);
     const travelMinutes = Math.round((routeKm / paceKmh) * 60);
-    const computedMinutes = Math.max(15, travelMinutes + stopPauseMinutes);
+    const computedMinutes =
+      distPreset.km === null
+        ? durPreset.minutes
+        : Math.max(
+            15,
+            Math.min(
+              Math.round(durPreset.minutes * 1.15),
+              travelMinutes + stopPauseMinutes
+            )
+          );
 
     const loopType: "Boucle" | "Aller-retour" =
       pickedStops.length <= 1 ? "Aller-retour" : "Boucle";
