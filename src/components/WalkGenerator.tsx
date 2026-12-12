@@ -303,6 +303,7 @@ const AMBIANCES = [
     id: "all",
     label: "Tout mélanger",
     keywords: [] as string[],
+    excludeCategoryKeywords: [] as string[],
     hint: "Un condensé des plus beaux spots du secteur.",
   },
   {
@@ -320,7 +321,23 @@ const AMBIANCES = [
       "forêt",
       "foret",
       "baie",
-      "sentier",
+      "hortillonnages",
+      "parc",
+      "bois",
+      "vallée",
+      "vallee",
+      "panorama",
+      "point de vue",
+    ],
+    excludeCategoryKeywords: [
+      "chateau",
+      "abbaye",
+      "monument",
+      "eglise",
+      "musee",
+      "unesco",
+      "couvent",
+      "cathedrale",
     ],
     hint: "Chemins au vert, points de vue et zones naturelles.",
   },
@@ -339,7 +356,14 @@ const AMBIANCES = [
       "musee",
       "moulin",
       "curiosité",
+      "unesco",
+      "beffroi",
+      "couvent",
+      "cathédrale",
+      "cathedrale",
+      "citadelle",
     ],
+    excludeCategoryKeywords: [] as string[],
     hint: "Découverte culturelle entre monuments et petits trésors locaux.",
   },
   {
@@ -355,6 +379,16 @@ const AMBIANCES = [
       "veloroute",
       "pédestre",
       "cyclable",
+      "circuit",
+      "boucle",
+    ],
+    excludeCategoryKeywords: [
+      "chateau",
+      "abbaye",
+      "monument",
+      "eglise",
+      "musee",
+      "unesco",
     ],
     hint: "Un parcours fluide sur les itinéraires balisés du coin.",
   },
@@ -643,7 +677,7 @@ export default function WalkGenerator({
       }
     }
 
-    const baseCandidates = items
+    const allModeCandidates = items
       .filter((it) => {
         const itemModes = getEffectiveModes(it);
         if (itemModes.length === 0) return false;
@@ -658,11 +692,29 @@ export default function WalkGenerator({
         const itemModes = getEffectiveModes(it);
         const matchesModeDirectly = itemModes.includes(mode);
         const label = getItemTitle(it);
-        const text = normalizeStr(`${it.categorie || ""} ${label} ${it.description || ""}`);
+        const normCat = normalizeStr(it.categorie || "");
+        const normTitleAndCat = normalizeStr(`${it.categorie || ""} ${label}`);
+        const normFullText = normalizeStr(
+          `${it.categorie || ""} ${label} ${it.description || ""}`
+        );
+
+        const isExcludedByCategory =
+          amb.excludeCategoryKeywords.length > 0 &&
+          amb.excludeCategoryKeywords.some((ex) => normCat.includes(normalizeStr(ex)));
+
         const matchesAmbiance =
           amb.keywords.length === 0 ||
-          amb.keywords.some((kw) => text.includes(normalizeStr(kw)));
-        return { item: it, distFromStart, matchesModeDirectly, matchesAmbiance };
+          (!isExcludedByCategory &&
+            (amb.keywords.some((kw) => normTitleAndCat.includes(normalizeStr(kw))) ||
+              amb.keywords.some((kw) => normFullText.includes(normalizeStr(kw)))));
+
+        return {
+          item: it,
+          distFromStart,
+          matchesModeDirectly,
+          matchesAmbiance,
+          isExcludedByCategory,
+        };
       })
       .sort((a, b) => {
         if (a.matchesModeDirectly !== b.matchesModeDirectly) {
@@ -674,9 +726,23 @@ export default function WalkGenerator({
         return a.distFromStart - b.distFromStart;
       });
 
+    // Filtrage strict selon l'ambiance choisie
+    const ambianceFiltered =
+      amb.id === "all"
+        ? allModeCandidates
+        : allModeCandidates.filter((entry) => entry.matchesAmbiance);
+
+    const baseCandidates =
+      ambianceFiltered.length > 0 ? ambianceFiltered : allModeCandidates;
+
     let reachablePool = baseCandidates.filter(
       (entry) => entry.distFromStart <= maxBirdRadiusKm
     );
+    if (reachablePool.length === 0) {
+      reachablePool = baseCandidates.filter(
+        (entry) => entry.distFromStart <= maxBirdRadiusKm * 1.8
+      );
+    }
     if (reachablePool.length === 0) {
       reachablePool = baseCandidates.slice(0, 5);
     }
