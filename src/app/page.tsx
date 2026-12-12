@@ -108,6 +108,10 @@ export default function BaladesPage() {
     )
   ).sort((a, b) => a.localeCompare(b, "fr"));
 
+  const defaultCommune =
+    communesDisponibles.find((c) => c.toLowerCase().startsWith("amiens")) ||
+    "Amiens";
+
   return (
     <div className="bg-sable text-ink font-sans">
       <header className="bg-gradient-to-br from-primary via-somme-lagoon to-meteo text-white border-b border-primary/30 shadow-sm">
@@ -159,7 +163,7 @@ export default function BaladesPage() {
         <WalkGenerator
           items={data.items}
           communes={communesDisponibles}
-          defaultCommune={communesDisponibles[0] || "Amiens"}
+          defaultCommune={defaultCommune}
         />
 
         <BaladesExplorer
