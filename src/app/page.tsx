@@ -109,51 +109,50 @@ export default function BaladesPage() {
   ).sort((a, b) => a.localeCompare(b, "fr"));
 
   return (
-    <>
-      <header className="border-b border-line bg-balades-tint">
-        <div className="mx-auto max-w-6xl px-4 py-6 sm:py-8 space-y-5">
-          <div className="flex items-center justify-between gap-4 flex-wrap">
+    <div className="bg-sable text-ink font-sans">
+      <header className="bg-gradient-to-br from-primary via-somme-lagoon to-meteo text-white border-b border-primary/30 shadow-sm">
+        <div className="mx-auto max-w-6xl px-4 py-5 sm:py-7 space-y-4">
+          <div className="flex items-center justify-between gap-3 flex-wrap">
             <div className="flex items-center gap-3.5 min-w-0">
               <a
                 href="https://toutpres.org/"
-                className={`h-11 w-11 shrink-0 rounded-full overflow-hidden flex items-center justify-center ${focusClass}`}
                 aria-label="Accueil Tout près ! dans la Somme"
+                className={`min-h-11 min-w-11 shrink-0 rounded-full overflow-hidden flex items-center justify-center ${focusClass}`}
               >
                 <img
                   src="/logo-toutpres.svg"
                   alt="Tout près ! dans la Somme"
-                  className="h-full w-full object-cover rounded-full"
+                  className="h-11 w-11 rounded-full object-cover"
                 />
               </a>
               <a
                 href="https://toutpres.org/"
-                className={`font-display text-h2 font-extrabold leading-none tracking-tight text-ink hover:text-primary transition rounded-control ${focusClass}`}
+                className={`font-display text-xl sm:text-2xl font-extrabold leading-none tracking-tight text-white hover:text-amber-tint transition rounded-control py-1 ${focusClass}`}
               >
                 Tout près ! dans la Somme
               </a>
             </div>
 
-            <div className="flex items-center gap-2.5 flex-wrap">
-              <a
-                href="https://toutpres.org/"
-                className={`min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-surface hover:bg-balades-tint border border-line text-small font-display font-bold text-ink transition ${focusClass}`}
-              >
-                <ArrowLeft className="w-4 h-4 text-balades" aria-hidden />
-                <span>Retour au portail</span>
-              </a>
-            </div>
+            <a
+              href="https://toutpres.org/"
+              className={`min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-surface/95 hover:bg-surface text-ink text-small font-display font-bold transition shrink-0 shadow-xs ${focusClass}`}
+            >
+              <ArrowLeft className="w-4 h-4 text-amber" aria-hidden />
+              <span>Retour au portail</span>
+            </a>
           </div>
 
           <div>
-            <h1 className="font-display text-h1 sm:text-4xl font-extrabold tracking-tight text-ink">
+            <h1 className="font-display text-h1 sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
               Balades &amp; Patrimoine
             </h1>
-            <p className="text-body text-ink-soft mt-1.5 max-w-2xl leading-relaxed">
+            <p className="text-body text-white/90 mt-1.5 max-w-2xl leading-relaxed">
               Sentiers, sites naturels, belvédères et lieux patrimoniaux
               accessibles toute l&apos;année dans la Somme.
             </p>
           </div>
         </div>
+        <div className="h-1 w-full bg-gradient-to-r from-amber via-amber-tint to-somme-lagoon" />
       </header>
 
       <main className="mx-auto max-w-6xl px-4 py-6 sm:py-8 space-y-6">
@@ -168,6 +167,6 @@ export default function BaladesPage() {
           misAJourLe={data.misAJourLe}
         />
       </main>
-    </>
+    </div>
   );
 }
