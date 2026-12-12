@@ -26,6 +26,7 @@ export interface WalkIdea {
   summary: string;
   stops: LieuOuBalade[];
   mapsUrl: string;
+  paceWarning?: string;
 }
 
 interface WalkGeneratorProps {
@@ -67,45 +68,45 @@ interface DistancePresetOption {
 
 const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = {
   pedestre: [
-    { id: "30", label: "~30 min", shortLabel: "30 min", minutes: 30, targetKm: 2.2 },
-    { id: "60", label: "~1 h", shortLabel: "1 h", minutes: 60, targetKm: 4.2 },
-    { id: "90", label: "~1 h 30", shortLabel: "1 h 30", minutes: 90, targetKm: 6.2 },
-    { id: "120", label: "~2 h+", shortLabel: "2 h", minutes: 120, targetKm: 8.5 },
-    { id: "180", label: "~3 h+", shortLabel: "3 h", minutes: 180, targetKm: 11.0 },
+    { id: "30", label: "~30 min", shortLabel: "30 min", minutes: 30, targetKm: 2.0 },
+    { id: "60", label: "~1 h", shortLabel: "1 h", minutes: 60, targetKm: 3.8 },
+    { id: "90", label: "~1 h 30", shortLabel: "1 h 30", minutes: 90, targetKm: 5.5 },
+    { id: "120", label: "~2 h+", shortLabel: "2 h", minutes: 120, targetKm: 7.5 },
+    { id: "180", label: "~3 h+", shortLabel: "3 h", minutes: 180, targetKm: 10.5 },
     {
       id: "half_day",
       label: "1/2 journée",
       shortLabel: "1/2 j.",
       minutes: 240,
-      targetKm: 14.5,
+      targetKm: 14.0,
     },
     {
       id: "full_day",
       label: "1 journée",
       shortLabel: "1 j.",
       minutes: 420,
-      targetKm: 23.0,
+      targetKm: 22.0,
     },
   ],
   velo: [
-    { id: "30", label: "~30 min", shortLabel: "30 min", minutes: 30, targetKm: 7.5 },
-    { id: "60", label: "~1 h", shortLabel: "1 h", minutes: 60, targetKm: 15.0 },
-    { id: "90", label: "~1 h 30", shortLabel: "1 h 30", minutes: 90, targetKm: 22.0 },
-    { id: "120", label: "~2 h+", shortLabel: "2 h", minutes: 120, targetKm: 30.0 },
-    { id: "180", label: "~3 h+", shortLabel: "3 h", minutes: 180, targetKm: 40.0 },
+    { id: "30", label: "~30 min", shortLabel: "30 min", minutes: 30, targetKm: 7.0 },
+    { id: "60", label: "~1 h", shortLabel: "1 h", minutes: 60, targetKm: 14.0 },
+    { id: "90", label: "~1 h 30", shortLabel: "1 h 30", minutes: 90, targetKm: 21.0 },
+    { id: "120", label: "~2 h+", shortLabel: "2 h", minutes: 120, targetKm: 28.0 },
+    { id: "180", label: "~3 h+", shortLabel: "3 h", minutes: 180, targetKm: 38.0 },
     {
       id: "half_day",
       label: "1/2 journée",
       shortLabel: "1/2 j.",
       minutes: 240,
-      targetKm: 52.0,
+      targetKm: 50.0,
     },
     {
       id: "full_day",
       label: "1 journée",
       shortLabel: "1 j.",
       minutes: 420,
-      targetKm: 80.0,
+      targetKm: 75.0,
     },
   ],
 };
@@ -113,11 +114,11 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
 const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = {
   pedestre: [
     { id: "any", label: "Peu importe", shortLabel: "Libre", km: null },
-    { id: "short", label: "≤ 3 km", shortLabel: "≤ 3 km", km: 2.5 },
-    { id: "medium", label: "3 à 6 km", shortLabel: "3-6 km", km: 4.5 },
-    { id: "long", label: "6 à 10 km", shortLabel: "6-10 km", km: 8.0 },
-    { id: "d10_20", label: "10 à 20 km", shortLabel: "10-20 km", km: 14.0 },
-    { id: "d20_40", label: "20 à 40 km", shortLabel: "20-40 km", km: 25.0 },
+    { id: "short", label: "≤ 3 km", shortLabel: "≤ 3 km", km: 2.2 },
+    { id: "medium", label: "3 à 6 km", shortLabel: "3-6 km", km: 4.2 },
+    { id: "long", label: "6 à 10 km", shortLabel: "6-10 km", km: 7.5 },
+    { id: "d10_20", label: "10 à 20 km", shortLabel: "10-20 km", km: 13.0 },
+    { id: "d20_40", label: "20 à 40 km", shortLabel: "20-40 km", km: 22.0 },
   ],
   velo: [
     { id: "any", label: "Peu importe", shortLabel: "Libre", km: null },
@@ -373,9 +374,29 @@ export default function WalkGenerator({
     const distPreset = activeDistancePreset;
     const amb = AMBIANCES.find((a) => a.id === ambianceId) ?? AMBIANCES[0];
 
+    const paceKmh =
+      mode === "velo"
+        ? ambianceId === "itineraire"
+          ? 15.0
+          : 13.0
+        : ambianceId === "itineraire"
+        ? 4.0
+        : 3.6;
+
+    // Distance réalisable dans le temps souhaité
+    const maxRealisticKmForDuration = Math.max(
+      1.2,
+      Math.round(((durPreset.minutes / 60) * paceKmh) * 10) / 10
+    );
+
+    // Si l'utilisateur a choisi une distance, on garde la cible demandée mais on signale l'écart éventuel avec le temps choisi
     const targetKm: number = distPreset.km ?? durPreset.targetKm;
-    const minSearchRadius = mode === "velo" ? 18 : 10;
-    const maxRadiusKm = Math.max(minSearchRadius, targetKm * 0.75);
+
+    // Rayon géographique cohérent avec la distance/durée plutôt qu'un minimum fixe de 10 km à pied
+    const baseRadius =
+      mode === "velo"
+        ? Math.max(4.5, Math.min(25, targetKm * 0.6))
+        : Math.max(2.0, Math.min(12, targetKm * 0.65));
 
     let startLat: number | null = gpsCoords?.lat ?? null;
     let startLon: number | null = gpsCoords?.lon ?? null;
@@ -399,7 +420,7 @@ export default function WalkGenerator({
       }
     }
 
-    const scored = items
+    const baseCandidates = items
       .filter((it) => {
         const itemModes = getEffectiveModes(it);
         if (itemModes.length === 0) return false;
@@ -420,7 +441,6 @@ export default function WalkGenerator({
           amb.keywords.some((kw) => text.includes(normalizeStr(kw)));
         return { item: it, dist, matchesModeDirectly, matchesAmbiance };
       })
-      .filter((entry) => entry.dist <= maxRadiusKm)
       .sort((a, b) => {
         if (a.matchesModeDirectly !== b.matchesModeDirectly) {
           return a.matchesModeDirectly ? -1 : 1;
@@ -431,23 +451,27 @@ export default function WalkGenerator({
         return a.dist - b.dist;
       });
 
-    const pool = scored.slice(0, Math.min(20, scored.length));
+    // Élargit progressivement le rayon uniquement si nécessaire pour trouver assez d'étapes
+    let filteredPool = baseCandidates.filter((entry) => entry.dist <= baseRadius);
+    if (filteredPool.length < 2) {
+      filteredPool = baseCandidates.filter((entry) => entry.dist <= baseRadius * 2);
+    }
+    if (filteredPool.length === 0) {
+      filteredPool = baseCandidates.slice(0, 5);
+    }
+
+    const pool = filteredPool.slice(0, Math.min(12, filteredPool.length));
+
     const desiredStopsCount =
-      targetKm >= 22 || durationId === "full_day"
-        ? 6
-        : targetKm >= 14 || durationId === "half_day"
+      mode === "pedestre" && durPreset.minutes <= 30
+        ? 1
+        : targetKm >= 22 || durationId === "full_day"
         ? 5
-        : targetKm >= 10
+        : targetKm >= 14 || durationId === "half_day"
         ? 4
-        : mode === "velo"
-        ? targetKm <= 12
-          ? 2
-          : 3
-        : targetKm <= 3
-        ? 2
-        : targetKm <= 6
+        : targetKm >= 8
         ? 3
-        : 4;
+        : 2;
 
     const pickedStops: LieuOuBalade[] = [];
 
@@ -464,7 +488,7 @@ export default function WalkGenerator({
     }
 
     let routeKm: number = targetKm;
-    if (pickedStops.length >= 2 && startLat !== null && startLon !== null) {
+    if (pickedStops.length >= 1 && startLat !== null && startLon !== null) {
       let legSum = haversineKm(startLat, startLon, pickedStops[0].lat, pickedStops[0].lon);
       for (let i = 1; i < pickedStops.length; i++) {
         legSum += haversineKm(
@@ -480,27 +504,23 @@ export default function WalkGenerator({
         startLat,
         startLon
       );
-      const sinuosity = mode === "velo" ? 1.3 : 1.25;
+      const sinuosity = mode === "velo" ? 1.25 : 1.2;
       const estimated = Math.round(legSum * sinuosity * 10) / 10;
-      const minAcceptable = mode === "velo" ? 4.0 : 1.2;
-      if (estimated >= minAcceptable && estimated <= targetKm * 1.45) {
+      const minAcceptable = mode === "velo" ? 3.5 : 0.8;
+      if (estimated >= minAcceptable && estimated <= targetKm * 1.35) {
         routeKm = estimated;
       }
     }
 
-    const paceKmh =
-      mode === "velo"
-        ? ambianceId === "itineraire"
-          ? 15.0
-          : 13.0
-        : ambianceId === "itineraire"
-        ? 4.0
-        : 3.5;
+    const computedMinutes = Math.max(
+      15,
+      Math.round((routeKm / paceKmh) * 60)
+    );
 
-    const computedMinutes =
-      distPreset.km !== null
-        ? Math.max(20, Math.round((routeKm / paceKmh) * 60))
-        : durPreset.minutes;
+    const paceWarning =
+      distPreset.km !== null && computedMinutes > durPreset.minutes * 1.25
+        ? `Distance de ${routeKm.toString().replace(".", ",")} km plutôt estimée à ${formatDurationLabel(computedMinutes).replace(/^~/, "")} (temps souhaité : ${durPreset.label}).`
+        : undefined;
 
     const loopType: "Boucle" | "Aller-retour" =
       pickedStops.length <= 1 ? "Aller-retour" : "Boucle";
@@ -508,7 +528,14 @@ export default function WalkGenerator({
     const cleanOrigin = origin.trim() || "Amiens";
     const firstTitle = pickedStops[0] ? getItemTitle(pickedStops[0]) : "";
     const secondTitle = pickedStops[1] ? getItemTitle(pickedStops[1]) : "";
-    const modePrefix = mode === "velo" ? "Boucle vélo" : "Boucle pédestre";
+    const modePrefix =
+      mode === "velo"
+        ? loopType === "Boucle"
+          ? "Boucle vélo"
+          : "Sortie vélo"
+        : loopType === "Boucle"
+        ? "Boucle pédestre"
+        : "Balade pédestre";
     const title =
       pickedStops.length > 0
         ? `${modePrefix} : ${firstTitle}${secondTitle ? ` & ${secondTitle}` : ""}`
@@ -564,6 +591,7 @@ export default function WalkGenerator({
       summary,
       stops: pickedStops,
       mapsUrl,
+      paceWarning,
     };
   }, [
     items,
@@ -847,6 +875,12 @@ export default function WalkGenerator({
                 {currentIdea.distanceKm.toString().replace(".", ",")} km
               </span>
             </div>
+
+            {currentIdea.paceWarning && (
+              <p className="text-small font-semibold text-amber-ink bg-amber-tint border border-amber/40 rounded-control px-3 py-2">
+                {currentIdea.paceWarning}
+              </p>
+            )}
 
             <p className="text-body text-ink-soft leading-relaxed">
               {currentIdea.summary}
