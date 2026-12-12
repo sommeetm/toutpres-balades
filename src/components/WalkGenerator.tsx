@@ -569,8 +569,6 @@ export default function WalkGenerator({
     const nextDur = durationPresets.find((d) => d.id === nextDurationId);
     if (!nextDur || distanceId === "any") return;
 
-    // On n'ajuste la distance QUE si la distance actuellement sélectionnée est physiquement impossible dans ce temps
-    // (ex: 20-40 km en 30 min). Les petites distances restent toujours libres sur une longue durée !
     const currentDist = distancePresets.find((d) => d.id === distanceId);
     if (currentDist && currentDist.km !== null && currentDist.km > nextDur.maxReachableKm) {
       const fallback = [...distancePresets]
@@ -587,8 +585,6 @@ export default function WalkGenerator({
     const nextDist = distancePresets.find((d) => d.id === nextDistanceId);
     if (!nextDist) return;
 
-    // Si la durée actuelle est trop courte pour cette grande distance, on augmente la durée minimale requise.
-    // En revanche, si l'utilisateur a choisi une longue durée (ex: 1/2 journée) et clique sur une petite distance, on ne réduit pas sa durée !
     const currentDurIdx = durationPresets.findIndex((d) => d.id === durationId);
     const minDurIdx = durationPresets.findIndex((d) => d.id === nextDist.minDurationId);
 
@@ -734,7 +730,6 @@ export default function WalkGenerator({
     let reachablePool = baseCandidates.filter(
       (entry) => entry.distFromStart <= maxBirdRadiusKm
     );
-    // Si on veut beaucoup d'étapes (ex: 1/2 journée ou 1 journée) et qu'il y a peu de points dans le rayon strict, on élargit légèrement si distance = "any"
     if (
       reachablePool.length < durPreset.targetStops &&
       distPreset.km === null
@@ -747,7 +742,6 @@ export default function WalkGenerator({
       reachablePool = baseCandidates.slice(0, Math.max(6, durPreset.targetStops));
     }
 
-    // Nombre d'étapes piloté par le temps imparti (plus on a de temps, plus on visite de lieux !)
     const desiredStopsCount = Math.min(reachablePool.length, durPreset.targetStops);
 
     const minTargetKm =
@@ -763,8 +757,6 @@ export default function WalkGenerator({
 
       const usedTitles = new Set<string>([getItemTitle(firstStop)]);
 
-      // On continue d'ajouter des étapes tant qu'on n'a pas atteint desiredStopsCount
-      // et qu'on reste dans le budget kilométrique maximal (avec marge de 25%)
       while (pickedStops.length < desiredStopsCount) {
         const lastStop = pickedStops[pickedStops.length - 1];
 
@@ -786,12 +778,10 @@ export default function WalkGenerator({
             cand.item.lon
           );
 
-          // On répartit la progression vers effectiveBudgetKm en fonction des étapes restantes
           const progressRatio = trialStops.length / desiredStopsCount;
           const expectedKmAtStep = effectiveBudgetKm * progressRatio;
           const distanceGap = Math.abs(trialLoopKm - expectedKmAtStep);
 
-          // Favorise un enchaînement fluide de proche en proche tout en construisant la boucle
           const score = distanceGap * 0.7 + legDist * 0.6;
           if (score < bestScore) {
             bestScore = score;
@@ -809,14 +799,12 @@ export default function WalkGenerator({
     if (pickedStops.length >= 1 && startLat !== null && startLon !== null) {
       const estimated = computeLoopKm(startLat, startLon, pickedStops, sinuosity);
       if (distPreset.km !== null) {
-        // Garde la distance estimée si elle est cohérente, sans dépasser le plafond de la tranche choisie
         routeKm = Math.max(estimated, minTargetKm);
       } else if (estimated >= (mode === "velo" ? 4.0 : 0.8)) {
         routeKm = estimated;
       }
     }
 
-    // Temps de marche/vélo + temps de visite/découverte sur chaque étape
     const travelMinutes = Math.round((routeKm / paceKmh) * 60);
     const remainingTimeForVisits = Math.max(0, durPreset.minutes - travelMinutes);
     const basePausePerStop =
@@ -863,26 +851,38 @@ export default function WalkGenerator({
           }`
         : `${amb.label} ${mode === "velo" ? "à vélo" : "à pied"} autour de ${cleanOrigin}`;
 
+    // Utilisation du nom + commune pour chaque étape afin que Google Maps affiche les bons lieux
     const travelMode = mode === "velo" ? "bicycling" : "walking";
     let mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
       `${mode === "velo" ? "itinéraire vélo" : "balade à pied"} ${cleanOrigin}`
     )}`;
 
     if (pickedStops.length > 0) {
-      const originParam =
-        startLat !== null && startLon !== null
-          ? `${startLat},${startLon}`
-          : encodeURIComponent(cleanOrigin);
+      const formatStopQuery = (stop: LieuOuBalade) => {
+        const stopName = getItemTitle(stop);
+        const stopCommune = stop.commune ? `, ${stop.commune}` : "";
+        return `${stopName}${stopCommune}`;
+      };
+
+      const startQuery = gpsCoords
+        ? `${gpsCoords.lat},${gpsCoords.lon}`
+        : cleanOrigin.toLowerCase().includes("france")
+        ? cleanOrigin
+        : `${cleanOrigin}, France`;
+
+      const originParam = encodeURIComponent(startQuery);
       const destinationParam =
-        loopType === "Boucle" && startLat !== null && startLon !== null
-          ? `${startLat},${startLon}`
-          : `${pickedStops[pickedStops.length - 1].lat},${pickedStops[pickedStops.length - 1].lon}`;
+        loopType === "Boucle"
+          ? encodeURIComponent(startQuery)
+          : encodeURIComponent(formatStopQuery(pickedStops[pickedStops.length - 1]));
 
       const waypointsList =
         loopType === "Boucle" ? pickedStops : pickedStops.slice(0, -1);
       const waypointsParam =
         waypointsList.length > 0
-          ? `&waypoints=${waypointsList.map((s) => `${s.lat},${s.lon}`).join("|")}`
+          ? `&waypoints=${waypointsList
+              .map((s) => encodeURIComponent(formatStopQuery(s)))
+              .join("%7C")}`
           : "";
 
       mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${originParam}&destination=${destinationParam}${waypointsParam}&travelmode=${travelMode}`;
