@@ -142,7 +142,7 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       label: "~30 min",
       shortLabel: "30 min",
       minutes: 30,
-      targetKm: 6.5,
+      targetKm: 8.5,
       maxAllowedDistanceIds: ["any", "short"],
       defaultDistanceId: "short",
     },
@@ -151,7 +151,7 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       label: "~1 h",
       shortLabel: "1 h",
       minutes: 60,
-      targetKm: 13.5,
+      targetKm: 17.0,
       maxAllowedDistanceIds: ["any", "short", "medium"],
       defaultDistanceId: "medium",
     },
@@ -160,25 +160,25 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       label: "~1 h 30",
       shortLabel: "1 h 30",
       minutes: 90,
-      targetKm: 20.0,
+      targetKm: 25.0,
       maxAllowedDistanceIds: ["any", "medium", "long"],
-      defaultDistanceId: "medium",
+      defaultDistanceId: "long",
     },
     {
       id: "120",
       label: "~2 h+",
       shortLabel: "2 h",
       minutes: 120,
-      targetKm: 27.0,
+      targetKm: 34.0,
       maxAllowedDistanceIds: ["any", "medium", "long", "d20_40"],
-      defaultDistanceId: "long",
+      defaultDistanceId: "d20_40",
     },
     {
       id: "180",
       label: "~3 h+",
       shortLabel: "3 h",
       minutes: 180,
-      targetKm: 38.0,
+      targetKm: 48.0,
       maxAllowedDistanceIds: ["any", "long", "d20_40"],
       defaultDistanceId: "d20_40",
     },
@@ -187,7 +187,7 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       label: "1/2 journée",
       shortLabel: "1/2 j.",
       minutes: 240,
-      targetKm: 50.0,
+      targetKm: 60.0,
       maxAllowedDistanceIds: ["any", "long", "d20_40"],
       defaultDistanceId: "d20_40",
     },
@@ -196,7 +196,7 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       label: "1 journée",
       shortLabel: "1 j.",
       minutes: 420,
-      targetKm: 75.0,
+      targetKm: 85.0,
       maxAllowedDistanceIds: ["any", "d20_40"],
       defaultDistanceId: "d20_40",
     },
@@ -267,7 +267,7 @@ const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = 
       id: "short",
       label: "≤ 10 km",
       shortLabel: "≤ 10 km",
-      km: 8.0,
+      km: 8.5,
       minDurationId: "30",
       maxDurationId: "60",
     },
@@ -275,7 +275,7 @@ const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = 
       id: "medium",
       label: "10 à 20 km",
       shortLabel: "10-20 km",
-      km: 15.0,
+      km: 16.0,
       minDurationId: "60",
       maxDurationId: "120",
     },
@@ -291,7 +291,7 @@ const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = 
       id: "d20_40",
       label: "20 à 40 km",
       shortLabel: "20-40 km",
-      km: 30.0,
+      km: 34.0,
       minDurationId: "120",
       maxDurationId: "full_day",
     },
@@ -630,11 +630,12 @@ export default function WalkGenerator({
     const distPreset = activeDistancePreset;
     const amb = AMBIANCES.find((a) => a.id === ambianceId) ?? AMBIANCES[0];
 
+    // Allure vélo réaliste (~16-18 km/h) vs pédestre (~3,6-4 km/h)
     const paceKmh =
       mode === "velo"
         ? ambianceId === "itineraire"
-          ? 15.0
-          : 13.0
+          ? 18.0
+          : 16.5
         : ambianceId === "itineraire"
         ? 4.0
         : 3.6;
@@ -651,8 +652,8 @@ export default function WalkGenerator({
         : durPreset.targetKm;
 
     const maxBirdRadiusKm = Math.max(
-      mode === "velo" ? 2.5 : 1.2,
-      (effectiveBudgetKm / (2 * sinuosity)) * 1.25
+      mode === "velo" ? 4.5 : 1.2,
+      (effectiveBudgetKm / (2 * sinuosity)) * 1.35
     );
 
     let startLat: number | null = gpsCoords?.lat ?? null;
@@ -677,13 +678,19 @@ export default function WalkGenerator({
       }
     }
 
-    const allModeCandidates = items
-      .filter((it) => {
-        const itemModes = getEffectiveModes(it);
-        if (itemModes.length === 0) return false;
-        if (mode === "pedestre" && !itemModes.includes("pedestre")) return false;
-        return true;
-      })
+    // Filtrage strict sur le mode choisi (à pied -> uniquement pédestre, à vélo -> uniquement vélo)
+    const strictModeItems = items.filter((it) => {
+      const itemModes = getEffectiveModes(it);
+      return itemModes.includes(mode);
+    });
+
+    // Secours uniquement si aucun élément du mode choisi n'existe dans tout le catalogue
+    const sourceItems =
+      strictModeItems.length > 0
+        ? strictModeItems
+        : items.filter((it) => getEffectiveModes(it).length > 0);
+
+    const allModeCandidates = sourceItems
       .map((it) => {
         const distFromStart =
           startLat !== null && startLon !== null
@@ -740,7 +747,7 @@ export default function WalkGenerator({
     );
     if (reachablePool.length === 0) {
       reachablePool = baseCandidates.filter(
-        (entry) => entry.distFromStart <= maxBirdRadiusKm * 1.8
+        (entry) => entry.distFromStart <= maxBirdRadiusKm * 2.0
       );
     }
     if (reachablePool.length === 0) {
@@ -748,13 +755,13 @@ export default function WalkGenerator({
     }
 
     const maxStopsCount =
-      mode === "pedestre" && durPreset.minutes <= 30
+      durPreset.minutes <= 30
         ? 1
-        : effectiveBudgetKm >= 22 || durationId === "full_day"
+        : effectiveBudgetKm >= (mode === "velo" ? 45 : 22) || durationId === "full_day"
         ? 5
-        : effectiveBudgetKm >= 14 || durationId === "half_day"
+        : effectiveBudgetKm >= (mode === "velo" ? 30 : 14) || durationId === "half_day"
         ? 4
-        : effectiveBudgetKm >= 3.5
+        : effectiveBudgetKm >= (mode === "velo" ? 15 : 3.5)
         ? 3
         : 2;
 
@@ -813,7 +820,7 @@ export default function WalkGenerator({
       const estimated = computeLoopKm(startLat, startLon, pickedStops, sinuosity);
       if (distPreset.km !== null) {
         routeKm = Math.max(estimated, minTargetKm);
-      } else if (estimated >= 0.8) {
+      } else if (estimated >= (mode === "velo" ? 4.0 : 0.8)) {
         routeKm = estimated;
       }
     }
