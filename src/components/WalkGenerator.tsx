@@ -34,12 +34,26 @@ interface WalkGeneratorProps {
   defaultCommune?: string;
 }
 
-type DurationPresetId = "30" | "60" | "90" | "120" | "180" | "half_day" | "full_day";
-type DistancePresetId = "any" | "short" | "medium" | "long" | "d10_20" | "d20_40";
+type DurationPresetId =
+  | "30"
+  | "60"
+  | "90"
+  | "120"
+  | "180"
+  | "half_day"
+  | "full_day";
+type DistancePresetId =
+  | "any"
+  | "short"
+  | "medium"
+  | "long"
+  | "d10_20"
+  | "d20_40";
 
 interface DurationPresetOption {
   id: DurationPresetId;
   label: string;
+  shortLabel: string;
   minutes: number;
   targetKm: number;
 }
@@ -47,45 +61,70 @@ interface DurationPresetOption {
 interface DistancePresetOption {
   id: DistancePresetId;
   label: string;
+  shortLabel: string;
   km: number | null;
 }
 
 const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = {
   pedestre: [
-    { id: "30", label: "~30 min", minutes: 30, targetKm: 2.2 },
-    { id: "60", label: "~1 h", minutes: 60, targetKm: 4.2 },
-    { id: "90", label: "~1 h 30", minutes: 90, targetKm: 6.2 },
-    { id: "120", label: "~2 h+", minutes: 120, targetKm: 8.5 },
-    { id: "180", label: "~3 h+", minutes: 180, targetKm: 11.0 },
-    { id: "half_day", label: "1/2 journée", minutes: 240, targetKm: 14.5 },
-    { id: "full_day", label: "1 journée", minutes: 420, targetKm: 23.0 },
+    { id: "30", label: "~30 min", shortLabel: "30 min", minutes: 30, targetKm: 2.2 },
+    { id: "60", label: "~1 h", shortLabel: "1 h", minutes: 60, targetKm: 4.2 },
+    { id: "90", label: "~1 h 30", shortLabel: "1 h 30", minutes: 90, targetKm: 6.2 },
+    { id: "120", label: "~2 h+", shortLabel: "2 h", minutes: 120, targetKm: 8.5 },
+    { id: "180", label: "~3 h+", shortLabel: "3 h", minutes: 180, targetKm: 11.0 },
+    {
+      id: "half_day",
+      label: "1/2 journée",
+      shortLabel: "1/2 j.",
+      minutes: 240,
+      targetKm: 14.5,
+    },
+    {
+      id: "full_day",
+      label: "1 journée",
+      shortLabel: "1 j.",
+      minutes: 420,
+      targetKm: 23.0,
+    },
   ],
   velo: [
-    { id: "30", label: "~30 min", minutes: 30, targetKm: 7.5 },
-    { id: "60", label: "~1 h", minutes: 60, targetKm: 15.0 },
-    { id: "90", label: "~1 h 30", minutes: 90, targetKm: 22.0 },
-    { id: "120", label: "~2 h+", minutes: 120, targetKm: 30.0 },
-    { id: "180", label: "~3 h+", minutes: 180, targetKm: 40.0 },
-    { id: "half_day", label: "1/2 journée", minutes: 240, targetKm: 52.0 },
-    { id: "full_day", label: "1 journée", minutes: 420, targetKm: 80.0 },
+    { id: "30", label: "~30 min", shortLabel: "30 min", minutes: 30, targetKm: 7.5 },
+    { id: "60", label: "~1 h", shortLabel: "1 h", minutes: 60, targetKm: 15.0 },
+    { id: "90", label: "~1 h 30", shortLabel: "1 h 30", minutes: 90, targetKm: 22.0 },
+    { id: "120", label: "~2 h+", shortLabel: "2 h", minutes: 120, targetKm: 30.0 },
+    { id: "180", label: "~3 h+", shortLabel: "3 h", minutes: 180, targetKm: 40.0 },
+    {
+      id: "half_day",
+      label: "1/2 journée",
+      shortLabel: "1/2 j.",
+      minutes: 240,
+      targetKm: 52.0,
+    },
+    {
+      id: "full_day",
+      label: "1 journée",
+      shortLabel: "1 j.",
+      minutes: 420,
+      targetKm: 80.0,
+    },
   ],
 };
 
 const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = {
   pedestre: [
-    { id: "any", label: "Peu importe", km: null },
-    { id: "short", label: "≤ 3 km", km: 2.5 },
-    { id: "medium", label: "3 à 6 km", km: 4.5 },
-    { id: "long", label: "6 à 10 km", km: 8.0 },
-    { id: "d10_20", label: "10 à 20 km", km: 14.0 },
-    { id: "d20_40", label: "20 à 40 km", km: 25.0 },
+    { id: "any", label: "Peu importe", shortLabel: "Libre", km: null },
+    { id: "short", label: "≤ 3 km", shortLabel: "≤ 3 km", km: 2.5 },
+    { id: "medium", label: "3 à 6 km", shortLabel: "3-6 km", km: 4.5 },
+    { id: "long", label: "6 à 10 km", shortLabel: "6-10 km", km: 8.0 },
+    { id: "d10_20", label: "10 à 20 km", shortLabel: "10-20 km", km: 14.0 },
+    { id: "d20_40", label: "20 à 40 km", shortLabel: "20-40 km", km: 25.0 },
   ],
   velo: [
-    { id: "any", label: "Peu importe", km: null },
-    { id: "short", label: "≤ 10 km", km: 8.0 },
-    { id: "medium", label: "10 à 20 km", km: 15.0 },
-    { id: "long", label: "20 à 35 km", km: 26.0 },
-    { id: "d20_40", label: "20 à 40 km", km: 30.0 },
+    { id: "any", label: "Peu importe", shortLabel: "Libre", km: null },
+    { id: "short", label: "≤ 10 km", shortLabel: "≤ 10 km", km: 8.0 },
+    { id: "medium", label: "10 à 20 km", shortLabel: "10-20 km", km: 15.0 },
+    { id: "long", label: "20 à 35 km", shortLabel: "20-35 km", km: 26.0 },
+    { id: "d20_40", label: "20 à 40 km", shortLabel: "20-40 km", km: 30.0 },
   ],
 };
 
@@ -249,7 +288,9 @@ export default function WalkGenerator({
 
   useEffect(() => {
     if (!defaultCommune && !gpsCoords && initialCommune) {
-      setOrigin((prev) => (prev === "Abbeville (80100)" || !prev ? initialCommune : prev));
+      setOrigin((prev) =>
+        prev === "Abbeville (80100)" || !prev ? initialCommune : prev
+      );
     }
   }, [defaultCommune, gpsCoords, initialCommune]);
 
@@ -289,11 +330,15 @@ export default function WalkGenerator({
             nearestCommune = it.commune;
           }
         }
-        setOrigin(nearestCommune ? `Ma position (${nearestCommune})` : "Ma position actuelle");
+        setOrigin(
+          nearestCommune ? `Ma position (${nearestCommune})` : "Ma position actuelle"
+        );
       },
       () => {
         setGeoLoading(false);
-        setGeoError("Impossible de récupérer ta position. Choisis une commune ci-contre.");
+        setGeoError(
+          "Impossible de récupérer ta position. Choisis une commune ci-contre."
+        );
       },
       { enableHighAccuracy: false, timeout: 12000 }
     );
@@ -302,11 +347,30 @@ export default function WalkGenerator({
   const durationPresets = DURATION_PRESETS[mode];
   const distancePresets = DISTANCE_PRESETS[mode];
 
+  const activeDurationIdx = Math.max(
+    0,
+    durationPresets.findIndex((d) => d.id === durationId)
+  );
+  const activeDistanceIdx = Math.max(
+    0,
+    distancePresets.findIndex((d) => d.id === distanceId)
+  );
+
+  const activeDurationPreset = durationPresets[activeDurationIdx] ?? durationPresets[1];
+  const activeDistancePreset = distancePresets[activeDistanceIdx] ?? distancePresets[0];
+
+  const durationPct =
+    durationPresets.length > 1
+      ? (activeDurationIdx / (durationPresets.length - 1)) * 100
+      : 0;
+  const distancePct =
+    distancePresets.length > 1
+      ? (activeDistanceIdx / (distancePresets.length - 1)) * 100
+      : 0;
+
   const currentIdea = useMemo<WalkIdea>(() => {
-    const durPreset =
-      durationPresets.find((d) => d.id === durationId) ?? durationPresets[1];
-    const distPreset =
-      distancePresets.find((d) => d.id === distanceId) ?? distancePresets[0];
+    const durPreset = activeDurationPreset;
+    const distPreset = activeDistancePreset;
     const amb = AMBIANCES.find((a) => a.id === ambianceId) ?? AMBIANCES[0];
 
     const targetKm: number = distPreset.km ?? durPreset.targetKm;
@@ -501,7 +565,18 @@ export default function WalkGenerator({
       stops: pickedStops,
       mapsUrl,
     };
-  }, [items, mode, origin, gpsCoords, durationId, distanceId, ambianceId, seed, durationPresets, distancePresets]);
+  }, [
+    items,
+    mode,
+    origin,
+    gpsCoords,
+    durationId,
+    distanceId,
+    ambianceId,
+    seed,
+    activeDurationPreset,
+    activeDistancePreset,
+  ]);
 
   return (
     <div className="space-y-4">
@@ -538,48 +613,48 @@ export default function WalkGenerator({
             </button>
           </div>
 
-          <div className="space-y-1.5">
-            <span className="text-small font-display font-bold text-ink">
-              Mode de déplacement
-            </span>
-            <div className="flex flex-wrap gap-2.5">
-              <button
-                type="button"
-                onClick={() => {
-                  setMode("pedestre");
-                  setDistanceId("any");
-                }}
-                aria-pressed={mode === "pedestre"}
-                className={`min-h-12 inline-flex items-center gap-2 px-4 py-2.5 rounded-control text-small font-display font-bold transition cursor-pointer ${
-                  mode === "pedestre"
-                    ? "bg-primary text-white shadow-card"
-                    : "bg-sable text-ink border border-line hover:bg-balades-tint/50"
-                }`}
-              >
-                <Footprints className="w-4 h-4 shrink-0" aria-hidden />
-                <span>À pied</span>
-              </button>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
+            <div className="space-y-1.5">
+              <span className="text-small font-display font-bold text-ink">
+                Mode de déplacement
+              </span>
+              <div className="flex flex-wrap gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode("pedestre");
+                    setDistanceId("any");
+                  }}
+                  aria-pressed={mode === "pedestre"}
+                  className={`min-h-12 inline-flex items-center gap-2 px-4 py-2.5 rounded-control text-small font-display font-bold transition cursor-pointer ${
+                    mode === "pedestre"
+                      ? "bg-primary text-white shadow-card"
+                      : "bg-sable text-ink border border-line hover:bg-balades-tint/50"
+                  }`}
+                >
+                  <Footprints className="w-4 h-4 shrink-0" aria-hidden />
+                  <span>À pied</span>
+                </button>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setMode("velo");
-                  setDistanceId("any");
-                }}
-                aria-pressed={mode === "velo"}
-                className={`min-h-12 inline-flex items-center gap-2 px-4 py-2.5 rounded-control text-small font-display font-bold transition cursor-pointer ${
-                  mode === "velo"
-                    ? "bg-amber text-ink shadow-card"
-                    : "bg-sable text-ink border border-line hover:bg-amber-tint"
-                }`}
-              >
-                <Bike className="w-4 h-4 shrink-0" aria-hidden />
-                <span>À vélo</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode("velo");
+                    setDistanceId("any");
+                  }}
+                  aria-pressed={mode === "velo"}
+                  className={`min-h-12 inline-flex items-center gap-2 px-4 py-2.5 rounded-control text-small font-display font-bold transition cursor-pointer ${
+                    mode === "velo"
+                      ? "bg-amber text-ink shadow-card"
+                      : "bg-sable text-ink border border-line hover:bg-amber-tint"
+                  }`}
+                >
+                  <Bike className="w-4 h-4 shrink-0" aria-hidden />
+                  <span>À vélo</span>
+                </button>
+              </div>
             </div>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <label
                 htmlFor="walk-origin-input"
@@ -621,91 +696,139 @@ export default function WalkGenerator({
                 <p className="text-[13px] font-semibold text-danger">{geoError}</p>
               )}
             </div>
+          </div>
 
-            <div className="space-y-1.5">
-              <span className="text-small font-display font-bold text-ink flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-primary shrink-0" aria-hidden />
-                <span>Temps souhaité</span>
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {durationPresets.map((preset) => {
-                  const active = durationId === preset.id;
-                  return (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* Jauge Temps souhaité */}
+            <div className="rounded-control bg-sable border border-line p-3.5 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <label
+                  htmlFor="walk-duration-range"
+                  className="text-small font-display font-bold text-ink flex items-center gap-1.5"
+                >
+                  <Clock className="w-4 h-4 text-primary shrink-0" aria-hidden />
+                  <span>Temps souhaité</span>
+                </label>
+                <span className="px-3 py-1 rounded-full bg-primary text-white text-small font-display font-extrabold shadow-xs">
+                  {activeDurationPreset.label}
+                </span>
+              </div>
+
+              <div className="pt-1 pb-0.5">
+                <input
+                  id="walk-duration-range"
+                  type="range"
+                  min={0}
+                  max={durationPresets.length - 1}
+                  step={1}
+                  value={activeDurationIdx}
+                  onChange={(e) => {
+                    const idx = Number(e.target.value);
+                    const next = durationPresets[idx];
+                    if (next) setDurationId(next.id);
+                  }}
+                  aria-valuetext={activeDurationPreset.label}
+                  style={{
+                    background: `linear-gradient(to right, var(--color-primary, #0f5c73) 0%, var(--color-primary, #0f5c73) ${durationPct}%, var(--color-line, #e2ddd2) ${durationPct}%, var(--color-line, #e2ddd2) 100%)`,
+                  }}
+                  className="w-full h-2.5 rounded-full appearance-none cursor-pointer accent-primary"
+                />
+                <div className="flex items-center justify-between text-[11px] font-display font-bold text-ink-soft mt-1.5 px-0.5">
+                  {durationPresets.map((p, i) => (
                     <button
-                      key={preset.id}
+                      key={p.id}
                       type="button"
-                      onClick={() => setDurationId(preset.id)}
-                      aria-pressed={active}
-                      className={`min-h-11 px-3.5 py-2 rounded-full text-small font-display font-bold transition cursor-pointer ${
-                        active
-                          ? "bg-primary text-white shadow-card"
-                          : "bg-sable text-ink border border-line hover:bg-balades-tint/50"
+                      onClick={() => setDurationId(p.id)}
+                      className={`cursor-pointer transition hover:text-primary ${
+                        i === activeDurationIdx ? "text-primary font-extrabold" : ""
                       }`}
                     >
-                      {preset.label}
+                      {p.shortLabel}
                     </button>
-                  );
-                })}
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Jauge Distance souhaitée */}
+            <div className="rounded-control bg-sable border border-line p-3.5 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <label
+                  htmlFor="walk-distance-range"
+                  className="text-small font-display font-bold text-ink flex items-center gap-1.5"
+                >
+                  {mode === "velo" ? (
+                    <Bike className="w-4 h-4 text-amber-ink shrink-0" aria-hidden />
+                  ) : (
+                    <Footprints className="w-4 h-4 text-primary shrink-0" aria-hidden />
+                  )}
+                  <span>Distance souhaitée</span>
+                </label>
+                <span className="px-3 py-1 rounded-full bg-amber text-ink text-small font-display font-extrabold shadow-xs">
+                  {activeDistancePreset.label}
+                </span>
+              </div>
+
+              <div className="pt-1 pb-0.5">
+                <input
+                  id="walk-distance-range"
+                  type="range"
+                  min={0}
+                  max={distancePresets.length - 1}
+                  step={1}
+                  value={activeDistanceIdx}
+                  onChange={(e) => {
+                    const idx = Number(e.target.value);
+                    const next = distancePresets[idx];
+                    if (next) setDistanceId(next.id);
+                  }}
+                  aria-valuetext={activeDistancePreset.label}
+                  style={{
+                    background: `linear-gradient(to right, var(--color-amber, #f59e0b) 0%, var(--color-amber, #f59e0b) ${distancePct}%, var(--color-line, #e2ddd2) ${distancePct}%, var(--color-line, #e2ddd2) 100%)`,
+                  }}
+                  className="w-full h-2.5 rounded-full appearance-none cursor-pointer accent-amber"
+                />
+                <div className="flex items-center justify-between text-[11px] font-display font-bold text-ink-soft mt-1.5 px-0.5">
+                  {distancePresets.map((p, i) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => setDistanceId(p.id)}
+                      className={`cursor-pointer transition hover:text-ink ${
+                        i === activeDistanceIdx ? "text-ink font-extrabold" : ""
+                      }`}
+                    >
+                      {p.shortLabel}
+                    </button>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-1.5">
-              <span className="text-small font-display font-bold text-ink flex items-center gap-1.5">
-                {mode === "velo" ? (
-                  <Bike className="w-4 h-4 text-primary shrink-0" aria-hidden />
-                ) : (
-                  <Footprints className="w-4 h-4 text-primary shrink-0" aria-hidden />
-                )}
-                <span>Distance souhaitée</span>
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {distancePresets.map((preset) => {
-                  const active = distanceId === preset.id;
-                  return (
-                    <button
-                      key={preset.id}
-                      type="button"
-                      onClick={() => setDistanceId(preset.id)}
-                      aria-pressed={active}
-                      className={`min-h-11 px-3.5 py-2 rounded-full text-small font-display font-bold transition cursor-pointer ${
-                        active
-                          ? "bg-amber text-ink shadow-card"
-                          : "bg-sable text-ink border border-line hover:bg-amber-tint"
-                      }`}
-                    >
-                      {preset.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <span className="text-small font-display font-bold text-ink">
-                Ambiance recherchée
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {AMBIANCES.map((amb) => {
-                  const active = ambianceId === amb.id;
-                  return (
-                    <button
-                      key={amb.id}
-                      type="button"
-                      onClick={() => setAmbianceId(amb.id)}
-                      aria-pressed={active}
-                      className={`min-h-11 px-3.5 py-2 rounded-full text-small font-display font-bold transition cursor-pointer ${
-                        active
-                          ? "bg-primary text-white shadow-card"
-                          : "bg-sable text-ink border border-line hover:bg-balades-tint/50"
-                      }`}
-                    >
-                      {amb.label}
-                    </button>
-                  );
-                })}
-              </div>
+          <div className="space-y-1.5">
+            <span className="text-small font-display font-bold text-ink">
+              Ambiance recherchée
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {AMBIANCES.map((amb) => {
+                const active = ambianceId === amb.id;
+                return (
+                  <button
+                    key={amb.id}
+                    type="button"
+                    onClick={() => setAmbianceId(amb.id)}
+                    aria-pressed={active}
+                    className={`min-h-11 px-3.5 py-2 rounded-full text-small font-display font-bold transition cursor-pointer ${
+                      active
+                        ? "bg-primary text-white shadow-card"
+                        : "bg-sable text-ink border border-line hover:bg-balades-tint/50"
+                    }`}
+                  >
+                    {amb.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
