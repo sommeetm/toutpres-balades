@@ -34,7 +34,15 @@ interface WalkGeneratorProps {
   defaultCommune?: string;
 }
 
+type DurationPresetId = "30" | "60" | "90" | "120" | "180" | "half_day" | "full_day";
 type DistancePresetId = "any" | "short" | "medium" | "long" | "d10_20" | "d20_40";
+
+interface DurationPresetOption {
+  id: DurationPresetId;
+  label: string;
+  minutes: number;
+  targetKm: number;
+}
 
 interface DistancePresetOption {
   id: DistancePresetId;
@@ -42,20 +50,26 @@ interface DistancePresetOption {
   km: number | null;
 }
 
-const DURATION_PRESETS = {
+const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = {
   pedestre: [
     { id: "30", label: "~30 min", minutes: 30, targetKm: 2.2 },
     { id: "60", label: "~1 h", minutes: 60, targetKm: 4.2 },
     { id: "90", label: "~1 h 30", minutes: 90, targetKm: 6.2 },
     { id: "120", label: "~2 h+", minutes: 120, targetKm: 8.5 },
+    { id: "180", label: "~3 h+", minutes: 180, targetKm: 11.0 },
+    { id: "half_day", label: "1/2 journée", minutes: 240, targetKm: 14.5 },
+    { id: "full_day", label: "1 journée", minutes: 420, targetKm: 23.0 },
   ],
   velo: [
     { id: "30", label: "~30 min", minutes: 30, targetKm: 7.5 },
     { id: "60", label: "~1 h", minutes: 60, targetKm: 15.0 },
     { id: "90", label: "~1 h 30", minutes: 90, targetKm: 22.0 },
     { id: "120", label: "~2 h+", minutes: 120, targetKm: 30.0 },
+    { id: "180", label: "~3 h+", minutes: 180, targetKm: 40.0 },
+    { id: "half_day", label: "1/2 journée", minutes: 240, targetKm: 52.0 },
+    { id: "full_day", label: "1 journée", minutes: 420, targetKm: 80.0 },
   ],
-} as const;
+};
 
 const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = {
   pedestre: [
@@ -155,6 +169,22 @@ function normalizeStr(s: string): string {
     .trim();
 }
 
+function formatDurationLabel(minutes: number): string {
+  if (minutes >= 390) {
+    const h = Math.round(minutes / 60);
+    return `~${h} h (1 journée)`;
+  }
+  if (minutes >= 225 && minutes <= 270) {
+    return "~4 h (1/2 journée)";
+  }
+  if (minutes < 60) {
+    return `~${minutes} min`;
+  }
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  return m === 0 ? `~${h} h` : `~${h} h ${String(m).padStart(2, "0")}`;
+}
+
 function getItemTitle(item: LieuOuBalade): string {
   const ext = item as LieuOuBalade & {
     titre?: string;
@@ -212,7 +242,7 @@ export default function WalkGenerator({
   const [geoLoading, setGeoLoading] = useState(false);
   const [geoError, setGeoError] = useState<string | null>(null);
 
-  const [durationId, setDurationId] = useState<"30" | "60" | "90" | "120">("60");
+  const [durationId, setDurationId] = useState<DurationPresetId>("60");
   const [distanceId, setDistanceId] = useState<DistancePresetId>("any");
   const [ambianceId, setAmbianceId] = useState<(typeof AMBIANCES)[number]["id"]>("all");
   const [seed, setSeed] = useState(0);
@@ -337,10 +367,12 @@ export default function WalkGenerator({
         return a.dist - b.dist;
       });
 
-    const pool = scored.slice(0, Math.min(16, scored.length));
+    const pool = scored.slice(0, Math.min(20, scored.length));
     const desiredStopsCount =
-      targetKm >= 20
-        ? 4
+      targetKm >= 22 || durationId === "full_day"
+        ? 6
+        : targetKm >= 14 || durationId === "half_day"
+        ? 5
         : targetKm >= 10
         ? 4
         : mode === "velo"
@@ -395,11 +427,11 @@ export default function WalkGenerator({
     const paceKmh =
       mode === "velo"
         ? ambianceId === "itineraire"
-          ? 16.5
-          : 14.5
+          ? 15.0
+          : 13.0
         : ambianceId === "itineraire"
-        ? 4.4
-        : 3.9;
+        ? 4.0
+        : 3.5;
 
     const computedMinutes =
       distPreset.km !== null
@@ -444,14 +476,15 @@ export default function WalkGenerator({
     }
 
     const modeAdj = mode === "velo" ? "à vélo" : "pédestre";
+    const durationText = formatDurationLabel(computedMinutes);
     const summary =
       pickedStops.length > 0
-        ? `${loopType} ${modeAdj} d'environ ${computedMinutes} min (${routeKm
+        ? `${loopType} ${modeAdj} d'environ ${durationText.replace(/^~/, "")} (${routeKm
             .toString()
             .replace(".", ",")} km) au départ de ${cleanOrigin}, reliant ${pickedStops.length} point${
             pickedStops.length > 1 ? "s" : ""
           } d'intérêt du secteur. ${amb.hint}`
-        : `${loopType} ${modeAdj} d'environ ${computedMinutes} min (${routeKm
+        : `${loopType} ${modeAdj} d'environ ${durationText.replace(/^~/, "")} (${routeKm
             .toString()
             .replace(".", ",")} km) autour de ${cleanOrigin}. ${amb.hint}`;
 
@@ -687,7 +720,7 @@ export default function WalkGenerator({
                 <span>{currentIdea.title}</span>
               </h3>
               <span className="px-3 py-1 rounded-full bg-balades-tint text-balades text-small font-display font-bold">
-                {currentIdea.loopType} • ~{currentIdea.durationMinutes} min •{" "}
+                {currentIdea.loopType} • {formatDurationLabel(currentIdea.durationMinutes)} •{" "}
                 {currentIdea.distanceKm.toString().replace(".", ",")} km
               </span>
             </div>
