@@ -34,6 +34,14 @@ interface WalkGeneratorProps {
   defaultCommune?: string;
 }
 
+type DistancePresetId = "any" | "short" | "medium" | "long" | "d10_20" | "d20_40";
+
+interface DistancePresetOption {
+  id: DistancePresetId;
+  label: string;
+  km: number | null;
+}
+
 const DURATION_PRESETS = {
   pedestre: [
     { id: "30", label: "~30 min", minutes: 30, targetKm: 2.2 },
@@ -49,20 +57,23 @@ const DURATION_PRESETS = {
   ],
 } as const;
 
-const DISTANCE_PRESETS = {
+const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = {
   pedestre: [
     { id: "any", label: "Peu importe", km: null },
     { id: "short", label: "≤ 3 km", km: 2.5 },
     { id: "medium", label: "3 à 6 km", km: 4.5 },
     { id: "long", label: "6 à 10 km", km: 8.0 },
+    { id: "d10_20", label: "10 à 20 km", km: 14.0 },
+    { id: "d20_40", label: "20 à 40 km", km: 25.0 },
   ],
   velo: [
     { id: "any", label: "Peu importe", km: null },
     { id: "short", label: "≤ 10 km", km: 8.0 },
     { id: "medium", label: "10 à 20 km", km: 15.0 },
     { id: "long", label: "20 à 35 km", km: 26.0 },
+    { id: "d20_40", label: "20 à 40 km", km: 30.0 },
   ],
-} as const;
+};
 
 const AMBIANCES = [
   {
@@ -186,17 +197,31 @@ export default function WalkGenerator({
     ).sort((a, b) => a.localeCompare(b, "fr"));
   }, [items, communes]);
 
+  const initialCommune = useMemo(() => {
+    if (defaultCommune) return defaultCommune;
+    const amiensMatch = availableCommunes.find((c) =>
+      normalizeStr(c).startsWith("amiens")
+    );
+    return amiensMatch || "Amiens";
+  }, [defaultCommune, availableCommunes]);
+
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<ModePratique>("pedestre");
-  const [origin, setOrigin] = useState(defaultCommune || availableCommunes[0] || "Amiens");
+  const [origin, setOrigin] = useState(initialCommune);
   const [gpsCoords, setGpsCoords] = useState<{ lat: number; lon: number } | null>(null);
   const [geoLoading, setGeoLoading] = useState(false);
   const [geoError, setGeoError] = useState<string | null>(null);
 
   const [durationId, setDurationId] = useState<"30" | "60" | "90" | "120">("60");
-  const [distanceId, setDistanceId] = useState<"any" | "short" | "medium" | "long">("any");
+  const [distanceId, setDistanceId] = useState<DistancePresetId>("any");
   const [ambianceId, setAmbianceId] = useState<(typeof AMBIANCES)[number]["id"]>("all");
   const [seed, setSeed] = useState(0);
+
+  useEffect(() => {
+    if (!defaultCommune && !gpsCoords && initialCommune) {
+      setOrigin((prev) => (prev === "Abbeville (80100)" || !prev ? initialCommune : prev));
+    }
+  }, [defaultCommune, gpsCoords, initialCommune]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -256,7 +281,7 @@ export default function WalkGenerator({
 
     const targetKm: number = distPreset.km ?? durPreset.targetKm;
     const minSearchRadius = mode === "velo" ? 18 : 10;
-    const maxRadiusKm = Math.max(minSearchRadius, targetKm * 0.65);
+    const maxRadiusKm = Math.max(minSearchRadius, targetKm * 0.75);
 
     let startLat: number | null = gpsCoords?.lat ?? null;
     let startLon: number | null = gpsCoords?.lon ?? null;
@@ -272,8 +297,11 @@ export default function WalkGenerator({
         startLon =
           matchingItems.reduce((acc, it) => acc + it.lon, 0) / matchingItems.length;
       } else if (items.length > 0) {
-        startLat = items[0].lat;
-        startLon = items[0].lon;
+        const amiensItem = items.find((it) =>
+          normalizeStr(it.commune || "").includes("amiens")
+        );
+        startLat = amiensItem ? amiensItem.lat : items[0].lat;
+        startLon = amiensItem ? amiensItem.lon : items[0].lon;
       }
     }
 
@@ -309,14 +337,16 @@ export default function WalkGenerator({
         return a.dist - b.dist;
       });
 
-    const pool = scored.slice(0, Math.min(14, scored.length));
+    const pool = scored.slice(0, Math.min(16, scored.length));
     const desiredStopsCount =
-      mode === "velo"
+      targetKm >= 20
+        ? 4
+        : targetKm >= 10
+        ? 4
+        : mode === "velo"
         ? targetKm <= 12
           ? 2
-          : targetKm <= 22
-          ? 3
-          : 4
+          : 3
         : targetKm <= 3
         ? 2
         : targetKm <= 6
@@ -379,7 +409,7 @@ export default function WalkGenerator({
     const loopType: "Boucle" | "Aller-retour" =
       pickedStops.length <= 1 ? "Aller-retour" : "Boucle";
 
-    const cleanOrigin = origin.trim() || "la Somme";
+    const cleanOrigin = origin.trim() || "Amiens";
     const firstTitle = pickedStops[0] ? getItemTitle(pickedStops[0]) : "";
     const secondTitle = pickedStops[1] ? getItemTitle(pickedStops[1]) : "";
     const modePrefix = mode === "velo" ? "Boucle vélo" : "Boucle pédestre";
@@ -535,7 +565,7 @@ export default function WalkGenerator({
                     setGpsCoords(null);
                     setOrigin(e.target.value);
                   }}
-                  placeholder="Ex : Saint-Valery-sur-Somme, Corbie..."
+                  placeholder="Ex : Amiens, Saint-Valery-sur-Somme, Corbie..."
                   className="min-h-12 flex-1 min-w-0 px-3.5 py-2.5 rounded-control bg-sable border border-line text-body text-ink focus:outline-none focus:border-primary"
                 />
                 <button
