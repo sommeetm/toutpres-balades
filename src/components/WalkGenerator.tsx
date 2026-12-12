@@ -57,8 +57,8 @@ interface DurationPresetOption {
   shortLabel: string;
   minutes: number;
   targetKm: number;
-  maxAllowedDistanceIds: readonly DistancePresetId[];
-  defaultDistanceId: DistancePresetId;
+  targetStops: number;
+  maxReachableKm: number;
 }
 
 interface DistancePresetOption {
@@ -67,7 +67,6 @@ interface DistancePresetOption {
   shortLabel: string;
   km: number | null;
   minDurationId: DurationPresetId;
-  maxDurationId: DurationPresetId;
 }
 
 const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = {
@@ -78,8 +77,8 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       shortLabel: "30 min",
       minutes: 30,
       targetKm: 1.8,
-      maxAllowedDistanceIds: ["any", "short"],
-      defaultDistanceId: "short",
+      targetStops: 2,
+      maxReachableKm: 3.0,
     },
     {
       id: "60",
@@ -87,8 +86,8 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       shortLabel: "1 h",
       minutes: 60,
       targetKm: 3.6,
-      maxAllowedDistanceIds: ["any", "short", "medium"],
-      defaultDistanceId: "medium",
+      targetStops: 3,
+      maxReachableKm: 6.0,
     },
     {
       id: "90",
@@ -96,8 +95,8 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       shortLabel: "1 h 30",
       minutes: 90,
       targetKm: 5.4,
-      maxAllowedDistanceIds: ["any", "short", "medium", "long"],
-      defaultDistanceId: "medium",
+      targetStops: 4,
+      maxReachableKm: 10.0,
     },
     {
       id: "120",
@@ -105,8 +104,8 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       shortLabel: "2 h",
       minutes: 120,
       targetKm: 7.2,
-      maxAllowedDistanceIds: ["any", "medium", "long"],
-      defaultDistanceId: "long",
+      targetStops: 4,
+      maxReachableKm: 12.0,
     },
     {
       id: "180",
@@ -114,17 +113,17 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       shortLabel: "3 h",
       minutes: 180,
       targetKm: 10.5,
-      maxAllowedDistanceIds: ["any", "long", "d10_20"],
-      defaultDistanceId: "d10_20",
+      targetStops: 5,
+      maxReachableKm: 20.0,
     },
     {
       id: "half_day",
       label: "1/2 journée",
       shortLabel: "1/2 j.",
       minutes: 240,
-      targetKm: 14.0,
-      maxAllowedDistanceIds: ["any", "long", "d10_20"],
-      defaultDistanceId: "d10_20",
+      targetKm: 13.0,
+      targetStops: 6,
+      maxReachableKm: 24.0,
     },
     {
       id: "full_day",
@@ -132,8 +131,8 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       shortLabel: "1 j.",
       minutes: 420,
       targetKm: 22.0,
-      maxAllowedDistanceIds: ["any", "d10_20", "d20_40"],
-      defaultDistanceId: "d20_40",
+      targetStops: 8,
+      maxReachableKm: 40.0,
     },
   ],
   velo: [
@@ -143,8 +142,8 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       shortLabel: "30 min",
       minutes: 30,
       targetKm: 8.5,
-      maxAllowedDistanceIds: ["any", "short"],
-      defaultDistanceId: "short",
+      targetStops: 2,
+      maxReachableKm: 10.0,
     },
     {
       id: "60",
@@ -152,8 +151,8 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       shortLabel: "1 h",
       minutes: 60,
       targetKm: 17.0,
-      maxAllowedDistanceIds: ["any", "short", "medium"],
-      defaultDistanceId: "medium",
+      targetStops: 3,
+      maxReachableKm: 20.0,
     },
     {
       id: "90",
@@ -161,8 +160,8 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       shortLabel: "1 h 30",
       minutes: 90,
       targetKm: 25.0,
-      maxAllowedDistanceIds: ["any", "medium", "long"],
-      defaultDistanceId: "long",
+      targetStops: 4,
+      maxReachableKm: 35.0,
     },
     {
       id: "120",
@@ -170,8 +169,8 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       shortLabel: "2 h",
       minutes: 120,
       targetKm: 34.0,
-      maxAllowedDistanceIds: ["any", "medium", "long", "d20_40"],
-      defaultDistanceId: "d20_40",
+      targetStops: 4,
+      maxReachableKm: 40.0,
     },
     {
       id: "180",
@@ -179,8 +178,8 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       shortLabel: "3 h",
       minutes: 180,
       targetKm: 48.0,
-      maxAllowedDistanceIds: ["any", "long", "d20_40"],
-      defaultDistanceId: "d20_40",
+      targetStops: 5,
+      maxReachableKm: 60.0,
     },
     {
       id: "half_day",
@@ -188,8 +187,8 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       shortLabel: "1/2 j.",
       minutes: 240,
       targetKm: 60.0,
-      maxAllowedDistanceIds: ["any", "long", "d20_40"],
-      defaultDistanceId: "d20_40",
+      targetStops: 6,
+      maxReachableKm: 75.0,
     },
     {
       id: "full_day",
@@ -197,8 +196,8 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       shortLabel: "1 j.",
       minutes: 420,
       targetKm: 85.0,
-      maxAllowedDistanceIds: ["any", "d20_40"],
-      defaultDistanceId: "d20_40",
+      targetStops: 8,
+      maxReachableKm: 110.0,
     },
   ],
 };
@@ -211,47 +210,41 @@ const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = 
       shortLabel: "Libre",
       km: null,
       minDurationId: "30",
-      maxDurationId: "full_day",
     },
     {
       id: "short",
       label: "≤ 3 km",
       shortLabel: "≤ 3 km",
-      km: 2.2,
+      km: 2.4,
       minDurationId: "30",
-      maxDurationId: "90",
     },
     {
       id: "medium",
       label: "3 à 6 km",
       shortLabel: "3-6 km",
-      km: 4.2,
+      km: 4.5,
       minDurationId: "60",
-      maxDurationId: "120",
     },
     {
       id: "long",
       label: "6 à 10 km",
       shortLabel: "6-10 km",
-      km: 7.5,
+      km: 8.0,
       minDurationId: "90",
-      maxDurationId: "half_day",
     },
     {
       id: "d10_20",
       label: "10 à 20 km",
       shortLabel: "10-20 km",
-      km: 13.0,
+      km: 14.0,
       minDurationId: "180",
-      maxDurationId: "full_day",
     },
     {
       id: "d20_40",
       label: "20 à 40 km",
       shortLabel: "20-40 km",
-      km: 22.0,
+      km: 25.0,
       minDurationId: "full_day",
-      maxDurationId: "full_day",
     },
   ],
   velo: [
@@ -261,7 +254,6 @@ const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = 
       shortLabel: "Libre",
       km: null,
       minDurationId: "30",
-      maxDurationId: "full_day",
     },
     {
       id: "short",
@@ -269,7 +261,6 @@ const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = 
       shortLabel: "≤ 10 km",
       km: 8.5,
       minDurationId: "30",
-      maxDurationId: "60",
     },
     {
       id: "medium",
@@ -277,7 +268,6 @@ const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = 
       shortLabel: "10-20 km",
       km: 16.0,
       minDurationId: "60",
-      maxDurationId: "120",
     },
     {
       id: "long",
@@ -285,7 +275,6 @@ const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = 
       shortLabel: "20-35 km",
       km: 26.0,
       minDurationId: "90",
-      maxDurationId: "half_day",
     },
     {
       id: "d20_40",
@@ -293,7 +282,6 @@ const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = 
       shortLabel: "20-40 km",
       km: 34.0,
       minDurationId: "120",
-      maxDurationId: "full_day",
     },
   ],
 };
@@ -579,10 +567,16 @@ export default function WalkGenerator({
   function handleDurationChange(nextDurationId: DurationPresetId) {
     setDurationId(nextDurationId);
     const nextDur = durationPresets.find((d) => d.id === nextDurationId);
-    if (!nextDur) return;
+    if (!nextDur || distanceId === "any") return;
 
-    if (distanceId !== "any" && !nextDur.maxAllowedDistanceIds.includes(distanceId)) {
-      setDistanceId(nextDur.defaultDistanceId);
+    // On n'ajuste la distance QUE si la distance actuellement sélectionnée est physiquement impossible dans ce temps
+    // (ex: 20-40 km en 30 min). Les petites distances restent toujours libres sur une longue durée !
+    const currentDist = distancePresets.find((d) => d.id === distanceId);
+    if (currentDist && currentDist.km !== null && currentDist.km > nextDur.maxReachableKm) {
+      const fallback = [...distancePresets]
+        .reverse()
+        .find((d) => d.km !== null && d.km <= nextDur.maxReachableKm);
+      setDistanceId(fallback ? fallback.id : "any");
     }
   }
 
@@ -593,14 +587,13 @@ export default function WalkGenerator({
     const nextDist = distancePresets.find((d) => d.id === nextDistanceId);
     if (!nextDist) return;
 
+    // Si la durée actuelle est trop courte pour cette grande distance, on augmente la durée minimale requise.
+    // En revanche, si l'utilisateur a choisi une longue durée (ex: 1/2 journée) et clique sur une petite distance, on ne réduit pas sa durée !
     const currentDurIdx = durationPresets.findIndex((d) => d.id === durationId);
     const minDurIdx = durationPresets.findIndex((d) => d.id === nextDist.minDurationId);
-    const maxDurIdx = durationPresets.findIndex((d) => d.id === nextDist.maxDurationId);
 
     if (minDurIdx !== -1 && currentDurIdx < minDurIdx) {
       setDurationId(nextDist.minDurationId);
-    } else if (maxDurIdx !== -1 && currentDurIdx > maxDurIdx) {
-      setDurationId(nextDist.maxDurationId);
     }
   }
 
@@ -630,7 +623,6 @@ export default function WalkGenerator({
     const distPreset = activeDistancePreset;
     const amb = AMBIANCES.find((a) => a.id === ambianceId) ?? AMBIANCES[0];
 
-    // Allure vélo réaliste (~16-18 km/h) vs pédestre (~3,6-4 km/h)
     const paceKmh =
       mode === "velo"
         ? ambianceId === "itineraire"
@@ -652,7 +644,7 @@ export default function WalkGenerator({
         : durPreset.targetKm;
 
     const maxBirdRadiusKm = Math.max(
-      mode === "velo" ? 4.5 : 1.2,
+      mode === "velo" ? 4.0 : 1.1,
       (effectiveBudgetKm / (2 * sinuosity)) * 1.35
     );
 
@@ -678,13 +670,11 @@ export default function WalkGenerator({
       }
     }
 
-    // Filtrage strict sur le mode choisi (à pied -> uniquement pédestre, à vélo -> uniquement vélo)
     const strictModeItems = items.filter((it) => {
       const itemModes = getEffectiveModes(it);
       return itemModes.includes(mode);
     });
 
-    // Secours uniquement si aucun élément du mode choisi n'existe dans tout le catalogue
     const sourceItems =
       strictModeItems.length > 0
         ? strictModeItems
@@ -733,7 +723,6 @@ export default function WalkGenerator({
         return a.distFromStart - b.distFromStart;
       });
 
-    // Filtrage strict selon l'ambiance choisie
     const ambianceFiltered =
       amb.id === "all"
         ? allModeCandidates
@@ -745,25 +734,21 @@ export default function WalkGenerator({
     let reachablePool = baseCandidates.filter(
       (entry) => entry.distFromStart <= maxBirdRadiusKm
     );
-    if (reachablePool.length === 0) {
+    // Si on veut beaucoup d'étapes (ex: 1/2 journée ou 1 journée) et qu'il y a peu de points dans le rayon strict, on élargit légèrement si distance = "any"
+    if (
+      reachablePool.length < durPreset.targetStops &&
+      distPreset.km === null
+    ) {
       reachablePool = baseCandidates.filter(
-        (entry) => entry.distFromStart <= maxBirdRadiusKm * 2.0
+        (entry) => entry.distFromStart <= maxBirdRadiusKm * 1.6
       );
     }
     if (reachablePool.length === 0) {
-      reachablePool = baseCandidates.slice(0, 5);
+      reachablePool = baseCandidates.slice(0, Math.max(6, durPreset.targetStops));
     }
 
-    const maxStopsCount =
-      durPreset.minutes <= 30
-        ? 1
-        : effectiveBudgetKm >= (mode === "velo" ? 45 : 22) || durationId === "full_day"
-        ? 5
-        : effectiveBudgetKm >= (mode === "velo" ? 30 : 14) || durationId === "half_day"
-        ? 4
-        : effectiveBudgetKm >= (mode === "velo" ? 15 : 3.5)
-        ? 3
-        : 2;
+    // Nombre d'étapes piloté par le temps imparti (plus on a de temps, plus on visite de lieux !)
+    const desiredStopsCount = Math.min(reachablePool.length, durPreset.targetStops);
 
     const minTargetKm =
       distPreset.km !== null
@@ -778,11 +763,10 @@ export default function WalkGenerator({
 
       const usedTitles = new Set<string>([getItemTitle(firstStop)]);
 
-      while (pickedStops.length < maxStopsCount) {
+      // On continue d'ajouter des étapes tant qu'on n'a pas atteint desiredStopsCount
+      // et qu'on reste dans le budget kilométrique maximal (avec marge de 25%)
+      while (pickedStops.length < desiredStopsCount) {
         const lastStop = pickedStops[pickedStops.length - 1];
-        const currentLoopKm = computeLoopKm(startLat, startLon, pickedStops, sinuosity);
-
-        if (currentLoopKm >= minTargetKm && pickedStops.length >= 2) break;
 
         let bestNext: LieuOuBalade | null = null;
         let bestScore = Infinity;
@@ -793,7 +777,7 @@ export default function WalkGenerator({
 
           const trialStops = [...pickedStops, cand.item];
           const trialLoopKm = computeLoopKm(startLat, startLon, trialStops, sinuosity);
-          if (trialLoopKm > effectiveBudgetKm * 1.2) continue;
+          if (trialLoopKm > effectiveBudgetKm * 1.25) continue;
 
           const legDist = haversineKm(
             lastStop.lat,
@@ -801,8 +785,14 @@ export default function WalkGenerator({
             cand.item.lat,
             cand.item.lon
           );
-          const distanceGap = Math.abs(trialLoopKm - effectiveBudgetKm);
-          const score = distanceGap + legDist * 0.25;
+
+          // On répartit la progression vers effectiveBudgetKm en fonction des étapes restantes
+          const progressRatio = trialStops.length / desiredStopsCount;
+          const expectedKmAtStep = effectiveBudgetKm * progressRatio;
+          const distanceGap = Math.abs(trialLoopKm - expectedKmAtStep);
+
+          // Favorise un enchaînement fluide de proche en proche tout en construisant la boucle
+          const score = distanceGap * 0.7 + legDist * 0.6;
           if (score < bestScore) {
             bestScore = score;
             bestNext = cand.item;
@@ -819,23 +809,34 @@ export default function WalkGenerator({
     if (pickedStops.length >= 1 && startLat !== null && startLon !== null) {
       const estimated = computeLoopKm(startLat, startLon, pickedStops, sinuosity);
       if (distPreset.km !== null) {
+        // Garde la distance estimée si elle est cohérente, sans dépasser le plafond de la tranche choisie
         routeKm = Math.max(estimated, minTargetKm);
       } else if (estimated >= (mode === "velo" ? 4.0 : 0.8)) {
         routeKm = estimated;
       }
     }
 
-    const stopPauseMinutes =
-      pickedStops.length * (durPreset.minutes <= 45 ? 4 : 8);
+    // Temps de marche/vélo + temps de visite/découverte sur chaque étape
     const travelMinutes = Math.round((routeKm / paceKmh) * 60);
+    const remainingTimeForVisits = Math.max(0, durPreset.minutes - travelMinutes);
+    const basePausePerStop =
+      durPreset.minutes <= 45 ? 5 : durPreset.minutes <= 120 ? 12 : 22;
+    const adaptivePauseMinutes =
+      pickedStops.length > 0
+        ? Math.max(
+            pickedStops.length * basePausePerStop,
+            Math.round(remainingTimeForVisits * 0.85)
+          )
+        : 0;
+
     const computedMinutes =
       distPreset.km === null
         ? durPreset.minutes
         : Math.max(
-            15,
+            20,
             Math.min(
-              Math.round(durPreset.minutes * 1.15),
-              travelMinutes + stopPauseMinutes
+              Math.round(durPreset.minutes * 1.1),
+              travelMinutes + adaptivePauseMinutes
             )
           );
 
@@ -845,6 +846,8 @@ export default function WalkGenerator({
     const cleanOrigin = origin.trim() || "Amiens";
     const firstTitle = pickedStops[0] ? getItemTitle(pickedStops[0]) : "";
     const secondTitle = pickedStops[1] ? getItemTitle(pickedStops[1]) : "";
+    const extraCount = pickedStops.length > 2 ? pickedStops.length - 2 : 0;
+
     const modePrefix =
       mode === "velo"
         ? loopType === "Boucle"
@@ -855,7 +858,9 @@ export default function WalkGenerator({
         : "Balade pédestre";
     const title =
       pickedStops.length > 0
-        ? `${modePrefix} : ${firstTitle}${secondTitle ? ` & ${secondTitle}` : ""}`
+        ? `${modePrefix} : ${firstTitle}${secondTitle ? ` & ${secondTitle}` : ""}${
+            extraCount > 0 ? ` (+${extraCount} étape${extraCount > 1 ? "s" : ""})` : ""
+          }`
         : `${amb.label} ${mode === "velo" ? "à vélo" : "à pied"} autour de ${cleanOrigin}`;
 
     const travelMode = mode === "velo" ? "bicycling" : "walking";
@@ -1134,23 +1139,22 @@ export default function WalkGenerator({
                 />
                 <div className="flex items-center justify-between text-[11px] font-display font-bold text-ink-soft mt-1.5 px-0.5">
                   {distancePresets.map((p, i) => {
-                    const isCompatible = activeDurationPreset.maxAllowedDistanceIds.includes(
-                      p.id
-                    );
+                    const isImpossible =
+                      p.km !== null && p.km > activeDurationPreset.maxReachableKm;
                     return (
                       <button
                         key={p.id}
                         type="button"
                         onClick={() => handleDistanceChange(p.id)}
                         title={
-                          isCompatible
+                          !isImpossible
                             ? p.label
-                            : `${p.label} (ajustera automatiquement le temps souhaité)`
+                            : `${p.label} (augmentera automatiquement le temps souhaité)`
                         }
                         className={`cursor-pointer transition hover:text-ink ${
                           i === activeDistanceIdx
                             ? "text-ink font-extrabold"
-                            : isCompatible
+                            : !isImpossible
                             ? ""
                             : "opacity-45"
                         }`}
