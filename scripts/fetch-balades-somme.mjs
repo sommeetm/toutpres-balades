@@ -909,10 +909,11 @@ async function main() {
     const id = makeId(c.titre, c.key);
     const long = clean(c.long || c.short);
     const computedTraceKm = c.route ? traceLengthKm(c.trace?.segs) : 0;
+    const hasRealGeometry = Boolean(c.route && c.trace && !c.trace.approx && computedTraceKm > 0);
     const rawRouteKm = c.route
       ? (typeof c.longueurKm === 'number' && Number.isFinite(c.longueurKm) && c.longueurKm > 0
         ? c.longueurKm
-        : computedTraceKm > 0
+        : hasRealGeometry
           ? computedTraceKm
           : null)
       : null;
