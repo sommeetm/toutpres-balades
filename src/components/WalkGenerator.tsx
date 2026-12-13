@@ -21,7 +21,7 @@ export interface WalkIdea {
   startLabel: string;
   distanceKm: number;
   durationMinutes: number;
-  loopType: "Boucle" | "Aller-retour";
+  loopType: "Boucle" | "Aller-retour" | "Circuit sur place";
   ambiance: string;
   summary: string;
   stops: LieuOuBalade[];
@@ -66,6 +66,7 @@ interface DistancePresetOption {
   label: string;
   shortLabel: string;
   km: number | null;
+  maxKm: number | null;
   minDurationId: DurationPresetId;
 }
 
@@ -209,6 +210,7 @@ const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = 
       label: "Peu importe",
       shortLabel: "Libre",
       km: null,
+      maxKm: null,
       minDurationId: "30",
     },
     {
@@ -216,6 +218,7 @@ const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = 
       label: "≤ 3 km",
       shortLabel: "≤ 3 km",
       km: 2.4,
+      maxKm: 3.2,
       minDurationId: "30",
     },
     {
@@ -223,6 +226,7 @@ const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = 
       label: "3 à 6 km",
       shortLabel: "3-6 km",
       km: 4.5,
+      maxKm: 6.2,
       minDurationId: "60",
     },
     {
@@ -230,6 +234,7 @@ const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = 
       label: "6 à 10 km",
       shortLabel: "6-10 km",
       km: 8.0,
+      maxKm: 10.5,
       minDurationId: "90",
     },
     {
@@ -237,6 +242,7 @@ const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = 
       label: "10 à 20 km",
       shortLabel: "10-20 km",
       km: 14.0,
+      maxKm: 20.5,
       minDurationId: "180",
     },
     {
@@ -244,6 +250,7 @@ const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = 
       label: "20 à 40 km",
       shortLabel: "20-40 km",
       km: 25.0,
+      maxKm: 40.0,
       minDurationId: "full_day",
     },
   ],
@@ -253,6 +260,7 @@ const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = 
       label: "Peu importe",
       shortLabel: "Libre",
       km: null,
+      maxKm: null,
       minDurationId: "30",
     },
     {
@@ -260,6 +268,7 @@ const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = 
       label: "≤ 10 km",
       shortLabel: "≤ 10 km",
       km: 8.5,
+      maxKm: 10.5,
       minDurationId: "30",
     },
     {
@@ -267,6 +276,7 @@ const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = 
       label: "10 à 20 km",
       shortLabel: "10-20 km",
       km: 16.0,
+      maxKm: 20.5,
       minDurationId: "60",
     },
     {
@@ -274,6 +284,7 @@ const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = 
       label: "20 à 35 km",
       shortLabel: "20-35 km",
       km: 26.0,
+      maxKm: 35.5,
       minDurationId: "90",
     },
     {
@@ -281,6 +292,7 @@ const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = 
       label: "20 à 40 km",
       shortLabel: "20-40 km",
       km: 34.0,
+      maxKm: 40.5,
       minDurationId: "120",
     },
   ],
@@ -423,6 +435,41 @@ function getItemTitle(item: LieuOuBalade): string {
     name?: string;
   };
   return String(ext.titre || ext.title || ext.name || "Lieu à découvrir").trim();
+}
+
+function isPrebuiltCircuit(item: LieuOuBalade): boolean {
+  const cat = normalizeStr(item.categorie || "");
+  return (
+    cat.includes("itineraire") ||
+    cat.includes("sentier") ||
+    cat.includes("randonnee") ||
+    cat.includes("voie verte") ||
+    cat.includes("veloroute")
+  );
+}
+
+function extractCircuitDistanceKm(item: LieuOuBalade): number | null {
+  const ext = item as LieuOuBalade & {
+    distance_km?: number;
+    distanceKm?: number;
+    distance?: number | string;
+    longueur?: number | string;
+  };
+  if (typeof ext.distance_km === "number" && ext.distance_km > 0) return ext.distance_km;
+  if (typeof ext.distanceKm === "number" && ext.distanceKm > 0) return ext.distanceKm;
+  if (typeof ext.distance === "number" && ext.distance > 0) return ext.distance;
+
+  const rawText = `${ext.distance || ""} ${ext.longueur || ""} ${getItemTitle(item)} ${
+    item.description || ""
+  }`;
+  const match = rawText.match(/(\d+(?:[.,]\d+)?)\s*km\b/i);
+  if (match) {
+    const parsed = parseFloat(match[1].replace(",", "."));
+    if (!Number.isNaN(parsed) && parsed > 0 && parsed < 250) {
+      return parsed;
+    }
+  }
+  return null;
 }
 
 function getEffectiveModes(item: LieuOuBalade): ModePratique[] {
@@ -639,6 +686,11 @@ export default function WalkGenerator({
         ? Math.min(requestedKm, maxTimeBudgetKm)
         : durPreset.targetKm;
 
+    const hardMaxKm =
+      distPreset.maxKm !== null
+        ? Math.min(distPreset.maxKm, maxTimeBudgetKm * 1.1)
+        : maxTimeBudgetKm * 1.15;
+
     const maxBirdRadiusKm = Math.max(
       mode === "velo" ? 4.0 : 1.1,
       (effectiveBudgetKm / (2 * sinuosity)) * 1.35
@@ -735,11 +787,14 @@ export default function WalkGenerator({
       distPreset.km === null
     ) {
       reachablePool = baseCandidates.filter(
-        (entry) => entry.distFromStart <= maxBirdRadiusKm * 1.6
+        (entry) => entry.distFromStart <= maxBirdRadiusKm * 1.5
       );
     }
     if (reachablePool.length === 0) {
-      reachablePool = baseCandidates.slice(0, Math.max(6, durPreset.targetStops));
+      // Garde les 5 plus proches du secteur plutôt que de sauter à l'autre bout du département
+      reachablePool = [...baseCandidates]
+        .sort((a, b) => a.distFromStart - b.distFromStart)
+        .slice(0, 5);
     }
 
     const desiredStopsCount = Math.min(reachablePool.length, durPreset.targetStops);
@@ -757,51 +812,69 @@ export default function WalkGenerator({
 
       const usedTitles = new Set<string>([getItemTitle(firstStop)]);
 
-      while (pickedStops.length < desiredStopsCount) {
-        const lastStop = pickedStops[pickedStops.length - 1];
+      // Si la première étape est déjà un circuit/itinéraire balisé complet, inutile d'en empiler d'autres
+      if (!isPrebuiltCircuit(firstStop)) {
+        while (pickedStops.length < desiredStopsCount) {
+          const lastStop = pickedStops[pickedStops.length - 1];
 
-        let bestNext: LieuOuBalade | null = null;
-        let bestScore = Infinity;
+          let bestNext: LieuOuBalade | null = null;
+          let bestScore = Infinity;
 
-        for (const cand of reachablePool) {
-          const candTitle = getItemTitle(cand.item);
-          if (usedTitles.has(candTitle)) continue;
+          for (const cand of reachablePool) {
+            const candTitle = getItemTitle(cand.item);
+            if (usedTitles.has(candTitle)) continue;
+            if (isPrebuiltCircuit(cand.item)) continue;
 
-          const trialStops = [...pickedStops, cand.item];
-          const trialLoopKm = computeLoopKm(startLat, startLon, trialStops, sinuosity);
-          if (trialLoopKm > effectiveBudgetKm * 1.25) continue;
+            const trialStops = [...pickedStops, cand.item];
+            const trialLoopKm = computeLoopKm(startLat, startLon, trialStops, sinuosity);
+            if (trialLoopKm > hardMaxKm) continue;
 
-          const legDist = haversineKm(
-            lastStop.lat,
-            lastStop.lon,
-            cand.item.lat,
-            cand.item.lon
-          );
+            const legDist = haversineKm(
+              lastStop.lat,
+              lastStop.lon,
+              cand.item.lat,
+              cand.item.lon
+            );
 
-          const progressRatio = trialStops.length / desiredStopsCount;
-          const expectedKmAtStep = effectiveBudgetKm * progressRatio;
-          const distanceGap = Math.abs(trialLoopKm - expectedKmAtStep);
+            const progressRatio = trialStops.length / desiredStopsCount;
+            const expectedKmAtStep = effectiveBudgetKm * progressRatio;
+            const distanceGap = Math.abs(trialLoopKm - expectedKmAtStep);
 
-          const score = distanceGap * 0.7 + legDist * 0.6;
-          if (score < bestScore) {
-            bestScore = score;
-            bestNext = cand.item;
+            const score = distanceGap * 0.7 + legDist * 0.6;
+            if (score < bestScore) {
+              bestScore = score;
+              bestNext = cand.item;
+            }
           }
-        }
 
-        if (!bestNext) break;
-        pickedStops.push(bestNext);
-        usedTitles.add(getItemTitle(bestNext));
+          if (!bestNext) break;
+          pickedStops.push(bestNext);
+          usedTitles.add(getItemTitle(bestNext));
+        }
       }
     }
 
+    const singleStop = pickedStops.length === 1 ? pickedStops[0] : null;
+    const singleStopIsCircuit = singleStop ? isPrebuiltCircuit(singleStop) : false;
+    const circuitIntrinsicKm = singleStop ? extractCircuitDistanceKm(singleStop) : null;
+    const distToSingleStopKm =
+      singleStop && startLat !== null && startLon !== null
+        ? Math.round(haversineKm(startLat, startLon, singleStop.lat, singleStop.lon) * 10) / 10
+        : 0;
+
+    // Un circuit balisé situé loin du point de départ est traité comme un "Circuit sur place" (et non un aller-retour de 64 km !)
+    const isRemoteCircuit =
+      singleStopIsCircuit && distToSingleStopKm > (mode === "velo" ? 8 : 3);
+
     let routeKm: number = effectiveBudgetKm;
-    if (pickedStops.length >= 1 && startLat !== null && startLon !== null) {
+    if (isRemoteCircuit) {
+      routeKm = circuitIntrinsicKm ?? (mode === "velo" ? 15.0 : 8.0);
+    } else if (pickedStops.length >= 1 && startLat !== null && startLon !== null) {
       const estimated = computeLoopKm(startLat, startLon, pickedStops, sinuosity);
       if (distPreset.km !== null) {
-        routeKm = Math.max(estimated, minTargetKm);
+        routeKm = Math.min(hardMaxKm, Math.max(estimated, minTargetKm));
       } else if (estimated >= (mode === "velo" ? 4.0 : 0.8)) {
-        routeKm = estimated;
+        routeKm = Math.min(hardMaxKm, estimated);
       }
     }
 
@@ -810,26 +883,30 @@ export default function WalkGenerator({
     const basePausePerStop =
       durPreset.minutes <= 45 ? 5 : durPreset.minutes <= 120 ? 12 : 22;
     const adaptivePauseMinutes =
-      pickedStops.length > 0
+      pickedStops.length > 0 && !isRemoteCircuit
         ? Math.max(
             pickedStops.length * basePausePerStop,
             Math.round(remainingTimeForVisits * 0.85)
           )
         : 0;
 
-    const computedMinutes =
-      distPreset.km === null
-        ? durPreset.minutes
-        : Math.max(
-            20,
-            Math.min(
-              Math.round(durPreset.minutes * 1.1),
-              travelMinutes + adaptivePauseMinutes
-            )
-          );
+    const computedMinutes = isRemoteCircuit
+      ? Math.max(25, travelMinutes + 10)
+      : distPreset.km === null
+      ? durPreset.minutes
+      : Math.max(
+          20,
+          Math.min(
+            Math.round(durPreset.minutes * 1.1),
+            travelMinutes + adaptivePauseMinutes
+          )
+        );
 
-    const loopType: "Boucle" | "Aller-retour" =
-      pickedStops.length <= 1 ? "Aller-retour" : "Boucle";
+    const loopType: "Boucle" | "Aller-retour" | "Circuit sur place" = isRemoteCircuit
+      ? "Circuit sur place"
+      : pickedStops.length <= 1
+      ? "Aller-retour"
+      : "Boucle";
 
     const cleanOrigin = origin.trim() || "Amiens";
     const firstTitle = pickedStops[0] ? getItemTitle(pickedStops[0]) : "";
@@ -838,9 +915,13 @@ export default function WalkGenerator({
 
     const modePrefix =
       mode === "velo"
-        ? loopType === "Boucle"
+        ? loopType === "Circuit sur place"
+          ? "Circuit vélo"
+          : loopType === "Boucle"
           ? "Boucle vélo"
           : "Sortie vélo"
+        : loopType === "Circuit sur place"
+        ? "Circuit pédestre"
         : loopType === "Boucle"
         ? "Boucle pédestre"
         : "Balade pédestre";
@@ -851,7 +932,6 @@ export default function WalkGenerator({
           }`
         : `${amb.label} ${mode === "velo" ? "à vélo" : "à pied"} autour de ${cleanOrigin}`;
 
-    // Utilisation du nom + commune pour chaque étape afin que Google Maps affiche les bons lieux
     const travelMode = mode === "velo" ? "bicycling" : "walking";
     let mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
       `${mode === "velo" ? "itinéraire vélo" : "balade à pied"} ${cleanOrigin}`
@@ -864,34 +944,48 @@ export default function WalkGenerator({
         return `${stopName}${stopCommune}`;
       };
 
-      const startQuery = gpsCoords
-        ? `${gpsCoords.lat},${gpsCoords.lon}`
-        : cleanOrigin.toLowerCase().includes("france")
-        ? cleanOrigin
-        : `${cleanOrigin}, France`;
+      if (isRemoteCircuit && singleStop) {
+        mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+          formatStopQuery(singleStop)
+        )}`;
+      } else {
+        const startQuery = gpsCoords
+          ? `${gpsCoords.lat},${gpsCoords.lon}`
+          : cleanOrigin.toLowerCase().includes("france")
+          ? cleanOrigin
+          : `${cleanOrigin}, France`;
 
-      const originParam = encodeURIComponent(startQuery);
-      const destinationParam =
-        loopType === "Boucle"
-          ? encodeURIComponent(startQuery)
-          : encodeURIComponent(formatStopQuery(pickedStops[pickedStops.length - 1]));
+        const originParam = encodeURIComponent(startQuery);
+        const destinationParam =
+          loopType === "Boucle"
+            ? encodeURIComponent(startQuery)
+            : encodeURIComponent(formatStopQuery(pickedStops[pickedStops.length - 1]));
 
-      const waypointsList =
-        loopType === "Boucle" ? pickedStops : pickedStops.slice(0, -1);
-      const waypointsParam =
-        waypointsList.length > 0
-          ? `&waypoints=${waypointsList
-              .map((s) => encodeURIComponent(formatStopQuery(s)))
-              .join("%7C")}`
-          : "";
+        const waypointsList =
+          loopType === "Boucle" ? pickedStops : pickedStops.slice(0, -1);
+        const waypointsParam =
+          waypointsList.length > 0
+            ? `&waypoints=${waypointsList
+                .map((s) => encodeURIComponent(formatStopQuery(s)))
+                .join("%7C")}`
+            : "";
 
-      mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${originParam}&destination=${destinationParam}${waypointsParam}&travelmode=${travelMode}`;
+        mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${originParam}&destination=${destinationParam}${waypointsParam}&travelmode=${travelMode}`;
+      }
     }
 
     const modeAdj = mode === "velo" ? "à vélo" : "pédestre";
     const durationText = formatDurationLabel(computedMinutes);
     const summary =
-      pickedStops.length > 0
+      isRemoteCircuit && singleStop
+        ? `Circuit balisé ${modeAdj} d'environ ${routeKm
+            .toString()
+            .replace(".", ",")} km (${durationText.replace(/^~/, "")}) au départ de ${
+            singleStop.commune || "son point de départ"
+          } (situé à environ ${distToSingleStopKm
+            .toString()
+            .replace(".", ",")} km de ${cleanOrigin}). ${amb.hint}`
+        : pickedStops.length > 0
         ? `${loopType} ${modeAdj} d'environ ${durationText.replace(/^~/, "")} (${routeKm
             .toString()
             .replace(".", ",")} km) au départ de ${cleanOrigin}, reliant ${pickedStops.length} point${
