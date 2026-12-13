@@ -729,6 +729,15 @@ export default function WalkGenerator({
         : items.filter((it) => getEffectiveModes(it).length > 0);
 
     const allModeCandidates = sourceItems
+      .filter((it) => {
+        if (isPrebuiltCircuit(it)) {
+          const intrinsicKm = extractCircuitDistanceKm(it);
+          if (intrinsicKm !== null && intrinsicKm > hardMaxKm) {
+            return false;
+          }
+        }
+        return true;
+      })
       .map((it) => {
         const distFromStart =
           startLat !== null && startLon !== null
@@ -791,7 +800,6 @@ export default function WalkGenerator({
       );
     }
     if (reachablePool.length === 0) {
-      // Garde les 5 plus proches du secteur plutôt que de sauter à l'autre bout du département
       reachablePool = [...baseCandidates]
         .sort((a, b) => a.distFromStart - b.distFromStart)
         .slice(0, 5);
@@ -812,7 +820,6 @@ export default function WalkGenerator({
 
       const usedTitles = new Set<string>([getItemTitle(firstStop)]);
 
-      // Si la première étape est déjà un circuit/itinéraire balisé complet, inutile d'en empiler d'autres
       if (!isPrebuiltCircuit(firstStop)) {
         while (pickedStops.length < desiredStopsCount) {
           const lastStop = pickedStops[pickedStops.length - 1];
@@ -862,13 +869,14 @@ export default function WalkGenerator({
         ? Math.round(haversineKm(startLat, startLon, singleStop.lat, singleStop.lon) * 10) / 10
         : 0;
 
-    // Un circuit balisé situé loin du point de départ est traité comme un "Circuit sur place" (et non un aller-retour de 64 km !)
     const isRemoteCircuit =
-      singleStopIsCircuit && distToSingleStopKm > (mode === "velo" ? 8 : 3);
+      singleStopIsCircuit &&
+      distToSingleStopKm > (mode === "velo" ? 8 : 3) &&
+      (circuitIntrinsicKm === null || circuitIntrinsicKm <= hardMaxKm);
 
     let routeKm: number = effectiveBudgetKm;
     if (isRemoteCircuit) {
-      routeKm = circuitIntrinsicKm ?? (mode === "velo" ? 15.0 : 8.0);
+      routeKm = circuitIntrinsicKm ?? Math.min(effectiveBudgetKm, mode === "velo" ? 15.0 : 8.0);
     } else if (pickedStops.length >= 1 && startLat !== null && startLon !== null) {
       const estimated = computeLoopKm(startLat, startLon, pickedStops, sinuosity);
       if (distPreset.km !== null) {
@@ -891,7 +899,7 @@ export default function WalkGenerator({
         : 0;
 
     const computedMinutes = isRemoteCircuit
-      ? Math.max(25, travelMinutes + 10)
+      ? Math.min(durPreset.minutes, Math.max(20, travelMinutes + 8))
       : distPreset.km === null
       ? durPreset.minutes
       : Math.max(
