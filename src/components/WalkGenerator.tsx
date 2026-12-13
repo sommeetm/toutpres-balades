@@ -925,7 +925,6 @@ export default function WalkGenerator({
 
     const cleanOrigin = origin.trim() || initialCommune || "Départ";
 
-    // Vérifie si un circuit/boucle du JSON avec sa propre distanceKm correspond au secteur
     const prebuiltCircuitsInPool = reachablePool.filter(
       (entry) => entry.intrinsicKm !== null && entry.intrinsicKm > 0
     );
@@ -1033,7 +1032,6 @@ export default function WalkGenerator({
       };
     }
 
-    // Sinon : assemblage dynamique d'une boucle multi-étapes à partir des points d'intérêt
     const desiredStopsCount = Math.min(reachablePool.length, durPreset.targetStops);
 
     const minTargetKm =
@@ -1548,7 +1546,7 @@ export default function WalkGenerator({
 
           <div className="rounded-card bg-sable border border-line p-4 sm:p-5 space-y-4">
             <div className="flex items-start justify-between gap-2 flex-wrap">
-              <h3 className="font-display text-card font-extrabold text-ink flex items-center gap-2">
+              <h3 className="font-display text-card font-extrabold text-ink flex items-center gap-2 break-words">
                 {currentIdea.mode === "velo" ? (
                   <Bike className="w-5 h-5 text-amber-ink shrink-0" aria-hidden />
                 ) : (
@@ -1562,7 +1560,7 @@ export default function WalkGenerator({
               </span>
             </div>
 
-            <p className="text-body text-ink-soft leading-relaxed">
+            <p className="text-body text-ink-soft leading-relaxed break-words">
               {currentIdea.summary}
             </p>
 
@@ -1572,11 +1570,11 @@ export default function WalkGenerator({
                   Détail du parcours (du départ jusqu&apos;au retour) :
                 </p>
                 <div className="rounded-control bg-surface border border-line divide-y divide-line">
-                  <div className="px-3.5 py-2.5 flex items-center justify-between gap-2 text-small">
-                    <span className="font-display font-bold text-primary">
+                  <div className="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 text-small">
+                    <span className="font-display font-bold text-primary break-words">
                       Départ : {currentIdea.startLabel}
                     </span>
-                    <span className="text-[12px] font-semibold text-ink-soft">
+                    <span className="text-[12px] font-semibold text-ink-soft shrink-0">
                       0 km • 0 min
                     </span>
                   </div>
@@ -1584,13 +1582,13 @@ export default function WalkGenerator({
                   {currentIdea.legs.map((leg, idx) => (
                     <div
                       key={leg.id}
-                      className="px-3.5 py-2.5 flex items-center justify-between gap-3 text-small"
+                      className="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-small"
                     >
-                      <div className="min-w-0">
-                        <p className="font-display font-bold text-ink truncate">
+                      <div className="min-w-0 flex-1">
+                        <p className="font-display font-bold text-ink break-words">
                           {idx + 1}. {leg.fromLabel} → {leg.toLabel}
                         </p>
-                        <p className="text-[12px] text-ink-soft">
+                        <p className="text-[12px] text-ink-soft break-words">
                           {leg.kind === "circuit"
                             ? `Boucle officielle (${leg.distanceKm.toString().replace(".", ",")} km)${
                                 leg.traceApproximatif ? " • tracé approximatif" : ""
@@ -1602,7 +1600,7 @@ export default function WalkGenerator({
                             : "Étape intermédiaire"}
                         </p>
                       </div>
-                      <span className="shrink-0 px-2.5 py-1 rounded-full bg-sable text-[12px] font-display font-bold text-ink">
+                      <span className="self-start sm:self-center shrink-0 px-2.5 py-1 rounded-full bg-sable text-[12px] font-display font-bold text-ink">
                         {leg.distanceKm.toString().replace(".", ",")} km • ~{leg.durationMinutes} min
                       </span>
                     </div>
@@ -1626,15 +1624,15 @@ export default function WalkGenerator({
                         key={`${stopTitle}-${idx}`}
                         className="rounded-control bg-surface border border-line p-3 flex items-start justify-between gap-2.5"
                       >
-                        <div className="flex items-start gap-2.5 min-w-0">
+                        <div className="flex items-start gap-2.5 min-w-0 flex-1">
                           <span className="w-6 h-6 rounded-full bg-primary text-white text-[12px] font-display font-extrabold flex items-center justify-center shrink-0 mt-0.5">
                             {idx + 1}
                           </span>
-                          <div className="min-w-0">
-                            <p className="text-small font-display font-bold text-ink leading-snug">
+                          <div className="min-w-0 flex-1">
+                            <p className="text-small font-display font-bold text-ink break-words">
                               {stopTitle}
                             </p>
-                            <p className="text-[12px] text-ink-soft truncate">
+                            <p className="text-[12px] text-ink-soft break-words">
                               {stop.categorie} • {stop.commune}
                               {stopCircuitKm !== null
                                 ? ` • ${stopCircuitKm.toString().replace(".", ",")} km`
