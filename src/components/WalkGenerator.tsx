@@ -134,25 +134,25 @@ const DIFFICULTY_PRESETS: readonly DifficultyPresetOption[] = [
     id: "all",
     label: "Tous niveaux",
     shortLabel: "Tous",
-    hint: "Critère indépendant : n'impose pas de filtre sur le dénivelé.",
+    hint: "Critère indépendant : n'impose pas de filtre sur le niveau.",
   },
   {
     id: "facile",
     label: "Facile",
     shortLabel: "Facile",
-    hint: "Dénivelé positif (D+) faible ou parcours peu pentu.",
+    hint: "Dénivelé positif (D+) faible ou distance courte / modérée.",
   },
   {
     id: "modere",
     label: "Modéré",
     shortLabel: "Modéré",
-    hint: "Dénivelé positif (D+) intermédiaire.",
+    hint: "Dénivelé positif (D+) intermédiaire ou distance moyenne.",
   },
   {
     id: "soutenu",
     label: "Soutenu",
     shortLabel: "Soutenu",
-    hint: "Dénivelé positif (D+) plus marqué.",
+    hint: "Dénivelé positif (D+) marqué ou distance longue.",
   },
 ];
 
@@ -533,8 +533,15 @@ function getItemTitle(item: LieuOuBalade): string {
   return String(ext.titre || ext.title || ext.name || "Lieu à découvrir").trim();
 }
 
-function extractElevationGainM(item: LieuOuBalade): number | null {
+/**
+ * Récupère le D+ mesuré d'une fiche uniquement si :
+ * - ce n'est pas un tracé approximatif (`traceApproximatif !== true`)
+ * - le D+ est un nombre fini >= 0 (et non null)
+ */
+function extractMeasuredElevationGainM(item: LieuOuBalade): number | null {
   const ext = item as BaladeJsonExtension;
+  if (ext.traceApproximatif) return null;
+
   const candidates = [
     ext.denivelePositifM,
     ext.dplus,
@@ -549,6 +556,37 @@ function extractElevationGainM(item: LieuOuBalade): number | null {
   return null;
 }
 
+function classifyFromMetrics(
+  dplus: number | null,
+  distanceKm: number | null,
+  mode: ModePratique
+): Exclude<DifficultyLevelId, "all"> {
+  const isVelo = mode === "velo";
+  if (dplus !== null) {
+    if (isVelo) {
+      if (dplus >= 550 || (distanceKm ?? 0) >= 45) return "soutenu";
+      if (dplus >= 200 || (distanceKm ?? 0) >= 20) return "modere";
+      return "facile";
+    }
+    if (dplus >= 350 || (distanceKm ?? 0) >= 15) return "soutenu";
+    if (dplus >= 120 || (distanceKm ?? 0) >= 6) return "modere";
+    return "facile";
+  }
+
+  if (distanceKm !== null && Number.isFinite(distanceKm)) {
+    if (isVelo) {
+      if (distanceKm >= 40) return "soutenu";
+      if (distanceKm >= 18) return "modere";
+      return "facile";
+    }
+    if (distanceKm >= 14) return "soutenu";
+    if (distanceKm >= 6) return "modere";
+    return "facile";
+  }
+
+  return "facile";
+}
+
 function getItemDifficultyLevel(
   item: LieuOuBalade,
   mode: ModePratique
@@ -559,34 +597,34 @@ function getItemDifficultyLevel(
   if (rawDiff === "modere") return "modere";
   if (rawDiff === "soutenu") return "soutenu";
 
-  const dplus = extractElevationGainM(item);
-  if (dplus !== null) {
-    if (mode === "velo") {
-      if (dplus >= 550) return "soutenu";
-      if (dplus >= 200) return "modere";
-      return "facile";
-    }
-    if (dplus >= 350) return "soutenu";
-    if (dplus >= 120) return "modere";
-    return "facile";
-  }
-
-  return "facile";
+  const dplus = extractMeasuredElevationGainM(item);
+  const distKm = extractCircuitDistanceKm(item);
+  return classifyFromMetrics(dplus, distKm, mode);
 }
 
-function evaluateElevationDifficulty(params: {
+function difficultyLabelFromId(
+  id: Exclude<DifficultyLevelId, "all">
+): string {
+  if (id === "facile") return "Facile";
+  if (id === "modere") return "Modéré";
+  return "Soutenu";
+}
+
+function evaluateRouteDifficulty(params: {
   mode: ModePratique;
   stops: LieuOuBalade[];
+  totalDistanceKm: number;
+  isCircuit?: boolean;
 }): {
   difficultyId: Exclude<DifficultyLevelId, "all">;
   difficultyLabel: string;
   elevationGainM: number | null;
   difficultyReason: string;
 } {
-  const { mode, stops } = params;
+  const { mode, stops, totalDistanceKm, isCircuit = false } = params;
 
   const measuredValues = stops
-    .map(extractElevationGainM)
+    .map(extractMeasuredElevationGainM)
     .filter((v): v is number => v !== null);
 
   const elevationGainM =
@@ -594,33 +632,41 @@ function evaluateElevationDifficulty(params: {
       ? measuredValues.reduce((sum, v) => sum + v, 0)
       : null;
 
-  let difficultyId: Exclude<DifficultyLevelId, "all"> = "facile";
+  const hasAnyApprox = stops.some(
+    (s) => Boolean((s as BaladeJsonExtension).traceApproximatif)
+  );
 
-  if (elevationGainM !== null) {
-    if (mode === "velo") {
-      if (elevationGainM >= 550) difficultyId = "soutenu";
-      else if (elevationGainM >= 200) difficultyId = "modere";
+  // Si c'est une boucle issue du JSON, on privilégie d'abord la difficulté fournie par la source
+  let difficultyId: Exclude<DifficultyLevelId, "all"> = "facile";
+  if (isCircuit && stops.length === 1) {
+    const ext = stops[0] as BaladeJsonExtension;
+    const rawDiff = normalizeStr(String(ext.difficulte || ""));
+    if (rawDiff === "facile" || rawDiff === "modere" || rawDiff === "soutenu") {
+      difficultyId = rawDiff;
     } else {
-      if (elevationGainM >= 350) difficultyId = "soutenu";
-      else if (elevationGainM >= 120) difficultyId = "modere";
+      difficultyId = classifyFromMetrics(elevationGainM, totalDistanceKm, mode);
     }
+  } else if (elevationGainM !== null) {
+    difficultyId = classifyFromMetrics(elevationGainM, totalDistanceKm, mode);
   } else if (stops.length > 0) {
     const levels = stops.map((s) => getItemDifficultyLevel(s, mode));
     if (levels.includes("soutenu")) difficultyId = "soutenu";
     else if (levels.includes("modere")) difficultyId = "modere";
+    else difficultyId = classifyFromMetrics(null, totalDistanceKm, mode);
+  } else {
+    difficultyId = classifyFromMetrics(null, totalDistanceKm, mode);
   }
 
-  const difficultyLabel =
-    difficultyId === "facile"
-      ? "Facile"
-      : difficultyId === "modere"
-      ? "Modéré"
-      : "Soutenu";
+  const difficultyLabel = difficultyLabelFromId(difficultyId);
 
-  const difficultyReason =
-    elevationGainM !== null
-      ? `Dénivelé positif (D+) : +${elevationGainM} m (critère indépendant).`
-      : `Dénivelé positif (D+) non renseigné dans la source — niveau ${difficultyLabel.toLowerCase()} (critère indépendant).`;
+  let difficultyReason: string;
+  if (elevationGainM !== null) {
+    difficultyReason = `Dénivelé positif (D+) mesuré : +${elevationGainM} m (niveau ${difficultyLabel.toLowerCase()}).`;
+  } else if (hasAnyApprox) {
+    difficultyReason = `Dénivelé non calculé (tracé indicatif) — niveau ${difficultyLabel.toLowerCase()} appuyé sur la difficulté / distance de la fiche.`;
+  } else {
+    difficultyReason = `Dénivelé positif (D+) indisponible — niveau ${difficultyLabel.toLowerCase()} appuyé sur la difficulté / distance de la fiche.`;
+  }
 
   return {
     difficultyId,
@@ -1267,11 +1313,7 @@ export default function WalkGenerator({
       if (!fitsDistance || !fitsTime) return false;
 
       if (difficultyId !== "all") {
-        const evalDiff = evaluateElevationDifficulty({
-          mode,
-          stops: [entry.item],
-        });
-        return evalDiff.difficultyId === difficultyId;
+        return getItemDifficultyLevel(entry.item, mode) === difficultyId;
       }
 
       return true;
@@ -1382,15 +1424,17 @@ export default function WalkGenerator({
         `${circuitItem.lat},${circuitItem.lon}`
       )}&travelmode=${travelMode}`;
 
-      const diffEval = evaluateElevationDifficulty({
+      const diffEval = evaluateRouteDifficulty({
         mode,
         stops: [circuitItem],
+        totalDistanceKm: totalKm,
+        isCircuit: true,
       });
 
       const approxNote = circuitItem.traceApproximatif
-        ? " (tracé GPX approximatif)"
+        ? " (tracé indicatif)"
         : "";
-      const summary = `${circuitTitle} — boucle officielle de ${circuitKm
+      const summary = `${circuitTitle} — boucle de ${circuitKm
         .toString()
         .replace(".", ",")} km${approxNote} au départ de ${circuitStartCommune}${
         needsApproach
@@ -1478,9 +1522,11 @@ export default function WalkGenerator({
             continue;
 
           if (difficultyId !== "all") {
-            const evalDiff = evaluateElevationDifficulty({
+            const evalDiff = evaluateRouteDifficulty({
               mode,
               stops: trialStops,
+              totalDistanceKm: trialLoopKm,
+              isCircuit: false,
             });
             if (evalDiff.difficultyId !== difficultyId) continue;
           }
@@ -1588,9 +1634,11 @@ export default function WalkGenerator({
     const loopType: "Boucle" | "Aller-retour" =
       pickedStops.length <= 1 ? "Aller-retour" : "Boucle";
 
-    const diffEval = evaluateElevationDifficulty({
+    const diffEval = evaluateRouteDifficulty({
       mode,
       stops: pickedStops,
+      totalDistanceKm: routeKm,
+      isCircuit: false,
     });
 
     const firstTitle = pickedStops[0] ? getItemTitle(pickedStops[0]) : "";
@@ -1800,7 +1848,7 @@ export default function WalkGenerator({
                 <span>Composer une balade sur mesure</span>
               </h2>
               <p className="text-small text-ink-soft mt-1">
-                Choisis ton mode de déplacement, ton départ, ton temps, ta distance et ton niveau de difficulté (dénivelé) : chaque critère agit indépendamment.
+                Choisis ton mode de déplacement, ton départ, ton temps, ta distance et ton niveau : chaque critère agit indépendamment.
               </p>
             </div>
             <button
@@ -2015,7 +2063,7 @@ export default function WalkGenerator({
               </div>
             </div>
 
-            {/* Jauge Niveau de difficulté (dénivelé) */}
+            {/* Jauge Niveau de difficulté */}
             <div className="rounded-control bg-sable border border-line p-3.5 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <label
@@ -2023,7 +2071,7 @@ export default function WalkGenerator({
                   className="text-small font-display font-bold text-ink flex items-center gap-1.5"
                 >
                   <Gauge className="w-4 h-4 text-balades shrink-0" aria-hidden />
-                  <span>Niveau de difficulté (dénivelé)</span>
+                  <span>Niveau de difficulté</span>
                 </label>
                 <span className="px-3 py-1 rounded-full bg-balades-tint text-balades text-small font-display font-extrabold shadow-xs">
                   {activeDifficultyPreset.label}
@@ -2157,11 +2205,11 @@ export default function WalkGenerator({
                         </p>
                         <p className="text-[12px] text-ink-soft break-words">
                           {leg.kind === "circuit"
-                            ? `Boucle officielle (${leg.distanceKm
+                            ? `Boucle (${leg.distanceKm
                                 .toString()
                                 .replace(".", ",")} km)${
                                 leg.traceApproximatif
-                                  ? " • tracé approximatif"
+                                  ? " • tracé indicatif"
                                   : ""
                               }`
                             : leg.kind === "return"
