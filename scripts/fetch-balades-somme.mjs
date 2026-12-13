@@ -83,6 +83,20 @@ function km(a, b) {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
+function traceLengthKm(segs = []) {
+  let total = 0;
+  for (const seg of arr(segs)) {
+    for (let i = 1; i < seg.length; i++) {
+      const a = seg[i - 1], b = seg[i];
+      if (Array.isArray(a) && Array.isArray(b) && a.length >= 2 && b.length >= 2) {
+        const d = km({ lon: a[0], lat: a[1] }, { lon: b[0], lat: b[1] });
+        if (Number.isFinite(d)) total += d;
+      }
+    }
+  }
+  return total;
+}
+
 async function writeAtomic(file, content) {
   await mkdir(path.dirname(file), { recursive: true });
   const tmp = `${file}.${process.pid}.tmp`;
@@ -894,7 +908,18 @@ async function main() {
   const output = items.map((c) => {
     const id = makeId(c.titre, c.key);
     const long = clean(c.long || c.short);
-    const fallbackText = `${c.categorie} à ${c.commune.replace(/ \(.*/, '')}${c.longueurKm ? `, environ ${Math.round(c.longueurKm)} km` : ''}.`;
+    const computedTraceKm = c.route ? traceLengthKm(c.trace?.segs) : 0;
+    const rawRouteKm = c.route
+      ? (typeof c.longueurKm === 'number' && Number.isFinite(c.longueurKm) && c.longueurKm > 0
+        ? c.longueurKm
+        : computedTraceKm > 0
+          ? computedTraceKm
+          : null)
+      : null;
+    const distanceKm = rawRouteKm !== null ? Number(rawRouteKm.toFixed(1)) : null;
+    const distFromRefKm = Number(km(REF, c).toFixed(1));
+
+    const fallbackText = `${c.categorie} à ${c.commune.replace(/ \(.*/, '')}${distanceKm ? `, environ ${Math.round(distanceKm)} km` : ''}.`;
     const description = summarize(clean(c.short) || fallbackText);
     const { pratique, modes } = inferPratique(c);
     let image = c.route ? null : c.image;
@@ -907,7 +932,8 @@ async function main() {
       id, titre: c.titre, type: BALADE.has(c.categorie) ? 'balade' : 'patrimoine', categorie: c.categorie,
       pratique, modes,
       commune: c.commune, lat: Number(c.lat.toFixed(5)), lon: Number(c.lon.toFixed(5)),
-      distanceKm: Number(km(REF, c).toFixed(1)),
+      distanceKm,
+      distanceDepuisRefKm: distFromRefKm,
       description,
       ...(long.length > description.length ? { descriptionDetaillee: long } : {}),
       image,
