@@ -21,7 +21,9 @@ export interface RouteLegDetail {
   toLabel: string;
   distanceKm: number;
   durationMinutes: number;
-  kind: "approach" | "stop" | "return";
+  kind: "approach" | "stop" | "circuit" | "return";
+  isCircuitDistance?: boolean;
+  traceApproximatif?: boolean;
 }
 
 export interface WalkIdea {
@@ -37,14 +39,32 @@ export interface WalkIdea {
   stops: LieuOuBalade[];
   legs: RouteLegDetail[];
   mapsUrl: string;
+  gpxUrl?: string;
   paceWarning?: string;
 }
 
 interface WalkGeneratorProps {
-  items: LieuOuBalade[];
+  items?: LieuOuBalade[];
   communes?: string[];
   defaultCommune?: string;
+  dataUrl?: string;
 }
+
+type BaladeJsonExtension = LieuOuBalade & {
+  id?: string;
+  titre?: string;
+  title?: string;
+  name?: string;
+  type?: string;
+  distance_km?: number;
+  distanceKm?: number | null;
+  distance?: number | string;
+  longueur?: number | string;
+  gpx?: string;
+  image?: string;
+  traceApproximatif?: boolean;
+  source?: string;
+};
 
 type DurationPresetId =
   | "30"
@@ -80,6 +100,8 @@ interface DistancePresetOption {
   maxKm: number | null;
   minDurationId: DurationPresetId;
 }
+
+const DEFAULT_DATA_URL = "/data/balades-patrimoine-somme.json";
 
 const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = {
   pedestre: [
@@ -405,6 +427,20 @@ const AMBIANCES = [
   },
 ] as const;
 
+function extractJsonItems(payload: unknown): LieuOuBalade[] {
+  if (Array.isArray(payload)) {
+    return payload as LieuOuBalade[];
+  }
+  if (
+    payload !== null &&
+    typeof payload === "object" &&
+    Array.isArray((payload as { items?: unknown }).items)
+  ) {
+    return (payload as { items: LieuOuBalade[] }).items;
+  }
+  return [];
+}
+
 function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const toRad = (deg: number) => (deg * Math.PI) / 180;
   const dLat = toRad(lat2 - lat1);
@@ -440,35 +476,21 @@ function formatDurationLabel(minutes: number): string {
 }
 
 function getItemTitle(item: LieuOuBalade): string {
-  const ext = item as LieuOuBalade & {
-    titre?: string;
-    title?: string;
-    name?: string;
-  };
+  const ext = item as BaladeJsonExtension;
   return String(ext.titre || ext.title || ext.name || "Lieu à découvrir").trim();
 }
 
-function isPrebuiltCircuit(item: LieuOuBalade): boolean {
-  const cat = normalizeStr(item.categorie || "");
-  return (
-    cat.includes("itineraire") ||
-    cat.includes("sentier") ||
-    cat.includes("randonnee") ||
-    cat.includes("voie verte") ||
-    cat.includes("veloroute")
-  );
-}
-
 function extractCircuitDistanceKm(item: LieuOuBalade): number | null {
-  const ext = item as LieuOuBalade & {
-    distance_km?: number;
-    distanceKm?: number;
-    distance?: number | string;
-    longueur?: number | string;
-  };
-  if (typeof ext.distance_km === "number" && ext.distance_km > 0) return ext.distance_km;
-  if (typeof ext.distanceKm === "number" && ext.distanceKm > 0) return ext.distanceKm;
-  if (typeof ext.distance === "number" && ext.distance > 0) return ext.distance;
+  const ext = item as BaladeJsonExtension;
+  if (typeof ext.distanceKm === "number" && Number.isFinite(ext.distanceKm) && ext.distanceKm > 0) {
+    return ext.distanceKm;
+  }
+  if (typeof ext.distance_km === "number" && Number.isFinite(ext.distance_km) && ext.distance_km > 0) {
+    return ext.distance_km;
+  }
+  if (typeof ext.distance === "number" && Number.isFinite(ext.distance) && ext.distance > 0) {
+    return ext.distance;
+  }
 
   const rawText = `${ext.distance || ""} ${ext.longueur || ""} ${getItemTitle(item)} ${
     item.description || ""
@@ -481,6 +503,25 @@ function extractCircuitDistanceKm(item: LieuOuBalade): number | null {
     }
   }
   return null;
+}
+
+function isPrebuiltCircuit(item: LieuOuBalade): boolean {
+  const ext = item as BaladeJsonExtension;
+  if (ext.type === "balade" && extractCircuitDistanceKm(item) !== null) {
+    return true;
+  }
+  if (typeof ext.gpx === "string" && ext.gpx.trim().length > 0) {
+    return true;
+  }
+  const cat = normalizeStr(item.categorie || "");
+  return (
+    cat.includes("itineraire") ||
+    cat.includes("sentier") ||
+    cat.includes("randonnee") ||
+    cat.includes("voie verte") ||
+    cat.includes("veloroute") ||
+    cat.includes("boucle")
+  );
 }
 
 function getEffectiveModes(item: LieuOuBalade): ModePratique[] {
@@ -526,10 +567,52 @@ function computeLoopKm(
 }
 
 export default function WalkGenerator({
-  items,
+  items: propItems,
   communes = [],
   defaultCommune = "",
+  dataUrl = DEFAULT_DATA_URL,
 }: WalkGeneratorProps) {
+  const [fetchedItems, setFetchedItems] = useState<LieuOuBalade[]>([]);
+  const [dataLoading, setDataLoading] = useState<boolean>(false);
+  const [dataError, setDataError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (Array.isArray(propItems) && propItems.length > 0) {
+      return;
+    }
+
+    const controller = new AbortController();
+
+    async function loadJsonData() {
+      try {
+        setDataLoading(true);
+        setDataError(null);
+        const response = await fetch(dataUrl, { signal: controller.signal });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+        const payload: unknown = await response.json();
+        setFetchedItems(extractJsonItems(payload));
+      } catch (err) {
+        if ((err as Error).name !== "AbortError") {
+          setDataError((err as Error).message || "Erreur de chargement du JSON");
+        }
+      } finally {
+        setDataLoading(false);
+      }
+    }
+
+    loadJsonData();
+    return () => controller.abort();
+  }, [propItems, dataUrl]);
+
+  const items = useMemo(() => {
+    if (Array.isArray(propItems) && propItems.length > 0) {
+      return propItems;
+    }
+    return fetchedItems;
+  }, [propItems, fetchedItems]);
+
   const availableCommunes = useMemo(() => {
     if (communes.length > 0) return communes;
     return Array.from(
@@ -546,7 +629,7 @@ export default function WalkGenerator({
     const amiensMatch = availableCommunes.find((c) =>
       normalizeStr(c).startsWith("amiens")
     );
-    return amiensMatch || "Amiens";
+    return amiensMatch || availableCommunes[0] || "";
   }, [defaultCommune, availableCommunes]);
 
   const [open, setOpen] = useState(false);
@@ -563,9 +646,7 @@ export default function WalkGenerator({
 
   useEffect(() => {
     if (!defaultCommune && !gpsCoords && initialCommune) {
-      setOrigin((prev) =>
-        prev === "Abbeville (80100)" || !prev ? initialCommune : prev
-      );
+      setOrigin((prev) => (!prev ? initialCommune : prev));
     }
   }, [defaultCommune, gpsCoords, initialCommune]);
 
@@ -599,6 +680,7 @@ export default function WalkGenerator({
         let nearestCommune = "";
         let minDist = Infinity;
         for (const it of items) {
+          if (typeof it.lat !== "number" || typeof it.lon !== "number") continue;
           const d = haversineKm(latitude, longitude, it.lat, it.lon);
           if (d < minDist && it.commune) {
             minDist = d;
@@ -702,10 +784,13 @@ export default function WalkGenerator({
         ? Math.min(distPreset.maxKm, maxTimeBudgetKm * 1.15)
         : maxTimeBudgetKm * 1.2;
 
-    // À vélo (16,5–18 km/h), on peut couvrir un rayon nettement plus grand qu'à pied
     const maxBirdRadiusKm = Math.max(
       mode === "velo" ? 6.5 : 1.5,
       Math.min(mode === "velo" ? 22 : 10, hardMaxKm / (2.0 * sinuosity))
+    );
+
+    const validGeoItems = items.filter(
+      (it) => typeof it.lat === "number" && typeof it.lon === "number"
     );
 
     let startLat: number | null = gpsCoords?.lat ?? null;
@@ -713,28 +798,29 @@ export default function WalkGenerator({
 
     if (startLat === null || startLon === null) {
       const normOrigin = normalizeStr(origin);
-      const matchingItems = items.filter((it) =>
-        normalizeStr(it.commune || "").includes(normOrigin)
-      );
+      const matchingItems = normOrigin
+        ? validGeoItems.filter((it) =>
+            normalizeStr(it.commune || "").includes(normOrigin)
+          )
+        : [];
       if (matchingItems.length > 0) {
         startLat =
           matchingItems.reduce((acc, it) => acc + it.lat, 0) / matchingItems.length;
         startLon =
           matchingItems.reduce((acc, it) => acc + it.lon, 0) / matchingItems.length;
-      } else if (items.length > 0) {
-        const amiensItem = items.find((it) =>
+      } else if (validGeoItems.length > 0) {
+        const amiensItem = validGeoItems.find((it) =>
           normalizeStr(it.commune || "").includes("amiens")
         );
-        startLat = amiensItem ? amiensItem.lat : items[0].lat;
-        startLon = amiensItem ? amiensItem.lon : items[0].lon;
+        startLat = amiensItem ? amiensItem.lat : validGeoItems[0].lat;
+        startLon = amiensItem ? amiensItem.lon : validGeoItems[0].lon;
       }
     }
 
-    // Priorité aux items compatibles avec le mode choisi, avec repli sur les autres points proches si besoin
-    const preferredModeItems = items.filter((it) =>
+    const preferredModeItems = validGeoItems.filter((it) =>
       getEffectiveModes(it).includes(mode)
     );
-    const fallbackModeItems = items.filter(
+    const fallbackModeItems = validGeoItems.filter(
       (it) => !getEffectiveModes(it).includes(mode)
     );
 
@@ -746,14 +832,18 @@ export default function WalkGenerator({
               ? haversineKm(startLat, startLon, it.lat, it.lon)
               : 0;
 
-          const roundTripBirdKm = distFromStart * 2 * sinuosity;
-          if (roundTripBirdKm > hardMaxKm) {
-            return false;
-          }
+          const intrinsicKm = isPrebuiltCircuit(it)
+            ? extractCircuitDistanceKm(it)
+            : null;
 
-          if (isPrebuiltCircuit(it)) {
-            const intrinsicKm = extractCircuitDistanceKm(it);
-            if (intrinsicKm !== null && intrinsicKm > hardMaxKm) {
+          if (intrinsicKm !== null) {
+            const approachRoundTripKm = distFromStart * 2 * sinuosity;
+            if (intrinsicKm + approachRoundTripKm > hardMaxKm * 1.15) {
+              return false;
+            }
+          } else {
+            const roundTripBirdKm = distFromStart * 2 * sinuosity;
+            if (roundTripBirdKm > hardMaxKm) {
               return false;
             }
           }
@@ -764,6 +854,9 @@ export default function WalkGenerator({
             startLat !== null && startLon !== null
               ? haversineKm(startLat, startLon, it.lat, it.lon)
               : 0;
+          const intrinsicKm = isPrebuiltCircuit(it)
+            ? extractCircuitDistanceKm(it)
+            : null;
           const label = getItemTitle(it);
           const normCat = normalizeStr(it.categorie || "");
           const normTitleAndCat = normalizeStr(`${it.categorie || ""} ${label}`);
@@ -790,6 +883,7 @@ export default function WalkGenerator({
           return {
             item: it,
             distFromStart,
+            intrinsicKm,
             matchesModeDirectly,
             matchesAmbiance,
           };
@@ -829,6 +923,117 @@ export default function WalkGenerator({
         .slice(0, 5);
     }
 
+    const cleanOrigin = origin.trim() || initialCommune || "Départ";
+
+    // Vérifie si un circuit/boucle du JSON avec sa propre distanceKm correspond au secteur
+    const prebuiltCircuitsInPool = reachablePool.filter(
+      (entry) => entry.intrinsicKm !== null && entry.intrinsicKm > 0
+    );
+
+    const selectedPrebuiltCircuit =
+      prebuiltCircuitsInPool.length > 0 &&
+      (amb.id === "itineraire" ||
+        amb.id === "all" ||
+        reachablePool[seed % reachablePool.length]?.intrinsicKm !== null)
+        ? prebuiltCircuitsInPool[seed % prebuiltCircuitsInPool.length]
+        : null;
+
+    if (selectedPrebuiltCircuit && selectedPrebuiltCircuit.intrinsicKm !== null) {
+      const circuitItem = selectedPrebuiltCircuit.item as BaladeJsonExtension;
+      const circuitKm = Math.round(selectedPrebuiltCircuit.intrinsicKm * 10) / 10;
+      const circuitTitle = getItemTitle(circuitItem);
+      const circuitStartCommune = circuitItem.commune || cleanOrigin;
+      const legs: RouteLegDetail[] = [];
+
+      const approachBirdKm = selectedPrebuiltCircuit.distFromStart;
+      const needsApproach = approachBirdKm > 0.8;
+
+      if (needsApproach) {
+        const approachKm = Math.max(
+          0.3,
+          Math.round(approachBirdKm * sinuosity * 10) / 10
+        );
+        const approachMin = Math.max(2, Math.round((approachKm / paceKmh) * 60));
+        legs.push({
+          id: `leg-approach-${circuitItem.id || circuitTitle}`,
+          label: "Rejoindre le départ de la boucle",
+          fromLabel: cleanOrigin,
+          toLabel: `${circuitTitle} (${circuitStartCommune})`,
+          distanceKm: approachKm,
+          durationMinutes: approachMin,
+          kind: "approach",
+        });
+      }
+
+      const circuitMinutes = Math.max(5, Math.round((circuitKm / paceKmh) * 60));
+      legs.push({
+        id: `leg-circuit-${circuitItem.id || circuitTitle}`,
+        label: "Parcours de la boucle",
+        fromLabel: circuitStartCommune,
+        toLabel: circuitTitle,
+        distanceKm: circuitKm,
+        durationMinutes: circuitMinutes,
+        kind: "circuit",
+        isCircuitDistance: true,
+        traceApproximatif: Boolean(circuitItem.traceApproximatif),
+      });
+
+      if (needsApproach) {
+        const returnKm = Math.max(
+          0.3,
+          Math.round(approachBirdKm * sinuosity * 10) / 10
+        );
+        const returnMin = Math.max(2, Math.round((returnKm / paceKmh) * 60));
+        legs.push({
+          id: `leg-return-${circuitItem.id || circuitTitle}`,
+          label: "Retour au point de départ",
+          fromLabel: circuitStartCommune,
+          toLabel: cleanOrigin,
+          distanceKm: returnKm,
+          durationMinutes: returnMin,
+          kind: "return",
+        });
+      }
+
+      const totalKm =
+        Math.round(legs.reduce((sum, l) => sum + l.distanceKm, 0) * 10) / 10;
+      const totalMinutes = legs.reduce((sum, l) => sum + l.durationMinutes, 0);
+      const travelMode = mode === "velo" ? "bicycling" : "walking";
+      const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(
+        gpsCoords ? `${gpsCoords.lat},${gpsCoords.lon}` : `${cleanOrigin}, France`
+      )}&destination=${encodeURIComponent(
+        `${circuitItem.lat},${circuitItem.lon}`
+      )}&travelmode=${travelMode}`;
+
+      const approxNote = circuitItem.traceApproximatif
+        ? " (tracé GPX approximatif)"
+        : "";
+      const summary = `${circuitTitle} — boucle officielle de ${circuitKm
+        .toString()
+        .replace(".", ",")} km${approxNote} au départ de ${circuitStartCommune}${
+        needsApproach
+          ? ` (${totalKm.toString().replace(".", ",")} km aller-retour inclus depuis ${cleanOrigin})`
+          : ""
+      }, soit environ ${formatDurationLabel(totalMinutes).replace(/^~/, "")}.`;
+
+      return {
+        id: `walk-circuit-${circuitItem.id || circuitTitle}-${seed}`,
+        mode,
+        title: circuitTitle,
+        startLabel: cleanOrigin,
+        distanceKm: totalKm,
+        durationMinutes: totalMinutes,
+        loopType: "Boucle",
+        ambiance: amb.label,
+        summary,
+        stops: [circuitItem],
+        legs,
+        mapsUrl,
+        gpxUrl: typeof circuitItem.gpx === "string" ? circuitItem.gpx : undefined,
+      };
+    }
+
+    // Sinon : assemblage dynamique d'une boucle multi-étapes à partir des points d'intérêt
     const desiredStopsCount = Math.min(reachablePool.length, durPreset.targetStops);
 
     const minTargetKm =
@@ -882,7 +1087,6 @@ export default function WalkGenerator({
       }
     }
 
-    const cleanOrigin = origin.trim() || "Amiens";
     const legs: RouteLegDetail[] = [];
 
     if (pickedStops.length > 0 && startLat !== null && startLon !== null) {
@@ -1054,6 +1258,7 @@ export default function WalkGenerator({
     items,
     mode,
     origin,
+    initialCommune,
     gpsCoords,
     durationId,
     distanceId,
@@ -1086,7 +1291,7 @@ export default function WalkGenerator({
                 <span>Composer une balade sur mesure</span>
               </h2>
               <p className="text-small text-ink-soft mt-1">
-                Choisis ton mode de déplacement, ton départ et ton temps : on assemble un parcours avec les sites naturels et le patrimoine du coin.
+                Choisis ton mode de déplacement, ton départ et ton temps : on assemble un parcours avec les sites naturels, boucles officielles et le patrimoine du coin.
               </p>
             </div>
             <button
@@ -1097,6 +1302,17 @@ export default function WalkGenerator({
               Fermer
             </button>
           </div>
+
+          {dataLoading && (
+            <p className="text-small text-ink-soft">
+              Chargement des itinéraires et distances depuis {dataUrl}…
+            </p>
+          )}
+          {dataError && (
+            <p className="text-small font-semibold text-danger">
+              Impossible de charger {dataUrl} : {dataError}
+            </p>
+          )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
             <div className="space-y-1.5">
@@ -1158,7 +1374,7 @@ export default function WalkGenerator({
                     setGpsCoords(null);
                     setOrigin(e.target.value);
                   }}
-                  placeholder="Ex : Amiens, Saint-Valery-sur-Somme, Corbie..."
+                  placeholder="Choisir ou saisir une commune..."
                   className="min-h-12 flex-1 min-w-0 px-3.5 py-2.5 rounded-control bg-sable border border-line text-body text-ink focus:outline-none focus:border-primary"
                 />
                 <button
@@ -1375,7 +1591,11 @@ export default function WalkGenerator({
                           {idx + 1}. {leg.fromLabel} → {leg.toLabel}
                         </p>
                         <p className="text-[12px] text-ink-soft">
-                          {leg.kind === "return"
+                          {leg.kind === "circuit"
+                            ? `Boucle officielle (${leg.distanceKm.toString().replace(".", ",")} km)${
+                                leg.traceApproximatif ? " • tracé approximatif" : ""
+                              }`
+                            : leg.kind === "return"
                             ? "Retour au point de départ"
                             : leg.kind === "approach"
                             ? "Trajet d'approche depuis le départ"
@@ -1400,6 +1620,7 @@ export default function WalkGenerator({
                   {currentIdea.stops.map((stop, idx) => {
                     const stopTitle = getItemTitle(stop);
                     const stopModes = getEffectiveModes(stop);
+                    const stopCircuitKm = extractCircuitDistanceKm(stop);
                     return (
                       <li
                         key={`${stopTitle}-${idx}`}
@@ -1415,6 +1636,9 @@ export default function WalkGenerator({
                             </p>
                             <p className="text-[12px] text-ink-soft truncate">
                               {stop.categorie} • {stop.commune}
+                              {stopCircuitKm !== null
+                                ? ` • ${stopCircuitKm.toString().replace(".", ",")} km`
+                                : ""}
                             </p>
                           </div>
                         </div>
@@ -1456,6 +1680,16 @@ export default function WalkGenerator({
                     : "Ouvrir l'itinéraire piéton"}
                 </span>
               </a>
+
+              {currentIdea.gpxUrl && (
+                <a
+                  href={currentIdea.gpxUrl}
+                  download
+                  className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-surface hover:bg-balades-tint/50 border border-line text-small font-display font-bold text-ink transition"
+                >
+                  <span>Télécharger le GPX</span>
+                </a>
+              )}
             </div>
           </div>
         </section>
