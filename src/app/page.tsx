@@ -1,1382 +1,176 @@
-"use client";
+import fs from "node:fs";
+import path from "node:path";
+import { ArrowLeft } from "lucide-react";
+import BaladesExplorer from "@/components/BaladesExplorer";
+import WalkGenerator from "@/components/WalkGenerator";
+import type { DonneesBaladesSomme, LieuOuBalade, TypeEntite } from "@/types/balade";
 
-import { useEffect, useMemo, useState } from "react";
-import {
-  Bike,
-  Compass,
-  Clock,
-  Footprints,
-  Lightbulb,
-  LocateFixed,
-  MapPin,
-  RefreshCw,
-  Navigation,
-} from "lucide-react";
-import type { LieuOuBalade, ModePratique } from "@/types/balade";
+const CATEGORIES_BALADE_KEYWORDS = [
+  "sentier",
+  "randonnée",
+  "randonnee",
+  "vélo",
+  "velo",
+  "vtt",
+  "voie verte",
+  "nautique",
+  "sur l'eau",
+  "site naturel",
+  "réserve",
+  "reserve",
+  "marais",
+  "forêt",
+  "foret",
+  "balade",
+];
 
-export interface WalkIdea {
-  id: string;
-  mode: ModePratique;
-  title: string;
-  startLabel: string;
-  distanceKm: number;
-  durationMinutes: number;
-  loopType: "Boucle" | "Aller-retour" | "Circuit sur place";
-  ambiance: string;
-  summary: string;
-  stops: LieuOuBalade[];
-  mapsUrl: string;
-  paceWarning?: string;
-}
+const focusClass =
+  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
 
-interface WalkGeneratorProps {
-  items: LieuOuBalade[];
-  communes?: string[];
-  defaultCommune?: string;
-}
+function inferType(rawType?: string, categorie = ""): TypeEntite {
+  const t = (rawType || "").trim().toLowerCase();
+  if (t === "balade" || t === "balades") return "balade";
+  if (t === "patrimoine") return "patrimoine";
 
-type DurationPresetId =
-  | "30"
-  | "60"
-  | "90"
-  | "120"
-  | "180"
-  | "half_day"
-  | "full_day";
-type DistancePresetId =
-  | "any"
-  | "short"
-  | "medium"
-  | "long"
-  | "d10_20"
-  | "d20_40";
-
-interface DurationPresetOption {
-  id: DurationPresetId;
-  label: string;
-  shortLabel: string;
-  minutes: number;
-  targetKm: number;
-  targetStops: number;
-  maxReachableKm: number;
-}
-
-interface DistancePresetOption {
-  id: DistancePresetId;
-  label: string;
-  shortLabel: string;
-  km: number | null;
-  maxKm: number | null;
-  minDurationId: DurationPresetId;
-}
-
-const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = {
-  pedestre: [
-    {
-      id: "30",
-      label: "~30 min",
-      shortLabel: "30 min",
-      minutes: 30,
-      targetKm: 1.8,
-      targetStops: 2,
-      maxReachableKm: 3.0,
-    },
-    {
-      id: "60",
-      label: "~1 h",
-      shortLabel: "1 h",
-      minutes: 60,
-      targetKm: 3.6,
-      targetStops: 3,
-      maxReachableKm: 6.0,
-    },
-    {
-      id: "90",
-      label: "~1 h 30",
-      shortLabel: "1 h 30",
-      minutes: 90,
-      targetKm: 5.4,
-      targetStops: 4,
-      maxReachableKm: 10.0,
-    },
-    {
-      id: "120",
-      label: "~2 h+",
-      shortLabel: "2 h",
-      minutes: 120,
-      targetKm: 7.2,
-      targetStops: 4,
-      maxReachableKm: 12.0,
-    },
-    {
-      id: "180",
-      label: "~3 h+",
-      shortLabel: "3 h",
-      minutes: 180,
-      targetKm: 10.5,
-      targetStops: 5,
-      maxReachableKm: 20.0,
-    },
-    {
-      id: "half_day",
-      label: "1/2 journée",
-      shortLabel: "1/2 j.",
-      minutes: 240,
-      targetKm: 13.0,
-      targetStops: 6,
-      maxReachableKm: 24.0,
-    },
-    {
-      id: "full_day",
-      label: "1 journée",
-      shortLabel: "1 j.",
-      minutes: 420,
-      targetKm: 22.0,
-      targetStops: 8,
-      maxReachableKm: 40.0,
-    },
-  ],
-  velo: [
-    {
-      id: "30",
-      label: "~30 min",
-      shortLabel: "30 min",
-      minutes: 30,
-      targetKm: 8.5,
-      targetStops: 2,
-      maxReachableKm: 10.0,
-    },
-    {
-      id: "60",
-      label: "~1 h",
-      shortLabel: "1 h",
-      minutes: 60,
-      targetKm: 17.0,
-      targetStops: 3,
-      maxReachableKm: 20.0,
-    },
-    {
-      id: "90",
-      label: "~1 h 30",
-      shortLabel: "1 h 30",
-      minutes: 90,
-      targetKm: 25.0,
-      targetStops: 4,
-      maxReachableKm: 35.0,
-    },
-    {
-      id: "120",
-      label: "~2 h+",
-      shortLabel: "2 h",
-      minutes: 120,
-      targetKm: 34.0,
-      targetStops: 4,
-      maxReachableKm: 40.0,
-    },
-    {
-      id: "180",
-      label: "~3 h+",
-      shortLabel: "3 h",
-      minutes: 180,
-      targetKm: 48.0,
-      targetStops: 5,
-      maxReachableKm: 60.0,
-    },
-    {
-      id: "half_day",
-      label: "1/2 journée",
-      shortLabel: "1/2 j.",
-      minutes: 240,
-      targetKm: 60.0,
-      targetStops: 6,
-      maxReachableKm: 75.0,
-    },
-    {
-      id: "full_day",
-      label: "1 journée",
-      shortLabel: "1 j.",
-      minutes: 420,
-      targetKm: 85.0,
-      targetStops: 8,
-      maxReachableKm: 110.0,
-    },
-  ],
-};
-
-const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = {
-  pedestre: [
-    {
-      id: "any",
-      label: "Peu importe",
-      shortLabel: "Libre",
-      km: null,
-      maxKm: null,
-      minDurationId: "30",
-    },
-    {
-      id: "short",
-      label: "≤ 3 km",
-      shortLabel: "≤ 3 km",
-      km: 2.4,
-      maxKm: 3.2,
-      minDurationId: "30",
-    },
-    {
-      id: "medium",
-      label: "3 à 6 km",
-      shortLabel: "3-6 km",
-      km: 4.5,
-      maxKm: 6.2,
-      minDurationId: "60",
-    },
-    {
-      id: "long",
-      label: "6 à 10 km",
-      shortLabel: "6-10 km",
-      km: 8.0,
-      maxKm: 10.5,
-      minDurationId: "90",
-    },
-    {
-      id: "d10_20",
-      label: "10 à 20 km",
-      shortLabel: "10-20 km",
-      km: 14.0,
-      maxKm: 20.5,
-      minDurationId: "180",
-    },
-    {
-      id: "d20_40",
-      label: "20 à 40 km",
-      shortLabel: "20-40 km",
-      km: 25.0,
-      maxKm: 40.0,
-      minDurationId: "full_day",
-    },
-  ],
-  velo: [
-    {
-      id: "any",
-      label: "Peu importe",
-      shortLabel: "Libre",
-      km: null,
-      maxKm: null,
-      minDurationId: "30",
-    },
-    {
-      id: "short",
-      label: "≤ 10 km",
-      shortLabel: "≤ 10 km",
-      km: 8.5,
-      maxKm: 10.5,
-      minDurationId: "30",
-    },
-    {
-      id: "medium",
-      label: "10 à 20 km",
-      shortLabel: "10-20 km",
-      km: 16.0,
-      maxKm: 20.5,
-      minDurationId: "60",
-    },
-    {
-      id: "long",
-      label: "20 à 35 km",
-      shortLabel: "20-35 km",
-      km: 26.0,
-      maxKm: 35.5,
-      minDurationId: "90",
-    },
-    {
-      id: "d20_40",
-      label: "20 à 40 km",
-      shortLabel: "20-40 km",
-      km: 34.0,
-      maxKm: 40.5,
-      minDurationId: "120",
-    },
-  ],
-};
-
-const AMBIANCES = [
-  {
-    id: "all",
-    label: "Tout mélanger",
-    keywords: [] as string[],
-    excludeCategoryKeywords: [] as string[],
-    hint: "Un condensé des plus beaux spots du secteur.",
-  },
-  {
-    id: "nature",
-    label: "Nature & belvédères",
-    keywords: [
-      "nature",
-      "belvédère",
-      "belvedere",
-      "marais",
-      "étang",
-      "etang",
-      "réserve",
-      "reserve",
-      "forêt",
-      "foret",
-      "baie",
-      "hortillonnages",
-      "parc",
-      "bois",
-      "vallée",
-      "vallee",
-      "panorama",
-      "point de vue",
-    ],
-    excludeCategoryKeywords: [
-      "chateau",
-      "abbaye",
-      "monument",
-      "eglise",
-      "musee",
-      "unesco",
-      "couvent",
-      "cathedrale",
-    ],
-    hint: "Chemins au vert, points de vue et zones naturelles.",
-  },
-  {
-    id: "patrimoine",
-    label: "Patrimoine & villages",
-    keywords: [
-      "patrimoine",
-      "château",
-      "chateau",
-      "abbaye",
-      "église",
-      "eglise",
-      "monument",
-      "musée",
-      "musee",
-      "moulin",
-      "curiosité",
-      "unesco",
-      "beffroi",
-      "couvent",
-      "cathédrale",
-      "cathedrale",
-      "citadelle",
-    ],
-    excludeCategoryKeywords: [] as string[],
-    hint: "Découverte culturelle entre monuments et petits trésors locaux.",
-  },
-  {
-    id: "itineraire",
-    label: "Sentiers & voies vertes",
-    keywords: [
-      "sentier",
-      "randonnée",
-      "randonnee",
-      "balade",
-      "voie verte",
-      "véloroute",
-      "veloroute",
-      "pédestre",
-      "cyclable",
-      "circuit",
-      "boucle",
-    ],
-    excludeCategoryKeywords: [
-      "chateau",
-      "abbaye",
-      "monument",
-      "eglise",
-      "musee",
-      "unesco",
-    ],
-    hint: "Un parcours fluide sur les itinéraires balisés du coin.",
-  },
-] as const;
-
-function haversineKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
-  const toRad = (deg: number) => (deg * Math.PI) / 180;
-  const dLat = toRad(lat2 - lat1);
-  const dLon = toRad(lon2 - lon1);
-  const a =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-  return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
-
-function normalizeStr(s: string): string {
-  return String(s || "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .trim();
-}
-
-function formatDurationLabel(minutes: number): string {
-  if (minutes >= 390) {
-    const h = Math.round(minutes / 60);
-    return `~${h} h (1 journée)`;
+  const catLower = categorie.toLowerCase();
+  if (CATEGORIES_BALADE_KEYWORDS.some((kw) => catLower.includes(kw))) {
+    return "balade";
   }
-  if (minutes >= 225 && minutes <= 270) {
-    return "~4 h (1/2 journée)";
-  }
-  if (minutes < 60) {
-    return `~${minutes} min`;
-  }
-  const h = Math.floor(minutes / 60);
-  const m = minutes % 60;
-  return m === 0 ? `~${h} h` : `~${h} h ${String(m).padStart(2, "0")}`;
+  return "patrimoine";
 }
 
-function getItemTitle(item: LieuOuBalade): string {
-  const ext = item as LieuOuBalade & {
-    titre?: string;
-    title?: string;
-    name?: string;
-  };
-  return String(ext.titre || ext.title || ext.name || "Lieu à découvrir").trim();
+function normalizeImageUrl(url?: string): string | undefined {
+  if (!url) return undefined;
+  const trimmed = url.trim();
+  if (!trimmed) return undefined;
+  if (trimmed.startsWith("http://commons.wikimedia.org/")) {
+    return trimmed.replace("http://", "https://");
+  }
+  return trimmed;
 }
 
-function isPrebuiltCircuit(item: LieuOuBalade): boolean {
-  const cat = normalizeStr(item.categorie || "");
-  return (
-    cat.includes("itineraire") ||
-    cat.includes("sentier") ||
-    cat.includes("randonnee") ||
-    cat.includes("voie verte") ||
-    cat.includes("veloroute")
+function loadInitialData(): DonneesBaladesSomme {
+  const filePath = path.join(
+    process.cwd(),
+    "public",
+    "data",
+    "balades-patrimoine-somme.json"
   );
-}
-
-function extractCircuitDistanceKm(item: LieuOuBalade): number | null {
-  const ext = item as LieuOuBalade & {
-    distance_km?: number;
-    distanceKm?: number;
-    distance?: number | string;
-    longueur?: number | string;
-  };
-  if (typeof ext.distance_km === "number" && ext.distance_km > 0) return ext.distance_km;
-  if (typeof ext.distanceKm === "number" && ext.distanceKm > 0) return ext.distanceKm;
-  if (typeof ext.distance === "number" && ext.distance > 0) return ext.distance;
-
-  const rawText = `${ext.distance || ""} ${ext.longueur || ""} ${getItemTitle(item)} ${
-    item.description || ""
-  }`;
-  const match = rawText.match(/(\d+(?:[.,]\d+)?)\s*km\b/i);
-  if (match) {
-    const parsed = parseFloat(match[1].replace(",", "."));
-    if (!Number.isNaN(parsed) && parsed > 0 && parsed < 250) {
-      return parsed;
-    }
+  if (!fs.existsSync(filePath)) {
+    return {
+      departement: "Somme (80)",
+      misAJourLe: new Date().toISOString(),
+      total: 0,
+      items: [],
+    };
   }
-  return null;
-}
+  const raw = fs.readFileSync(filePath, "utf8");
+  const parsed = JSON.parse(raw) as DonneesBaladesSomme;
 
-function getEffectiveModes(item: LieuOuBalade): ModePratique[] {
-  if (Array.isArray(item.modes) && item.modes.length > 0) {
-    return item.modes;
-  }
-  if (item.pratique === "mixte") return ["pedestre", "velo"];
-  if (item.pratique === "velo") return ["velo"];
-  if (item.pratique === "autre") return [];
-  const cat = normalizeStr(item.categorie || "");
-  if (cat.includes("velo") || cat.includes("vtt") || cat.includes("voie verte")) {
-    return ["velo"];
-  }
-  if (cat.includes("nautique") || cat.includes("eau")) {
-    return [];
-  }
-  return ["pedestre"];
-}
-
-function computeLoopKm(
-  startLat: number,
-  startLon: number,
-  stops: LieuOuBalade[],
-  sinuosity: number
-): number {
-  if (stops.length === 0) return 0;
-  let legSum = haversineKm(startLat, startLon, stops[0].lat, stops[0].lon);
-  for (let i = 1; i < stops.length; i++) {
-    legSum += haversineKm(
-      stops[i - 1].lat,
-      stops[i - 1].lon,
-      stops[i].lat,
-      stops[i].lon
-    );
-  }
-  legSum += haversineKm(
-    stops[stops.length - 1].lat,
-    stops[stops.length - 1].lon,
-    startLat,
-    startLon
-  );
-  return Math.round(legSum * sinuosity * 10) / 10;
-}
-
-export default function WalkGenerator({
-  items,
-  communes = [],
-  defaultCommune = "",
-}: WalkGeneratorProps) {
-  const availableCommunes = useMemo(() => {
-    if (communes.length > 0) return communes;
-    return Array.from(
-      new Set(
-        items
-          .map((it) => it.commune)
-          .filter((c): c is string => Boolean(c && c !== "Somme"))
-      )
-    ).sort((a, b) => a.localeCompare(b, "fr"));
-  }, [items, communes]);
-
-  const initialCommune = useMemo(() => {
-    if (defaultCommune) return defaultCommune;
-    const amiensMatch = availableCommunes.find((c) =>
-      normalizeStr(c).startsWith("amiens")
-    );
-    return amiensMatch || "Amiens";
-  }, [defaultCommune, availableCommunes]);
-
-  const [open, setOpen] = useState(false);
-  const [mode, setMode] = useState<ModePratique>("pedestre");
-  const [origin, setOrigin] = useState(initialCommune);
-  const [gpsCoords, setGpsCoords] = useState<{ lat: number; lon: number } | null>(null);
-  const [geoLoading, setGeoLoading] = useState(false);
-  const [geoError, setGeoError] = useState<string | null>(null);
-
-  const [durationId, setDurationId] = useState<DurationPresetId>("60");
-  const [distanceId, setDistanceId] = useState<DistancePresetId>("any");
-  const [ambianceId, setAmbianceId] = useState<(typeof AMBIANCES)[number]["id"]>("all");
-  const [seed, setSeed] = useState(0);
-
-  useEffect(() => {
-    if (!defaultCommune && !gpsCoords && initialCommune) {
-      setOrigin((prev) =>
-        prev === "Abbeville (80100)" || !prev ? initialCommune : prev
-      );
-    }
-  }, [defaultCommune, gpsCoords, initialCommune]);
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    const triggerParam = params.get("generer-idee");
-    if (triggerParam === "1" || triggerParam === "true") {
-      setOpen(true);
-      setSeed((s) => s + 1);
-      params.delete("generer-idee");
-      const nextQuery = params.toString();
-      const cleanUrl = `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ""}${window.location.hash}`;
-      window.history.replaceState({}, "", cleanUrl);
-    }
-  }, []);
-
-  function handleLocateMe() {
-    setGeoError(null);
-    if (typeof window === "undefined" || !("geolocation" in navigator)) {
-      setGeoError("Géolocalisation non disponible sur ce navigateur.");
-      return;
-    }
-    setGeoLoading(true);
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setGeoLoading(false);
-        const { latitude, longitude } = pos.coords;
-        setGpsCoords({ lat: latitude, lon: longitude });
-
-        let nearestCommune = "";
-        let minDist = Infinity;
-        for (const it of items) {
-          const d = haversineKm(latitude, longitude, it.lat, it.lon);
-          if (d < minDist && it.commune) {
-            minDist = d;
-            nearestCommune = it.commune;
-          }
-        }
-        setOrigin(
-          nearestCommune ? `Ma position (${nearestCommune})` : "Ma position actuelle"
-        );
-      },
-      () => {
-        setGeoLoading(false);
-        setGeoError(
-          "Impossible de récupérer ta position. Choisis une commune ci-contre."
-        );
-      },
-      { enableHighAccuracy: false, timeout: 12000 }
-    );
-  }
-
-  const durationPresets = DURATION_PRESETS[mode];
-  const distancePresets = DISTANCE_PRESETS[mode];
-
-  function handleDurationChange(nextDurationId: DurationPresetId) {
-    setDurationId(nextDurationId);
-    const nextDur = durationPresets.find((d) => d.id === nextDurationId);
-    if (!nextDur || distanceId === "any") return;
-
-    const currentDist = distancePresets.find((d) => d.id === distanceId);
-    if (currentDist && currentDist.km !== null && currentDist.km > nextDur.maxReachableKm) {
-      const fallback = [...distancePresets]
-        .reverse()
-        .find((d) => d.km !== null && d.km <= nextDur.maxReachableKm);
-      setDistanceId(fallback ? fallback.id : "any");
-    }
-  }
-
-  function handleDistanceChange(nextDistanceId: DistancePresetId) {
-    setDistanceId(nextDistanceId);
-    if (nextDistanceId === "any") return;
-
-    const nextDist = distancePresets.find((d) => d.id === nextDistanceId);
-    if (!nextDist) return;
-
-    const currentDurIdx = durationPresets.findIndex((d) => d.id === durationId);
-    const minDurIdx = durationPresets.findIndex((d) => d.id === nextDist.minDurationId);
-
-    if (minDurIdx !== -1 && currentDurIdx < minDurIdx) {
-      setDurationId(nextDist.minDurationId);
-    }
-  }
-
-  const activeDurationIdx = Math.max(
-    0,
-    durationPresets.findIndex((d) => d.id === durationId)
-  );
-  const activeDistanceIdx = Math.max(
-    0,
-    distancePresets.findIndex((d) => d.id === distanceId)
-  );
-
-  const activeDurationPreset = durationPresets[activeDurationIdx] ?? durationPresets[1];
-  const activeDistancePreset = distancePresets[activeDistanceIdx] ?? distancePresets[0];
-
-  const durationPct =
-    durationPresets.length > 1
-      ? (activeDurationIdx / (durationPresets.length - 1)) * 100
-      : 0;
-  const distancePct =
-    distancePresets.length > 1
-      ? (activeDistanceIdx / (distancePresets.length - 1)) * 100
-      : 0;
-
-  const currentIdea = useMemo<WalkIdea>(() => {
-    const durPreset = activeDurationPreset;
-    const distPreset = activeDistancePreset;
-    const amb = AMBIANCES.find((a) => a.id === ambianceId) ?? AMBIANCES[0];
-
-    const paceKmh =
-      mode === "velo"
-        ? ambianceId === "itineraire"
-          ? 18.0
-          : 16.5
-        : ambianceId === "itineraire"
-        ? 4.0
-        : 3.6;
-
-    const sinuosity = mode === "velo" ? 1.25 : 1.22;
-
-    const maxTimeBudgetKm =
-      Math.round(((durPreset.minutes / 60) * paceKmh * 1.1) * 10) / 10;
-
-    const requestedKm = distPreset.km ?? durPreset.targetKm;
-    const effectiveBudgetKm =
-      distPreset.km !== null
-        ? Math.min(requestedKm, maxTimeBudgetKm)
-        : durPreset.targetKm;
-
-    const hardMaxKm =
-      distPreset.maxKm !== null
-        ? Math.min(distPreset.maxKm, maxTimeBudgetKm * 1.1)
-        : maxTimeBudgetKm * 1.15;
-
-    const maxBirdRadiusKm = Math.max(
-      mode === "velo" ? 4.0 : 1.1,
-      (effectiveBudgetKm / (2 * sinuosity)) * 1.35
-    );
-
-    let startLat: number | null = gpsCoords?.lat ?? null;
-    let startLon: number | null = gpsCoords?.lon ?? null;
-
-    if (startLat === null || startLon === null) {
-      const normOrigin = normalizeStr(origin);
-      const matchingItems = items.filter((it) =>
-        normalizeStr(it.commune || "").includes(normOrigin)
-      );
-      if (matchingItems.length > 0) {
-        startLat =
-          matchingItems.reduce((acc, it) => acc + it.lat, 0) / matchingItems.length;
-        startLon =
-          matchingItems.reduce((acc, it) => acc + it.lon, 0) / matchingItems.length;
-      } else if (items.length > 0) {
-        const amiensItem = items.find((it) =>
-          normalizeStr(it.commune || "").includes("amiens")
-        );
-        startLat = amiensItem ? amiensItem.lat : items[0].lat;
-        startLon = amiensItem ? amiensItem.lon : items[0].lon;
-      }
-    }
-
-    const strictModeItems = items.filter((it) => {
-      const itemModes = getEffectiveModes(it);
-      return itemModes.includes(mode);
+  const items: LieuOuBalade[] = (parsed.items || [])
+    .filter(
+      (it) =>
+        it &&
+        typeof it.lat === "number" &&
+        typeof it.lon === "number" &&
+        Number.isFinite(it.lat) &&
+        Number.isFinite(it.lon)
+    )
+    .map((it) => {
+      const categorie = (it.categorie || "Curiosité & patrimoine").trim();
+      const type = inferType(it.type, categorie);
+      return {
+        ...it,
+        type,
+        categorie,
+        commune: (it.commune || "Somme").trim(),
+        image: normalizeImageUrl(it.image),
+        source: (it.source || "Somme (80)").trim(),
+      };
     });
 
-    const sourceItems =
-      strictModeItems.length > 0
-        ? strictModeItems
-        : items.filter((it) => getEffectiveModes(it).length > 0);
-
-    const allModeCandidates = sourceItems
-      .map((it) => {
-        const distFromStart =
-          startLat !== null && startLon !== null
-            ? haversineKm(startLat, startLon, it.lat, it.lon)
-            : 0;
-        const itemModes = getEffectiveModes(it);
-        const matchesModeDirectly = itemModes.includes(mode);
-        const label = getItemTitle(it);
-        const normCat = normalizeStr(it.categorie || "");
-        const normTitleAndCat = normalizeStr(`${it.categorie || ""} ${label}`);
-        const normFullText = normalizeStr(
-          `${it.categorie || ""} ${label} ${it.description || ""}`
-        );
-
-        const isExcludedByCategory =
-          amb.excludeCategoryKeywords.length > 0 &&
-          amb.excludeCategoryKeywords.some((ex) => normCat.includes(normalizeStr(ex)));
-
-        const matchesAmbiance =
-          amb.keywords.length === 0 ||
-          (!isExcludedByCategory &&
-            (amb.keywords.some((kw) => normTitleAndCat.includes(normalizeStr(kw))) ||
-              amb.keywords.some((kw) => normFullText.includes(normalizeStr(kw)))));
-
-        return {
-          item: it,
-          distFromStart,
-          matchesModeDirectly,
-          matchesAmbiance,
-          isExcludedByCategory,
-        };
-      })
-      .sort((a, b) => {
-        if (a.matchesModeDirectly !== b.matchesModeDirectly) {
-          return a.matchesModeDirectly ? -1 : 1;
-        }
-        if (a.matchesAmbiance !== b.matchesAmbiance) {
-          return a.matchesAmbiance ? -1 : 1;
-        }
-        return a.distFromStart - b.distFromStart;
-      });
-
-    const ambianceFiltered =
-      amb.id === "all"
-        ? allModeCandidates
-        : allModeCandidates.filter((entry) => entry.matchesAmbiance);
-
-    const baseCandidates =
-      ambianceFiltered.length > 0 ? ambianceFiltered : allModeCandidates;
-
-    let reachablePool = baseCandidates.filter(
-      (entry) => entry.distFromStart <= maxBirdRadiusKm
-    );
-    if (
-      reachablePool.length < durPreset.targetStops &&
-      distPreset.km === null
-    ) {
-      reachablePool = baseCandidates.filter(
-        (entry) => entry.distFromStart <= maxBirdRadiusKm * 1.5
-      );
-    }
-    if (reachablePool.length === 0) {
-      // Garde les 5 plus proches du secteur plutôt que de sauter à l'autre bout du département
-      reachablePool = [...baseCandidates]
-        .sort((a, b) => a.distFromStart - b.distFromStart)
-        .slice(0, 5);
-    }
-
-    const desiredStopsCount = Math.min(reachablePool.length, durPreset.targetStops);
-
-    const minTargetKm =
-      distPreset.km !== null
-        ? Math.min(effectiveBudgetKm, Math.round(effectiveBudgetKm * 0.75 * 10) / 10)
-        : Math.round(effectiveBudgetKm * 0.65 * 10) / 10;
-
-    const pickedStops: LieuOuBalade[] = [];
-    if (reachablePool.length > 0 && startLat !== null && startLon !== null) {
-      const startIdx = seed % reachablePool.length;
-      const firstStop = reachablePool[startIdx].item;
-      pickedStops.push(firstStop);
-
-      const usedTitles = new Set<string>([getItemTitle(firstStop)]);
-
-      // Si la première étape est déjà un circuit/itinéraire balisé complet, inutile d'en empiler d'autres
-      if (!isPrebuiltCircuit(firstStop)) {
-        while (pickedStops.length < desiredStopsCount) {
-          const lastStop = pickedStops[pickedStops.length - 1];
-
-          let bestNext: LieuOuBalade | null = null;
-          let bestScore = Infinity;
-
-          for (const cand of reachablePool) {
-            const candTitle = getItemTitle(cand.item);
-            if (usedTitles.has(candTitle)) continue;
-            if (isPrebuiltCircuit(cand.item)) continue;
-
-            const trialStops = [...pickedStops, cand.item];
-            const trialLoopKm = computeLoopKm(startLat, startLon, trialStops, sinuosity);
-            if (trialLoopKm > hardMaxKm) continue;
-
-            const legDist = haversineKm(
-              lastStop.lat,
-              lastStop.lon,
-              cand.item.lat,
-              cand.item.lon
-            );
-
-            const progressRatio = trialStops.length / desiredStopsCount;
-            const expectedKmAtStep = effectiveBudgetKm * progressRatio;
-            const distanceGap = Math.abs(trialLoopKm - expectedKmAtStep);
-
-            const score = distanceGap * 0.7 + legDist * 0.6;
-            if (score < bestScore) {
-              bestScore = score;
-              bestNext = cand.item;
-            }
-          }
-
-          if (!bestNext) break;
-          pickedStops.push(bestNext);
-          usedTitles.add(getItemTitle(bestNext));
-        }
-      }
-    }
-
-    const singleStop = pickedStops.length === 1 ? pickedStops[0] : null;
-    const singleStopIsCircuit = singleStop ? isPrebuiltCircuit(singleStop) : false;
-    const circuitIntrinsicKm = singleStop ? extractCircuitDistanceKm(singleStop) : null;
-    const distToSingleStopKm =
-      singleStop && startLat !== null && startLon !== null
-        ? Math.round(haversineKm(startLat, startLon, singleStop.lat, singleStop.lon) * 10) / 10
-        : 0;
-
-    // Un circuit balisé situé loin du point de départ est traité comme un "Circuit sur place" (et non un aller-retour de 64 km !)
-    const isRemoteCircuit =
-      singleStopIsCircuit && distToSingleStopKm > (mode === "velo" ? 8 : 3);
-
-    let routeKm: number = effectiveBudgetKm;
-    if (isRemoteCircuit) {
-      routeKm = circuitIntrinsicKm ?? (mode === "velo" ? 15.0 : 8.0);
-    } else if (pickedStops.length >= 1 && startLat !== null && startLon !== null) {
-      const estimated = computeLoopKm(startLat, startLon, pickedStops, sinuosity);
-      if (distPreset.km !== null) {
-        routeKm = Math.min(hardMaxKm, Math.max(estimated, minTargetKm));
-      } else if (estimated >= (mode === "velo" ? 4.0 : 0.8)) {
-        routeKm = Math.min(hardMaxKm, estimated);
-      }
-    }
-
-    const travelMinutes = Math.round((routeKm / paceKmh) * 60);
-    const remainingTimeForVisits = Math.max(0, durPreset.minutes - travelMinutes);
-    const basePausePerStop =
-      durPreset.minutes <= 45 ? 5 : durPreset.minutes <= 120 ? 12 : 22;
-    const adaptivePauseMinutes =
-      pickedStops.length > 0 && !isRemoteCircuit
-        ? Math.max(
-            pickedStops.length * basePausePerStop,
-            Math.round(remainingTimeForVisits * 0.85)
-          )
-        : 0;
-
-    const computedMinutes = isRemoteCircuit
-      ? Math.max(25, travelMinutes + 10)
-      : distPreset.km === null
-      ? durPreset.minutes
-      : Math.max(
-          20,
-          Math.min(
-            Math.round(durPreset.minutes * 1.1),
-            travelMinutes + adaptivePauseMinutes
-          )
-        );
-
-    const loopType: "Boucle" | "Aller-retour" | "Circuit sur place" = isRemoteCircuit
-      ? "Circuit sur place"
-      : pickedStops.length <= 1
-      ? "Aller-retour"
-      : "Boucle";
-
-    const cleanOrigin = origin.trim() || "Amiens";
-    const firstTitle = pickedStops[0] ? getItemTitle(pickedStops[0]) : "";
-    const secondTitle = pickedStops[1] ? getItemTitle(pickedStops[1]) : "";
-    const extraCount = pickedStops.length > 2 ? pickedStops.length - 2 : 0;
-
-    const modePrefix =
-      mode === "velo"
-        ? loopType === "Circuit sur place"
-          ? "Circuit vélo"
-          : loopType === "Boucle"
-          ? "Boucle vélo"
-          : "Sortie vélo"
-        : loopType === "Circuit sur place"
-        ? "Circuit pédestre"
-        : loopType === "Boucle"
-        ? "Boucle pédestre"
-        : "Balade pédestre";
-    const title =
-      pickedStops.length > 0
-        ? `${modePrefix} : ${firstTitle}${secondTitle ? ` & ${secondTitle}` : ""}${
-            extraCount > 0 ? ` (+${extraCount} étape${extraCount > 1 ? "s" : ""})` : ""
-          }`
-        : `${amb.label} ${mode === "velo" ? "à vélo" : "à pied"} autour de ${cleanOrigin}`;
-
-    const travelMode = mode === "velo" ? "bicycling" : "walking";
-    let mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-      `${mode === "velo" ? "itinéraire vélo" : "balade à pied"} ${cleanOrigin}`
-    )}`;
-
-    if (pickedStops.length > 0) {
-      const formatStopQuery = (stop: LieuOuBalade) => {
-        const stopName = getItemTitle(stop);
-        const stopCommune = stop.commune ? `, ${stop.commune}` : "";
-        return `${stopName}${stopCommune}`;
-      };
-
-      if (isRemoteCircuit && singleStop) {
-        mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-          formatStopQuery(singleStop)
-        )}`;
-      } else {
-        const startQuery = gpsCoords
-          ? `${gpsCoords.lat},${gpsCoords.lon}`
-          : cleanOrigin.toLowerCase().includes("france")
-          ? cleanOrigin
-          : `${cleanOrigin}, France`;
-
-        const originParam = encodeURIComponent(startQuery);
-        const destinationParam =
-          loopType === "Boucle"
-            ? encodeURIComponent(startQuery)
-            : encodeURIComponent(formatStopQuery(pickedStops[pickedStops.length - 1]));
-
-        const waypointsList =
-          loopType === "Boucle" ? pickedStops : pickedStops.slice(0, -1);
-        const waypointsParam =
-          waypointsList.length > 0
-            ? `&waypoints=${waypointsList
-                .map((s) => encodeURIComponent(formatStopQuery(s)))
-                .join("%7C")}`
-            : "";
-
-        mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${originParam}&destination=${destinationParam}${waypointsParam}&travelmode=${travelMode}`;
-      }
-    }
-
-    const modeAdj = mode === "velo" ? "à vélo" : "pédestre";
-    const durationText = formatDurationLabel(computedMinutes);
-    const summary =
-      isRemoteCircuit && singleStop
-        ? `Circuit balisé ${modeAdj} d'environ ${routeKm
-            .toString()
-            .replace(".", ",")} km (${durationText.replace(/^~/, "")}) au départ de ${
-            singleStop.commune || "son point de départ"
-          } (situé à environ ${distToSingleStopKm
-            .toString()
-            .replace(".", ",")} km de ${cleanOrigin}). ${amb.hint}`
-        : pickedStops.length > 0
-        ? `${loopType} ${modeAdj} d'environ ${durationText.replace(/^~/, "")} (${routeKm
-            .toString()
-            .replace(".", ",")} km) au départ de ${cleanOrigin}, reliant ${pickedStops.length} point${
-            pickedStops.length > 1 ? "s" : ""
-          } d'intérêt du secteur. ${amb.hint}`
-        : `${loopType} ${modeAdj} d'environ ${durationText.replace(/^~/, "")} (${routeKm
-            .toString()
-            .replace(".", ",")} km) autour de ${cleanOrigin}. ${amb.hint}`;
-
-    return {
-      id: `walk-${mode}-${cleanOrigin}-${durationId}-${distanceId}-${ambianceId}-${seed}`,
-      mode,
-      title,
-      startLabel: cleanOrigin,
-      distanceKm: routeKm,
-      durationMinutes: computedMinutes,
-      loopType,
-      ambiance: amb.label,
-      summary,
-      stops: pickedStops,
-      mapsUrl,
-    };
-  }, [
+  return {
+    departement: parsed.departement || "Somme (80)",
+    misAJourLe: parsed.misAJourLe || new Date().toISOString(),
+    total: items.length,
     items,
-    mode,
-    origin,
-    gpsCoords,
-    durationId,
-    distanceId,
-    ambianceId,
-    seed,
-    activeDurationPreset,
-    activeDistancePreset,
-  ]);
+  };
+}
+
+export default function BaladesPage() {
+  const data = loadInitialData();
+
+  const communesDisponibles = Array.from(
+    new Set(
+      data.items
+        .map((it) => it.commune)
+        .filter((c): c is string => Boolean(c && c !== "Somme"))
+    )
+  ).sort((a, b) => a.localeCompare(b, "fr"));
+
+  const defaultCommune =
+    communesDisponibles.find((c) => c.toLowerCase().startsWith("amiens")) ||
+    "Amiens";
 
   return (
-    <div className="space-y-4">
-      <button
-        type="button"
-        onClick={() => setOpen((prev) => !prev)}
-        className="min-h-12 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-control bg-primary text-white font-display font-bold text-small shadow-card hover:brightness-110 transition cursor-pointer"
-      >
-        <Lightbulb className="w-4 h-4 shrink-0" aria-hidden />
-        <span>Générer une idée de balade</span>
-      </button>
-
-      {open && (
-        <section
-          aria-label="Générateur d'idée de balade"
-          className="rounded-card bg-surface border border-balades/40 p-4 sm:p-6 shadow-card space-y-5"
-        >
-          <div className="flex items-start justify-between gap-3 flex-wrap">
-            <div>
-              <h2 className="font-display text-h2 font-extrabold text-ink flex items-center gap-2">
-                <Compass className="w-5 h-5 text-balades shrink-0" aria-hidden />
-                <span>Composer une balade sur mesure</span>
-              </h2>
-              <p className="text-small text-ink-soft mt-1">
-                Choisis ton mode de déplacement, ton départ et ton temps : on assemble un parcours avec les sites naturels et le patrimoine du coin.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              className="min-h-11 px-3.5 py-2 rounded-control bg-sable border border-line text-small font-display font-bold text-ink hover:bg-balades-tint/60 transition cursor-pointer"
-            >
-              Fermer
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
-            <div className="space-y-1.5">
-              <span className="text-small font-display font-bold text-ink">
-                Mode de déplacement
-              </span>
-              <div className="flex flex-wrap gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMode("pedestre");
-                    setDistanceId("any");
-                  }}
-                  aria-pressed={mode === "pedestre"}
-                  className={`min-h-12 inline-flex items-center gap-2 px-4 py-2.5 rounded-control text-small font-display font-bold transition cursor-pointer ${
-                    mode === "pedestre"
-                      ? "bg-primary text-white shadow-card"
-                      : "bg-sable text-ink border border-line hover:bg-balades-tint/50"
-                  }`}
-                >
-                  <Footprints className="w-4 h-4 shrink-0" aria-hidden />
-                  <span>À pied</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMode("velo");
-                    setDistanceId("any");
-                  }}
-                  aria-pressed={mode === "velo"}
-                  className={`min-h-12 inline-flex items-center gap-2 px-4 py-2.5 rounded-control text-small font-display font-bold transition cursor-pointer ${
-                    mode === "velo"
-                      ? "bg-amber text-ink shadow-card"
-                      : "bg-sable text-ink border border-line hover:bg-amber-tint"
-                  }`}
-                >
-                  <Bike className="w-4 h-4 shrink-0" aria-hidden />
-                  <span>À vélo</span>
-                </button>
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <label
-                htmlFor="walk-origin-input"
-                className="text-small font-display font-bold text-ink flex items-center gap-1.5"
-              >
-                <MapPin className="w-4 h-4 text-primary shrink-0" aria-hidden />
-                <span>Point de départ</span>
-              </label>
-              <div className="flex items-center gap-2">
-                <input
-                  id="walk-origin-input"
-                  type="text"
-                  list="walk-communes-list"
-                  value={origin}
-                  onChange={(e) => {
-                    setGpsCoords(null);
-                    setOrigin(e.target.value);
-                  }}
-                  placeholder="Ex : Amiens, Saint-Valery-sur-Somme, Corbie..."
-                  className="min-h-12 flex-1 min-w-0 px-3.5 py-2.5 rounded-control bg-sable border border-line text-body text-ink focus:outline-none focus:border-primary"
-                />
-                <button
-                  type="button"
-                  onClick={handleLocateMe}
-                  disabled={geoLoading}
-                  title="Autour de ma position"
-                  aria-label="Autour de ma position"
-                  className="min-h-12 min-w-12 shrink-0 rounded-control bg-balades-tint text-balades border border-balades/35 flex items-center justify-center hover:brightness-95 transition cursor-pointer"
-                >
-                  <LocateFixed className="w-5 h-5" aria-hidden />
-                </button>
-              </div>
-              <datalist id="walk-communes-list">
-                {availableCommunes.map((c) => (
-                  <option key={c} value={c} />
-                ))}
-              </datalist>
-              {geoError && (
-                <p className="text-[13px] font-semibold text-danger">{geoError}</p>
-              )}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* Jauge Temps souhaité */}
-            <div className="rounded-control bg-sable border border-line p-3.5 space-y-2.5">
-              <div className="flex items-center justify-between gap-2">
-                <label
-                  htmlFor="walk-duration-range"
-                  className="text-small font-display font-bold text-ink flex items-center gap-1.5"
-                >
-                  <Clock className="w-4 h-4 text-primary shrink-0" aria-hidden />
-                  <span>Temps souhaité</span>
-                </label>
-                <span className="px-3 py-1 rounded-full bg-primary text-white text-small font-display font-extrabold shadow-xs">
-                  {activeDurationPreset.label}
-                </span>
-              </div>
-
-              <div className="pt-1 pb-0.5">
-                <input
-                  id="walk-duration-range"
-                  type="range"
-                  min={0}
-                  max={durationPresets.length - 1}
-                  step={1}
-                  value={activeDurationIdx}
-                  onChange={(e) => {
-                    const idx = Number(e.target.value);
-                    const next = durationPresets[idx];
-                    if (next) handleDurationChange(next.id);
-                  }}
-                  aria-valuetext={activeDurationPreset.label}
-                  style={{
-                    background: `linear-gradient(to right, var(--color-primary, #0f5c73) 0%, var(--color-primary, #0f5c73) ${durationPct}%, var(--color-line, #e2ddd2) ${durationPct}%, var(--color-line, #e2ddd2) 100%)`,
-                  }}
-                  className="w-full h-2.5 rounded-full appearance-none cursor-pointer accent-primary"
-                />
-                <div className="flex items-center justify-between text-[11px] font-display font-bold text-ink-soft mt-1.5 px-0.5">
-                  {durationPresets.map((p, i) => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      onClick={() => handleDurationChange(p.id)}
-                      className={`cursor-pointer transition hover:text-primary ${
-                        i === activeDurationIdx ? "text-primary font-extrabold" : ""
-                      }`}
-                    >
-                      {p.shortLabel}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Jauge Distance souhaitée */}
-            <div className="rounded-control bg-sable border border-line p-3.5 space-y-2.5">
-              <div className="flex items-center justify-between gap-2">
-                <label
-                  htmlFor="walk-distance-range"
-                  className="text-small font-display font-bold text-ink flex items-center gap-1.5"
-                >
-                  {mode === "velo" ? (
-                    <Bike className="w-4 h-4 text-amber-ink shrink-0" aria-hidden />
-                  ) : (
-                    <Footprints className="w-4 h-4 text-primary shrink-0" aria-hidden />
-                  )}
-                  <span>Distance souhaitée</span>
-                </label>
-                <span className="px-3 py-1 rounded-full bg-amber text-ink text-small font-display font-extrabold shadow-xs">
-                  {activeDistancePreset.label}
-                </span>
-              </div>
-
-              <div className="pt-1 pb-0.5">
-                <input
-                  id="walk-distance-range"
-                  type="range"
-                  min={0}
-                  max={distancePresets.length - 1}
-                  step={1}
-                  value={activeDistanceIdx}
-                  onChange={(e) => {
-                    const idx = Number(e.target.value);
-                    const next = distancePresets[idx];
-                    if (next) handleDistanceChange(next.id);
-                  }}
-                  aria-valuetext={activeDistancePreset.label}
-                  style={{
-                    background: `linear-gradient(to right, var(--color-amber, #f59e0b) 0%, var(--color-amber, #f59e0b) ${distancePct}%, var(--color-line, #e2ddd2) ${distancePct}%, var(--color-line, #e2ddd2) 100%)`,
-                  }}
-                  className="w-full h-2.5 rounded-full appearance-none cursor-pointer accent-amber"
-                />
-                <div className="flex items-center justify-between text-[11px] font-display font-bold text-ink-soft mt-1.5 px-0.5">
-                  {distancePresets.map((p, i) => {
-                    const isImpossible =
-                      p.km !== null && p.km > activeDurationPreset.maxReachableKm;
-                    return (
-                      <button
-                        key={p.id}
-                        type="button"
-                        onClick={() => handleDistanceChange(p.id)}
-                        title={
-                          !isImpossible
-                            ? p.label
-                            : `${p.label} (augmentera automatiquement le temps souhaité)`
-                        }
-                        className={`cursor-pointer transition hover:text-ink ${
-                          i === activeDistanceIdx
-                            ? "text-ink font-extrabold"
-                            : !isImpossible
-                            ? ""
-                            : "opacity-45"
-                        }`}
-                      >
-                        {p.shortLabel}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-1.5">
-            <span className="text-small font-display font-bold text-ink">
-              Ambiance recherchée
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {AMBIANCES.map((amb) => {
-                const active = ambianceId === amb.id;
-                return (
-                  <button
-                    key={amb.id}
-                    type="button"
-                    onClick={() => setAmbianceId(amb.id)}
-                    aria-pressed={active}
-                    className={`min-h-11 px-3.5 py-2 rounded-full text-small font-display font-bold transition cursor-pointer ${
-                      active
-                        ? "bg-primary text-white shadow-card"
-                        : "bg-sable text-ink border border-line hover:bg-balades-tint/50"
-                    }`}
-                  >
-                    {amb.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="rounded-card bg-sable border border-line p-4 sm:p-5 space-y-4">
-            <div className="flex items-start justify-between gap-2 flex-wrap">
-              <h3 className="font-display text-card font-extrabold text-ink flex items-center gap-2">
-                {currentIdea.mode === "velo" ? (
-                  <Bike className="w-5 h-5 text-amber-ink shrink-0" aria-hidden />
-                ) : (
-                  <Footprints className="w-5 h-5 text-primary shrink-0" aria-hidden />
-                )}
-                <span>{currentIdea.title}</span>
-              </h3>
-              <span className="px-3 py-1 rounded-full bg-balades-tint text-balades text-small font-display font-bold">
-                {currentIdea.loopType} • {formatDurationLabel(currentIdea.durationMinutes)} •{" "}
-                {currentIdea.distanceKm.toString().replace(".", ",")} km
-              </span>
-            </div>
-
-            <p className="text-body text-ink-soft leading-relaxed">
-              {currentIdea.summary}
-            </p>
-
-            {currentIdea.stops.length > 0 && (
-              <div className="space-y-2">
-                <p className="text-small font-display font-bold text-ink">
-                  Étapes suggérées sur le parcours :
-                </p>
-                <ol className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {currentIdea.stops.map((stop, idx) => {
-                    const stopTitle = getItemTitle(stop);
-                    const stopModes = getEffectiveModes(stop);
-                    return (
-                      <li
-                        key={`${stopTitle}-${idx}`}
-                        className="rounded-control bg-surface border border-line p-3 flex items-start justify-between gap-2.5"
-                      >
-                        <div className="flex items-start gap-2.5 min-w-0">
-                          <span className="w-6 h-6 rounded-full bg-primary text-white text-[12px] font-display font-extrabold flex items-center justify-center shrink-0 mt-0.5">
-                            {idx + 1}
-                          </span>
-                          <div className="min-w-0">
-                            <p className="text-small font-display font-bold text-ink leading-snug">
-                              {stopTitle}
-                            </p>
-                            <p className="text-[12px] text-ink-soft truncate">
-                              {stop.categorie} • {stop.commune}
-                            </p>
-                          </div>
-                        </div>
-                        <span className="shrink-0 inline-flex items-center gap-1 rounded-[10px] bg-sable px-2 py-0.5 text-[11px] font-bold text-ink-soft">
-                          {stopModes.includes("pedestre") && (
-                            <Footprints className="w-3.5 h-3.5 text-primary" aria-hidden />
-                          )}
-                          {stopModes.includes("velo") && (
-                            <Bike className="w-3.5 h-3.5 text-amber-ink" aria-hidden />
-                          )}
-                        </span>
-                      </li>
-                    );
-                  })}
-                </ol>
-              </div>
-            )}
-
-            <div className="pt-1 flex flex-wrap items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => setSeed((s) => s + 1)}
-                className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-surface hover:bg-balades-tint/50 border border-line text-small font-display font-bold text-ink transition cursor-pointer"
-              >
-                <RefreshCw className="w-4 h-4 text-primary shrink-0" aria-hidden />
-                <span>Autre idée</span>
-              </button>
-
+    <div className="bg-sable text-ink font-sans">
+      <header className="bg-gradient-to-br from-primary via-somme-lagoon to-meteo text-white border-b border-primary/30 shadow-sm">
+        <div className="mx-auto max-w-6xl px-4 py-5 sm:py-7 space-y-4">
+          <div className="flex items-center justify-between gap-3 flex-wrap">
+            <div className="flex items-center gap-3.5 min-w-0">
               <a
-                href={currentIdea.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-primary text-white text-small font-display font-bold hover:brightness-110 transition"
+                href="https://toutpres.org/"
+                aria-label="Accueil Tout près ! dans la Somme"
+                className={`min-h-11 min-w-11 shrink-0 rounded-full overflow-hidden flex items-center justify-center ${focusClass}`}
               >
-                <Navigation className="w-4 h-4 shrink-0" aria-hidden />
-                <span>
-                  {currentIdea.mode === "velo"
-                    ? "Ouvrir l'itinéraire vélo"
-                    : "Ouvrir l'itinéraire piéton"}
-                </span>
+                <img
+                  src="/logo-toutpres.svg"
+                  alt="Tout près ! dans la Somme"
+                  className="h-11 w-11 rounded-full object-cover"
+                />
+              </a>
+              <a
+                href="https://toutpres.org/"
+                className={`font-display text-xl sm:text-2xl font-extrabold leading-none tracking-tight text-white hover:text-amber-tint transition rounded-control py-1 ${focusClass}`}
+              >
+                Tout près ! dans la Somme
               </a>
             </div>
+
+            <a
+              href="https://toutpres.org/"
+              className={`min-h-11 inline-flex items-center gap-1.5 px-4 py-2 rounded-control bg-surface/95 hover:bg-surface text-ink text-small font-display font-bold transition shrink-0 shadow-xs ${focusClass}`}
+            >
+              <ArrowLeft className="w-4 h-4 text-amber" aria-hidden />
+              <span>Retour au portail</span>
+            </a>
           </div>
-        </section>
-      )}
+
+          <div>
+            <h1 className="font-display text-h1 sm:text-4xl font-extrabold tracking-tight text-white leading-tight">
+              Balades &amp; Patrimoine
+            </h1>
+            <p className="text-body text-white/90 mt-1.5 max-w-2xl leading-relaxed">
+              Sentiers, sites naturels, belvédères et lieux patrimoniaux
+              accessibles toute l&apos;année dans la Somme.
+            </p>
+          </div>
+        </div>
+        <div className="h-1 w-full bg-gradient-to-r from-amber via-amber-tint to-somme-lagoon" />
+      </header>
+
+      <main className="mx-auto max-w-6xl px-4 py-6 sm:py-8 space-y-6">
+        <WalkGenerator
+          items={data.items}
+          communes={communesDisponibles}
+          defaultCommune={defaultCommune}
+        />
+
+        <BaladesExplorer
+          initialItems={data.items}
+          misAJourLe={data.misAJourLe}
+        />
+      </main>
     </div>
   );
 }
