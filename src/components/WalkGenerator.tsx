@@ -175,63 +175,63 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       label: "~30 min",
       shortLabel: "30 min",
       minutes: 30,
-      targetKm: 8.5,
+      targetKm: 10.0,
       targetStops: 2,
-      maxReachableKm: 10.0,
+      maxReachableKm: 12.0,
     },
     {
       id: "60",
       label: "~1 h",
       shortLabel: "1 h",
       minutes: 60,
-      targetKm: 17.0,
+      targetKm: 20.0,
       targetStops: 3,
-      maxReachableKm: 20.0,
+      maxReachableKm: 24.0,
     },
     {
       id: "90",
       label: "~1 h 30",
       shortLabel: "1 h 30",
       minutes: 90,
-      targetKm: 25.0,
+      targetKm: 30.0,
       targetStops: 4,
-      maxReachableKm: 35.0,
+      maxReachableKm: 36.0,
     },
     {
       id: "120",
       label: "~2 h+",
       shortLabel: "2 h",
       minutes: 120,
-      targetKm: 34.0,
+      targetKm: 40.0,
       targetStops: 4,
-      maxReachableKm: 40.0,
+      maxReachableKm: 48.0,
     },
     {
       id: "180",
       label: "~3 h+",
       shortLabel: "3 h",
       minutes: 180,
-      targetKm: 48.0,
+      targetKm: 60.0,
       targetStops: 5,
-      maxReachableKm: 60.0,
+      maxReachableKm: 70.0,
     },
     {
       id: "half_day",
       label: "1/2 journée",
       shortLabel: "1/2 j.",
       minutes: 240,
-      targetKm: 60.0,
+      targetKm: 75.0,
       targetStops: 6,
-      maxReachableKm: 75.0,
+      maxReachableKm: 90.0,
     },
     {
       id: "full_day",
       label: "1 journée",
       shortLabel: "1 j.",
       minutes: 420,
-      targetKm: 85.0,
+      targetKm: 110.0,
       targetStops: 8,
-      maxReachableKm: 110.0,
+      maxReachableKm: 130.0,
     },
   ],
 };
@@ -741,13 +741,13 @@ export default function WalkGenerator({
     const paceKmh =
       mode === "velo"
         ? ambianceId === "itineraire"
-          ? 18.0
-          : 16.5
+          ? 22.0
+          : 20.5
         : ambianceId === "itineraire"
-        ? 4.0
-        : 3.6;
+        ? 4.2
+        : 3.8;
 
-    const sinuosity = mode === "velo" ? 1.25 : 1.22;
+    const sinuosity = mode === "velo" ? 1.22 : 1.2;
 
     const requestedKm = distPreset.km ?? durPreset.targetKm;
     const effectiveBudgetKm = requestedKm;
@@ -757,8 +757,8 @@ export default function WalkGenerator({
         : Math.max(durPreset.targetKm * 1.35, 4);
 
     const maxBirdRadiusKm = Math.max(
-      mode === "velo" ? 6.5 : 2.0,
-      Math.min(mode === "velo" ? 25 : 12, hardMaxKm / (2.0 * sinuosity))
+      mode === "velo" ? 7.0 : 2.0,
+      Math.min(mode === "velo" ? 28 : 12, hardMaxKm / (2.0 * sinuosity))
     );
 
     const validGeoItems = items.filter(
@@ -796,7 +796,7 @@ export default function WalkGenerator({
       (it) => !getEffectiveModes(it).includes(mode)
     );
 
-    const broadLimitKm = Math.max(hardMaxKm * 1.8, mode === "velo" ? 45 : 20);
+    const broadLimitKm = Math.max(hardMaxKm * 1.8, mode === "velo" ? 50 : 20);
 
     const buildScoredList = (poolItems: LieuOuBalade[], matchesModeDirectly: boolean) =>
       poolItems
@@ -1014,10 +1014,8 @@ export default function WalkGenerator({
       const totalKm =
         Math.round(legs.reduce((sum, l) => sum + l.distanceKm, 0) * 10) / 10;
       const moveMinutes = legs.reduce((sum, l) => sum + l.durationMinutes, 0);
-      const totalMinutes =
-        durPreset.minutes > moveMinutes
-          ? Math.min(durPreset.minutes, Math.max(moveMinutes, Math.round((moveMinutes + durPreset.minutes) / 2)))
-          : moveMinutes;
+      const pauseMinutes = Math.min(20, Math.max(5, Math.round(moveMinutes * 0.1)));
+      const totalMinutes = moveMinutes + pauseMinutes;
       const travelMode = mode === "velo" ? "bicycling" : "walking";
       const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(
         gpsCoords ? `${gpsCoords.lat},${gpsCoords.lon}` : `${cleanOrigin}, France`
@@ -1034,7 +1032,7 @@ export default function WalkGenerator({
         needsApproach
           ? ` (${totalKm.toString().replace(".", ",")} km aller-retour inclus depuis ${cleanOrigin})`
           : ""
-      }, soit environ ${formatDurationLabel(totalMinutes).replace(/^~/, "")} (dont ${moveMinutes} min de déplacement).`;
+      }, soit environ ${formatDurationLabel(totalMinutes).replace(/^~/, "")} (dont ${moveMinutes} min de déplacement effectif).`;
 
       return {
         id: `walk-circuit-${circuitItem.id || circuitTitle}-${seed}`,
@@ -1086,7 +1084,7 @@ export default function WalkGenerator({
           const trialLoopKm = computeLoopKm(startLat, startLon, trialStops, sinuosity);
           const effectiveCeilingKm =
             trialStops.length <= 2
-              ? Math.max(hardMaxKm * 1.6, mode === "velo" ? 28 : 14)
+              ? Math.max(hardMaxKm * 1.6, mode === "velo" ? 30 : 14)
               : hardMaxKm * 1.4;
           if (trialLoopKm > effectiveCeilingKm) continue;
 
@@ -1169,24 +1167,8 @@ export default function WalkGenerator({
     const travelMinutes =
       legs.length > 0 ? legsTravelMinutes : Math.round((routeKm / paceKmh) * 60);
 
-    const remainingTimeForVisits = Math.max(0, durPreset.minutes - travelMinutes);
-    const basePausePerStop =
-      durPreset.minutes <= 45 ? 4 : durPreset.minutes <= 120 ? 10 : 20;
-    const adaptivePauseMinutes =
-      pickedStops.length > 0
-        ? Math.min(
-            remainingTimeForVisits,
-            Math.max(
-              pickedStops.length * basePausePerStop,
-              Math.round(remainingTimeForVisits * 0.7)
-            )
-          )
-        : 0;
-
-    const computedMinutes = Math.min(
-      durPreset.minutes,
-      Math.max(5, travelMinutes + adaptivePauseMinutes)
-    );
+    const stopPauseMinutes = pickedStops.length > 0 ? pickedStops.length * 5 : 0;
+    const computedMinutes = Math.max(5, travelMinutes + stopPauseMinutes);
 
     const loopType: "Boucle" | "Aller-retour" =
       pickedStops.length <= 1 ? "Aller-retour" : "Boucle";
@@ -1259,7 +1241,7 @@ export default function WalkGenerator({
             pickedStops.length
           } étape${pickedStops.length > 1 ? "s" : ""} accessible${
             pickedStops.length > 1 ? "s" : ""
-          } dans ton temps imparti. ${amb.hint}`
+          }. ${amb.hint}`
         : `${loopType} ${modeAdj} d'environ ${durationText.replace(/^~/, "")} (${routeKm
             .toString()
             .replace(".", ",")} km) autour de ${cleanOrigin}. ${amb.hint}`;
