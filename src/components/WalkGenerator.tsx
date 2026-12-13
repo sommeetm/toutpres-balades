@@ -689,7 +689,7 @@ export default function WalkGenerator({
     const sinuosity = mode === "velo" ? 1.25 : 1.22;
 
     const maxTimeBudgetKm =
-      Math.round(((durPreset.minutes / 60) * paceKmh * 1.1) * 10) / 10;
+      Math.round(((durPreset.minutes / 60) * paceKmh * 1.15) * 10) / 10;
 
     const requestedKm = distPreset.km ?? durPreset.targetKm;
     const effectiveBudgetKm =
@@ -699,16 +699,13 @@ export default function WalkGenerator({
 
     const hardMaxKm =
       distPreset.maxKm !== null
-        ? Math.min(distPreset.maxKm, maxTimeBudgetKm * 1.1)
-        : maxTimeBudgetKm * 1.15;
+        ? Math.min(distPreset.maxKm, maxTimeBudgetKm * 1.15)
+        : maxTimeBudgetKm * 1.2;
 
-    // Rayon maximal réaliste compte tenu qu'il faut aller vers les étapes ET revenir au départ
+    // À vélo (16,5–18 km/h), on peut couvrir un rayon nettement plus grand qu'à pied
     const maxBirdRadiusKm = Math.max(
-      mode === "velo" ? 1.8 : 0.6,
-      Math.min(
-        mode === "velo" ? 18 : 8,
-        (hardMaxKm / (2.3 * sinuosity))
-      )
+      mode === "velo" ? 6.5 : 1.5,
+      Math.min(mode === "velo" ? 22 : 10, hardMaxKm / (2.0 * sinuosity))
     );
 
     let startLat: number | null = gpsCoords?.lat ?? null;
@@ -733,82 +730,82 @@ export default function WalkGenerator({
       }
     }
 
-    const strictModeItems = items.filter((it) => {
-      const itemModes = getEffectiveModes(it);
-      return itemModes.includes(mode);
-    });
+    // Priorité aux items compatibles avec le mode choisi, avec repli sur les autres points proches si besoin
+    const preferredModeItems = items.filter((it) =>
+      getEffectiveModes(it).includes(mode)
+    );
+    const fallbackModeItems = items.filter(
+      (it) => !getEffectiveModes(it).includes(mode)
+    );
 
-    const sourceItems =
-      strictModeItems.length > 0
-        ? strictModeItems
-        : items.filter((it) => getEffectiveModes(it).length > 0);
+    const buildScoredList = (poolItems: LieuOuBalade[], matchesModeDirectly: boolean) =>
+      poolItems
+        .filter((it) => {
+          const distFromStart =
+            startLat !== null && startLon !== null
+              ? haversineKm(startLat, startLon, it.lat, it.lon)
+              : 0;
 
-    const allModeCandidates = sourceItems
-      .filter((it) => {
-        const distFromStart =
-          startLat !== null && startLon !== null
-            ? haversineKm(startLat, startLon, it.lat, it.lon)
-            : 0;
-
-        // Si le site est trop loin pour faire l'aller + retour dans hardMaxKm, on l'exclut
-        const roundTripBirdKm = distFromStart * 2 * sinuosity;
-        if (roundTripBirdKm > hardMaxKm) {
-          return false;
-        }
-
-        if (isPrebuiltCircuit(it)) {
-          const intrinsicKm = extractCircuitDistanceKm(it);
-          // Si on n'a pas de distance connue et que le circuit est loin, on évite d'inventer une petite distance
-          if (intrinsicKm === null && distFromStart > (mode === "velo" ? 3 : 1)) {
+          const roundTripBirdKm = distFromStart * 2 * sinuosity;
+          if (roundTripBirdKm > hardMaxKm) {
             return false;
           }
-          if (intrinsicKm !== null && intrinsicKm > hardMaxKm) {
-            return false;
+
+          if (isPrebuiltCircuit(it)) {
+            const intrinsicKm = extractCircuitDistanceKm(it);
+            if (intrinsicKm !== null && intrinsicKm > hardMaxKm) {
+              return false;
+            }
           }
-        }
-        return true;
-      })
-      .map((it) => {
-        const distFromStart =
-          startLat !== null && startLon !== null
-            ? haversineKm(startLat, startLon, it.lat, it.lon)
-            : 0;
-        const itemModes = getEffectiveModes(it);
-        const matchesModeDirectly = itemModes.includes(mode);
-        const label = getItemTitle(it);
-        const normCat = normalizeStr(it.categorie || "");
-        const normTitleAndCat = normalizeStr(`${it.categorie || ""} ${label}`);
-        const normFullText = normalizeStr(
-          `${it.categorie || ""} ${label} ${it.description || ""}`
-        );
+          return true;
+        })
+        .map((it) => {
+          const distFromStart =
+            startLat !== null && startLon !== null
+              ? haversineKm(startLat, startLon, it.lat, it.lon)
+              : 0;
+          const label = getItemTitle(it);
+          const normCat = normalizeStr(it.categorie || "");
+          const normTitleAndCat = normalizeStr(`${it.categorie || ""} ${label}`);
+          const normFullText = normalizeStr(
+            `${it.categorie || ""} ${label} ${it.description || ""}`
+          );
 
-        const isExcludedByCategory =
-          amb.excludeCategoryKeywords.length > 0 &&
-          amb.excludeCategoryKeywords.some((ex) => normCat.includes(normalizeStr(ex)));
+          const isExcludedByCategory =
+            amb.excludeCategoryKeywords.length > 0 &&
+            amb.excludeCategoryKeywords.some((ex) =>
+              normCat.includes(normalizeStr(ex))
+            );
 
-        const matchesAmbiance =
-          amb.keywords.length === 0 ||
-          (!isExcludedByCategory &&
-            (amb.keywords.some((kw) => normTitleAndCat.includes(normalizeStr(kw))) ||
-              amb.keywords.some((kw) => normFullText.includes(normalizeStr(kw)))));
+          const matchesAmbiance =
+            amb.keywords.length === 0 ||
+            (!isExcludedByCategory &&
+              (amb.keywords.some((kw) =>
+                normTitleAndCat.includes(normalizeStr(kw))
+              ) ||
+                amb.keywords.some((kw) =>
+                  normFullText.includes(normalizeStr(kw))
+                )));
 
-        return {
-          item: it,
-          distFromStart,
-          matchesModeDirectly,
-          matchesAmbiance,
-          isExcludedByCategory,
-        };
-      })
-      .sort((a, b) => {
-        if (a.matchesModeDirectly !== b.matchesModeDirectly) {
-          return a.matchesModeDirectly ? -1 : 1;
-        }
-        if (a.matchesAmbiance !== b.matchesAmbiance) {
-          return a.matchesAmbiance ? -1 : 1;
-        }
-        return a.distFromStart - b.distFromStart;
-      });
+          return {
+            item: it,
+            distFromStart,
+            matchesModeDirectly,
+            matchesAmbiance,
+          };
+        })
+        .sort((a, b) => {
+          if (a.matchesAmbiance !== b.matchesAmbiance) {
+            return a.matchesAmbiance ? -1 : 1;
+          }
+          return a.distFromStart - b.distFromStart;
+        });
+
+    let allModeCandidates = buildScoredList(preferredModeItems, true);
+    if (allModeCandidates.length < 2) {
+      const extraCandidates = buildScoredList(fallbackModeItems, false);
+      allModeCandidates = [...allModeCandidates, ...extraCandidates];
+    }
 
     const ambianceFiltered =
       amb.id === "all"
@@ -821,18 +818,15 @@ export default function WalkGenerator({
     let reachablePool = baseCandidates.filter(
       (entry) => entry.distFromStart <= maxBirdRadiusKm
     );
-    if (
-      reachablePool.length < durPreset.targetStops &&
-      distPreset.km === null
-    ) {
+    if (reachablePool.length < durPreset.targetStops) {
       reachablePool = baseCandidates.filter(
-        (entry) => entry.distFromStart <= maxBirdRadiusKm * 1.35
+        (entry) => entry.distFromStart <= maxBirdRadiusKm * 1.5
       );
     }
     if (reachablePool.length === 0) {
       reachablePool = [...baseCandidates]
         .sort((a, b) => a.distFromStart - b.distFromStart)
-        .slice(0, 4);
+        .slice(0, 5);
     }
 
     const desiredStopsCount = Math.min(reachablePool.length, durPreset.targetStops);
@@ -850,44 +844,41 @@ export default function WalkGenerator({
 
       const usedTitles = new Set<string>([getItemTitle(firstStop)]);
 
-      if (!isPrebuiltCircuit(firstStop)) {
-        while (pickedStops.length < desiredStopsCount) {
-          const lastStop = pickedStops[pickedStops.length - 1];
+      while (pickedStops.length < desiredStopsCount) {
+        const lastStop = pickedStops[pickedStops.length - 1];
 
-          let bestNext: LieuOuBalade | null = null;
-          let bestScore = Infinity;
+        let bestNext: LieuOuBalade | null = null;
+        let bestScore = Infinity;
 
-          for (const cand of reachablePool) {
-            const candTitle = getItemTitle(cand.item);
-            if (usedTitles.has(candTitle)) continue;
-            if (isPrebuiltCircuit(cand.item)) continue;
+        for (const cand of reachablePool) {
+          const candTitle = getItemTitle(cand.item);
+          if (usedTitles.has(candTitle)) continue;
 
-            const trialStops = [...pickedStops, cand.item];
-            const trialLoopKm = computeLoopKm(startLat, startLon, trialStops, sinuosity);
-            if (trialLoopKm > hardMaxKm) continue;
+          const trialStops = [...pickedStops, cand.item];
+          const trialLoopKm = computeLoopKm(startLat, startLon, trialStops, sinuosity);
+          if (trialLoopKm > hardMaxKm) continue;
 
-            const legDist = haversineKm(
-              lastStop.lat,
-              lastStop.lon,
-              cand.item.lat,
-              cand.item.lon
-            );
+          const legDist = haversineKm(
+            lastStop.lat,
+            lastStop.lon,
+            cand.item.lat,
+            cand.item.lon
+          );
 
-            const progressRatio = trialStops.length / desiredStopsCount;
-            const expectedKmAtStep = effectiveBudgetKm * progressRatio;
-            const distanceGap = Math.abs(trialLoopKm - expectedKmAtStep);
+          const progressRatio = trialStops.length / desiredStopsCount;
+          const expectedKmAtStep = effectiveBudgetKm * progressRatio;
+          const distanceGap = Math.abs(trialLoopKm - expectedKmAtStep);
 
-            const score = distanceGap * 0.7 + legDist * 0.6;
-            if (score < bestScore) {
-              bestScore = score;
-              bestNext = cand.item;
-            }
+          const score = distanceGap * 0.7 + legDist * 0.6;
+          if (score < bestScore) {
+            bestScore = score;
+            bestNext = cand.item;
           }
-
-          if (!bestNext) break;
-          pickedStops.push(bestNext);
-          usedTitles.add(getItemTitle(bestNext));
         }
+
+        if (!bestNext) break;
+        pickedStops.push(bestNext);
+        usedTitles.add(getItemTitle(bestNext));
       }
     }
 
@@ -943,7 +934,7 @@ export default function WalkGenerator({
       routeKm =
         distPreset.km !== null
           ? Math.min(hardMaxKm, Math.max(legsTotalKm, minTargetKm))
-          : Math.min(hardMaxKm, Math.max(0.4, legsTotalKm));
+          : Math.min(hardMaxKm, Math.max(0.5, legsTotalKm));
     }
 
     const legsTravelMinutes = legs.reduce((sum, l) => sum + l.durationMinutes, 0);
@@ -1359,7 +1350,6 @@ export default function WalkGenerator({
               {currentIdea.summary}
             </p>
 
-            {/* Détail complet du départ jusqu'au retour */}
             {currentIdea.legs.length > 0 && (
               <div className="space-y-2">
                 <p className="text-small font-display font-bold text-ink">
