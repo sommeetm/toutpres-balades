@@ -23,7 +23,7 @@ const MIN_ITEMS = Number(env.MIN_ITEMS || 40);
 const MAX_ITEMS = Number(env.MAX_ITEMS || 600);
 const MAX_ROUTES = Number(env.MAX_ROUTES || 220);
 const TTL = Number(env.CACHE_TTL_H || 144) * 3600e3;
-const UA = `ToutPresSomme/2.2 (${env.CONTACT || 'https://toutpres.org'}) node/${process.versions.node}`;
+const UA = `ToutPresSomme/2.3 (${env.CONTACT || 'https://toutpres.org'}) node/${process.versions.node}`;
 
 const CAT = {
   unesco: 'Site UNESCO & patrimoine majeur',
@@ -39,7 +39,7 @@ const CAT = {
 const CAT_ORDER = Object.values(CAT);
 const BALADE = new Set([CAT.rando, CAT.velo, CAT.eau, CAT.nature]);
 
-const FALLBACK_CONTOUR = [[[1.382,50.066],[1.453,50.108],[1.483,50.172],[1.527,50.208],[1.565,50.217],[1.596,50.185],[1.684,50.183],[1.663,50.214],[1.616,50.22],[1.592,50.256],[1.549,50.26],[1.538,50.283],[1.556,50.361],[1.626,50.366],[1.665,50.33],[1.779,50.362],[1.908,50.312],[1.954,50.329],[1.962,50.312],[1.931,50.299],[2.076,50.252],[2.064,50.234],[2.088,50.2],[2.129,50.21],[2.15,50.19],[2.27,50.229],[2.328,50.213],[2.315,50.235],[2.333,50.238],[2.359,50.206],[2.403,50.234],[2.451,50.231],[2.496,50.195],[2.389,50.155],[2.375,50.109],[2.419,50.088],[2.455,50.131],[2.515,50.141],[2.533,50.114],[2.557,50.143],[2.587,50.137],[2.576,50.113],[2.705,50.081],[2.719,50.088],[2.696,50.102],[2.717,50.128],[2.78,50.111],[2.743,50.048],[2.753,50.039],[2.848,50.078],[2.878,50.042],[2.85,50.029],[2.864,50.02],[2.945,50.054],[2.972,50.042],[3.014,50.059],[3.09,50.054],[3.119,50.026],[3.167,50.021],[3.156,49.992],[3.193,49.977],[3.123,49.924],[3.113,49.878],[3.07,49.873],[3.086,49.844],[3.055,49.832],[3.085,49.818],[3.086,49.792],[3.061,49.781],[3.1,49.766],[3.121,49.706],[3.084,49.691],[3.083,49.712],[3.052,49.714],[3.055,49.694],[3.026,49.68],[2.977,49.705],[2.948,49.694],[2.955,49.665],[2.913,49.71],[2.894,49.699],[2.882,49.714],[2.866,49.702],[2.889,49.671],[2.861,49.685],[2.846,49.659],[2.797,49.661],[2.787,49.612],[2.688,49.625],[2.65,49.572],[2.629,49.582],[2.626,49.611],[2.571,49.597],[2.566,49.619],[2.505,49.639],[2.478,49.621],[2.436,49.656],[2.371,49.656],[2.247,49.702],[2.065,49.683],[2.035,49.711],[1.971,49.72],[1.949,49.701],[1.933,49.72],[1.894,49.699],[1.849,49.702],[1.821,49.723],[1.839,49.739],[1.758,49.781],[1.713,49.886],[1.678,49.918],[1.603,49.943],[1.455,50.038],[1.449,50.069],[1.382,50.066]]];
+const FALLBACK_CONTOUR = [[[1.382,50.066],[1.453,50.108],[1.483,50.172],[1.527,50.208],[1.565,50.217],[1.596,50.185],[1.684,50.183],[1.663,50.214],[1.616,50.22],[1.592,50.256],[1.549,50.26],[1.538,50.283],[1.556,50.361],[1.626,50.366],[1.665,50.33],[1.779,50.362],[1.908,50.312],[1.954,50.329],[1.962,50.312],[1.931,50.299],[2.076,50.252],[2.064,50.234],[2.088,50.2],[2.129,50.21],[2.15,50.19],[2.27,50.229],[2.328,50.213],[2.315,50.235],[2.333,50.238],[2.359,50.206],[2.403,50.234],[2.451,50.231],[2.496,50.195],[2.389,50.155],[2.375,50.109],[2.419,50.088],[2.455,50.131],[2.515,50.141],[2.533,50.114],[2.557,50.143],[2.587,50.137],[2.576,50.113],[2.705,50.081],[2.719,50.088],[2.696,50.102],[2.717,50.128],[2.78,50.111],[2.743,50.048],[2.753,50.039],[2.848,50.078],[2.878,50.042],[2.85,50.029],[2.864,50.02],[2.945,50.054],[2.972,50.042],[3.014,50.059],[3.09,50.054],[3.119,50.026],[3.167,50.021],[3.156,49.992],[3.193,49.977],[3.123,49.924],[3.113,49.878],[3.07,49.873],[3.086,49.844],[3.055,49.832],[3.085,49.818],[3.086,49.792],[3.061,49.781],[3.1,49.766],[3.121,49.706],[3.084,49.691],[3.083,49.712],[3.052,49.714],[3.055,49.694],[3.026,49.68],[2.977,49.705],[2.948,49.694],[2.955,49.665],[2.913,49.71],[2.894,49.699],[2.882,49.714],[2.866,49.702],[2.889,49.671],[2.861,49.685],[2.846,49.659],[2.797,49.661],[2.787,49.612],[2.688,49.625],[2.65,49.572],[2.629,50.582],[2.626,49.611],[2.571,49.597],[2.566,49.619],[2.505,49.639],[2.478,49.621],[2.436,49.656],[2.371,49.656],[2.247,49.702],[2.065,49.683],[2.035,49.711],[1.971,49.72],[1.949,49.701],[1.933,49.72],[1.894,49.699],[1.849,49.702],[1.821,49.723],[1.839,49.739],[1.758,49.781],[1.713,49.886],[1.678,49.918],[1.603,49.943],[1.455,50.038],[1.449,50.069],[1.382,50.066]]];
 
 /* ───────────────────────── Utilitaires ───────────────────────── */
 
@@ -161,7 +161,7 @@ async function attempt(label, fn, fallback) {
 
 /* ───────────────────────── Dénivelés (Open-Meteo Elevation) ───────────────────────── */
 
-function sampleTracePoints(segs = [], maxPoints = 70) {
+function sampleTracePoints(segs = [], maxPoints = 30) {
   const flat = arr(segs)
     .flat()
     .filter((p) => Array.isArray(p) && p.length >= 2 && Number.isFinite(p[0]) && Number.isFinite(p[1]));
@@ -173,12 +173,35 @@ function sampleTracePoints(segs = [], maxPoints = 70) {
 
 async function fetchElevationsForPoints(points) {
   if (!points.length) return [];
-  const lats = points.map((p) => Number(p[1]).toFixed(5)).join(',');
-  const lons = points.map((p) => Number(p[0]).toFixed(5)).join(',');
-  const url = `https://api.open-meteo.com/v1/elevation?latitude=${lats}&longitude=${lons}`;
-  const res = await attempt('Elevation Open-Meteo', () => cached(url, { gap: 250, retries: 1, timeout: 20000 }, TTL * 2), null);
-  if (!Array.isArray(res?.elevation)) return [];
-  return res.elevation.map((v) => (typeof v === 'number' && Number.isFinite(v) ? v : null));
+  const chunkSize = 25;
+  const allElevations = [];
+
+  for (let i = 0; i < points.length; i += chunkSize) {
+    const chunk = points.slice(i, i + chunkSize);
+    const lats = chunk.map((p) => Number(p[1]).toFixed(5)).join(',');
+    const lons = chunk.map((p) => Number(p[0]).toFixed(5)).join(',');
+    const url = `https://api.open-meteo.com/v1/elevation?latitude=${lats}&longitude=${lons}`;
+
+    try {
+      const res = await cached(
+        url,
+        { gap: 450, retries: 1, timeout: 20000 },
+        TTL * 2
+      );
+      if (Array.isArray(res?.elevation)) {
+        for (const v of res.elevation) {
+          allElevations.push(typeof v === 'number' && Number.isFinite(v) ? v : null);
+        }
+      } else {
+        for (let k = 0; k < chunk.length; k++) allElevations.push(null);
+      }
+    } catch (e) {
+      console.warn(`⚠ Elevation lot ${Math.floor(i / chunkSize) + 1} : ${e.message}`);
+      for (let k = 0; k < chunk.length; k++) allElevations.push(null);
+    }
+  }
+
+  return allElevations;
 }
 
 function computeElevationMetrics(elevations) {
@@ -963,14 +986,14 @@ async function main() {
   const candidates = [...routeCandidates, ...placeCandidates];
   console.log(`Candidats retenus : ${routeCandidates.length} itinéraires + ${placeCandidates.length} lieux (${Math.round((Date.now() - t0) / 1000)}s)`);
 
-  const resolvedRoutes = await runPool(routeCandidates, 6, async (c) => {
+  const resolvedRoutes = await runPool(routeCandidates, 4, async (c) => {
     const trace = await buildTrace(c);
     const start = trace.segs.flat().find(inSomme);
     if (!start) return null;
     const commune = await communeAt(start[1], start[0]) || labelCommuneNear({ lat: start[1], lon: start[0] });
     if (!commune) return null;
 
-    const sampledPoints = sampleTracePoints(trace.segs, 60);
+    const sampledPoints = sampleTracePoints(trace.segs, 30);
     const elevations = await fetchElevationsForPoints(sampledPoints);
     const elevationMetrics = computeElevationMetrics(elevations);
 
