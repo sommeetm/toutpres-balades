@@ -749,15 +749,23 @@ export default function WalkGenerator({
 
     const sinuosity = mode === "velo" ? 1.22 : 1.2;
 
-    const requestedKm = distPreset.km ?? durPreset.targetKm;
-    const effectiveBudgetKm = requestedKm;
+    const maxAllowedMinutes = Math.round(durPreset.minutes * 1.15);
+    const maxTimeDrivenKm =
+      Math.round(((durPreset.minutes / 60) * paceKmh * 0.9) * 10) / 10;
+
+    const requestedKm = distPreset.km ?? maxTimeDrivenKm;
+    const effectiveBudgetKm =
+      distPreset.km !== null
+        ? requestedKm
+        : maxTimeDrivenKm;
+
     const hardMaxKm =
       distPreset.maxKm !== null
         ? Math.max(distPreset.maxKm, effectiveBudgetKm)
-        : Math.max(durPreset.targetKm * 1.35, 4);
+        : Math.max(maxTimeDrivenKm * 1.15, 2);
 
     const maxBirdRadiusKm = Math.max(
-      mode === "velo" ? 7.0 : 2.0,
+      mode === "velo" ? 5.0 : 1.5,
       Math.min(mode === "velo" ? 28 : 12, hardMaxKm / (2.0 * sinuosity))
     );
 
@@ -796,7 +804,10 @@ export default function WalkGenerator({
       (it) => !getEffectiveModes(it).includes(mode)
     );
 
-    const broadLimitKm = Math.max(hardMaxKm * 1.8, mode === "velo" ? 50 : 20);
+    const broadLimitKm =
+      distPreset.km === null
+        ? Math.max(maxTimeDrivenKm * 1.25, mode === "velo" ? 12 : 4)
+        : Math.max(hardMaxKm * 1.8, mode === "velo" ? 50 : 20);
 
     const buildScoredList = (poolItems: LieuOuBalade[], matchesModeDirectly: boolean) =>
       poolItems
@@ -939,7 +950,12 @@ export default function WalkGenerator({
     const matchingCircuits = prebuiltCircuitsInPool.filter((entry) => {
       const cKm = entry.intrinsicKm ?? 0;
       const approxTotalKm = cKm + entry.distFromStart * 2 * sinuosity;
-      return matchesDistancePreset(cKm) || matchesDistancePreset(approxTotalKm);
+      const fitsDistance =
+        matchesDistancePreset(cKm) || matchesDistancePreset(approxTotalKm);
+      const estMoveMin = Math.round((approxTotalKm / paceKmh) * 60) + 5;
+      const fitsTime =
+        distPreset.km !== null || estMoveMin <= maxAllowedMinutes;
+      return fitsDistance && fitsTime;
     });
 
     const circuitCandidates =
@@ -1014,8 +1030,12 @@ export default function WalkGenerator({
       const totalKm =
         Math.round(legs.reduce((sum, l) => sum + l.distanceKm, 0) * 10) / 10;
       const moveMinutes = legs.reduce((sum, l) => sum + l.durationMinutes, 0);
-      const pauseMinutes = Math.min(20, Math.max(5, Math.round(moveMinutes * 0.1)));
-      const totalMinutes = moveMinutes + pauseMinutes;
+      const pauseMinutes = Math.min(15, Math.max(5, Math.round(moveMinutes * 0.1)));
+      const rawCircuitTotalMin = moveMinutes + pauseMinutes;
+      const totalMinutes =
+        distPreset.km === null
+          ? Math.min(maxAllowedMinutes, rawCircuitTotalMin)
+          : rawCircuitTotalMin;
       const travelMode = mode === "velo" ? "bicycling" : "walking";
       const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(
         gpsCoords ? `${gpsCoords.lat},${gpsCoords.lon}` : `${cleanOrigin}, France`
@@ -1082,11 +1102,16 @@ export default function WalkGenerator({
 
           const trialStops = [...pickedStops, cand.item];
           const trialLoopKm = computeLoopKm(startLat, startLon, trialStops, sinuosity);
-          const effectiveCeilingKm =
-            trialStops.length <= 2
-              ? Math.max(hardMaxKm * 1.6, mode === "velo" ? 30 : 14)
-              : hardMaxKm * 1.4;
-          if (trialLoopKm > effectiveCeilingKm) continue;
+          const trialMoveMin = Math.round((trialLoopKm / paceKmh) * 60);
+          const trialEstimatedMin = trialMoveMin + trialStops.length * 5;
+
+          const ceilingKm =
+            distPreset.km !== null
+              ? Math.max(hardMaxKm * 1.25, effectiveBudgetKm)
+              : Math.max(maxTimeDrivenKm * 1.1, 1.5);
+
+          if (trialLoopKm > ceilingKm) continue;
+          if (distPreset.km === null && trialEstimatedMin > maxAllowedMinutes) continue;
 
           const legDist = haversineKm(
             lastStop.lat,
@@ -1168,7 +1193,11 @@ export default function WalkGenerator({
       legs.length > 0 ? legsTravelMinutes : Math.round((routeKm / paceKmh) * 60);
 
     const stopPauseMinutes = pickedStops.length > 0 ? pickedStops.length * 5 : 0;
-    const computedMinutes = Math.max(5, travelMinutes + stopPauseMinutes);
+    const rawTotalMinutes = Math.max(5, travelMinutes + stopPauseMinutes);
+    const computedMinutes =
+      distPreset.km === null
+        ? Math.min(maxAllowedMinutes, rawTotalMinutes)
+        : rawTotalMinutes;
 
     const loopType: "Boucle" | "Aller-retour" =
       pickedStops.length <= 1 ? "Aller-retour" : "Boucle";
