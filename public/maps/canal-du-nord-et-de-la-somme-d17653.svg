@@ -10,5 +10,5 @@
   <circle cx="485.5" cy="201.9" r="7" fill="#16A34A" stroke="#FFFFFF" stroke-width="2.5"/>
   <rect x="20" y="20" rx="10" ry="10" width="600" height="44" fill="#FFFFFF" fill-opacity="0.9"/>
   <text x="34" y="47" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#1B2A3A">Canal du nord et de la Somme</text>
-  <text x="606" y="47" text-anchor="end" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0B6B5D">46.7 km</text>
+  <text x="606" y="47" text-anchor="end" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0B6B5D">80.9 km</text>
 </svg>
