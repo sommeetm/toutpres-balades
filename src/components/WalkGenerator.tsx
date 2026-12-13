@@ -910,17 +910,17 @@ export default function WalkGenerator({
       ambianceFiltered.length > 0 ? ambianceFiltered : allModeCandidates;
 
     let reachablePool = baseCandidates.filter(
-      (entry) => entry.distFromStart <= maxBirdRadiusKm
+      (entry) => entry.distFromStart <= maxBirdRadiusKm * 1.4
     );
-    if (reachablePool.length < durPreset.targetStops) {
+    if (reachablePool.length < durPreset.targetStops * 2) {
       reachablePool = baseCandidates.filter(
-        (entry) => entry.distFromStart <= maxBirdRadiusKm * 1.5
+        (entry) => entry.distFromStart <= maxBirdRadiusKm * 1.8
       );
     }
     if (reachablePool.length === 0) {
       reachablePool = [...baseCandidates]
         .sort((a, b) => a.distFromStart - b.distFromStart)
-        .slice(0, 5);
+        .slice(0, 12);
     }
 
     const cleanOrigin = origin.trim() || initialCommune || "Départ";
@@ -929,13 +929,16 @@ export default function WalkGenerator({
       (entry) => entry.intrinsicKm !== null && entry.intrinsicKm > 0
     );
 
-    const selectedPrebuiltCircuit =
+    const strideSeed = seed * 7 + (mode === "velo" ? 3 : 1);
+    const preferPrebuiltCircuit =
       prebuiltCircuitsInPool.length > 0 &&
       (amb.id === "itineraire" ||
-        amb.id === "all" ||
-        reachablePool[seed % reachablePool.length]?.intrinsicKm !== null)
-        ? prebuiltCircuitsInPool[seed % prebuiltCircuitsInPool.length]
-        : null;
+        seed % 2 === 0 ||
+        reachablePool.length <= prebuiltCircuitsInPool.length);
+
+    const selectedPrebuiltCircuit = preferPrebuiltCircuit
+      ? prebuiltCircuitsInPool[strideSeed % prebuiltCircuitsInPool.length]
+      : null;
 
     if (selectedPrebuiltCircuit && selectedPrebuiltCircuit.intrinsicKm !== null) {
       const circuitItem = selectedPrebuiltCircuit.item as BaladeJsonExtension;
@@ -1041,7 +1044,7 @@ export default function WalkGenerator({
 
     const pickedStops: LieuOuBalade[] = [];
     if (reachablePool.length > 0 && startLat !== null && startLon !== null) {
-      const startIdx = seed % reachablePool.length;
+      const startIdx = (seed * 5 + 2) % reachablePool.length;
       const firstStop = reachablePool[startIdx].item;
       pickedStops.push(firstStop);
 
@@ -1053,7 +1056,8 @@ export default function WalkGenerator({
         let bestNext: LieuOuBalade | null = null;
         let bestScore = Infinity;
 
-        for (const cand of reachablePool) {
+        for (let i = 0; i < reachablePool.length; i++) {
+          const cand = reachablePool[(i + seed * 3) % reachablePool.length];
           const candTitle = getItemTitle(cand.item);
           if (usedTitles.has(candTitle)) continue;
 
