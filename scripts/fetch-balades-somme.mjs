@@ -9,6 +9,7 @@ import { mkdir, readFile, writeFile, rename, unlink } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createElevationService, parseGpxSegments } from './lib/elevation.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public/data/balades-patrimoine-somme.json');
@@ -159,88 +160,11 @@ async function attempt(label, fn, fallback) {
   try { return await fn(); } catch (e) { console.warn(`⚠ ${label} : ${e.message}`); return fallback; }
 }
 
-/* ───────────────────────── Dénivelés (Open-Meteo Elevation) ───────────────────────── */
+/* ───────────────────────── Dénivelés (voir lib/elevation.mjs) ───────────────────────── */
 
-function sampleTracePoints(segs = [], maxPoints = 30) {
-  const flat = arr(segs)
-    .flat()
-    .filter((p) => Array.isArray(p) && p.length >= 2 && Number.isFinite(p[0]) && Number.isFinite(p[1]));
-  if (flat.length === 0) return [];
-  if (flat.length <= maxPoints) return flat;
-  const step = (flat.length - 1) / (maxPoints - 1);
-  return Array.from({ length: maxPoints }, (_, i) => flat[Math.round(i * step)]);
-}
-
-async function fetchElevationsForPoints(points) {
-  if (!points.length) return [];
-  const chunkSize = 25;
-  const allElevations = [];
-
-  for (let i = 0; i < points.length; i += chunkSize) {
-    const chunk = points.slice(i, i + chunkSize);
-    const lats = chunk.map((p) => Number(p[1]).toFixed(5)).join(',');
-    const lons = chunk.map((p) => Number(p[0]).toFixed(5)).join(',');
-    const url = `https://api.open-meteo.com/v1/elevation?latitude=${lats}&longitude=${lons}`;
-
-    try {
-      const res = await cached(
-        url,
-        { gap: 450, retries: 1, timeout: 20000 },
-        TTL * 2
-      );
-      if (Array.isArray(res?.elevation)) {
-        for (const v of res.elevation) {
-          allElevations.push(typeof v === 'number' && Number.isFinite(v) ? v : null);
-        }
-      } else {
-        for (let k = 0; k < chunk.length; k++) allElevations.push(null);
-      }
-    } catch (e) {
-      console.warn(`⚠ Elevation lot ${Math.floor(i / chunkSize) + 1} : ${e.message}`);
-      for (let k = 0; k < chunk.length; k++) allElevations.push(null);
-    }
-  }
-
-  return allElevations;
-}
-
-function computeElevationMetrics(elevations) {
-  const valid = elevations.filter((e) => typeof e === 'number' && Number.isFinite(e));
-  if (valid.length < 2) {
-    return {
-      denivelePositifM: null,
-      deniveleNegatifM: null,
-      altitudeMinM: valid.length === 1 ? Math.round(valid[0]) : null,
-      altitudeMaxM: valid.length === 1 ? Math.round(valid[0]) : null,
-    };
-  }
-
-  let gain = 0;
-  let loss = 0;
-  let minAlt = valid[0];
-  let maxAlt = valid[0];
-  let anchor = valid[0];
-
-  for (let i = 1; i < valid.length; i++) {
-    const cur = valid[i];
-    if (cur < minAlt) minAlt = cur;
-    if (cur > maxAlt) maxAlt = cur;
-    const diff = cur - anchor;
-    // Seuil de 1 m pour limiter le bruit altimétrique
-    if (Math.abs(diff) >= 1) {
-      if (diff > 0) gain += diff;
-      else loss += Math.abs(diff);
-      anchor = cur;
-    }
-  }
-
-  return {
-    denivelePositifM: Math.round(gain),
-    deniveleNegatifM: Math.round(loss),
-    altitudeMinM: Math.round(minAlt),
-    altitudeMaxM: Math.round(maxAlt),
-  };
-}
+// <ele> du GPX → IGN RGE ALTI → Open-Meteo → null. Jamais de valeur inventée,
+// jamais d'exception : en cas d'échec la fiche garde denivelePositifM/NegatifM = null.
+const elevation = createElevationService({ cached, cacheDir: CACHE });
 
 function classifyDifficulty(denivelePositifM, distanceKm, categorie) {
   const isVelo = categorie === CAT.velo;
@@ -832,7 +756,7 @@ function stitch(segments) {
       if (near(line.at(-1), s[0])) line = line.concat(s.slice(1));
       else if (near(line.at(-1), s.at(-1))) line = line.concat(s.reverse().slice(1));
       else if (near(line[0], s.at(-1))) line = s.concat(line.slice(1));
-      else if (near(line[0], s[0])) line = line.reverse().concat(line.slice(1));
+      else if (near(line[0], s[0])) line = s.reverse().concat(line.slice(1));
       else continue;
       rest.splice(i, 1);
       i = -1;
@@ -889,10 +813,7 @@ async function buildTrace(item) {
   if (!segs.length && item.gpxUrl) segs = await attempt('GPX DATAtourisme', async () => {
     const res = await fetch(item.gpxUrl, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(15000) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return (await res.text()).split(/<\/trkseg>|<\/rte>/).map((block) =>
-      [...block.matchAll(/<(?:trkpt|rtept)\b[^>]*>/g)].map(([tag]) =>
-        [Number(tag.match(/lon=["']([-\d.]+)/)?.[1]), Number(tag.match(/lat=["']([-\d.]+)/)?.[1])])
-        .filter((p) => p.every(Number.isFinite))).filter((s) => s.length > 1);
+    return parseGpxSegments(await res.text()); // points [lon, lat] ou [lon, lat, ele]
   }, []);
   if (!segs.length && item.relationId) segs = await overpassGeometry(item.relationId);
   segs = clip(stitch(segs));
@@ -939,7 +860,9 @@ function svgMap(title, { segs = null, approx = false, point = null }) {
 }
 
 function gpxDoc(title, segs, approx) {
-  const pt = (tag, [lon, lat]) => `<${tag} lat="${lat.toFixed(6)}" lon="${lon.toFixed(6)}"/>`;
+  const pt = (tag, [lon, lat, ele]) => (Number.isFinite(ele)
+    ? `<${tag} lat="${lat.toFixed(6)}" lon="${lon.toFixed(6)}"><ele>${ele.toFixed(1)}</ele></${tag}>`
+    : `<${tag} lat="${lat.toFixed(6)}" lon="${lon.toFixed(6)}"/>`);
   const warning = approx ? 'Tracé indicatif reconstitué à partir des étapes : ne pas utiliser pour la navigation.' : 'Données © contributeurs OpenStreetMap / offices de tourisme.';
   const body = approx
     ? segs.map((s) => `<rte><name>${xml(title)}</name>${s.map((p) => pt('rtept', p)).join('')}</rte>`).join('')
@@ -986,19 +909,21 @@ async function main() {
   const candidates = [...routeCandidates, ...placeCandidates];
   console.log(`Candidats retenus : ${routeCandidates.length} itinéraires + ${placeCandidates.length} lieux (${Math.round((Date.now() - t0) / 1000)}s)`);
 
-  const resolvedRoutes = await runPool(routeCandidates, 4, async (c) => {
+  const resolvedRoutes = await runPool(routeCandidates, 4, async (c, idx) => {
     const trace = await buildTrace(c);
     const start = trace.segs.flat().find(inSomme);
     if (!start) return null;
     const commune = await communeAt(start[1], start[0]) || labelCommuneNear({ lat: start[1], lon: start[0] });
     if (!commune) return null;
 
-    const sampledPoints = sampleTracePoints(trace.segs, 30);
-    const elevations = await fetchElevationsForPoints(sampledPoints);
-    const elevationMetrics = computeElevationMetrics(elevations);
+    const { metrics: elevationMetrics } = await elevation.forRoute(trace, {
+      label: c.titre, index: idx + 1, total: routeCandidates.length,
+    });
 
     return { ...c, trace, lon: start[0], lat: start[1], commune, ...elevationMetrics };
   });
+
+  console.log(elevation.summary());
 
   const resolvedPlaces = await runPool(placeCandidates, 10, async (c) => {
     if (c.lat == null || c.lon == null || !inBox([c.lon, c.lat])) return null;
