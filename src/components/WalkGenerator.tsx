@@ -3,14 +3,18 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   Bike,
+  Check,
   Compass,
   Clock,
+  Download,
   Footprints,
+  Gauge,
   Lightbulb,
   LocateFixed,
   MapPin,
   RefreshCw,
   Navigation,
+  Share2,
 } from "lucide-react";
 import type { LieuOuBalade, ModePratique } from "@/types/balade";
 
@@ -24,7 +28,11 @@ export interface RouteLegDetail {
   kind: "approach" | "stop" | "circuit" | "return";
   isCircuitDistance?: boolean;
   traceApproximatif?: boolean;
+  toLat?: number;
+  toLon?: number;
 }
+
+export type DifficultyLevelId = "all" | "facile" | "modere" | "soutenu";
 
 export interface WalkIdea {
   id: string;
@@ -33,6 +41,10 @@ export interface WalkIdea {
   startLabel: string;
   distanceKm: number;
   durationMinutes: number;
+  difficultyId: Exclude<DifficultyLevelId, "all">;
+  difficultyLabel: string;
+  elevationGainM: number | null;
+  difficultyReason: string;
   loopType: "Boucle" | "Aller-retour";
   ambiance: string;
   summary: string;
@@ -40,7 +52,8 @@ export interface WalkIdea {
   legs: RouteLegDetail[];
   mapsUrl: string;
   gpxUrl?: string;
-  paceWarning?: string;
+  startLat: number | null;
+  startLon: number | null;
 }
 
 interface WalkGeneratorProps {
@@ -60,6 +73,12 @@ type BaladeJsonExtension = LieuOuBalade & {
   distanceKm?: number | null;
   distance?: number | string;
   longueur?: number | string;
+  denivelePositifM?: number | null;
+  deniveleNegatifM?: number | null;
+  dplus?: number | null;
+  elevationGainM?: number | null;
+  denivele_positif?: number | null;
+  difficulte?: Exclude<DifficultyLevelId, "all"> | string | null;
   gpx?: string;
   image?: string;
   traceApproximatif?: boolean;
@@ -101,7 +120,41 @@ interface DistancePresetOption {
   minDurationId: DurationPresetId;
 }
 
+interface DifficultyPresetOption {
+  id: DifficultyLevelId;
+  label: string;
+  shortLabel: string;
+  hint: string;
+}
+
 const DEFAULT_DATA_URL = "/data/balades-patrimoine-somme.json";
+
+const DIFFICULTY_PRESETS: readonly DifficultyPresetOption[] = [
+  {
+    id: "all",
+    label: "Tous niveaux",
+    shortLabel: "Tous",
+    hint: "Critère indépendant : n'impose pas de filtre sur le dénivelé.",
+  },
+  {
+    id: "facile",
+    label: "Facile",
+    shortLabel: "Facile",
+    hint: "Dénivelé positif (D+) faible ou parcours peu pentu.",
+  },
+  {
+    id: "modere",
+    label: "Modéré",
+    shortLabel: "Modéré",
+    hint: "Dénivelé positif (D+) intermédiaire.",
+  },
+  {
+    id: "soutenu",
+    label: "Soutenu",
+    shortLabel: "Soutenu",
+    hint: "Dénivelé positif (D+) plus marqué.",
+  },
+];
 
 const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = {
   pedestre: [
@@ -480,15 +533,214 @@ function getItemTitle(item: LieuOuBalade): string {
   return String(ext.titre || ext.title || ext.name || "Lieu à découvrir").trim();
 }
 
+function extractElevationGainM(item: LieuOuBalade): number | null {
+  const ext = item as BaladeJsonExtension;
+  const candidates = [
+    ext.denivelePositifM,
+    ext.dplus,
+    ext.elevationGainM,
+    ext.denivele_positif,
+  ];
+  for (const val of candidates) {
+    if (typeof val === "number" && Number.isFinite(val) && val >= 0) {
+      return Math.round(val);
+    }
+  }
+  return null;
+}
+
+function getItemDifficultyLevel(
+  item: LieuOuBalade,
+  mode: ModePratique
+): Exclude<DifficultyLevelId, "all"> {
+  const ext = item as BaladeJsonExtension;
+  const rawDiff = normalizeStr(String(ext.difficulte || ""));
+  if (rawDiff === "facile") return "facile";
+  if (rawDiff === "modere") return "modere";
+  if (rawDiff === "soutenu") return "soutenu";
+
+  const dplus = extractElevationGainM(item);
+  if (dplus !== null) {
+    if (mode === "velo") {
+      if (dplus >= 550) return "soutenu";
+      if (dplus >= 200) return "modere";
+      return "facile";
+    }
+    if (dplus >= 350) return "soutenu";
+    if (dplus >= 120) return "modere";
+    return "facile";
+  }
+
+  return "facile";
+}
+
+function evaluateElevationDifficulty(params: {
+  mode: ModePratique;
+  stops: LieuOuBalade[];
+}): {
+  difficultyId: Exclude<DifficultyLevelId, "all">;
+  difficultyLabel: string;
+  elevationGainM: number | null;
+  difficultyReason: string;
+} {
+  const { mode, stops } = params;
+
+  const measuredValues = stops
+    .map(extractElevationGainM)
+    .filter((v): v is number => v !== null);
+
+  const elevationGainM =
+    measuredValues.length > 0
+      ? measuredValues.reduce((sum, v) => sum + v, 0)
+      : null;
+
+  let difficultyId: Exclude<DifficultyLevelId, "all"> = "facile";
+
+  if (elevationGainM !== null) {
+    if (mode === "velo") {
+      if (elevationGainM >= 550) difficultyId = "soutenu";
+      else if (elevationGainM >= 200) difficultyId = "modere";
+    } else {
+      if (elevationGainM >= 350) difficultyId = "soutenu";
+      else if (elevationGainM >= 120) difficultyId = "modere";
+    }
+  } else if (stops.length > 0) {
+    const levels = stops.map((s) => getItemDifficultyLevel(s, mode));
+    if (levels.includes("soutenu")) difficultyId = "soutenu";
+    else if (levels.includes("modere")) difficultyId = "modere";
+  }
+
+  const difficultyLabel =
+    difficultyId === "facile"
+      ? "Facile"
+      : difficultyId === "modere"
+      ? "Modéré"
+      : "Soutenu";
+
+  const difficultyReason =
+    elevationGainM !== null
+      ? `Dénivelé positif (D+) : +${elevationGainM} m (critère indépendant).`
+      : `Dénivelé positif (D+) non renseigné dans la source — niveau ${difficultyLabel.toLowerCase()} (critère indépendant).`;
+
+  return {
+    difficultyId,
+    difficultyLabel,
+    elevationGainM,
+    difficultyReason,
+  };
+}
+
+function escapeXml(str: string): string {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function buildGpxXml(idea: WalkIdea): string {
+  const points: Array<{ lat: number; lon: number; name: string }> = [];
+
+  if (typeof idea.startLat === "number" && typeof idea.startLon === "number") {
+    points.push({
+      lat: idea.startLat,
+      lon: idea.startLon,
+      name: `Départ : ${idea.startLabel}`,
+    });
+  }
+
+  idea.stops.forEach((stop, idx) => {
+    if (typeof stop.lat === "number" && typeof stop.lon === "number") {
+      points.push({
+        lat: stop.lat,
+        lon: stop.lon,
+        name: `Étape ${idx + 1} : ${getItemTitle(stop)}`,
+      });
+    }
+  });
+
+  if (
+    idea.loopType === "Boucle" &&
+    typeof idea.startLat === "number" &&
+    typeof idea.startLon === "number" &&
+    points.length > 1
+  ) {
+    points.push({
+      lat: idea.startLat,
+      lon: idea.startLon,
+      name: `Retour : ${idea.startLabel}`,
+    });
+  }
+
+  const trkpts = points
+    .map(
+      (pt) =>
+        `        <trkpt lat="${pt.lat.toFixed(6)}" lon="${pt.lon.toFixed(6)}"><name>${escapeXml(
+          pt.name
+        )}</name></trkpt>`
+    )
+    .join("\n");
+
+  const wpts = points
+    .map(
+      (pt) =>
+        `  <wpt lat="${pt.lat.toFixed(6)}" lon="${pt.lon.toFixed(6)}"><name>${escapeXml(
+          pt.name
+        )}</name></wpt>`
+    )
+    .join("\n");
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="Tout pres dans la Somme - WalkGenerator" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata>
+    <name>${escapeXml(idea.title)}</name>
+    <desc>${escapeXml(idea.summary)}</desc>
+  </metadata>
+${wpts}
+  <trk>
+    <name>${escapeXml(idea.title)}</name>
+    <type>${idea.mode === "velo" ? "cycling" : "walking"}</type>
+    <trkseg>
+${trkpts}
+    </trkseg>
+  </trk>
+</gpx>`;
+}
+
+function triggerGpxDownload(xmlContent: string, filename: string) {
+  const blob = new Blob([xmlContent], { type: "application/gpx+xml;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function extractCircuitDistanceKm(item: LieuOuBalade): number | null {
   const ext = item as BaladeJsonExtension;
-  if (typeof ext.distanceKm === "number" && Number.isFinite(ext.distanceKm) && ext.distanceKm > 0) {
+  if (
+    typeof ext.distanceKm === "number" &&
+    Number.isFinite(ext.distanceKm) &&
+    ext.distanceKm > 0
+  ) {
     return ext.distanceKm;
   }
-  if (typeof ext.distance_km === "number" && Number.isFinite(ext.distance_km) && ext.distance_km > 0) {
+  if (
+    typeof ext.distance_km === "number" &&
+    Number.isFinite(ext.distance_km) &&
+    ext.distance_km > 0
+  ) {
     return ext.distance_km;
   }
-  if (typeof ext.distance === "number" && Number.isFinite(ext.distance) && ext.distance > 0) {
+  if (
+    typeof ext.distance === "number" &&
+    Number.isFinite(ext.distance) &&
+    ext.distance > 0
+  ) {
     return ext.distance;
   }
 
@@ -532,7 +784,11 @@ function getEffectiveModes(item: LieuOuBalade): ModePratique[] {
   if (item.pratique === "velo") return ["velo"];
   if (item.pratique === "autre") return [];
   const cat = normalizeStr(item.categorie || "");
-  if (cat.includes("velo") || cat.includes("vtt") || cat.includes("voie verte")) {
+  if (
+    cat.includes("velo") ||
+    cat.includes("vtt") ||
+    cat.includes("voie verte")
+  ) {
     return ["velo"];
   }
   if (cat.includes("nautique") || cat.includes("eau")) {
@@ -635,14 +891,23 @@ export default function WalkGenerator({
   const [open, setOpen] = useState(false);
   const [mode, setMode] = useState<ModePratique>("pedestre");
   const [origin, setOrigin] = useState(initialCommune);
-  const [gpsCoords, setGpsCoords] = useState<{ lat: number; lon: number } | null>(null);
+  const [gpsCoords, setGpsCoords] = useState<{ lat: number; lon: number } | null>(
+    null
+  );
   const [geoLoading, setGeoLoading] = useState(false);
   const [geoError, setGeoError] = useState<string | null>(null);
 
   const [durationId, setDurationId] = useState<DurationPresetId>("60");
   const [distanceId, setDistanceId] = useState<DistancePresetId>("any");
-  const [ambianceId, setAmbianceId] = useState<(typeof AMBIANCES)[number]["id"]>("all");
+  const [difficultyId, setDifficultyId] = useState<DifficultyLevelId>("all");
+  const [ambianceId, setAmbianceId] =
+    useState<(typeof AMBIANCES)[number]["id"]>("all");
   const [seed, setSeed] = useState(0);
+
+  const [gpxDownloading, setGpxDownloading] = useState(false);
+  const [shareStatus, setShareStatus] = useState<"idle" | "copied" | "shared">(
+    "idle"
+  );
 
   useEffect(() => {
     if (!defaultCommune && !gpsCoords && initialCommune) {
@@ -659,10 +924,18 @@ export default function WalkGenerator({
       setSeed((s) => s + 1);
       params.delete("generer-idee");
       const nextQuery = params.toString();
-      const cleanUrl = `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ""}${window.location.hash}`;
+      const cleanUrl = `${window.location.pathname}${
+        nextQuery ? `?${nextQuery}` : ""
+      }${window.location.hash}`;
       window.history.replaceState({}, "", cleanUrl);
     }
   }, []);
+
+  useEffect(() => {
+    if (shareStatus === "idle") return;
+    const timer = setTimeout(() => setShareStatus("idle"), 2500);
+    return () => clearTimeout(timer);
+  }, [shareStatus]);
 
   function handleLocateMe() {
     setGeoError(null);
@@ -688,7 +961,9 @@ export default function WalkGenerator({
           }
         }
         setOrigin(
-          nearestCommune ? `Ma position (${nearestCommune})` : "Ma position actuelle"
+          nearestCommune
+            ? `Ma position (${nearestCommune})`
+            : "Ma position actuelle"
         );
       },
       () => {
@@ -720,9 +995,17 @@ export default function WalkGenerator({
     0,
     distancePresets.findIndex((d) => d.id === distanceId)
   );
+  const activeDifficultyIdx = Math.max(
+    0,
+    DIFFICULTY_PRESETS.findIndex((d) => d.id === difficultyId)
+  );
 
-  const activeDurationPreset = durationPresets[activeDurationIdx] ?? durationPresets[1];
-  const activeDistancePreset = distancePresets[activeDistanceIdx] ?? distancePresets[0];
+  const activeDurationPreset =
+    durationPresets[activeDurationIdx] ?? durationPresets[1];
+  const activeDistancePreset =
+    distancePresets[activeDistanceIdx] ?? distancePresets[0];
+  const activeDifficultyPreset =
+    DIFFICULTY_PRESETS[activeDifficultyIdx] ?? DIFFICULTY_PRESETS[0];
 
   const durationPct =
     durationPresets.length > 1
@@ -731,6 +1014,10 @@ export default function WalkGenerator({
   const distancePct =
     distancePresets.length > 1
       ? (activeDistanceIdx / (distancePresets.length - 1)) * 100
+      : 0;
+  const difficultyPct =
+    DIFFICULTY_PRESETS.length > 1
+      ? (activeDifficultyIdx / (DIFFICULTY_PRESETS.length - 1)) * 100
       : 0;
 
   const currentIdea = useMemo<WalkIdea>(() => {
@@ -755,9 +1042,7 @@ export default function WalkGenerator({
 
     const requestedKm = distPreset.km ?? maxTimeDrivenKm;
     const effectiveBudgetKm =
-      distPreset.km !== null
-        ? requestedKm
-        : maxTimeDrivenKm;
+      distPreset.km !== null ? requestedKm : maxTimeDrivenKm;
 
     const hardMaxKm =
       distPreset.maxKm !== null
@@ -785,9 +1070,11 @@ export default function WalkGenerator({
         : [];
       if (matchingItems.length > 0) {
         startLat =
-          matchingItems.reduce((acc, it) => acc + it.lat, 0) / matchingItems.length;
+          matchingItems.reduce((acc, it) => acc + it.lat, 0) /
+          matchingItems.length;
         startLon =
-          matchingItems.reduce((acc, it) => acc + it.lon, 0) / matchingItems.length;
+          matchingItems.reduce((acc, it) => acc + it.lon, 0) /
+          matchingItems.length;
       } else if (validGeoItems.length > 0) {
         const amiensItem = validGeoItems.find((it) =>
           normalizeStr(it.commune || "").includes("amiens")
@@ -809,7 +1096,10 @@ export default function WalkGenerator({
         ? Math.max(maxTimeDrivenKm * 1.25, mode === "velo" ? 12 : 4)
         : Math.max(hardMaxKm * 1.8, mode === "velo" ? 50 : 20);
 
-    const buildScoredList = (poolItems: LieuOuBalade[], matchesModeDirectly: boolean) =>
+    const buildScoredList = (
+      poolItems: LieuOuBalade[],
+      matchesModeDirectly: boolean
+    ) =>
       poolItems
         .filter((it) => {
           const distFromStart =
@@ -844,7 +1134,9 @@ export default function WalkGenerator({
             : null;
           const label = getItemTitle(it);
           const normCat = normalizeStr(it.categorie || "");
-          const normTitleAndCat = normalizeStr(`${it.categorie || ""} ${label}`);
+          const normTitleAndCat = normalizeStr(
+            `${it.categorie || ""} ${label}`
+          );
           const normFullText = normalizeStr(
             `${it.categorie || ""} ${label} ${it.description || ""}`
           );
@@ -865,15 +1157,23 @@ export default function WalkGenerator({
                   normFullText.includes(normalizeStr(kw))
                 )));
 
+          const itemDifficulty = getItemDifficultyLevel(it, mode);
+          const matchesDifficulty =
+            difficultyId === "all" || itemDifficulty === difficultyId;
+
           return {
             item: it,
             distFromStart,
             intrinsicKm,
             matchesModeDirectly,
             matchesAmbiance,
+            matchesDifficulty,
           };
         })
         .sort((a, b) => {
+          if (a.matchesDifficulty !== b.matchesDifficulty) {
+            return a.matchesDifficulty ? -1 : 1;
+          }
           if (a.matchesAmbiance !== b.matchesAmbiance) {
             return a.matchesAmbiance ? -1 : 1;
           }
@@ -886,13 +1186,21 @@ export default function WalkGenerator({
       allModeCandidates = [...allModeCandidates, ...extraCandidates];
     }
 
+    const difficultyFiltered =
+      difficultyId === "all"
+        ? allModeCandidates
+        : allModeCandidates.filter((entry) => entry.matchesDifficulty);
+
+    const difficultyPool =
+      difficultyFiltered.length > 0 ? difficultyFiltered : allModeCandidates;
+
     const ambianceFiltered =
       amb.id === "all"
-        ? allModeCandidates
-        : allModeCandidates.filter((entry) => entry.matchesAmbiance);
+        ? difficultyPool
+        : difficultyPool.filter((entry) => entry.matchesAmbiance);
 
     const baseCandidates =
-      ambianceFiltered.length > 0 ? ambianceFiltered : allModeCandidates;
+      ambianceFiltered.length > 0 ? ambianceFiltered : difficultyPool;
 
     const searchRadiusKm = Math.max(
       mode === "velo" ? 18 : 12,
@@ -955,11 +1263,26 @@ export default function WalkGenerator({
       const estMoveMin = Math.round((approxTotalKm / paceKmh) * 60) + 5;
       const fitsTime =
         distPreset.km !== null || estMoveMin <= maxAllowedMinutes;
-      return fitsDistance && fitsTime;
+
+      if (!fitsDistance || !fitsTime) return false;
+
+      if (difficultyId !== "all") {
+        const evalDiff = evaluateElevationDifficulty({
+          mode,
+          stops: [entry.item],
+        });
+        return evalDiff.difficultyId === difficultyId;
+      }
+
+      return true;
     });
 
     const circuitCandidates =
-      matchingCircuits.length > 0 ? matchingCircuits : prebuiltCircuitsInPool;
+      matchingCircuits.length > 0
+        ? matchingCircuits
+        : difficultyId === "all"
+        ? prebuiltCircuitsInPool
+        : [];
 
     const strideSeed = seed * 11 + (mode === "velo" ? 5 : 3);
     const preferPrebuiltCircuit =
@@ -972,7 +1295,8 @@ export default function WalkGenerator({
 
     if (selectedPrebuiltCircuit && selectedPrebuiltCircuit.intrinsicKm !== null) {
       const circuitItem = selectedPrebuiltCircuit.item as BaladeJsonExtension;
-      const circuitKm = Math.round(selectedPrebuiltCircuit.intrinsicKm * 10) / 10;
+      const circuitKm =
+        Math.round(selectedPrebuiltCircuit.intrinsicKm * 10) / 10;
       const circuitTitle = getItemTitle(circuitItem);
       const circuitStartCommune = circuitItem.commune || cleanOrigin;
       const legs: RouteLegDetail[] = [];
@@ -985,7 +1309,10 @@ export default function WalkGenerator({
           0.3,
           Math.round(approachBirdKm * sinuosity * 10) / 10
         );
-        const approachMin = Math.max(2, Math.round((approachKm / paceKmh) * 60));
+        const approachMin = Math.max(
+          2,
+          Math.round((approachKm / paceKmh) * 60)
+        );
         legs.push({
           id: `leg-approach-${circuitItem.id || circuitTitle}`,
           label: "Rejoindre le départ de la boucle",
@@ -994,10 +1321,15 @@ export default function WalkGenerator({
           distanceKm: approachKm,
           durationMinutes: approachMin,
           kind: "approach",
+          toLat: circuitItem.lat,
+          toLon: circuitItem.lon,
         });
       }
 
-      const circuitMinutes = Math.max(5, Math.round((circuitKm / paceKmh) * 60));
+      const circuitMinutes = Math.max(
+        5,
+        Math.round((circuitKm / paceKmh) * 60)
+      );
       legs.push({
         id: `leg-circuit-${circuitItem.id || circuitTitle}`,
         label: "Parcours de la boucle",
@@ -1008,6 +1340,8 @@ export default function WalkGenerator({
         kind: "circuit",
         isCircuitDistance: true,
         traceApproximatif: Boolean(circuitItem.traceApproximatif),
+        toLat: circuitItem.lat,
+        toLon: circuitItem.lon,
       });
 
       if (needsApproach) {
@@ -1024,13 +1358,18 @@ export default function WalkGenerator({
           distanceKm: returnKm,
           durationMinutes: returnMin,
           kind: "return",
+          toLat: startLat ?? undefined,
+          toLon: startLon ?? undefined,
         });
       }
 
       const totalKm =
         Math.round(legs.reduce((sum, l) => sum + l.distanceKm, 0) * 10) / 10;
       const moveMinutes = legs.reduce((sum, l) => sum + l.durationMinutes, 0);
-      const pauseMinutes = Math.min(15, Math.max(5, Math.round(moveMinutes * 0.1)));
+      const pauseMinutes = Math.min(
+        15,
+        Math.max(5, Math.round(moveMinutes * 0.1))
+      );
       const rawCircuitTotalMin = moveMinutes + pauseMinutes;
       const totalMinutes =
         distPreset.km === null
@@ -1043,6 +1382,11 @@ export default function WalkGenerator({
         `${circuitItem.lat},${circuitItem.lon}`
       )}&travelmode=${travelMode}`;
 
+      const diffEval = evaluateElevationDifficulty({
+        mode,
+        stops: [circuitItem],
+      });
+
       const approxNote = circuitItem.traceApproximatif
         ? " (tracé GPX approximatif)"
         : "";
@@ -1050,9 +1394,14 @@ export default function WalkGenerator({
         .toString()
         .replace(".", ",")} km${approxNote} au départ de ${circuitStartCommune}${
         needsApproach
-          ? ` (${totalKm.toString().replace(".", ",")} km aller-retour inclus depuis ${cleanOrigin})`
+          ? ` (${totalKm
+              .toString()
+              .replace(".", ",")} km aller-retour inclus depuis ${cleanOrigin})`
           : ""
-      }, soit environ ${formatDurationLabel(totalMinutes).replace(/^~/, "")} (dont ${moveMinutes} min de déplacement effectif).`;
+      }, soit environ ${formatDurationLabel(totalMinutes).replace(
+        /^~/,
+        ""
+      )} (dont ${moveMinutes} min de déplacement effectif).`;
 
       return {
         id: `walk-circuit-${circuitItem.id || circuitTitle}-${seed}`,
@@ -1061,6 +1410,10 @@ export default function WalkGenerator({
         startLabel: cleanOrigin,
         distanceKm: totalKm,
         durationMinutes: totalMinutes,
+        difficultyId: diffEval.difficultyId,
+        difficultyLabel: diffEval.difficultyLabel,
+        elevationGainM: diffEval.elevationGainM,
+        difficultyReason: diffEval.difficultyReason,
         loopType: "Boucle",
         ambiance: amb.label,
         summary,
@@ -1068,6 +1421,8 @@ export default function WalkGenerator({
         legs,
         mapsUrl,
         gpxUrl: typeof circuitItem.gpx === "string" ? circuitItem.gpx : undefined,
+        startLat,
+        startLon,
       };
     }
 
@@ -1078,7 +1433,10 @@ export default function WalkGenerator({
 
     const minTargetKm =
       distPreset.km !== null
-        ? Math.min(effectiveBudgetKm, Math.round(effectiveBudgetKm * 0.7 * 10) / 10)
+        ? Math.min(
+            effectiveBudgetKm,
+            Math.round(effectiveBudgetKm * 0.7 * 10) / 10
+          )
         : Math.round(effectiveBudgetKm * 0.5 * 10) / 10;
 
     const pickedStops: LieuOuBalade[] = [];
@@ -1101,7 +1459,12 @@ export default function WalkGenerator({
           if (usedTitles.has(candTitle)) continue;
 
           const trialStops = [...pickedStops, cand.item];
-          const trialLoopKm = computeLoopKm(startLat, startLon, trialStops, sinuosity);
+          const trialLoopKm = computeLoopKm(
+            startLat,
+            startLon,
+            trialStops,
+            sinuosity
+          );
           const trialMoveMin = Math.round((trialLoopKm / paceKmh) * 60);
           const trialEstimatedMin = trialMoveMin + trialStops.length * 5;
 
@@ -1111,7 +1474,16 @@ export default function WalkGenerator({
               : Math.max(maxTimeDrivenKm * 1.1, 1.5);
 
           if (trialLoopKm > ceilingKm) continue;
-          if (distPreset.km === null && trialEstimatedMin > maxAllowedMinutes) continue;
+          if (distPreset.km === null && trialEstimatedMin > maxAllowedMinutes)
+            continue;
+
+          if (difficultyId !== "all") {
+            const evalDiff = evaluateElevationDifficulty({
+              mode,
+              stops: trialStops,
+            });
+            if (evalDiff.difficultyId !== difficultyId) continue;
+          }
 
           const legDist = haversineKm(
             lastStop.lat,
@@ -1152,12 +1524,15 @@ export default function WalkGenerator({
 
         legs.push({
           id: `leg-${idx}-${stopTitle}`,
-          label: idx === 0 ? `Trajet vers l'étape 1` : `Tronçon vers l'étape ${idx + 1}`,
+          label:
+            idx === 0 ? `Trajet vers l'étape 1` : `Tronçon vers l'étape ${idx + 1}`,
           fromLabel: prevLabel,
           toLabel: stopTitle,
           distanceKm: legKm,
           durationMinutes: legMin,
           kind: idx === 0 ? "approach" : "stop",
+          toLat: stop.lat,
+          toLon: stop.lon,
         });
 
         prevLat = stop.lat;
@@ -1166,7 +1541,10 @@ export default function WalkGenerator({
       });
 
       const returnBirdKm = haversineKm(prevLat, prevLon, startLat, startLon);
-      const returnKm = Math.max(0.2, Math.round(returnBirdKm * sinuosity * 10) / 10);
+      const returnKm = Math.max(
+        0.2,
+        Math.round(returnBirdKm * sinuosity * 10) / 10
+      );
       const returnMin = Math.max(2, Math.round((returnKm / paceKmh) * 60));
 
       legs.push({
@@ -1177,6 +1555,8 @@ export default function WalkGenerator({
         distanceKm: returnKm,
         durationMinutes: returnMin,
         kind: "return",
+        toLat: startLat,
+        toLon: startLon,
       });
     }
 
@@ -1185,12 +1565,18 @@ export default function WalkGenerator({
 
     let routeKm: number = effectiveBudgetKm;
     if (legs.length > 0) {
-      routeKm = Math.max(0.5, legsTotalKm, distPreset.km !== null ? minTargetKm : 0);
+      routeKm = Math.max(
+        0.5,
+        legsTotalKm,
+        distPreset.km !== null ? minTargetKm : 0
+      );
     }
 
     const legsTravelMinutes = legs.reduce((sum, l) => sum + l.durationMinutes, 0);
     const travelMinutes =
-      legs.length > 0 ? legsTravelMinutes : Math.round((routeKm / paceKmh) * 60);
+      legs.length > 0
+        ? legsTravelMinutes
+        : Math.round((routeKm / paceKmh) * 60);
 
     const stopPauseMinutes = pickedStops.length > 0 ? pickedStops.length * 5 : 0;
     const rawTotalMinutes = Math.max(5, travelMinutes + stopPauseMinutes);
@@ -1201,6 +1587,11 @@ export default function WalkGenerator({
 
     const loopType: "Boucle" | "Aller-retour" =
       pickedStops.length <= 1 ? "Aller-retour" : "Boucle";
+
+    const diffEval = evaluateElevationDifficulty({
+      mode,
+      stops: pickedStops,
+    });
 
     const firstTitle = pickedStops[0] ? getItemTitle(pickedStops[0]) : "";
     const secondTitle = pickedStops[1] ? getItemTitle(pickedStops[1]) : "";
@@ -1216,10 +1607,16 @@ export default function WalkGenerator({
         : "Balade pédestre";
     const title =
       pickedStops.length > 0
-        ? `${modePrefix} : ${firstTitle}${secondTitle ? ` & ${secondTitle}` : ""}${
-            extraCount > 0 ? ` (+${extraCount} étape${extraCount > 1 ? "s" : ""})` : ""
+        ? `${modePrefix} : ${firstTitle}${
+            secondTitle ? ` & ${secondTitle}` : ""
+          }${
+            extraCount > 0
+              ? ` (+${extraCount} étape${extraCount > 1 ? "s" : ""})`
+              : ""
           }`
-        : `${amb.label} ${mode === "velo" ? "à vélo" : "à pied"} autour de ${cleanOrigin}`;
+        : `${amb.label} ${
+            mode === "velo" ? "à vélo" : "à pied"
+          } autour de ${cleanOrigin}`;
 
     const travelMode = mode === "velo" ? "bicycling" : "walking";
     let mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -1243,7 +1640,9 @@ export default function WalkGenerator({
       const destinationParam =
         loopType === "Boucle"
           ? encodeURIComponent(startQuery)
-          : encodeURIComponent(formatStopQuery(pickedStops[pickedStops.length - 1]));
+          : encodeURIComponent(
+              formatStopQuery(pickedStops[pickedStops.length - 1])
+            );
 
       const waypointsList =
         loopType === "Boucle" ? pickedStops : pickedStops.slice(0, -1);
@@ -1266,28 +1665,40 @@ export default function WalkGenerator({
             ""
           )} (${routeKm
             .toString()
-            .replace(".", ",")} km au total, dont ${travelMinutes} min de déplacement effectif), reliant ${
+            .replace(
+              ".",
+              ","
+            )} km au total, dont ${travelMinutes} min de déplacement effectif), reliant ${
             pickedStops.length
           } étape${pickedStops.length > 1 ? "s" : ""} accessible${
             pickedStops.length > 1 ? "s" : ""
           }. ${amb.hint}`
-        : `${loopType} ${modeAdj} d'environ ${durationText.replace(/^~/, "")} (${routeKm
+        : `${loopType} ${modeAdj} d'environ ${durationText.replace(
+            /^~/,
+            ""
+          )} (${routeKm
             .toString()
             .replace(".", ",")} km) autour de ${cleanOrigin}. ${amb.hint}`;
 
     return {
-      id: `walk-${mode}-${cleanOrigin}-${durationId}-${distanceId}-${ambianceId}-${seed}`,
+      id: `walk-${mode}-${cleanOrigin}-${durationId}-${distanceId}-${difficultyId}-${ambianceId}-${seed}`,
       mode,
       title,
       startLabel: cleanOrigin,
       distanceKm: routeKm,
       durationMinutes: computedMinutes,
+      difficultyId: diffEval.difficultyId,
+      difficultyLabel: diffEval.difficultyLabel,
+      elevationGainM: diffEval.elevationGainM,
+      difficultyReason: diffEval.difficultyReason,
       loopType,
       ambiance: amb.label,
       summary,
       stops: pickedStops,
       legs,
       mapsUrl,
+      startLat,
+      startLon,
     };
   }, [
     items,
@@ -1297,11 +1708,74 @@ export default function WalkGenerator({
     gpsCoords,
     durationId,
     distanceId,
+    difficultyId,
     ambianceId,
     seed,
     activeDurationPreset,
     activeDistancePreset,
   ]);
+
+  async function handleDownloadGpx() {
+    setGpxDownloading(true);
+    const safeSlug =
+      normalizeStr(currentIdea.title)
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || "balade-somme";
+    const filename = `${safeSlug}.gpx`;
+
+    try {
+      if (currentIdea.gpxUrl) {
+        const res = await fetch(currentIdea.gpxUrl);
+        if (res.ok) {
+          const text = await res.text();
+          if (text.includes("<gpx")) {
+            triggerGpxDownload(text, filename);
+            return;
+          }
+        }
+      }
+      const generatedXml = buildGpxXml(currentIdea);
+      triggerGpxDownload(generatedXml, filename);
+    } catch {
+      const generatedXml = buildGpxXml(currentIdea);
+      triggerGpxDownload(generatedXml, filename);
+    } finally {
+      setGpxDownloading(false);
+    }
+  }
+
+  async function handleShareIdea() {
+    const shareUrl =
+      typeof window !== "undefined" ? window.location.href : "https://toutpres.org";
+    const shareText = `${currentIdea.title} (${currentIdea.difficultyLabel} • ${formatDurationLabel(
+      currentIdea.durationMinutes
+    ).replace(/^~/, "")} • ${currentIdea.distanceKm
+      .toString()
+      .replace(".", ",")} km) — ${currentIdea.summary}`;
+
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({
+          title: currentIdea.title,
+          text: shareText,
+          url: shareUrl,
+        });
+        setShareStatus("shared");
+        return;
+      } catch (err) {
+        if ((err as Error)?.name === "AbortError") return;
+      }
+    }
+
+    try {
+      if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(`${currentIdea.title} — ${shareUrl}`);
+        setShareStatus("copied");
+      }
+    } catch {
+      setShareStatus("idle");
+    }
+  }
 
   return (
     <div className="space-y-4">
@@ -1326,7 +1800,7 @@ export default function WalkGenerator({
                 <span>Composer une balade sur mesure</span>
               </h2>
               <p className="text-small text-ink-soft mt-1">
-                Choisis ton mode de déplacement, ton départ et ton temps : on assemble un parcours avec les sites naturels, boucles officielles et le patrimoine du coin.
+                Choisis ton mode de déplacement, ton départ, ton temps, ta distance et ton niveau de difficulté (dénivelé) : chaque critère agit indépendamment.
               </p>
             </div>
             <button
@@ -1340,7 +1814,7 @@ export default function WalkGenerator({
 
           {dataLoading && (
             <p className="text-small text-ink-soft">
-              Chargement des itinéraires et distances depuis {dataUrl}…
+              Chargement des itinéraires et dénivelés depuis {dataUrl}…
             </p>
           )}
           {dataError && (
@@ -1434,7 +1908,7 @@ export default function WalkGenerator({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {/* Jauge Temps souhaité */}
             <div className="rounded-control bg-sable border border-line p-3.5 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
@@ -1525,33 +1999,76 @@ export default function WalkGenerator({
                   className="w-full h-2.5 rounded-full appearance-none cursor-pointer accent-amber"
                 />
                 <div className="flex items-center justify-between text-[11px] font-display font-bold text-ink-soft mt-1.5 px-0.5">
-                  {distancePresets.map((p, i) => {
-                    const isImpossible =
-                      p.km !== null && p.km > activeDurationPreset.maxReachableKm;
-                    return (
-                      <button
-                        key={p.id}
-                        type="button"
-                        onClick={() => handleDistanceChange(p.id)}
-                        title={
-                          !isImpossible
-                            ? p.label
-                            : `${p.label} (augmentera automatiquement le temps souhaité)`
-                        }
-                        className={`cursor-pointer transition hover:text-ink ${
-                          i === activeDistanceIdx
-                            ? "text-ink font-extrabold"
-                            : !isImpossible
-                            ? ""
-                            : "opacity-45"
-                        }`}
-                      >
-                        {p.shortLabel}
-                      </button>
-                    );
-                  })}
+                  {distancePresets.map((p, i) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => handleDistanceChange(p.id)}
+                      className={`cursor-pointer transition hover:text-ink ${
+                        i === activeDistanceIdx ? "text-ink font-extrabold" : ""
+                      }`}
+                    >
+                      {p.shortLabel}
+                    </button>
+                  ))}
                 </div>
               </div>
+            </div>
+
+            {/* Jauge Niveau de difficulté (dénivelé) */}
+            <div className="rounded-control bg-sable border border-line p-3.5 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <label
+                  htmlFor="walk-difficulty-range"
+                  className="text-small font-display font-bold text-ink flex items-center gap-1.5"
+                >
+                  <Gauge className="w-4 h-4 text-balades shrink-0" aria-hidden />
+                  <span>Niveau de difficulté (dénivelé)</span>
+                </label>
+                <span className="px-3 py-1 rounded-full bg-balades-tint text-balades text-small font-display font-extrabold shadow-xs">
+                  {activeDifficultyPreset.label}
+                </span>
+              </div>
+
+              <div className="pt-1 pb-0.5">
+                <input
+                  id="walk-difficulty-range"
+                  type="range"
+                  min={0}
+                  max={DIFFICULTY_PRESETS.length - 1}
+                  step={1}
+                  value={activeDifficultyIdx}
+                  onChange={(e) => {
+                    const idx = Number(e.target.value);
+                    const next = DIFFICULTY_PRESETS[idx];
+                    if (next) setDifficultyId(next.id);
+                  }}
+                  aria-valuetext={activeDifficultyPreset.label}
+                  style={{
+                    background: `linear-gradient(to right, var(--color-balades, #6b4e9b) 0%, var(--color-balades, #6b4e9b) ${difficultyPct}%, var(--color-line, #e2ddd2) ${difficultyPct}%, var(--color-line, #e2ddd2) 100%)`,
+                  }}
+                  className="w-full h-2.5 rounded-full appearance-none cursor-pointer accent-balades"
+                />
+                <div className="flex items-center justify-between text-[11px] font-display font-bold text-ink-soft mt-1.5 px-0.5">
+                  {DIFFICULTY_PRESETS.map((d, i) => (
+                    <button
+                      key={d.id}
+                      type="button"
+                      onClick={() => setDifficultyId(d.id)}
+                      className={`cursor-pointer transition hover:text-balades ${
+                        i === activeDifficultyIdx
+                          ? "text-balades font-extrabold"
+                          : ""
+                      }`}
+                    >
+                      {d.shortLabel}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <p className="text-[11px] text-ink-soft leading-snug">
+                {activeDifficultyPreset.hint}
+              </p>
             </div>
           </div>
 
@@ -1591,14 +2108,27 @@ export default function WalkGenerator({
                 )}
                 <span>{currentIdea.title}</span>
               </h3>
-              <span className="px-3 py-1 rounded-full bg-balades-tint text-balades text-small font-display font-bold">
-                {currentIdea.loopType} • {formatDurationLabel(currentIdea.durationMinutes)} •{" "}
-                {currentIdea.distanceKm.toString().replace(".", ",")} km
-              </span>
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="px-3 py-1 rounded-full bg-balades-tint text-balades text-small font-display font-bold">
+                  {currentIdea.difficultyLabel}
+                  {currentIdea.elevationGainM !== null
+                    ? ` • +${currentIdea.elevationGainM} m D+`
+                    : ""}
+                </span>
+                <span className="px-3 py-1 rounded-full bg-surface border border-line text-ink text-small font-display font-bold">
+                  {currentIdea.loopType} •{" "}
+                  {formatDurationLabel(currentIdea.durationMinutes)} •{" "}
+                  {currentIdea.distanceKm.toString().replace(".", ",")} km
+                </span>
+              </div>
             </div>
 
             <p className="text-body text-ink-soft leading-relaxed break-words">
               {currentIdea.summary}
+            </p>
+
+            <p className="text-[12px] text-ink-soft">
+              {currentIdea.difficultyReason}
             </p>
 
             {currentIdea.legs.length > 0 && (
@@ -1627,8 +2157,12 @@ export default function WalkGenerator({
                         </p>
                         <p className="text-[12px] text-ink-soft break-words">
                           {leg.kind === "circuit"
-                            ? `Boucle officielle (${leg.distanceKm.toString().replace(".", ",")} km)${
-                                leg.traceApproximatif ? " • tracé approximatif" : ""
+                            ? `Boucle officielle (${leg.distanceKm
+                                .toString()
+                                .replace(".", ",")} km)${
+                                leg.traceApproximatif
+                                  ? " • tracé approximatif"
+                                  : ""
                               }`
                             : leg.kind === "return"
                             ? "Retour au point de départ"
@@ -1638,57 +2172,12 @@ export default function WalkGenerator({
                         </p>
                       </div>
                       <span className="self-start sm:self-center shrink-0 px-2.5 py-1 rounded-full bg-sable text-[12px] font-display font-bold text-ink">
-                        {leg.distanceKm.toString().replace(".", ",")} km • ~{leg.durationMinutes} min
+                        {leg.distanceKm.toString().replace(".", ",")} km • ~
+                        {leg.durationMinutes} min
                       </span>
                     </div>
                   ))}
                 </div>
-              </div>
-            )}
-
-            {currentIdea.stops.length > 0 && (
-              <div className="space-y-2">
-                <p className="text-small font-display font-bold text-ink">
-                  Étapes suggérées sur le parcours :
-                </p>
-                <ol className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {currentIdea.stops.map((stop, idx) => {
-                    const stopTitle = getItemTitle(stop);
-                    const stopModes = getEffectiveModes(stop);
-                    const stopCircuitKm = extractCircuitDistanceKm(stop);
-                    return (
-                      <li
-                        key={`${stopTitle}-${idx}`}
-                        className="rounded-control bg-surface border border-line p-3 flex items-start justify-between gap-2.5"
-                      >
-                        <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                          <span className="w-6 h-6 rounded-full bg-primary text-white text-[12px] font-display font-extrabold flex items-center justify-center shrink-0 mt-0.5">
-                            {idx + 1}
-                          </span>
-                          <div className="min-w-0 flex-1">
-                            <p className="text-small font-display font-bold text-ink break-words">
-                              {stopTitle}
-                            </p>
-                            <p className="text-[12px] text-ink-soft break-words">
-                              {stop.categorie} • {stop.commune}
-                              {stopCircuitKm !== null
-                                ? ` • ${stopCircuitKm.toString().replace(".", ",")} km`
-                                : ""}
-                            </p>
-                          </div>
-                        </div>
-                        <span className="shrink-0 inline-flex items-center gap-1 rounded-[10px] bg-sable px-2 py-0.5 text-[11px] font-bold text-ink-soft">
-                          {stopModes.includes("pedestre") && (
-                            <Footprints className="w-3.5 h-3.5 text-primary" aria-hidden />
-                          )}
-                          {stopModes.includes("velo") && (
-                            <Bike className="w-3.5 h-3.5 text-amber-ink" aria-hidden />
-                          )}
-                        </span>
-                      </li>
-                    );
-                  })}
-                </ol>
               </div>
             )}
 
@@ -1716,15 +2205,39 @@ export default function WalkGenerator({
                 </span>
               </a>
 
-              {currentIdea.gpxUrl && (
-                <a
-                  href={currentIdea.gpxUrl}
-                  download
-                  className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-surface hover:bg-balades-tint/50 border border-line text-small font-display font-bold text-ink transition"
-                >
-                  <span>Télécharger le GPX</span>
-                </a>
-              )}
+              <button
+                type="button"
+                onClick={handleDownloadGpx}
+                disabled={gpxDownloading}
+                className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-surface hover:bg-balades-tint/50 border border-line text-small font-display font-bold text-ink transition cursor-pointer"
+              >
+                <Download className="w-4 h-4 text-primary shrink-0" aria-hidden />
+                <span>
+                  {gpxDownloading ? "Préparation GPX..." : "Télécharger le GPX"}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleShareIdea}
+                className="min-h-11 inline-flex items-center gap-2 px-4 py-2 rounded-control bg-surface hover:bg-balades-tint/50 border border-line text-small font-display font-bold text-ink transition cursor-pointer"
+              >
+                {shareStatus === "copied" || shareStatus === "shared" ? (
+                  <>
+                    <Check className="w-4 h-4 text-ok shrink-0" aria-hidden />
+                    <span>
+                      {shareStatus === "copied"
+                        ? "Lien copié !"
+                        : "Idée partagée !"}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <Share2 className="w-4 h-4 text-balades shrink-0" aria-hidden />
+                    <span>Partager l&apos;idée</span>
+                  </>
+                )}
+              </button>
             </div>
           </div>
         </section>
