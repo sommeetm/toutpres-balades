@@ -23,7 +23,7 @@ const MIN_ITEMS = Number(env.MIN_ITEMS || 40);
 const MAX_ITEMS = Number(env.MAX_ITEMS || 600);
 const MAX_ROUTES = Number(env.MAX_ROUTES || 220);
 const TTL = Number(env.CACHE_TTL_H || 144) * 3600e3;
-const UA = `ToutPresSomme/2.1 (${env.CONTACT || 'https://toutpres.org'}) node/${process.versions.node}`;
+const UA = `ToutPresSomme/2.2 (${env.CONTACT || 'https://toutpres.org'}) node/${process.versions.node}`;
 
 const CAT = {
   unesco: 'Site UNESCO & patrimoine majeur',
@@ -157,6 +157,93 @@ async function cached(url, opts = {}, ttl = TTL) {
 
 async function attempt(label, fn, fallback) {
   try { return await fn(); } catch (e) { console.warn(`⚠ ${label} : ${e.message}`); return fallback; }
+}
+
+/* ───────────────────────── Dénivelés (Open-Meteo Elevation) ───────────────────────── */
+
+function sampleTracePoints(segs = [], maxPoints = 70) {
+  const flat = arr(segs)
+    .flat()
+    .filter((p) => Array.isArray(p) && p.length >= 2 && Number.isFinite(p[0]) && Number.isFinite(p[1]));
+  if (flat.length === 0) return [];
+  if (flat.length <= maxPoints) return flat;
+  const step = (flat.length - 1) / (maxPoints - 1);
+  return Array.from({ length: maxPoints }, (_, i) => flat[Math.round(i * step)]);
+}
+
+async function fetchElevationsForPoints(points) {
+  if (!points.length) return [];
+  const lats = points.map((p) => Number(p[1]).toFixed(5)).join(',');
+  const lons = points.map((p) => Number(p[0]).toFixed(5)).join(',');
+  const url = `https://api.open-meteo.com/v1/elevation?latitude=${lats}&longitude=${lons}`;
+  const res = await attempt('Elevation Open-Meteo', () => cached(url, { gap: 250, retries: 1, timeout: 20000 }, TTL * 2), null);
+  if (!Array.isArray(res?.elevation)) return [];
+  return res.elevation.map((v) => (typeof v === 'number' && Number.isFinite(v) ? v : null));
+}
+
+function computeElevationMetrics(elevations) {
+  const valid = elevations.filter((e) => typeof e === 'number' && Number.isFinite(e));
+  if (valid.length < 2) {
+    return {
+      denivelePositifM: null,
+      deniveleNegatifM: null,
+      altitudeMinM: valid.length === 1 ? Math.round(valid[0]) : null,
+      altitudeMaxM: valid.length === 1 ? Math.round(valid[0]) : null,
+    };
+  }
+
+  let gain = 0;
+  let loss = 0;
+  let minAlt = valid[0];
+  let maxAlt = valid[0];
+  let anchor = valid[0];
+
+  for (let i = 1; i < valid.length; i++) {
+    const cur = valid[i];
+    if (cur < minAlt) minAlt = cur;
+    if (cur > maxAlt) maxAlt = cur;
+    const diff = cur - anchor;
+    // Seuil de 1 m pour limiter le bruit altimétrique
+    if (Math.abs(diff) >= 1) {
+      if (diff > 0) gain += diff;
+      else loss += Math.abs(diff);
+      anchor = cur;
+    }
+  }
+
+  return {
+    denivelePositifM: Math.round(gain),
+    deniveleNegatifM: Math.round(loss),
+    altitudeMinM: Math.round(minAlt),
+    altitudeMaxM: Math.round(maxAlt),
+  };
+}
+
+function classifyDifficulty(denivelePositifM, distanceKm, categorie) {
+  const isVelo = categorie === CAT.velo;
+  if (typeof denivelePositifM === 'number' && Number.isFinite(denivelePositifM)) {
+    if (isVelo) {
+      if (denivelePositifM >= 550 || (distanceKm ?? 0) >= 45) return 'soutenu';
+      if (denivelePositifM >= 200 || (distanceKm ?? 0) >= 20) return 'modere';
+      return 'facile';
+    }
+    if (denivelePositifM >= 350 || (distanceKm ?? 0) >= 15) return 'soutenu';
+    if (denivelePositifM >= 120 || (distanceKm ?? 0) >= 6) return 'modere';
+    return 'facile';
+  }
+
+  if (typeof distanceKm === 'number' && Number.isFinite(distanceKm)) {
+    if (isVelo) {
+      if (distanceKm >= 40) return 'soutenu';
+      if (distanceKm >= 18) return 'modere';
+      return 'facile';
+    }
+    if (distanceKm >= 14) return 'soutenu';
+    if (distanceKm >= 6) return 'modere';
+    return 'facile';
+  }
+
+  return 'facile';
 }
 
 /* ───────────────────────── Géographie ───────────────────────── */
@@ -882,7 +969,12 @@ async function main() {
     if (!start) return null;
     const commune = await communeAt(start[1], start[0]) || labelCommuneNear({ lat: start[1], lon: start[0] });
     if (!commune) return null;
-    return { ...c, trace, lon: start[0], lat: start[1], commune };
+
+    const sampledPoints = sampleTracePoints(trace.segs, 60);
+    const elevations = await fetchElevationsForPoints(sampledPoints);
+    const elevationMetrics = computeElevationMetrics(elevations);
+
+    return { ...c, trace, lon: start[0], lat: start[1], commune, ...elevationMetrics };
   });
 
   const resolvedPlaces = await runPool(placeCandidates, 10, async (c) => {
@@ -923,6 +1015,12 @@ async function main() {
     const fallbackText = `${c.categorie} à ${c.commune.replace(/ \(.*/, '')}${distanceKm ? `, environ ${Math.round(distanceKm)} km` : ''}.`;
     const description = summarize(clean(c.short) || fallbackText);
     const { pratique, modes } = inferPratique(c);
+    const denivelePositifM = c.route ? (c.denivelePositifM ?? null) : null;
+    const deniveleNegatifM = c.route ? (c.deniveleNegatifM ?? null) : null;
+    const altitudeMinM = c.altitudeMinM ?? null;
+    const altitudeMaxM = c.altitudeMaxM ?? null;
+    const difficulte = classifyDifficulty(denivelePositifM, distanceKm, c.categorie);
+
     let image = c.route ? null : c.image;
     if (!image) {
       files.push([path.join(MAPS, `${id}.svg`), svgMap(c.titre, c.trace || { point: [c.lon, c.lat] })]);
@@ -934,6 +1032,11 @@ async function main() {
       pratique, modes,
       commune: c.commune, lat: Number(c.lat.toFixed(5)), lon: Number(c.lon.toFixed(5)),
       distanceKm,
+      denivelePositifM,
+      deniveleNegatifM,
+      ...(altitudeMinM !== null ? { altitudeMinM } : {}),
+      ...(altitudeMaxM !== null ? { altitudeMaxM } : {}),
+      difficulte,
       distanceDepuisRefKm: distFromRefKm,
       description,
       ...(long.length > description.length ? { descriptionDetaillee: long } : {}),
