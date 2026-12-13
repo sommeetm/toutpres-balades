@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import AppHeader from "@/components/AppHeader";
 import BottomNav from "@/components/BottomNav";
 
 export const metadata: Metadata = {
@@ -32,9 +33,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="min-h-screen bg-sable pb-24 font-sans text-body text-ink antialiased">
+        <AppHeader active="balades" showBackToPortal={true} />
         {children}
         <BottomNav active="balades" />
       </body>
     </html>
   );
 }
+
