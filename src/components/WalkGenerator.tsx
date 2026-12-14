@@ -99,7 +99,7 @@ type DurationPresetId =
   | "180"
   | "half_day"
   | "full_day";
-type DistancePresetId = "any" | "d1" | "d2" | "d3" | "d4" | "d5";
+type RadiusPresetId = "any" | "r1" | "r2" | "r3" | "r4" | "r5";
 type LevelId = Exclude<DifficultyLevelId, "all">;
 
 interface DurationPresetOption {
@@ -111,12 +111,11 @@ interface DurationPresetOption {
   maxStops: number;
 }
 
-interface DistancePresetOption {
-  id: DistancePresetId;
+interface RadiusPresetOption {
+  id: RadiusPresetId;
   label: string;
   shortLabel: string;
-  minKm: number;
-  maxKm: number;
+  maxRadiusKm: number;
 }
 
 interface DifficultyPresetOption {
@@ -178,30 +177,30 @@ const DURATION_PRESETS: readonly DurationPresetOption[] = [
   { id: "full_day", label: "1 journée", shortLabel: "1 j.", minMinutes: 300, maxMinutes: 540, maxStops: 8 },
 ];
 
-const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = {
+const RADIUS_PRESETS: Record<ModePratique, readonly RadiusPresetOption[]> = {
   pedestre: [
-    { id: "any", label: "Peu importe", shortLabel: "Libre", minKm: 0, maxKm: Infinity },
-    { id: "d1", label: "≤ 3 km", shortLabel: "≤ 3 km", minKm: 0, maxKm: 3 },
-    { id: "d2", label: "3 à 6 km", shortLabel: "3-6 km", minKm: 3, maxKm: 6 },
-    { id: "d3", label: "6 à 10 km", shortLabel: "6-10 km", minKm: 6, maxKm: 10 },
-    { id: "d4", label: "10 à 20 km", shortLabel: "10-20 km", minKm: 10, maxKm: 20 },
-    { id: "d5", label: "20 à 40 km", shortLabel: "20-40 km", minKm: 20, maxKm: 40 },
+    { id: "any", label: "Partout", shortLabel: "Libre", maxRadiusKm: Infinity },
+    { id: "r1", label: "≤ 2 km à la ronde", shortLabel: "≤ 2 km", maxRadiusKm: 2 },
+    { id: "r2", label: "≤ 5 km à la ronde", shortLabel: "≤ 5 km", maxRadiusKm: 5 },
+    { id: "r3", label: "≤ 10 km à la ronde", shortLabel: "≤ 10 km", maxRadiusKm: 10 },
+    { id: "r4", label: "≤ 15 km à la ronde", shortLabel: "≤ 15 km", maxRadiusKm: 15 },
+    { id: "r5", label: "≤ 25 km à la ronde", shortLabel: "≤ 25 km", maxRadiusKm: 25 },
   ],
   velo: [
-    { id: "any", label: "Peu importe", shortLabel: "Libre", minKm: 0, maxKm: Infinity },
-    { id: "d1", label: "≤ 10 km", shortLabel: "≤ 10 km", minKm: 0, maxKm: 10 },
-    { id: "d2", label: "10 à 20 km", shortLabel: "10-20 km", minKm: 10, maxKm: 20 },
-    { id: "d3", label: "20 à 35 km", shortLabel: "20-35 km", minKm: 20, maxKm: 35 },
-    { id: "d4", label: "35 à 60 km", shortLabel: "35-60 km", minKm: 35, maxKm: 60 },
-    { id: "d5", label: "60 à 100 km", shortLabel: "60-100 km", minKm: 60, maxKm: 100 },
+    { id: "any", label: "Partout", shortLabel: "Libre", maxRadiusKm: Infinity },
+    { id: "r1", label: "≤ 5 km à la ronde", shortLabel: "≤ 5 km", maxRadiusKm: 5 },
+    { id: "r2", label: "≤ 10 km à la ronde", shortLabel: "≤ 10 km", maxRadiusKm: 10 },
+    { id: "r3", label: "≤ 20 km à la ronde", shortLabel: "≤ 20 km", maxRadiusKm: 20 },
+    { id: "r4", label: "≤ 35 km à la ronde", shortLabel: "≤ 35 km", maxRadiusKm: 35 },
+    { id: "r5", label: "≤ 50 km à la ronde", shortLabel: "≤ 50 km", maxRadiusKm: 50 },
   ],
   eau: [
-    { id: "any", label: "Peu importe", shortLabel: "Libre", minKm: 0, maxKm: Infinity },
-    { id: "d1", label: "≤ 3 km", shortLabel: "≤ 3 km", minKm: 0, maxKm: 3 },
-    { id: "d2", label: "3 à 6 km", shortLabel: "3-6 km", minKm: 3, maxKm: 6 },
-    { id: "d3", label: "6 à 12 km", shortLabel: "6-12 km", minKm: 6, maxKm: 12 },
-    { id: "d4", label: "12 à 20 km", shortLabel: "12-20 km", minKm: 12, maxKm: 20 },
-    { id: "d5", label: "20 à 30 km", shortLabel: "20-30 km", minKm: 20, maxKm: 30 },
+    { id: "any", label: "Partout", shortLabel: "Libre", maxRadiusKm: Infinity },
+    { id: "r1", label: "≤ 3 km à la ronde", shortLabel: "≤ 3 km", maxRadiusKm: 3 },
+    { id: "r2", label: "≤ 6 km à la ronde", shortLabel: "≤ 6 km", maxRadiusKm: 6 },
+    { id: "r3", label: "≤ 12 km à la ronde", shortLabel: "≤ 12 km", maxRadiusKm: 12 },
+    { id: "r4", label: "≤ 20 km à la ronde", shortLabel: "≤ 20 km", maxRadiusKm: 20 },
+    { id: "r5", label: "≤ 30 km à la ronde", shortLabel: "≤ 30 km", maxRadiusKm: 30 },
   ],
 };
 
@@ -470,9 +469,9 @@ function isPrebuiltCircuit(item: LieuOuBalade): boolean {
 }
 
 /**
-- Tout lieu patrimonial est accessible à pied comme à vélo.
-- Les activités nautiques / sur l'eau sont associées à "eau".
-- Les circuits balisés respectent leurs modes déclarés.
+ * Tout lieu patrimonial est accessible à pied comme à vélo.
+ * Les activités nautiques / sur l'eau sont associées à "eau".
+ * Les circuits balisés respectent leurs modes déclarés.
  */
 function getEffectiveModes(item: LieuOuBalade): ModePratique[] {
   const ext = item as BaladeJsonExtension;
@@ -754,8 +753,8 @@ function assembleLegs(
 }
 
 /**
-- Mélange équitablement balades/nature et patrimoine/sites pour maximiser
-- le choix d'idées proposées à pied comme à vélo.
+ * Mélange équitablement balades/nature et patrimoine/sites pour maximiser
+ * le choix d'idées proposées à pied comme à vélo.
  */
 function buildStops(params: {
   start: StartPoint;
@@ -764,9 +763,18 @@ function buildStops(params: {
   maxKm: number;
   targetKm: number;
   maxStops: number;
+  maxRadiusKm?: number;
   rng: () => number;
 }): Candidate[] | null {
-  const { start, pool, mode, maxKm, targetKm, maxStops, rng } = params;
+  const { start, pool, mode, maxKm, targetKm, maxStops, maxRadiusKm, rng } = params;
+
+  const withinRadius = (c: Candidate) =>
+    !maxRadiusKm ||
+    !Number.isFinite(maxRadiusKm) ||
+    haversineKm(start.lat, start.lon, c.lat, c.lon) <= maxRadiusKm;
+
+  const filteredPool = pool.filter(withinRadius);
+  if (filteredPool.length === 0) return null;
 
   const shuffleWithRng = (list: Candidate[]) => {
     const copy = [...list];
@@ -777,12 +785,12 @@ function buildStops(params: {
     return copy;
   };
 
-  const circuits = shuffleWithRng(pool.filter((c) => c.loopKm > 0));
+  const circuits = shuffleWithRng(filteredPool.filter((c) => c.loopKm > 0));
   const patrimoineSpots = shuffleWithRng(
-    pool.filter((c) => c.loopKm === 0 && c.isPatrimoine)
+    filteredPool.filter((c) => c.loopKm === 0 && c.isPatrimoine)
   );
   const natureOrOtherSpots = shuffleWithRng(
-    pool.filter((c) => c.loopKm === 0 && !c.isPatrimoine)
+    filteredPool.filter((c) => c.loopKm === 0 && !c.isPatrimoine)
   );
 
   const sample: Candidate[] = [];
@@ -911,7 +919,7 @@ interface GenerateParams {
   initialCommune: string;
   gps: { lat: number; lon: number } | null;
   durationId: DurationPresetId;
-  distanceId: DistancePresetId;
+  radiusId: RadiusPresetId;
   difficultyId: DifficultyLevelId;
   ambianceId: Ambiance["id"];
   seed: number;
@@ -922,8 +930,8 @@ function generateIdea(p: GenerateParams): WalkIdea {
   const cfg = MODE_CFG[mode];
   const amb = AMBIANCES.find((a) => a.id === p.ambianceId) ?? AMBIANCES[0];
   const dur = DURATION_PRESETS.find((d) => d.id === p.durationId) ?? DURATION_PRESETS[1];
-  const bracket =
-    DISTANCE_PRESETS[mode].find((d) => d.id === p.distanceId) ?? DISTANCE_PRESETS[mode][0];
+  const radiusPreset =
+    RADIUS_PRESETS[mode].find((r) => r.id === p.radiusId) ?? RADIUS_PRESETS[mode][0];
   const modeText = mode === "velo" ? "à vélo" : mode === "eau" ? "sur l'eau" : "à pied";
   const notes: string[] = [];
 
@@ -945,24 +953,21 @@ function generateIdea(p: GenerateParams): WalkIdea {
   }
 
   const tMin = (dur.minMinutes / 60) * cfg.paceKmh;
-  const tMax = (dur.maxMinutes / 60) * cfg.paceKmh;
-  let lo = Math.max(tMin, bracket.minKm);
-  let hi = Math.min(tMax, bracket.maxKm);
-  if (lo > hi) {
-    lo = tMin;
-    hi = tMax;
-    notes.push(
-      `La distance « ${bracket.label} » est incompatible avec « ${dur.label} » ${modeText} : seule la durée est prise en compte.`
-    );
-  }
-  hi = Math.min(hi, cfg.maxKm);
-  lo = Math.min(lo, hi);
-  const win = { min: lo, max: hi };
+  const tMax = Math.min((dur.maxMinutes / 60) * cfg.paceKmh, cfg.maxKm);
+  const win = { min: Math.min(tMin, tMax), max: tMax };
   const gap = (km: number) => (km < win.min ? win.min - km : km > win.max ? km - win.max : 0);
 
+  const hasRadiusLimit = Number.isFinite(radiusPreset.maxRadiusKm);
   const modePool = candidates.filter((c) => modeAllows(c, mode));
-  const basePool = modePool.filter((c) => tourKm(start, [c], mode) <= win.max);
-  const radiusKm = Math.max(1, Math.round(win.max / (2 * cfg.sinuosity)));
+  const radiusPool = hasRadiusLimit
+    ? modePool.filter(
+        (c) => haversineKm(start.lat, start.lon, c.lat, c.lon) <= radiusPreset.maxRadiusKm
+      )
+    : modePool;
+  const basePool = radiusPool.filter((c) => tourKm(start, [c], mode) <= win.max);
+  const radiusKm = hasRadiusLimit
+    ? radiusPreset.maxRadiusKm
+    : Math.max(1, Math.round(win.max / (2 * cfg.sinuosity)));
 
   if (modePool.length === 0) {
     return emptyIdea({
@@ -973,9 +978,15 @@ function generateIdea(p: GenerateParams): WalkIdea {
     });
   }
 
+  if (hasRadiusLimit && radiusPool.length === 0) {
+    notes.push(
+      `Aucun lieu ${modeText} trouvé dans un rayon de ${radiusPreset.maxRadiusKm} km à la ronde autour de ${start.label} : élargissement à l'ensemble du secteur.`
+    );
+  }
+
   const rng = mulberry32(
     hashString(
-      `${mode}|${start.label}|${p.durationId}|${p.distanceId}|${difficultyId}|${p.ambianceId}`
+      `${mode}|${start.label}|${p.durationId}|${p.radiusId}|${difficultyId}|${p.ambianceId}`
     ) ^ Math.imul(seed + 1, 0x9e3779b1)
   );
 
@@ -984,7 +995,8 @@ function generateIdea(p: GenerateParams): WalkIdea {
     useLevel: boolean,
     useAmbiance: boolean,
     strictWindow: boolean,
-    capMaxKm: number
+    capMaxKm: number,
+    maxRadKm?: number
   ) => {
     const pool = useAmbiance
       ? sourcePool.filter((c) => matchesAmbiance(c, amb))
@@ -1001,6 +1013,7 @@ function generateIdea(p: GenerateParams): WalkIdea {
         maxKm: capMaxKm,
         targetKm: target,
         maxStops: dur.maxStops,
+        maxRadiusKm: maxRadKm,
         rng,
       });
       if (!stops) continue;
@@ -1020,6 +1033,11 @@ function generateIdea(p: GenerateParams): WalkIdea {
     return top[Math.floor(rng() * top.length)];
   };
 
+  const activeSearchPool =
+    basePool.length > 0 ? basePool : radiusPool.length > 0 ? radiusPool : modePool;
+  const activeMaxRad =
+    hasRadiusLimit && radiusPool.length > 0 ? radiusPreset.maxRadiusKm : undefined;
+
   const levelText = DIFFICULTY_PRESETS.find((d) => d.id === difficultyId)?.label ?? "";
   const steps: {
     pool: Candidate[];
@@ -1027,37 +1045,49 @@ function generateIdea(p: GenerateParams): WalkIdea {
     amb: boolean;
     strict: boolean;
     maxCap: number;
+    maxRad?: number;
     note: string | null;
   }[] = [
-    { pool: basePool, level: true, amb: true, strict: true, maxCap: win.max, note: null },
+    {
+      pool: activeSearchPool,
+      level: true,
+      amb: true,
+      strict: true,
+      maxCap: win.max,
+      maxRad: activeMaxRad,
+      note: null,
+    },
   ];
 
   if (difficultyId !== "all") {
     steps.push({
-      pool: basePool,
+      pool: activeSearchPool,
       level: false,
       amb: true,
       strict: true,
       maxCap: win.max,
+      maxRad: activeMaxRad,
       note: `Aucun parcours « ${levelText} » dans ce secteur avec ces critères : le niveau n'a pas pu être respecté.`,
     });
   }
   if (p.ambianceId !== "all") {
     steps.push({
-      pool: basePool,
+      pool: activeSearchPool,
       level: false,
       amb: false,
       strict: true,
       maxCap: win.max,
+      maxRad: activeMaxRad,
       note: `Pas assez de lieux « ${amb.label} » à proximité : l'ambiance n'a pas pu être respectée.`,
     });
   }
   steps.push({
-    pool: basePool.length > 0 ? basePool : modePool,
+    pool: activeSearchPool,
     level: false,
     amb: false,
     strict: false,
     maxCap: basePool.length > 0 ? win.max : cfg.maxKm,
+    maxRad: activeMaxRad,
     note: null,
   });
 
@@ -1065,12 +1095,12 @@ function generateIdea(p: GenerateParams): WalkIdea {
   for (const s of steps) {
     if (s.pool.length === 0) continue;
     if (s.note) notes.push(s.note);
-    chosen = attempt(s.pool, s.level, s.amb, s.strict, s.maxCap);
+    chosen = attempt(s.pool, s.level, s.amb, s.strict, s.maxCap, s.maxRad);
     if (chosen) {
       if (!s.strict) {
         if (chosen.km < win.min) {
           notes.push(
-            `Peu de lieux à proximité (${basePool.length} dans un rayon d'environ ${radiusKm} km) : cette balade est plus courte que « ${dur.label} ». Les distances sont réelles, sans rallonge artificielle.`
+            `Peu de lieux à proximité (${activeSearchPool.length} dans un rayon d'environ ${radiusKm} km) : cette balade est plus courte que « ${dur.label} ». Les distances sont réelles, sans rallonge artificielle.`
           );
         } else if (chosen.km > win.max) {
           notes.push(`Cette balade dépasse un peu la durée demandée (« ${dur.label} »).`);
@@ -1131,7 +1161,7 @@ function generateIdea(p: GenerateParams): WalkIdea {
     : undefined;
 
   return {
-    id: `walk-${mode}-${start.label}-${p.durationId}-${p.distanceId}-${difficultyId}-${p.ambianceId}-${seed}`,
+    id: `walk-${mode}-${start.label}-${p.durationId}-${p.radiusId}-${difficultyId}-${p.ambianceId}-${seed}`,
     mode,
     title,
     startLabel: start.label,
@@ -1303,7 +1333,7 @@ export default function WalkGenerator({
   const [geoError, setGeoError] = useState<string | null>(null);
 
   const [durationId, setDurationId] = useState<DurationPresetId>("60");
-  const [distanceId, setDistanceId] = useState<DistancePresetId>("any");
+  const [radiusId, setRadiusId] = useState<RadiusPresetId>("any");
   const [difficultyId, setDifficultyId] = useState<DifficultyLevelId>("all");
   const [ambianceId, setAmbianceId] = useState<Ambiance["id"]>("all");
   const [seed, setSeed] = useState(0);
@@ -1380,15 +1410,15 @@ export default function WalkGenerator({
   }
 
   const durationPresets = DURATION_PRESETS;
-  const distancePresets = DISTANCE_PRESETS[mode];
+  const radiusPresets = RADIUS_PRESETS[mode];
 
   const activeDurationIdx = Math.max(
     0,
     durationPresets.findIndex((d) => d.id === durationId)
   );
-  const activeDistanceIdx = Math.max(
+  const activeRadiusIdx = Math.max(
     0,
-    distancePresets.findIndex((d) => d.id === distanceId)
+    radiusPresets.findIndex((r) => r.id === radiusId)
   );
   const activeDifficultyIdx = Math.max(
     0,
@@ -1397,8 +1427,8 @@ export default function WalkGenerator({
 
   const activeDurationPreset =
     durationPresets[activeDurationIdx] ?? durationPresets[1];
-  const activeDistancePreset =
-    distancePresets[activeDistanceIdx] ?? distancePresets[0];
+  const activeRadiusPreset =
+    radiusPresets[activeRadiusIdx] ?? radiusPresets[0];
   const activeDifficultyPreset =
     DIFFICULTY_PRESETS[activeDifficultyIdx] ?? DIFFICULTY_PRESETS[0];
 
@@ -1406,9 +1436,9 @@ export default function WalkGenerator({
     durationPresets.length > 1
       ? (activeDurationIdx / (durationPresets.length - 1)) * 100
       : 0;
-  const distancePct =
-    distancePresets.length > 1
-      ? (activeDistanceIdx / (distancePresets.length - 1)) * 100
+  const radiusPct =
+    radiusPresets.length > 1
+      ? (activeRadiusIdx / (radiusPresets.length - 1)) * 100
       : 0;
   const difficultyPct =
     DIFFICULTY_PRESETS.length > 1
@@ -1424,7 +1454,7 @@ export default function WalkGenerator({
         initialCommune,
         gps: gpsCoords,
         durationId,
-        distanceId,
+        radiusId,
         difficultyId,
         ambianceId,
         seed,
@@ -1436,7 +1466,7 @@ export default function WalkGenerator({
       initialCommune,
       gpsCoords,
       durationId,
-      distanceId,
+      radiusId,
       difficultyId,
       ambianceId,
       seed,
@@ -1526,7 +1556,7 @@ export default function WalkGenerator({
                 <span>Composer une balade sur mesure</span>
               </h2>
               <p className="text-small text-ink-soft mt-1">
-                Choisis ton mode de déplacement, ton départ, ton temps, ta distance et ton niveau : chaque critère agit indépendamment.
+                Choisis ton mode de déplacement, ton départ, ton temps, le rayon autour de toi et ton niveau : chaque critère agit indépendamment.
               </p>
             </div>
             <button
@@ -1559,7 +1589,7 @@ export default function WalkGenerator({
                   type="button"
                   onClick={() => {
                     setMode("pedestre");
-                    setDistanceId("any");
+                    setRadiusId("any");
                   }}
                   aria-pressed={mode === "pedestre"}
                   className={`min-h-12 inline-flex items-center gap-2 px-4 py-2.5 rounded-control text-small font-display font-bold transition cursor-pointer ${
@@ -1576,7 +1606,7 @@ export default function WalkGenerator({
                   type="button"
                   onClick={() => {
                     setMode("velo");
-                    setDistanceId("any");
+                    setRadiusId("any");
                   }}
                   aria-pressed={mode === "velo"}
                   className={`min-h-12 inline-flex items-center gap-2 px-4 py-2.5 rounded-control text-small font-display font-bold transition cursor-pointer ${
@@ -1593,7 +1623,7 @@ export default function WalkGenerator({
                   type="button"
                   onClick={() => {
                     setMode("eau");
-                    setDistanceId("any");
+                    setRadiusId("any");
                   }}
                   aria-pressed={mode === "eau"}
                   className={`min-h-12 inline-flex items-center gap-2 px-4 py-2.5 rounded-control text-small font-display font-bold transition cursor-pointer ${
@@ -1707,17 +1737,11 @@ export default function WalkGenerator({
                   htmlFor="walk-distance-range"
                   className="text-small font-display font-bold text-ink flex items-center gap-1.5"
                 >
-                  {mode === "velo" ? (
-                    <Bike className="w-4 h-4 text-amber-ink shrink-0" aria-hidden />
-                  ) : mode === "eau" ? (
-                    <Waves className="w-4 h-4 text-[#0E7490] shrink-0" aria-hidden />
-                  ) : (
-                    <Footprints className="w-4 h-4 text-primary shrink-0" aria-hidden />
-                  )}
-                  <span>Distance souhaitée</span>
+                  <Compass className="w-4 h-4 text-amber-ink shrink-0" aria-hidden />
+                  <span>Rayon autour du départ</span>
                 </label>
                 <span className="px-3 py-1 rounded-full bg-amber text-ink text-small font-display font-extrabold shadow-xs">
-                  {activeDistancePreset.label}
+                  {activeRadiusPreset.label}
                 </span>
               </div>
 
@@ -1726,27 +1750,27 @@ export default function WalkGenerator({
                   id="walk-distance-range"
                   type="range"
                   min={0}
-                  max={distancePresets.length - 1}
+                  max={radiusPresets.length - 1}
                   step={1}
-                  value={activeDistanceIdx}
+                  value={activeRadiusIdx}
                   onChange={(e) => {
-                    const next = distancePresets[Number(e.target.value)];
-                    if (next) setDistanceId(next.id);
+                    const next = radiusPresets[Number(e.target.value)];
+                    if (next) setRadiusId(next.id);
                   }}
-                  aria-valuetext={activeDistancePreset.label}
+                  aria-valuetext={activeRadiusPreset.label}
                   style={{
-                    background: `linear-gradient(to right, var(--color-amber, #f59e0b) 0%, var(--color-amber, #f59e0b) ${distancePct}%, var(--color-line, #e2ddd2) ${distancePct}%, var(--color-line, #e2ddd2) 100%)`,
+                    background: `linear-gradient(to right, var(--color-amber, #f59e0b) 0%, var(--color-amber, #f59e0b) ${radiusPct}%, var(--color-line, #e2ddd2) ${radiusPct}%, var(--color-line, #e2ddd2) 100%)`,
                   }}
                   className="w-full h-2.5 rounded-full appearance-none cursor-pointer accent-amber"
                 />
                 <div className="flex items-center justify-between text-[11px] font-display font-bold text-ink-soft mt-1.5 px-0.5">
-                  {distancePresets.map((p, i) => (
+                  {radiusPresets.map((p, i) => (
                     <button
                       key={p.id}
                       type="button"
-                      onClick={() => setDistanceId(p.id)}
+                      onClick={() => setRadiusId(p.id)}
                       className={`cursor-pointer transition hover:text-ink ${
-                        i === activeDistanceIdx ? "text-ink font-extrabold" : ""
+                        i === activeRadiusIdx ? "text-ink font-extrabold" : ""
                       }`}
                     >
                       {p.shortLabel}
@@ -1754,6 +1778,9 @@ export default function WalkGenerator({
                   ))}
                 </div>
               </div>
+              <p className="text-[11px] text-ink-soft leading-snug">
+                À combien de kilomètres à la ronde souhaites-tu aller ?
+              </p>
             </div>
 
             <div className="rounded-control bg-sable border border-line p-3.5 space-y-2.5">
