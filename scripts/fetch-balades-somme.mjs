@@ -361,14 +361,14 @@ function inferPratique(item) {
   const cat = item.categorie;
   const hay = ` ${norm(`${item.titre || ''} ${item.short || ''} ${item.long || ''} ${item.theme || ''}`)} `;
 
-  if (cat === CAT.eau) {
-    return { pratique: 'autre', modes: [] };
-  }
-
   // Tous les lieux patrimoniaux (sites UNESCO, châteaux, musées, mémoire, belvédères)
-  // sont accessibles à pied comme à vélo.
+  // sont accessibles à pied comme à vélo, quel que soit le contenu historique.
   if (!BALADE.has(cat)) {
     return { pratique: 'mixte', modes: ['pedestre', 'velo'] };
+  }
+
+  if (cat === CAT.eau) {
+    return { pratique: 'autre', modes: [] };
   }
 
   const hasVelo =
