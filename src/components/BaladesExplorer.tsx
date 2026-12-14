@@ -67,11 +67,16 @@ function getEffectiveModes(item: LieuOuBalade): ModePratique[] {
     cat.includes("aviron") ||
     cat.includes("voile")
   ) {
-    return [];
+    return ["eau"];
   }
 
   if (Array.isArray(item.modes) && item.modes.length > 0) {
-    return item.modes;
+    const normalized = item.modes.filter(
+      (m): m is ModePratique => m === "pedestre" || m === "velo" || m === "eau"
+    );
+    if (normalized.length > 0) {
+      return normalized;
+    }
   }
   if (item.pratique === "mixte") return ["pedestre", "velo"];
   if (item.pratique === "velo") return ["velo"];
@@ -94,10 +99,11 @@ function PratiqueBadge({ item }: { item: LieuOuBalade }) {
   const modes = getEffectiveModes(item);
   const hasWalk = modes.includes("pedestre");
   const hasBike = modes.includes("velo");
+  const hasWater = modes.includes("eau");
 
-  if (!hasWalk && !hasBike) {
+  if (hasWater && !hasWalk && !hasBike) {
     return (
-      <span className="inline-flex items-center gap-1 rounded-[12px] bg-sable px-2.5 py-1 text-[11px] font-bold text-ink-soft">
+      <span className="inline-flex items-center gap-1 rounded-[12px] bg-[#E6F4F8] px-2.5 py-1 text-[11px] font-bold text-[#0E7490]">
         <Waves size={12} aria-hidden />
         Sur l&apos;eau
       </span>
@@ -268,15 +274,22 @@ export default function BaladesExplorer({
     let patrimoine = 0;
     let pedestre = 0;
     let velo = 0;
+    let eau = 0;
+
     for (const item of allItems) {
       if (item.type === "balade") balades += 1;
       else patrimoine += 1;
+
+      if (typeFiltre !== "tous" && item.type !== typeFiltre) continue;
+
       const modes = getEffectiveModes(item);
       if (modes.includes("pedestre")) pedestre += 1;
       if (modes.includes("velo")) velo += 1;
+      if (modes.includes("eau")) eau += 1;
     }
-    return { total: allItems.length, balades, patrimoine, pedestre, velo };
-  }, [allItems]);
+
+    return { total: allItems.length, balades, patrimoine, pedestre, velo, eau };
+  }, [allItems, typeFiltre]);
 
   const categories = useMemo(() => {
     const set = new Set<string>();
@@ -506,6 +519,7 @@ export default function BaladesExplorer({
             onClick={() => {
               setTypeFiltre("patrimoine");
               setCategorieFiltre("toutes");
+              if (modeFiltre === "eau") setModeFiltre("tous");
             }}
             className={`flex min-h-11 items-center gap-1.5 rounded-control px-4 text-small font-bold ${
               typeFiltre === "patrimoine" ? "bg-balades text-white" : "bg-balades-tint text-balades"
@@ -516,7 +530,7 @@ export default function BaladesExplorer({
           </button>
         </div>
 
-        {/* Filtre par pratique (À pied / À vélo) */}
+        {/* Filtre par pratique (À pied / À vélo / Sur l'eau) */}
         <div className="mt-2.5 flex flex-wrap gap-2">
           <button
             type="button"
@@ -544,6 +558,21 @@ export default function BaladesExplorer({
             <Bike size={15} aria-hidden />
             À vélo ({counts.velo})
           </button>
+          {counts.eau > 0 && (
+            <button
+              type="button"
+              onClick={() => setModeFiltre(modeFiltre === "eau" ? "tous" : "eau")}
+              aria-pressed={modeFiltre === "eau"}
+              className={`flex min-h-10 items-center gap-1.5 rounded-full px-3.5 text-small font-bold transition ${
+                modeFiltre === "eau"
+                  ? "bg-[#0E7490] text-white"
+                  : "bg-sable text-ink border border-line hover:bg-[#E6F4F8]"
+              }`}
+            >
+              <Waves size={15} aria-hidden />
+              Sur l&apos;eau ({counts.eau})
+            </button>
+          )}
         </div>
 
         {/* Filtre par catégorie */}
