@@ -1,5 +1,5 @@
 export type TypeEntite = "balade" | "patrimoine";
-export type ModePratique = "pedestre" | "velo";
+export type ModePratique = "pedestre" | "velo" | "eau";
 export type TypePratique = "pedestre" | "velo" | "mixte" | "autre";
 
 export interface LieuOuBalade {
