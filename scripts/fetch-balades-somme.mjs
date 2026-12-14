@@ -3,7 +3,7 @@
 // Node 20+, aucune dépendance externe.
 //
 // Variables : DATATOURISME_API_KEY, REF_LAT, REF_LON, MIN_ITEMS (40), MAX_ITEMS (600),
-//             MAX_ROUTES (220), CACHE_TTL_H (144), CONTACT (URL ou e-mail dans le User-Agent)
+//             MAX_ROUTES (320), CACHE_TTL_H (144), CONTACT (URL ou e-mail dans le User-Agent)
 
 import { mkdir, readFile, writeFile, rename, unlink } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -22,9 +22,9 @@ const REF = { lat: Number(env.REF_LAT || 49.8942), lon: Number(env.REF_LON || 2.
 const BBOX = { s: 49.55, w: 1.37, n: 50.4, e: 3.25 };
 const MIN_ITEMS = Number(env.MIN_ITEMS || 40);
 const MAX_ITEMS = Number(env.MAX_ITEMS || 600);
-const MAX_ROUTES = Number(env.MAX_ROUTES || 220);
+const MAX_ROUTES = Number(env.MAX_ROUTES || 320);
 const TTL = Number(env.CACHE_TTL_H || 144) * 3600e3;
-const UA = `ToutPresSomme/2.3 (${env.CONTACT || 'https://toutpres.org'}) node/${process.versions.node}`;
+const UA = `ToutPresSomme/2.4 (${env.CONTACT || 'https://toutpres.org'}) node/${process.versions.node}`;
 
 const CAT = {
   unesco: 'Site UNESCO & patrimoine majeur',
@@ -162,8 +162,6 @@ async function attempt(label, fn, fallback) {
 
 /* ───────────────────────── Dénivelés (voir lib/elevation.mjs) ───────────────────────── */
 
-// <ele> du GPX → IGN RGE ALTI → Open-Meteo → null. Jamais de valeur inventée,
-// jamais d'exception : en cas d'échec la fiche garde denivelePositifM/NegatifM = null.
 const elevation = createElevationService({ cached, cacheDir: CACHE });
 
 function classifyDifficulty(denivelePositifM, distanceKm, categorie) {
@@ -505,7 +503,7 @@ async function fromDatatourisme() {
     });
   }
 
-  const routeItems = items.filter((i) => i.route && i.uuid).slice(0, 120);
+  const routeItems = items.filter((i) => i.route && i.uuid).slice(0, 140);
   await runPool(routeItems, 6, async (item) => {
     const full = await attempt(`Détail ${item.titre}`, () => cached(`${DT}/catalog/${item.uuid}?lang=fr`, { ...opts, retries: 0, timeout: 15000 }), null);
     if (!full) return;
@@ -557,7 +555,7 @@ async function fromWaymarked() {
       items.push({
         key: `osm:${r.id}`, relationId: r.id, theme, titre, route: true,
         categorie: theme === 'hiking' ? CAT.rando : CAT.velo,
-        sources: ['OpenStreetMap', 'Waymarked Trails'], rank: 70,
+        sources: ['OpenStreetMap', 'Waymarked Trails'], rank: 75,
       });
     }
   }
@@ -613,30 +611,74 @@ async function overpass(query) {
 async function fromOverpass() {
   const b = `(${BBOX.s},${BBOX.w},${BBOX.n},${BBOX.e})`;
   const queries = [
-    ['route', `relation["route"~"^(hiking|foot)$"]["name"]${b};out center tags 200;`],
+    ['route_rando', `relation["route"~"^(hiking|foot|walking)$"]["name"]${b};out center tags 250;`],
     ['route', `relation["route"~"^(bicycle|mtb|canoe)$"]["name"]${b};out center tags 150;`],
+    ['rando_way', `way["highway"~"^(path|footway|track)$"]["name"]["foot"~"^(yes|designated)$"]${b};out center tags 250;`],
     ['nature', `nwr["leisure"="nature_reserve"]["name"]${b};out center tags 150;`],
     ['vue', `node["tourism"="viewpoint"]["name"]${b};out tags center 150;`],
   ];
+
   const items = [];
+  const waysByName = new Map();
+
   for (const [kind, q] of queries) {
     const elements = await attempt(`Overpass ${kind}`, () => overpass(q), []);
     console.log(`Overpass ${kind} : ${elements.length}`);
+
     for (const e of elements) {
       const t = e.tags || {};
       const titre = cap(t['name:fr'] || t.name);
       const lat = e.lat ?? e.center?.lat, lon = e.lon ?? e.center?.lon;
       if (!titre || lat == null) continue;
-      const route = kind === 'route';
+
+      if (kind === 'rando_way') {
+        const groupKey = norm(titre);
+        const entry = waysByName.get(groupKey) || {
+          key: `osm-way:${groupKey}`,
+          wayIds: [],
+          titre,
+          route: true,
+          lat,
+          lon,
+          categorie: CAT.rando,
+          short: clean(t['description:fr'] || t.description),
+          longueurKm: parseFloat(t.distance) || null,
+          sources: ['OpenStreetMap'],
+          rank: 62,
+        };
+        entry.wayIds.push(e.id);
+        waysByName.set(groupKey, entry);
+        continue;
+      }
+
+      const isRandoRel = kind === 'route_rando';
+      const route = isRandoRel || kind === 'route';
       items.push({
-        key: `osm:${e.id}`, relationId: route ? e.id : undefined, titre, route, lat, lon,
-        categorie: route ? routeCategory(`${t.route} ${titre}`) : kind === 'vue' ? CAT.vue : CAT.nature,
+        key: `osm:${e.id}`,
+        relationId: route ? e.id : undefined,
+        titre,
+        route,
+        lat,
+        lon,
+        categorie: isRandoRel
+          ? CAT.rando
+          : route
+            ? routeCategory(`${t.route} ${titre}`)
+            : kind === 'vue'
+              ? CAT.vue
+              : CAT.nature,
         short: clean(t['description:fr'] || t.description),
         longueurKm: parseFloat(t.distance) || null,
-        sources: ['OpenStreetMap'], rank: 50,
+        sources: ['OpenStreetMap'],
+        rank: isRandoRel ? 65 : 55,
       });
     }
   }
+
+  for (const w of waysByName.values()) {
+    items.push(w);
+  }
+
   return items;
 }
 
@@ -649,6 +691,19 @@ async function overpassGeometry(id) {
       const pts = arr(m.geometry).filter(Boolean).map((p) => [p.lon, p.lat]);
       if (m.type === 'way' && pts.length > 1) segs.push(pts);
     }
+  }
+  return segs;
+}
+
+async function overpassWaysGeometry(wayIds) {
+  if (!wayIds?.length) return [];
+  const ids = wayIds.slice(0, 80).join(',');
+  const q = `way(id:${ids});out geom(${BBOX.s},${BBOX.w},${BBOX.n},${BBOX.e});`;
+  const elements = await attempt(`Tracé chemins OSM (${wayIds.length})`, () => overpass(q), []);
+  const segs = [];
+  for (const el of elements) {
+    const pts = arr(el.geometry).filter(Boolean).map((p) => [p.lon, p.lat]);
+    if (el.type === 'way' && pts.length > 1) segs.push(pts);
   }
   return segs;
 }
@@ -813,11 +868,13 @@ async function buildTrace(item) {
   if (!segs.length && item.gpxUrl) segs = await attempt('GPX DATAtourisme', async () => {
     const res = await fetch(item.gpxUrl, { headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(15000) });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return parseGpxSegments(await res.text()); // points [lon, lat] ou [lon, lat, ele]
+    return parseGpxSegments(await res.text());
   }, []);
   if (!segs.length && item.relationId) segs = await overpassGeometry(item.relationId);
+  if (!segs.length && item.wayIds?.length) segs = await overpassWaysGeometry(item.wayIds);
+
   segs = clip(stitch(segs));
-  if (segs.length) return { segs, approx: false };
+  if (segs.length && traceLengthKm(segs) >= 0.3) return { segs, approx: false };
 
   const points = await stagesFromText(item);
   if (points.length >= 2) return { segs: clip([points]), approx: true };
@@ -882,6 +939,7 @@ function dedupe(items) {
       || (byName.get(name) || []).find((o) => o.lat == null || item.lat == null || km(o, item) < (item.route ? 8 : 1.5));
     if (twin) {
       for (const f of ['relationId', 'theme', 'lat', 'lon', 'image', 'wpTitle', 'merimee', 'museo', 'long', 'short', 'longueurKm', 'gpxUrl']) twin[f] ||= item[f];
+      if (item.wayIds?.length) twin.wayIds = [...new Set([...(twin.wayIds || []), ...item.wayIds])];
       twin.sources = [...new Set([...twin.sources, ...item.sources])];
       refs.forEach((r) => byRef.set(r, twin));
       continue;
@@ -906,7 +964,6 @@ async function main() {
   const deduped = dedupe(raw);
   const routeCandidates = deduped.filter((c) => c.route).sort((a, b) => b.rank - a.rank).slice(0, MAX_ROUTES);
   const placeCandidates = deduped.filter((c) => !c.route).sort((a, b) => b.rank - a.rank);
-  const candidates = [...routeCandidates, ...placeCandidates];
   console.log(`Candidats retenus : ${routeCandidates.length} itinéraires + ${placeCandidates.length} lieux (${Math.round((Date.now() - t0) / 1000)}s)`);
 
   const resolvedRoutes = await runPool(routeCandidates, 4, async (c, idx) => {
