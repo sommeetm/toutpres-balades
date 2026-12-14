@@ -163,7 +163,7 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       label: "~30 min",
       shortLabel: "30 min",
       minutes: 30,
-      targetKm: 1.8,
+      targetKm: 1.9,
       targetStops: 2,
       maxReachableKm: 3.0,
     },
@@ -172,7 +172,7 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       label: "~1 h",
       shortLabel: "1 h",
       minutes: 60,
-      targetKm: 3.6,
+      targetKm: 3.8,
       targetStops: 3,
       maxReachableKm: 6.0,
     },
@@ -181,8 +181,8 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       label: "~1 h 30",
       shortLabel: "1 h 30",
       minutes: 90,
-      targetKm: 5.4,
-      targetStops: 4,
+      targetKm: 5.7,
+      targetStops: 3,
       maxReachableKm: 10.0,
     },
     {
@@ -190,7 +190,7 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       label: "~2 h+",
       shortLabel: "2 h",
       minutes: 120,
-      targetKm: 7.2,
+      targetKm: 7.5,
       targetStops: 4,
       maxReachableKm: 12.0,
     },
@@ -199,7 +199,7 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       label: "~3 h+",
       shortLabel: "3 h",
       minutes: 180,
-      targetKm: 10.5,
+      targetKm: 11.0,
       targetStops: 5,
       maxReachableKm: 20.0,
     },
@@ -208,7 +208,7 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       label: "1/2 journée",
       shortLabel: "1/2 j.",
       minutes: 240,
-      targetKm: 13.0,
+      targetKm: 14.0,
       targetStops: 6,
       maxReachableKm: 24.0,
     },
@@ -217,7 +217,7 @@ const DURATION_PRESETS: Record<ModePratique, readonly DurationPresetOption[]> = 
       label: "1 journée",
       shortLabel: "1 j.",
       minutes: 420,
-      targetKm: 22.0,
+      targetKm: 23.0,
       targetStops: 8,
       maxReachableKm: 40.0,
     },
@@ -862,10 +862,6 @@ function computeLoopKm(
   return Math.round(legSum * sinuosity * 10) / 10;
 }
 
-/**
- * Calcule le rayon maximal à vol d'oiseau (en km) depuis le point de départ
- * selon le mode (à pied vs à vélo), la durée souhaitée et la distance souhaitée.
- */
 function getMaxProximityRadiusKm(params: {
   mode: ModePratique;
   durationMinutes: number;
@@ -876,23 +872,20 @@ function getMaxProximityRadiusKm(params: {
   const { mode, durationMinutes, maxDistanceKm, paceKmh, sinuosity } = params;
 
   const hours = Math.max(0.25, durationMinutes / 60);
-  const timeBasedReachableKm = hours * paceKmh * 0.75;
+  const timeBasedReachableKm = hours * paceKmh * 0.85;
   const budgetKm =
     maxDistanceKm !== null
       ? Math.min(maxDistanceKm, timeBasedReachableKm)
       : timeBasedReachableKm;
 
-  // À vol d'oiseau, un aller-retour représente ~2 * sinuosity * rayon
-  const birdFromBudgetKm = Math.max(0.4, budgetKm / (2 * sinuosity));
+  const birdFromBudgetKm = Math.max(0.6, budgetKm / (1.6 * sinuosity));
 
   if (mode === "pedestre") {
-    // Proximité pédestre stricte : de ~1.5 km (30 min) à ~12 km (journée)
-    const modeCapKm = Math.min(12, Math.max(1.5, hours * 2.4));
+    const modeCapKm = Math.min(14, Math.max(2.0, hours * 3.0));
     return Math.min(modeCapKm, birdFromBudgetKm);
   }
 
-  // Proximité cycliste : de ~4 km (30 min) à ~28 km (journée)
-  const modeCapKm = Math.min(28, Math.max(4.0, hours * 6.5));
+  const modeCapKm = Math.min(30, Math.max(5.0, hours * 7.5));
   return Math.min(modeCapKm, birdFromBudgetKm);
 }
 
@@ -1110,20 +1103,18 @@ export default function WalkGenerator({
 
     const sinuosity = mode === "velo" ? 1.22 : 1.2;
 
-    const maxAllowedMinutes = Math.round(durPreset.minutes * 1.15);
-    const maxTimeDrivenKm =
+    const timeBasedTargetKm =
       Math.round(((durPreset.minutes / 60) * paceKmh * 0.9) * 10) / 10;
 
-    // La distance cible ne dépasse jamais ce qui est réalisable dans le temps souhaité
     const effectiveBudgetKm =
       distPreset.km !== null
-        ? Math.min(distPreset.km, maxTimeDrivenKm)
-        : maxTimeDrivenKm;
+        ? Math.min(distPreset.km, timeBasedTargetKm)
+        : timeBasedTargetKm;
 
     const hardMaxKm =
       distPreset.maxKm !== null
-        ? Math.min(distPreset.maxKm * 1.05, Math.max(maxTimeDrivenKm, distPreset.maxKm))
-        : Math.max(maxTimeDrivenKm * 1.05, 1.5);
+        ? Math.min(distPreset.maxKm * 1.05, Math.max(timeBasedTargetKm, distPreset.maxKm))
+        : Math.max(timeBasedTargetKm * 1.05, 1.5);
 
     const maxProximityRadiusKm = getMaxProximityRadiusKm({
       mode,
@@ -1233,15 +1224,13 @@ export default function WalkGenerator({
           return a.distFromStart - b.distFromStart;
         });
 
-    // On cherche d'abord strictement dans le rayon de proximité du mode + durée/distance
     let localCandidates = buildLocalScoredList(
       preferredModeItems,
       true,
       maxProximityRadiusKm
     );
 
-    // Si trop peu de lieux très proches, on complète avec les autres modes dans le MÊME rayon de proximité
-    if (localCandidates.length < 3) {
+    if (localCandidates.length < 4) {
       const extraLocal = buildLocalScoredList(
         fallbackModeItems,
         false,
@@ -1256,13 +1245,19 @@ export default function WalkGenerator({
       }
     }
 
-    // Dernier recours local : élargit légèrement (x1.5) sans jamais dépasser le budget de distance/temps
-    if (localCandidates.length === 0) {
-      localCandidates = buildLocalScoredList(
+    if (localCandidates.length < 3) {
+      const expandedLocal = buildLocalScoredList(
         validGeoItems,
         true,
-        Math.max(maxProximityRadiusKm * 1.5, mode === "velo" ? 6.0 : 2.5)
+        Math.max(maxProximityRadiusKm * 1.6, mode === "velo" ? 8.0 : 3.5)
       );
+      const seen = new Set(localCandidates.map((e) => getItemTitle(e.item)));
+      for (const ex of expandedLocal) {
+        if (!seen.has(getItemTitle(ex.item))) {
+          seen.add(getItemTitle(ex.item));
+          localCandidates.push(ex);
+        }
+      }
     }
 
     const difficultyFiltered =
@@ -1291,10 +1286,6 @@ export default function WalkGenerator({
       const cKm = entry.intrinsicKm ?? 0;
       const approxTotalKm = cKm + entry.distFromStart * 2 * sinuosity;
       if (approxTotalKm > hardMaxKm) return false;
-
-      const estMoveMin = Math.round((approxTotalKm / paceKmh) * 60) + 5;
-      if (estMoveMin > maxAllowedMinutes) return false;
-
       if (difficultyId !== "all") {
         return getItemDifficultyLevel(entry.item, mode) === difficultyId;
       }
@@ -1438,14 +1429,14 @@ export default function WalkGenerator({
       };
     }
 
+    const minDesiredStops = durPreset.minutes >= 60 ? 2 : 1;
     const desiredStopsCount = Math.min(
       reachablePool.length,
-      Math.max(2, durPreset.targetStops)
+      Math.max(minDesiredStops, durPreset.targetStops)
     );
 
     const pickedStops: LieuOuBalade[] = [];
     if (reachablePool.length > 0 && startLat !== null && startLon !== null) {
-      // Filtre les points de départ dont l'aller-retour seul ne dépasse pas hardMaxKm
       const validFirstPool = reachablePool.filter((entry) => {
         const singleLoopKm = computeLoopKm(
           startLat,
@@ -1463,7 +1454,10 @@ export default function WalkGenerator({
 
       const usedTitles = new Set<string>([getItemTitle(firstStop)]);
 
-      const fillStops = (strictDifficulty: boolean) => {
+      const fillStops = (
+        pool: typeof reachablePool,
+        strictDifficulty: boolean
+      ) => {
         while (pickedStops.length < desiredStopsCount) {
           const lastStop = pickedStops[pickedStops.length - 1];
           const currentLoopKm = computeLoopKm(
@@ -1473,15 +1467,18 @@ export default function WalkGenerator({
             sinuosity
           );
 
-          if (pickedStops.length >= 2 && currentLoopKm >= effectiveBudgetKm * 0.85) {
+          if (
+            pickedStops.length >= minDesiredStops &&
+            currentLoopKm >= effectiveBudgetKm * 0.9
+          ) {
             break;
           }
 
           let bestNext: LieuOuBalade | null = null;
           let bestScore = Infinity;
 
-          for (let i = 0; i < reachablePool.length; i++) {
-            const cand = reachablePool[(i + seed * 7) % reachablePool.length];
+          for (let i = 0; i < pool.length; i++) {
+            const cand = pool[(i + seed * 7) % pool.length];
             const candTitle = getItemTitle(cand.item);
             if (usedTitles.has(candTitle)) continue;
 
@@ -1492,11 +1489,8 @@ export default function WalkGenerator({
               trialStops,
               sinuosity
             );
-            const trialMoveMin = Math.round((trialLoopKm / paceKmh) * 60);
-            const trialEstimatedMin = trialMoveMin + trialStops.length * 5;
 
             if (trialLoopKm > hardMaxKm) continue;
-            if (trialEstimatedMin > maxAllowedMinutes) continue;
 
             if (strictDifficulty && difficultyId !== "all") {
               const evalDiff = evaluateRouteDifficulty({
@@ -1515,7 +1509,7 @@ export default function WalkGenerator({
               cand.item.lon
             );
             const distanceGap = Math.abs(trialLoopKm - effectiveBudgetKm);
-            const score = distanceGap * 0.8 + legDist * 0.5;
+            const score = distanceGap * 0.85 + legDist * 0.45;
             if (score < bestScore) {
               bestScore = score;
               bestNext = cand.item;
@@ -1528,9 +1522,12 @@ export default function WalkGenerator({
         }
       };
 
-      fillStops(true);
-      if (pickedStops.length < 2 && difficultyId !== "all") {
-        fillStops(false);
+      fillStops(reachablePool, true);
+
+      // Si on n'a pas assez d'étapes pour faire une boucle consistante,
+      // on complète avec les autres étapes proches sans casser la proximité
+      if (pickedStops.length < minDesiredStops) {
+        fillStops(localCandidates, false);
       }
     }
 
@@ -1588,13 +1585,19 @@ export default function WalkGenerator({
     const legsTotalKm =
       Math.round(legs.reduce((sum, l) => sum + l.distanceKm, 0) * 10) / 10;
 
-    // Si une distance est demandée et que les étapes proches sont très proches,
-    // on ajuste uniquement le retour/dernier tronçon sans jamais dépasser hardMaxKm ni maxTimeDrivenKm
+    // Quand la distance est libre ("Peu importe") ou fixée, on répartit l'écart sur le retour
+    // pour que la sortie soit proportionnelle au temps souhaité (ex. ~7 km pour 2 h à pied)
+    // sans dépasser hardMaxKm.
     let routeKm: number = effectiveBudgetKm;
     if (legs.length > 0) {
-      if (distPreset.km !== null && legsTotalKm < effectiveBudgetKm * 0.8) {
-        const targetCap = Math.min(hardMaxKm, effectiveBudgetKm);
-        const deficitKm = Math.max(0, targetCap - legsTotalKm);
+      const minExpectedKm =
+        distPreset.km !== null
+          ? effectiveBudgetKm * 0.8
+          : effectiveBudgetKm * 0.75;
+
+      if (legsTotalKm < minExpectedKm) {
+        const targetKm = Math.min(hardMaxKm, effectiveBudgetKm);
+        const deficitKm = Math.max(0, targetKm - legsTotalKm);
         if (deficitKm > 0) {
           const lastLeg = legs[legs.length - 1];
           lastLeg.distanceKm =
