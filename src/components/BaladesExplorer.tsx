@@ -50,23 +50,22 @@ function capFirst(str = ""): string {
 }
 
 function getEffectiveModes(item: LieuOuBalade): ModePratique[] {
+  const cat = (item.categorie || "").toLowerCase();
+  if (item.pratique === "autre" || cat.includes("nautique") || cat.includes("eau")) {
+    return [];
+  }
+
+  // Tous les lieux patrimoniaux sont accessibles à pied comme à vélo,
+  // quel que soit le contenu de item.modes dans le JSON.
+  if (item.type === "patrimoine") {
+    return ["pedestre", "velo"];
+  }
+
   if (Array.isArray(item.modes) && item.modes.length > 0) {
     return item.modes;
   }
   if (item.pratique === "mixte") return ["pedestre", "velo"];
   if (item.pratique === "velo") return ["velo"];
-  if (item.pratique === "autre") return [];
-
-  const cat = (item.categorie || "").toLowerCase();
-  if (cat.includes("nautique") || cat.includes("eau")) {
-    return [];
-  }
-
-  // Tous les lieux patrimoniaux (et lieux non restreints à un sentier pédestre)
-  // sont accessibles à pied comme à vélo.
-  if (item.type === "patrimoine") {
-    return ["pedestre", "velo"];
-  }
 
   if (
     cat.includes("vélo") ||
