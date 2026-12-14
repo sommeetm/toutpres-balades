@@ -85,12 +85,91 @@ function isArtificialCircleGpx(gpxAbsPath) {
   return stdRatio < 0.18;
 }
 
+function distDeg(a, b) {
+  const cosLat = Math.cos(((a[0] + b[0]) * 0.5 * Math.PI) / 180);
+  return Math.hypot(a[0] - b[0], (a[1] - b[1]) * cosLat);
+}
+
+function chainSegmentsNearPoint(ways, originLat, originLon, maxSegments = 10) {
+  const segments = ways
+    .map((w) =>
+      w.geometry
+        .filter((pt) => typeof pt.lat === "number" && typeof pt.lon === "number")
+        .map((pt) => [Number(pt.lat.toFixed(6)), Number(pt.lon.toFixed(6))])
+    )
+    .filter((line) => line.length >= 2);
+
+  if (segments.length === 0) return [];
+
+  const origin = [originLat, originLon];
+  let bestIdx = 0;
+  let bestDist = Infinity;
+  let reverseFirst = false;
+
+  segments.forEach((seg, idx) => {
+    const dStart = distDeg(seg[0], origin);
+    const dEnd = distDeg(seg[seg.length - 1], origin);
+    if (dStart < bestDist) {
+      bestDist = dStart;
+      bestIdx = idx;
+      reverseFirst = false;
+    }
+    if (dEnd < bestDist) {
+      bestDist = dEnd;
+      bestIdx = idx;
+      reverseFirst = true;
+    }
+  });
+
+  const used = new Set([bestIdx]);
+  const firstSeg = reverseFirst ? [...segments[bestIdx]].reverse() : [...segments[bestIdx]];
+  const coords = [...firstSeg];
+
+  while (used.size < Math.min(segments.length, maxSegments)) {
+    const tail = coords[coords.length - 1];
+    let nextIdx = -1;
+    let nextReverse = false;
+    let nextDist = Infinity;
+
+    for (let i = 0; i < segments.length; i++) {
+      if (used.has(i)) continue;
+      const seg = segments[i];
+      const dStart = distDeg(tail, seg[0]);
+      const dEnd = distDeg(tail, seg[seg.length - 1]);
+      if (dStart < nextDist) {
+        nextDist = dStart;
+        nextIdx = i;
+        nextReverse = false;
+      }
+      if (dEnd < nextDist) {
+        nextDist = dEnd;
+        nextIdx = i;
+        nextReverse = true;
+      }
+    }
+
+    // Évite de raccorder un segment trop éloigné (environ > 2.5 km)
+    if (nextIdx === -1 || nextDist > 0.025) break;
+
+    used.add(nextIdx);
+    const chosen = nextReverse ? [...segments[nextIdx]].reverse() : segments[nextIdx];
+    for (const pt of chosen) {
+      const prev = coords[coords.length - 1];
+      if (prev[0] !== pt[0] || prev[1] !== pt[1]) {
+        coords.push(pt);
+      }
+    }
+  }
+
+  return coords;
+}
+
 async function fetchWaterwayTrack(lat, lon, distanceKm = 6) {
-  const radiusM = Math.max(1500, Math.min(Math.round((distanceKm || 6) * 600), 6000));
+  const radiusM = Math.max(2000, Math.min(Math.round((distanceKm || 6) * 700), 7000));
   const query = `
-[out:json][timeout:12];
+[out:json][timeout:18];
 (
-  way["waterway"~"river|canal|stream"](around:${radiusM},${lat},${lon});
+  way["waterway"~"river|canal|stream|ditch|drain"](around:${radiusM},${lat},${lon});
   way["natural"="water"](around:${radiusM},${lat},${lon});
 );
 out geom;
@@ -98,7 +177,7 @@ out geom;
 
   for (let attempt = 0; attempt < 3; attempt++) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 12000);
+    const timeout = setTimeout(() => controller.abort(), 18000);
     try {
       const res = await fetch("https://overpass-api.de/api/interpreter", {
         method: "POST",
@@ -111,39 +190,25 @@ out geom;
       });
       clearTimeout(timeout);
       if (res.status === 429 || res.status >= 500) {
-        await sleep(2000 * (attempt + 1));
+        await sleep(2500 * (attempt + 1));
         continue;
       }
       if (!res.ok) break;
 
       const json = await res.json();
       const elements = Array.isArray(json?.elements) ? json.elements : [];
-      const waysWithGeom = elements
-        .filter((el) => Array.isArray(el.geometry) && el.geometry.length >= 2)
-        .sort((a, b) => {
-          const dA = Math.hypot(a.geometry[0].lat - lat, a.geometry[0].lon - lon);
-          const dB = Math.hypot(b.geometry[0].lat - lat, b.geometry[0].lon - lon);
-          return dA - dB;
-        });
+      const waysWithGeom = elements.filter(
+        (el) => el.type === "way" && Array.isArray(el.geometry) && el.geometry.length >= 2
+      );
 
-      if (waysWithGeom.length === 0) return null;
-
-      const coords = [];
-      for (const w of waysWithGeom.slice(0, 6)) {
-        for (const pt of w.geometry) {
-          if (typeof pt.lat === "number" && typeof pt.lon === "number") {
-            coords.push([Number(pt.lat.toFixed(6)), Number(pt.lon.toFixed(6))]);
-          }
-        }
-      }
-
+      const coords = chainSegmentsNearPoint(waysWithGeom, lat, lon, 12);
       if (coords.length >= 6) {
         return coords;
       }
       return null;
     } catch {
       clearTimeout(timeout);
-      await sleep(1200 * (attempt + 1));
+      await sleep(1500 * (attempt + 1));
     }
   }
   return null;
@@ -297,9 +362,12 @@ async function main() {
           isPedestrianItem(item) ? "foot" : "driving"
         );
 
-    await sleep(nautique ? 1200 : 400);
+    await sleep(nautique ? 1500 : 400);
 
     if (!coords) {
+      if (nautique && fs.existsSync(gpxAbs) && isArtificialCircleGpx(gpxAbs)) {
+        fs.unlinkSync(gpxAbs);
+      }
       if (item.gpx && !fs.existsSync(gpxAbs)) {
         delete item.gpx;
         item.traceApproximatif = false;
