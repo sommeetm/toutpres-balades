@@ -56,7 +56,6 @@ export interface WalkIdea {
   gpxUrl?: string;
   startLat: number | null;
   startLon: number | null;
-  /** Messages d'honnêteté : critères assouplis, peu de lieux à proximité, etc. */
   notes?: string[];
 }
 
@@ -106,7 +105,6 @@ interface DurationPresetOption {
   id: DurationPresetId;
   label: string;
   shortLabel: string;
-  /** Fenêtre de temps de DÉPLACEMENT acceptée (minutes). */
   minMinutes: number;
   maxMinutes: number;
   maxStops: number;
@@ -129,10 +127,6 @@ interface DifficultyPresetOption {
 
 const DEFAULT_DATA_URL = "/data/balades-patrimoine-somme.json";
 
-/**
- * UNE seule vitesse et UN seul facteur de sinuosité par mode :
- * tous les tronçons (aller, étapes, retour, approche) utilisent la même formule.
- */
 const MODE_CFG: Record<
   ModePratique,
   { paceKmh: number; sinuosity: number; maxKm: number }
@@ -363,7 +357,6 @@ function hashString(s: string): number {
   return h >>> 0;
 }
 
-/** PRNG déterministe : mêmes critères + même graine → même idée (calcul pur). */
 function mulberry32(seed: number): () => number {
   let a = seed | 0;
   return () => {
@@ -432,7 +425,6 @@ function extractCircuitDistanceKm(item: LieuOuBalade): number | null {
     return ext.distance;
   }
 
-  // Lecture dans le texte : uniquement pour les vraies balades (évite « à 3 km de la mer »).
   if (ext.type === "balade") {
     const rawText = `${ext.distance || ""} ${ext.longueur || ""} ${getItemTitle(item)} ${
       item.description || ""
@@ -484,14 +476,12 @@ function getEffectiveModes(item: LieuOuBalade): ModePratique[] {
   return ["pedestre"];
 }
 
-/** Fiche normalisée, calculée une seule fois par jeu de données. */
 interface Candidate {
   item: LieuOuBalade;
   uid: string;
   title: string;
   lat: number;
   lon: number;
-  /** Longueur de la boucle balisée de la fiche (0 pour un simple point). */
   loopKm: number;
   dplus: number | null;
   ficheLevel: LevelId | null;
@@ -542,11 +532,6 @@ function buildCandidates(items: LieuOuBalade[]): Candidate[] {
   return out;
 }
 
-/**
- * Un circuit balisé doit être praticable dans le mode choisi.
- * Un simple point (patrimoine, belvédère…) se visite à pied comme à vélo,
- * sauf s'il n'a aucun mode (activité nautique, « autre »).
- */
 function modeAllows(c: Candidate, mode: ModePratique): boolean {
   if (c.isCircuit && c.loopKm > 0) return c.modes.includes(mode);
   return c.modes.length > 0;
@@ -580,11 +565,6 @@ function rankByDplus(dplus: number, mode: ModePratique): number {
   return dplus >= 350 ? 2 : dplus >= 120 ? 1 : 0;
 }
 
-/**
- * Niveau du PARCOURS (et non d'une étape isolée) :
- * le pire de la distance totale, du D+ mesuré et — seulement si le D+ n'est pas mesuré —
- * de la difficulté indiquée par la fiche. Le motif est toujours expliqué.
- */
 function evaluateRouteDifficulty(params: {
   mode: ModePratique;
   stops: Candidate[];
@@ -647,7 +627,6 @@ interface StartPoint {
   label: string;
 }
 
-/** Distance d'un tronçon : même formule pour l'aller, le retour et les étapes. */
 function legDistanceKm(
   aLat: number,
   aLon: number,
@@ -658,7 +637,6 @@ function legDistanceKm(
   return haversineKm(aLat, aLon, bLat, bLon) * MODE_CFG[mode].sinuosity;
 }
 
-/** Distance totale départ → étapes → départ, boucles balisées incluses. */
 function tourKm(start: StartPoint, stops: Candidate[], mode: ModePratique): number {
   let km = 0;
   let pLat = start.lat;
@@ -750,7 +728,10 @@ function assembleLegs(
   return legs;
 }
 
-/** Boucle par insertion la moins coûteuse, jusqu'à la distance cible. */
+/**
+ * Priorise légèrement les sentiers/boucles balisés compatibles avec le mode choisi
+ * afin de suggérer de vrais itinéraires de randonnée pédestre ou de vélo en priorité.
+ */
 function buildStops(params: {
   start: StartPoint;
   pool: Candidate[];
@@ -762,18 +743,31 @@ function buildStops(params: {
 }): Candidate[] | null {
   const { start, pool, mode, maxKm, targetKm, maxStops, rng } = params;
 
-  // Mélange déterministe puis échantillon : borne le coût de calcul.
-  const shuffled = [...pool];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  const sample = shuffled.slice(0, SAMPLE_SIZE);
+  const preferredCircuits = pool.filter((c) => c.loopKm > 0 && c.modes.includes(mode));
+  const otherSpots = pool.filter((c) => !(c.loopKm > 0 && c.modes.includes(mode)));
+
+  const shuffleWithRng = (list: Candidate[]) => {
+    const copy = [...list];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  };
+
+  const sample = [
+    ...shuffleWithRng(preferredCircuits).slice(0, Math.min(SAMPLE_SIZE, 36)),
+    ...shuffleWithRng(otherSpots).slice(0, SAMPLE_SIZE),
+  ].slice(0, SAMPLE_SIZE);
 
   const seeds = sample.filter((c) => tourKm(start, [c], mode) <= maxKm);
   if (seeds.length === 0) return null;
 
-  const stops: Candidate[] = [seeds[Math.floor(rng() * seeds.length)]];
+  const circuitSeeds = seeds.filter((c) => c.loopKm > 0 && c.modes.includes(mode));
+  const seedPool =
+    circuitSeeds.length > 0 && rng() < 0.75 ? circuitSeeds : seeds;
+
+  const stops: Candidate[] = [seedPool[Math.floor(rng() * seedPool.length)]];
 
   while (stops.length < maxStops && tourKm(start, stops, mode) < targetKm) {
     const options: { c: Candidate; pos: number; km: number }[] = [];
@@ -914,7 +908,6 @@ function generateIdea(p: GenerateParams): WalkIdea {
     });
   }
 
-  // 1) Fenêtre de distance cohérente avec le temps ET la tranche de distance.
   const tMin = (dur.minMinutes / 60) * cfg.paceKmh;
   const tMax = (dur.maxMinutes / 60) * cfg.paceKmh;
   let lo = Math.max(tMin, bracket.minKm);
@@ -931,7 +924,6 @@ function generateIdea(p: GenerateParams): WalkIdea {
   const win = { min: lo, max: hi };
   const gap = (km: number) => (km < win.min ? win.min - km : km > win.max ? km - win.max : 0);
 
-  // 2) Rayon de proximité : seuls les lieux dont un aller-retour tient dans la fenêtre.
   const basePool = candidates.filter(
     (c) => modeAllows(c, mode) && tourKm(start, [c], mode) <= win.max
   );
@@ -987,7 +979,6 @@ function generateIdea(p: GenerateParams): WalkIdea {
     return top[Math.floor(rng() * top.length)];
   };
 
-  // 3) Assouplissement ordonné : niveau → ambiance → durée. Toujours annoncé.
   const levelText = DIFFICULTY_PRESETS.find((d) => d.id === difficultyId)?.label ?? "";
   const steps: { level: boolean; amb: boolean; strict: boolean; note: string | null }[] = [
     { level: true, amb: true, strict: true, note: null },
@@ -1037,7 +1028,6 @@ function generateIdea(p: GenerateParams): WalkIdea {
     });
   }
 
-  // 4) Mise en forme de l'idée
   const { stops, legs } = chosen;
   const totalKm = r1(legs.reduce((s, l) => s + l.distanceKm, 0));
   const totalMin = legs.reduce((s, l) => s + l.durationMinutes, 0);
@@ -1138,7 +1128,6 @@ function buildGpxXml(idea: WalkIdea): string {
     )
     .join("\n");
 
-  // <rte> = points d'étape à relier, pas une trace réelle : on n'invente pas de tracé.
   return `<?xml version="1.0" encoding="UTF-8"?>
 <gpx version="1.1" creator="Tout pres dans la Somme - WalkGenerator" xmlns="http://www.topografix.com/GPX/1/1">
   <metadata>
@@ -1578,7 +1567,6 @@ export default function WalkGenerator({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {/* Jauge Temps souhaité */}
             <div className="rounded-control bg-sable border border-line p-3.5 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <label
@@ -1628,7 +1616,6 @@ export default function WalkGenerator({
               </div>
             </div>
 
-            {/* Jauge Distance souhaitée */}
             <div className="rounded-control bg-sable border border-line p-3.5 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <label
@@ -1682,7 +1669,6 @@ export default function WalkGenerator({
               </div>
             </div>
 
-            {/* Jauge Niveau de difficulté */}
             <div className="rounded-control bg-sable border border-line p-3.5 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <label
