@@ -1,6 +1,6 @@
 {
   "departement": "Somme (80)",
-  "misAJourLe": "2026-12-14T16:58:17.005Z",
+  "misAJourLe": "2026-12-14T17:26:19.974Z",
   "total": 600,
   "items": [
     {
@@ -8,9 +8,10 @@
       "titre": "Beffroi d'Abbeville",
       "type": "patrimoine",
       "categorie": "Site UNESCO & patrimoine majeur",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Abbeville (80100)",
       "lat": 50.10723,
@@ -30,9 +31,10 @@
       "titre": "Beffroi d'Amiens",
       "type": "patrimoine",
       "categorie": "Site UNESCO & patrimoine majeur",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.89552,
@@ -52,9 +54,10 @@
       "titre": "Beffroi de Doullens",
       "type": "patrimoine",
       "categorie": "Site UNESCO & patrimoine majeur",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Doullens (80600)",
       "lat": 50.15528,
@@ -74,9 +77,10 @@
       "titre": "Beffroi de Lucheux",
       "type": "patrimoine",
       "categorie": "Site UNESCO & patrimoine majeur",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Lucheux (80600)",
       "lat": 50.19708,
@@ -96,9 +100,10 @@
       "titre": "Beffroi de Rue",
       "type": "patrimoine",
       "categorie": "Site UNESCO & patrimoine majeur",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Rue (80120)",
       "lat": 50.27258,
@@ -118,9 +123,10 @@
       "titre": "Beffroi de Saint-Riquier",
       "type": "patrimoine",
       "categorie": "Site UNESCO & patrimoine majeur",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Saint-Riquier (80135)",
       "lat": 50.13429,
@@ -140,9 +146,10 @@
       "titre": "Cathédrale Notre-Dame d'Amiens",
       "type": "patrimoine",
       "categorie": "Site UNESCO & patrimoine majeur",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.89457,
@@ -162,9 +169,10 @@
       "titre": "Église Saint-Jacques-le-Majeur-et-Saint-Jean-Baptiste de Folleville",
       "type": "patrimoine",
       "categorie": "Site UNESCO & patrimoine majeur",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Folleville (80250)",
       "lat": 49.67666,
@@ -183,9 +191,10 @@
       "titre": "Abbatiale de Berteaucourt-les-Dames",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Berteaucourt-les-Dames (80850)",
       "lat": 50.04862,
@@ -204,9 +213,10 @@
       "titre": "Abbatiale Saint-Pierre de Corbie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Corbie (80800)",
       "lat": 49.90889,
@@ -225,9 +235,10 @@
       "titre": "Abbaye de Moreaucourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Flixecourt (80420)",
       "lat": 50.0125,
@@ -246,9 +257,10 @@
       "titre": "Abbaye de Saint-Acheul",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Longueau (80330)",
       "lat": 49.88333,
@@ -267,9 +279,10 @@
       "titre": "Abbaye de Saint-Fuscien",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Saint-Fuscien (80680)",
       "lat": 49.83833,
@@ -288,9 +301,10 @@
       "titre": "Abbaye de Saint-Valery",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Saint-Valery-sur-Somme (80230)",
       "lat": 50.18756,
@@ -309,9 +323,10 @@
       "titre": "Abbaye de Valloires",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Argoules (80120)",
       "lat": 50.34861,
@@ -330,9 +345,10 @@
       "titre": "Abbaye du Gard",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Crouy-Saint-Pierre (80310)",
       "lat": 49.96361,
@@ -351,9 +367,10 @@
       "titre": "Abbaye Notre-Dame de Séry",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Bouttencourt (80220)",
       "lat": 49.9361,
@@ -372,9 +389,10 @@
       "titre": "Abbaye Notre-Dame de Willencourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Abbeville (80100)",
       "lat": 50.11139,
@@ -393,9 +411,10 @@
       "titre": "Abbaye royale de Saint-Riquier",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Saint-Riquier (80135)",
       "lat": 50.13417,
@@ -414,9 +433,10 @@
       "titre": "Abbaye Saint-Jean-des-Prémontrés d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.89246,
@@ -435,9 +455,10 @@
       "titre": "Abbaye Saint-Pierre de Corbie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Corbie (80800)",
       "lat": 49.90899,
@@ -456,9 +477,10 @@
       "titre": "Abbaye Saint-Vaast de Moreuil",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Moreuil (80110)",
       "lat": 49.77528,
@@ -477,9 +499,10 @@
       "titre": "Abbaye Sainte-Marie de Berteaucourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Berteaucourt-les-Dames (80850)",
       "lat": 50.0485,
@@ -498,9 +521,10 @@
       "titre": "Abbeville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Abbeville (80100)",
       "lat": 50.10212,
@@ -519,9 +543,10 @@
       "titre": "Abri du Benoît-Champy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Cayeux-sur-Mer (80410)",
       "lat": 50.18333,
@@ -540,9 +565,10 @@
       "titre": "Ancien siège du Courrier picard",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.89139,
@@ -561,9 +587,10 @@
       "titre": "Ancienne caserne Stengel",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.89374,
@@ -582,9 +609,10 @@
       "titre": "Ancienne collégiale Saint-Vulfran",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Abbeville (80100)",
       "lat": 50.10472,
@@ -603,9 +631,10 @@
       "titre": "Bains-douches d'Abbeville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Abbeville (80100)",
       "lat": 50.10834,
@@ -624,9 +653,10 @@
       "titre": "Basilique Notre-Dame de Brebières",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Albert (80300)",
       "lat": 50.00388,
@@ -646,9 +676,10 @@
       "titre": "Cagny-La Garenne",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Cagny (80330)",
       "lat": 49.85725,
@@ -667,9 +698,10 @@
       "titre": "Carmel d'Abbeville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Abbeville (80100)",
       "lat": 50.1093,
@@ -688,9 +720,10 @@
       "titre": "Carrière Carpentier",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Abbeville (80100)",
       "lat": 50.10616,
@@ -709,9 +742,10 @@
       "titre": "Chapelle de l'Hospice de Rue",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Rue (80120)",
       "lat": 50.27225,
@@ -730,9 +764,10 @@
       "titre": "Chapelle du Saint-Esprit de Rue",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Rue (80120)",
       "lat": 50.27303,
@@ -751,9 +786,10 @@
       "titre": "Chapelle Notre-Dame-de-Monflières",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Bellancourt (80132)",
       "lat": 50.09389,
@@ -772,9 +808,10 @@
       "titre": "Chapelle Notre-Dame-des-Vertus de Nampty",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Nampty (80160)",
       "lat": 49.79537,
@@ -793,9 +830,10 @@
       "titre": "Chapelle Notre-Dame-Ô-Pie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Pierregot (80260)",
       "lat": 50.00947,
@@ -814,9 +852,10 @@
       "titre": "Chapelle Saint-Lambert de Sentelie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Sentelie (80160)",
       "lat": 49.72037,
@@ -835,9 +874,10 @@
       "titre": "Chapelle sépulcrale des Mailly",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Mailly-Maillet (80560)",
       "lat": 50.07399,
@@ -856,9 +896,10 @@
       "titre": "Château d'Arry",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Arry (80120)",
       "lat": 50.2779,
@@ -877,9 +918,10 @@
       "titre": "Château d'Avesnes",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Avesnes-Chaussoy (80140)",
       "lat": 49.9006,
@@ -899,9 +941,10 @@
       "titre": "Château d'eau du port d'Aval",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.8979,
@@ -920,9 +963,10 @@
       "titre": "Château d'Eaucourt-sur-Somme",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Eaucourt-sur-Somme (80580)",
       "lat": 50.0611,
@@ -941,9 +985,10 @@
       "titre": "Château d'Essertaux",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Essertaux (80160)",
       "lat": 49.7408,
@@ -962,9 +1007,10 @@
       "titre": "Château d'Happlaincourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Villers-Carbonnel (80200)",
       "lat": 49.87166,
@@ -983,9 +1029,10 @@
       "titre": "Château d'Heilly",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Heilly (80800)",
       "lat": 49.95085,
@@ -1004,9 +1051,10 @@
       "titre": "Château d'Hénencourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Hénencourt (80300)",
       "lat": 50.00462,
@@ -1025,9 +1073,10 @@
       "titre": "Château d'Oissy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Oissy (80540)",
       "lat": 49.90626,
@@ -1046,9 +1095,10 @@
       "titre": "Château d'Yzengremer",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Yzengremer (80520)",
       "lat": 50.0579,
@@ -1067,9 +1117,10 @@
       "titre": "Château de Bagatelle",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Abbeville (80100)",
       "lat": 50.095,
@@ -1088,9 +1139,10 @@
       "titre": "Château de Beaucamps-le-Jeune",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Beaucamps-le-Jeune (80430)",
       "lat": 49.81753,
@@ -1109,9 +1161,10 @@
       "titre": "Château de Belloy-Saint-Léonard",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Belloy-Saint-Léonard (80270)",
       "lat": 49.90613,
@@ -1130,9 +1183,10 @@
       "titre": "Château de Bertangles",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Poulainville (80260)",
       "lat": 49.96541,
@@ -1151,9 +1205,10 @@
       "titre": "Château de Boufflers",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Remiencourt (80250)",
       "lat": 49.78655,
@@ -1172,9 +1227,10 @@
       "titre": "Château de Bouillancourt-en-Séry",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Bouillancourt-en-Séry (80220)",
       "lat": 49.96138,
@@ -1193,9 +1249,10 @@
       "titre": "Château de Bovelles",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Bovelles (80540)",
       "lat": 49.88508,
@@ -1214,9 +1271,10 @@
       "titre": "Château de Boves",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Boves (80440)",
       "lat": 49.8433,
@@ -1235,9 +1293,10 @@
       "titre": "Château de Brailly-Cornehotte",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Brailly-Cornehotte (80150)",
       "lat": 50.2154,
@@ -1256,9 +1315,10 @@
       "titre": "Château de Canaples",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Halloy-lès-Pernois (80670)",
       "lat": 50.0517,
@@ -1278,9 +1338,10 @@
       "titre": "Château de Contay",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Contay (80560)",
       "lat": 50.00614,
@@ -1299,9 +1360,10 @@
       "titre": "Château de Courcelles-sous-Moyencourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Courcelles-sous-Moyencourt (80290)",
       "lat": 49.8136,
@@ -1321,9 +1383,10 @@
       "titre": "Château de Creuse",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Creuse (80480)",
       "lat": 49.83935,
@@ -1343,9 +1406,10 @@
       "titre": "Château de Davenescourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Davenescourt (80500)",
       "lat": 49.71134,
@@ -1364,9 +1428,10 @@
       "titre": "Château de Dompierre-sur-Authie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Dompierre-sur-Authie (80150)",
       "lat": 50.30426,
@@ -1385,9 +1450,10 @@
       "titre": "Château de Dromesnil",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Dromesnil (80640)",
       "lat": 49.87788,
@@ -1407,9 +1473,10 @@
       "titre": "Château de Flixecourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Flixecourt (80420)",
       "lat": 50.01778,
@@ -1428,9 +1495,10 @@
       "titre": "Château de Folleville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Folleville (80250)",
       "lat": 49.6771,
@@ -1450,9 +1518,10 @@
       "titre": "Château de Foucaucourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Foucaucourt-Hors-Nesle (80140)",
       "lat": 49.9143,
@@ -1471,9 +1540,10 @@
       "titre": "Château de Gamaches",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Gamaches (80220)",
       "lat": 49.98423,
@@ -1492,9 +1562,10 @@
       "titre": "Château de Guyencourt-sur-Noye",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Guyencourt-sur-Noye (80250)",
       "lat": 49.78167,
@@ -1513,9 +1584,10 @@
       "titre": "Château de Ham",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Ham (80400)",
       "lat": 49.7434,
@@ -1534,9 +1606,10 @@
       "titre": "Château de la Tour",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Dompierre-sur-Authie (80150)",
       "lat": 50.30361,
@@ -1555,9 +1628,10 @@
       "titre": "Château de Long",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Long (80510)",
       "lat": 50.03865,
@@ -1577,9 +1651,10 @@
       "titre": "Château de Lucheux",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Lucheux (80600)",
       "lat": 50.19803,
@@ -1598,9 +1673,10 @@
       "titre": "Château de Marieux",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Marieux (80560)",
       "lat": 50.10769,
@@ -1619,9 +1695,10 @@
       "titre": "Château de Méricourt-sur-Somme",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Chipilly (80800)",
       "lat": 49.90708,
@@ -1640,9 +1717,10 @@
       "titre": "Château de Monsures",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Monsures (80160)",
       "lat": 49.71212,
@@ -1661,9 +1739,10 @@
       "titre": "Château de Picquigny",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Picquigny (80310)",
       "lat": 49.9432,
@@ -1683,9 +1762,10 @@
       "titre": "Château de Pissy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Pissy (80540)",
       "lat": 49.85946,
@@ -1704,9 +1784,10 @@
       "titre": "Château de Poireauville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Vaudricourt (80230)",
       "lat": 50.12212,
@@ -1725,9 +1806,10 @@
       "titre": "Château de Pont-Remy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Pont-Remy (80580)",
       "lat": 50.05293,
@@ -1746,9 +1828,10 @@
       "titre": "Château de Poutrincourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Brutelles (80230)",
       "lat": 50.14695,
@@ -1767,9 +1850,10 @@
       "titre": "Château de Prouzel",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Prouzel (80160)",
       "lat": 49.81893,
@@ -1789,9 +1873,10 @@
       "titre": "Château de Querrieu",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Pont-Noyelles (80115)",
       "lat": 49.93973,
@@ -1811,9 +1896,10 @@
       "titre": "Château de Quesnoy-sur-Airaines",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Quesnoy-sur-Airaines (80270)",
       "lat": 49.95512,
@@ -1832,9 +1918,10 @@
       "titre": "Château de Quevauvillers",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Quevauvillers (80710)",
       "lat": 49.8257,
@@ -1853,9 +1940,10 @@
       "titre": "Château de Raincheval",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Raincheval (80600)",
       "lat": 50.0739,
@@ -1874,9 +1962,10 @@
       "titre": "Château de Rambures",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Rambures (80140)",
       "lat": 49.9444,
@@ -1895,9 +1984,10 @@
       "titre": "Château de Regnière-Écluse",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Regnière-Écluse (80120)",
       "lat": 50.2818,
@@ -1917,9 +2007,10 @@
       "titre": "Château de Remaisnil",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Remaisnil (80600)",
       "lat": 50.1995,
@@ -1938,9 +2029,10 @@
       "titre": "Château de Saint-Gratien",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Saint-Gratien (80260)",
       "lat": 49.96341,
@@ -1959,9 +2051,10 @@
       "titre": "Château de Saint-Riquier",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Saint-Riquier (80135)",
       "lat": 50.1299,
@@ -1980,9 +2073,10 @@
       "titre": "Château de Selincourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Dromesnil (80640)",
       "lat": 49.87567,
@@ -2001,9 +2095,10 @@
       "titre": "Château de Suzanne",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Suzanne (80340)",
       "lat": 49.94839,
@@ -2022,9 +2117,10 @@
       "titre": "Château de Tailly-l'Arbre-à-Mouches",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Tailly (80270)",
       "lat": 49.93101,
@@ -2043,9 +2139,10 @@
       "titre": "Château de Tilloloy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Tilloloy (80700)",
       "lat": 49.6456,
@@ -2064,9 +2161,10 @@
       "titre": "Château de Vadencourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Vadencourt (80560)",
       "lat": 50.0056,
@@ -2085,9 +2183,10 @@
       "titre": "Château de Vauchelles-lès-Domart",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Vauchelles-lès-Domart (80620)",
       "lat": 50.0527,
@@ -2107,9 +2206,10 @@
       "titre": "Château de Wailly",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Conty (80160)",
       "lat": 49.76671,
@@ -2129,9 +2229,10 @@
       "titre": "Château du Saulchoix",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Pissy (80540)",
       "lat": 49.85329,
@@ -2150,9 +2251,10 @@
       "titre": "Cimetière de Mill Road",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Thiepval (80300)",
       "lat": 50.06119,
@@ -2171,9 +2273,10 @@
       "titre": "Cirque Jules-Verne",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.8884,
@@ -2192,9 +2295,10 @@
       "titre": "Citadelle de Doullens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Doullens (80600)",
       "lat": 50.15,
@@ -2214,9 +2318,10 @@
       "titre": "Collégiale Notre-Dame-de-l'Assomption de Longpré-les-Corps-Saints",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Longpré-les-Corps-Saints (80510)",
       "lat": 50.01282,
@@ -2235,9 +2340,10 @@
       "titre": "Collégiale Saint-Étienne de Corbie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Corbie (80800)",
       "lat": 49.90949,
@@ -2256,9 +2362,10 @@
       "titre": "Collégiale Saint-Martin de Picquigny",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Picquigny (80310)",
       "lat": 49.94292,
@@ -2277,9 +2384,10 @@
       "titre": "Colonne Faidherbe",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Pont-Noyelles (80115)",
       "lat": 49.94253,
@@ -2298,9 +2406,10 @@
       "titre": "Couvent des sœurs grises d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.89683,
@@ -2319,9 +2428,10 @@
       "titre": "Dépôt de Longueau",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Longueau (80330)",
       "lat": 49.8724,
@@ -2340,9 +2450,10 @@
       "titre": "Église de l'Assomption de Mons-Béalcourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Béalcourt (80370)",
       "lat": 50.19939,
@@ -2361,9 +2472,10 @@
       "titre": "Église de l'Assomption-de-la-Sainte-Vierge de Villers-sur-Authie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Villers-sur-Authie (80120)",
       "lat": 50.31757,
@@ -2382,9 +2494,10 @@
       "titre": "Église de la Nativité-de-la-Sainte-Vierge de Coisy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Coisy (80260)",
       "lat": 49.95977,
@@ -2403,9 +2516,10 @@
       "titre": "Église de la Nativité-de-la-Vierge de Forest-l'Abbaye",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Forest-l'Abbaye (80150)",
       "lat": 50.20733,
@@ -2424,9 +2538,10 @@
       "titre": "Église de la Nativité-de-la-Vierge de Villers-Campsart",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Villers-Campsart (80140)",
       "lat": 49.86957,
@@ -2445,9 +2560,10 @@
       "titre": "Église de la Nativité-de-Notre-Dame de Montigny-sur-l'Hallue",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Montigny-sur-l'Hallue (80260)",
       "lat": 49.97943,
@@ -2466,9 +2582,10 @@
       "titre": "Église de la Trinité d'Allery",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Allery (80270)",
       "lat": 49.96189,
@@ -2487,9 +2604,10 @@
       "titre": "Église du Cœur-Immaculé-de-Marie d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Longueau (80330)",
       "lat": 49.87495,
@@ -2508,9 +2626,10 @@
       "titre": "Église du Sacré-Cœur d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.89306,
@@ -2529,9 +2648,10 @@
       "titre": "Église Notre-Dame d'Aumâtre",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Aumâtre (80140)",
       "lat": 49.91798,
@@ -2550,9 +2670,10 @@
       "titre": "Église Notre-Dame de l'Heure",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Caours (80132)",
       "lat": 50.12568,
@@ -2571,9 +2692,10 @@
       "titre": "Église Notre-Dame de la Chapelle",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Abbeville (80100)",
       "lat": 50.11719,
@@ -2592,9 +2714,10 @@
       "titre": "Église Notre-Dame de La Neuville de Corbie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Corbie (80800)",
       "lat": 49.91323,
@@ -2613,9 +2736,10 @@
       "titre": "Église Notre-Dame de Lorette de Tilloloy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Tilloloy (80700)",
       "lat": 49.64613,
@@ -2634,9 +2758,10 @@
       "titre": "Église Notre-Dame de Rivière",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Bettencourt-Rivière (80270)",
       "lat": 49.99301,
@@ -2655,9 +2780,10 @@
       "titre": "Église Notre-Dame-de-l'Assomption d'Ailly-le-Haut-Clocher",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Ailly-le-Haut-Clocher (80690)",
       "lat": 50.07584,
@@ -2676,9 +2802,10 @@
       "titre": "Église Notre-Dame-de-l'Assomption d'Assevillers",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Assevillers (80200)",
       "lat": 49.8971,
@@ -2697,9 +2824,10 @@
       "titre": "Église Notre-Dame-de-l'Assomption d'Athies",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Athies (80200)",
       "lat": 49.85469,
@@ -2718,9 +2846,10 @@
       "titre": "Église Notre-Dame-de-l'Assomption d'Estrées-lès-Crécy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Estrées-lès-Crécy (80150)",
       "lat": 50.25318,
@@ -2739,9 +2868,10 @@
       "titre": "Église Notre-Dame-de-l'Assomption de Beaufort-en-Santerre",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Beaufort-en-Santerre (80170)",
       "lat": 49.77641,
@@ -2760,9 +2890,10 @@
       "titre": "Église Notre-Dame-de-l'Assomption de Doudelainville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Doudelainville (80140)",
       "lat": 50.00269,
@@ -2781,9 +2912,10 @@
       "titre": "Église Notre-Dame-de-l'Assomption de Feuquières-en-Vimeu",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Feuquières-en-Vimeu (80210)",
       "lat": 50.06008,
@@ -2802,9 +2934,10 @@
       "titre": "Église Notre-Dame-de-l'Assomption de Vieulaine",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Fontaine-sur-Somme (80510)",
       "lat": 50.02449,
@@ -2823,9 +2956,10 @@
       "titre": "Église Notre-Dame-de-la-Nativité de Boves",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Boves (80440)",
       "lat": 49.84451,
@@ -2844,9 +2978,10 @@
       "titre": "Église Notre-Dame-de-la-Nativité de Vismes",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Vismes (80140)",
       "lat": 50.01167,
@@ -2865,9 +3000,10 @@
       "titre": "Église Saint-Acheul d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Longueau (80330)",
       "lat": 49.88333,
@@ -2886,9 +3022,10 @@
       "titre": "Église Saint-Aignan de Grivesnes",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Grivesnes (80250)",
       "lat": 49.69017,
@@ -2907,9 +3044,10 @@
       "titre": "Église Saint-Antoine de Conty",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Conty (80160)",
       "lat": 49.74108,
@@ -2928,9 +3066,10 @@
       "titre": "Église Saint-Antoine de Montonvillers",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Montonvillers (80260)",
       "lat": 49.99255,
@@ -2949,9 +3088,10 @@
       "titre": "Église Saint-Aubin de Boëncourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Béhen (80870)",
       "lat": 50.05643,
@@ -2970,9 +3110,10 @@
       "titre": "Église Saint-Christophe de Mareuil-Caubert",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Mareuil-Caubert (80132)",
       "lat": 50.0683,
@@ -2991,9 +3132,10 @@
       "titre": "Église Saint-Denis d'Hallencourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Hallencourt (80490)",
       "lat": 49.99309,
@@ -3012,9 +3154,10 @@
       "titre": "Église Saint-Denis de Chaussoy-Epagny",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Chaussoy-Epagny (80250)",
       "lat": 49.72314,
@@ -3033,9 +3176,10 @@
       "titre": "Église Saint-Denis de Poix-de-Picardie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Blangy-sous-Poix (80290)",
       "lat": 49.7767,
@@ -3054,9 +3198,10 @@
       "titre": "Église Saint-Denis de Senarpont",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Senarpont (80140)",
       "lat": 49.88864,
@@ -3075,9 +3220,10 @@
       "titre": "Église Saint-Didier de Chaulnes",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Chaulnes (80320)",
       "lat": 49.81861,
@@ -3096,9 +3242,10 @@
       "titre": "Église Saint-Éloi de Rainneville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Rainneville (80260)",
       "lat": 49.97359,
@@ -3117,9 +3264,10 @@
       "titre": "Église Saint-Étienne de Friville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Friville-Escarbotin (80130)",
       "lat": 50.08202,
@@ -3138,9 +3286,10 @@
       "titre": "Église Saint-Eustache de Flesselles",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Flesselles (80260)",
       "lat": 50.00313,
@@ -3159,9 +3308,10 @@
       "titre": "Église Saint-Firmin de Croquoison",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Heucourt-Croquoison (80270)",
       "lat": 49.92085,
@@ -3180,9 +3330,10 @@
       "titre": "Église Saint-Firmin de Vaux-en-Amiénois",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Vaux-en-Amiénois (80260)",
       "lat": 49.96195,
@@ -3201,9 +3352,10 @@
       "titre": "Église Saint-Fursy de Pys",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Pys (80300)",
       "lat": 50.08746,
@@ -3222,9 +3374,10 @@
       "titre": "Église Saint-Geoffroy de Rivery",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Rivery (80136)",
       "lat": 49.90177,
@@ -3243,9 +3396,10 @@
       "titre": "Église Saint-Georges de Cerisy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Chipilly (80800)",
       "lat": 49.9064,
@@ -3264,9 +3418,10 @@
       "titre": "Église Saint-Georges de Villers-Bocage",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Villers-Bocage (80260)",
       "lat": 49.99623,
@@ -3285,9 +3440,10 @@
       "titre": "Église Saint-Gervais-et-Saint-Protais de Querrieu",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Querrieu (80115)",
       "lat": 49.93758,
@@ -3306,9 +3462,10 @@
       "titre": "Église Saint-Gervais-et-Saint-Protais de Riencourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Riencourt (80310)",
       "lat": 49.92159,
@@ -3327,9 +3484,10 @@
       "titre": "Église Saint-Géry de Brie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Brie (80200)",
       "lat": 49.87565,
@@ -3348,9 +3506,10 @@
       "titre": "Église Saint-Gilles d'Abbeville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Abbeville (80100)",
       "lat": 50.10116,
@@ -3369,9 +3528,10 @@
       "titre": "Église Saint-Gilles de Fréchencourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Fréchencourt (80260)",
       "lat": 49.96517,
@@ -3390,9 +3550,10 @@
       "titre": "Église Saint-Gratien de Saint-Gratien",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Saint-Gratien (80260)",
       "lat": 49.96541,
@@ -3411,9 +3572,10 @@
       "titre": "Église Saint-Hilaire de Contay",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Contay (80560)",
       "lat": 50.00491,
@@ -3432,9 +3594,10 @@
       "titre": "Église Saint-Honoré d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.89021,
@@ -3453,9 +3616,10 @@
       "titre": "Église Saint-Jacques d'Essertaux",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Essertaux (80160)",
       "lat": 49.74016,
@@ -3474,9 +3638,10 @@
       "titre": "Église Saint-Jean-Baptiste d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.88771,
@@ -3495,9 +3660,10 @@
       "titre": "Église Saint-Jean-Baptiste de Beauquesne",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Beauquesne (80600)",
       "lat": 50.08655,
@@ -3516,9 +3682,10 @@
       "titre": "Église Saint-Jean-Baptiste de Cléry-sur-Somme",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Cléry-sur-Somme (80200)",
       "lat": 49.95592,
@@ -3537,9 +3704,10 @@
       "titre": "Église Saint-Jean-Baptiste de Fourdrinoy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Fourdrinoy (80310)",
       "lat": 49.91873,
@@ -3558,9 +3726,10 @@
       "titre": "Église Saint-Jean-Baptiste de Mirvaux",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Mirvaux (80260)",
       "lat": 50.0033,
@@ -3579,9 +3748,10 @@
       "titre": "Église Saint-Josse de Béhen",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Béhen (80870)",
       "lat": 50.05667,
@@ -3600,9 +3770,10 @@
       "titre": "Église Saint-Léger de Glisy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Glisy (80440)",
       "lat": 49.87868,
@@ -3621,9 +3792,10 @@
       "titre": "Église Saint-Léger de Longpré",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Argœuves (80470)",
       "lat": 49.92364,
@@ -3642,9 +3814,10 @@
       "titre": "Église Saint-Léger de Lucheux",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Lucheux (80600)",
       "lat": 50.19603,
@@ -3663,9 +3836,10 @@
       "titre": "Église Saint-Léger de Molliens-au-Bois",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Molliens-au-Bois (80260)",
       "lat": 49.98913,
@@ -3684,9 +3858,10 @@
       "titre": "Église Saint-Martin d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.88492,
@@ -3705,9 +3880,10 @@
       "titre": "Église Saint-Martin d'Hangest-en-Santerre",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Hangest-en-Santerre (80134)",
       "lat": 49.75426,
@@ -3726,9 +3902,10 @@
       "titre": "Église Saint-Martin d'Harbonnières",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Harbonnières (80131)",
       "lat": 49.84773,
@@ -3747,9 +3924,10 @@
       "titre": "Église Saint-Martin d'Hardecourt-aux-Bois",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Hardecourt-aux-Bois (80360)",
       "lat": 49.99108,
@@ -3768,9 +3946,10 @@
       "titre": "Église Saint-Martin d'Irles",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Irles (80300)",
       "lat": 50.10081,
@@ -3789,9 +3968,10 @@
       "titre": "Église Saint-Martin d'Yvrench",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Yvrencheux (80150)",
       "lat": 50.17854,
@@ -3810,9 +3990,10 @@
       "titre": "Église Saint-Martin de Béhencourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Béhencourt (80260)",
       "lat": 49.97558,
@@ -3831,9 +4012,10 @@
       "titre": "Église Saint-Martin de Beuvraignes",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Beuvraignes (80700)",
       "lat": 49.64764,
@@ -3852,9 +4034,10 @@
       "titre": "Église Saint-Martin de Bourdon",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Bourdon (80310)",
       "lat": 49.98678,
@@ -3873,9 +4056,10 @@
       "titre": "Église Saint-Martin de Cambron",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Cambron (80132)",
       "lat": 50.11108,
@@ -3894,9 +4078,10 @@
       "titre": "Église Saint-Martin de Cocquerel",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Cocquerel (80510)",
       "lat": 50.04498,
@@ -3915,9 +4100,10 @@
       "titre": "Église Saint-Martin de Davenescourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Davenescourt (80500)",
       "lat": 49.7089,
@@ -3936,9 +4122,10 @@
       "titre": "Église Saint-Martin de Franleu",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Franleu (80210)",
       "lat": 50.09829,
@@ -3957,9 +4144,10 @@
       "titre": "Église Saint-Martin de Frettemolle",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Hescamps (80290)",
       "lat": 49.74326,
@@ -3978,9 +4166,10 @@
       "titre": "Église Saint-Martin de Louvrechy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Louvrechy (80250)",
       "lat": 49.73339,
@@ -3999,9 +4188,10 @@
       "titre": "Église Saint-Martin de Mers-les-Bains",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Mers-les-Bains (80350)",
       "lat": 50.06863,
@@ -4020,9 +4210,10 @@
       "titre": "Église Saint-Martin de Millencourt-en-Ponthieu",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Millencourt-en-Ponthieu (80135)",
       "lat": 50.15336,
@@ -4041,9 +4232,10 @@
       "titre": "Église Saint-Martin de Pendé",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Pendé (80230)",
       "lat": 50.15744,
@@ -4063,9 +4255,10 @@
       "titre": "Église Saint-Martin de Piennes",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Piennes-Onvillers (80500)",
       "lat": 49.62899,
@@ -4084,9 +4277,10 @@
       "titre": "Église Saint-Martin de Pont-Noyelles",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Pont-Noyelles (80115)",
       "lat": 49.94106,
@@ -4105,9 +4299,10 @@
       "titre": "Église Saint-Martin de Regnière-Écluse",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Regnière-Écluse (80120)",
       "lat": 50.27917,
@@ -4126,9 +4321,10 @@
       "titre": "Église Saint-Martin de Roisel",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Roisel (80240)",
       "lat": 49.94651,
@@ -4147,9 +4343,10 @@
       "titre": "Église Saint-Martin de Saint-Valery-sur-Somme",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Saint-Valery-sur-Somme (80230)",
       "lat": 50.1885,
@@ -4168,9 +4365,10 @@
       "titre": "Église Saint-Martin de Vitz-sur-Authie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Vitz-sur-Authie (80150)",
       "lat": 50.25124,
@@ -4189,9 +4387,10 @@
       "titre": "Église Saint-Maurice d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.90369,
@@ -4210,9 +4409,10 @@
       "titre": "Église Saint-Maxent de Saint-Maxent",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Saint-Maxent (80140)",
       "lat": 50.00594,
@@ -4231,9 +4431,10 @@
       "titre": "Église Saint-Médard d'Omiécourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Hypercourt (80320)",
       "lat": 49.8089,
@@ -4252,9 +4453,10 @@
       "titre": "Église Saint-Médard de Blangy-sous-Poix",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Blangy-sous-Poix (80290)",
       "lat": 49.76342,
@@ -4273,9 +4475,10 @@
       "titre": "Église Saint-Médard de Domart-en-Ponthieu",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Domart-en-Ponthieu (80620)",
       "lat": 50.07485,
@@ -4294,9 +4497,10 @@
       "titre": "Église Saint-Médard de Fresnes-Mazancourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Fresnes-Mazancourt (80320)",
       "lat": 49.85207,
@@ -4315,9 +4519,10 @@
       "titre": "Église Saint-Médard de Longueau",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Longueau (80330)",
       "lat": 49.86983,
@@ -4336,9 +4541,10 @@
       "titre": "Église Saint-Mendé de Saint-Maulvis",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Saint-Maulvis (80140)",
       "lat": 49.90512,
@@ -4357,9 +4563,10 @@
       "titre": "Église Saint-Nicolas de Bray-sur-Somme",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Bray-sur-Somme (80340)",
       "lat": 49.93966,
@@ -4378,9 +4585,10 @@
       "titre": "Église Saint-Nicolas de Camps-en-Amiénois",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Camps-en-Amiénois (80540)",
       "lat": 49.88047,
@@ -4399,9 +4607,10 @@
       "titre": "Église Saint-Nicolas de Cappy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Cappy (80340)",
       "lat": 49.92798,
@@ -4420,9 +4629,10 @@
       "titre": "Église Saint-Nicolas de Coullemelle",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Coullemelle (80250)",
       "lat": 49.66742,
@@ -4441,9 +4651,10 @@
       "titre": "Église Saint-Nicolas de Dury",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Dury (80480)",
       "lat": 49.8459,
@@ -4462,9 +4673,10 @@
       "titre": "Église Saint-Paul d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Dreuil-lès-Amiens (80470)",
       "lat": 49.91451,
@@ -4483,9 +4695,10 @@
       "titre": "Église Saint-Pierre d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.90299,
@@ -4504,9 +4717,10 @@
       "titre": "Église Saint-Pierre d'Estrées-Mons",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Estrées-Mons (80200)",
       "lat": 49.87754,
@@ -4525,9 +4739,10 @@
       "titre": "Église Saint-Pierre de Berneuil",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Berneuil (80620)",
       "lat": 50.0959,
@@ -4546,9 +4761,10 @@
       "titre": "Église Saint-Pierre de Cayeux-sur-Mer",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Cayeux-sur-Mer (80410)",
       "lat": 50.17849,
@@ -4567,9 +4783,10 @@
       "titre": "Église Saint-Pierre de Dompierre-sur-Authie",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Dompierre-sur-Authie (80150)",
       "lat": 50.30358,
@@ -4588,9 +4805,10 @@
       "titre": "Église Saint-Pierre de Doullens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Doullens (80600)",
       "lat": 50.15551,
@@ -4609,9 +4827,10 @@
       "titre": "Église Saint-Pierre de Fieffes",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Fieffes-Montrelet (80670)",
       "lat": 50.07888,
@@ -4630,9 +4849,10 @@
       "titre": "Église Saint-Pierre de Frémontiers",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Frémontiers (80160)",
       "lat": 49.75898,
@@ -4651,9 +4871,10 @@
       "titre": "Église Saint-Pierre de Frohen-le-Petit",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Frohen-sur-Authie (80370)",
       "lat": 50.19539,
@@ -4672,9 +4893,10 @@
       "titre": "Église Saint-Pierre de Guerbigny",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Guerbigny (80500)",
       "lat": 49.70029,
@@ -4693,9 +4915,10 @@
       "titre": "Église Saint-Pierre de Moislains",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Moislains (80200)",
       "lat": 49.98607,
@@ -4714,9 +4937,10 @@
       "titre": "Église Saint-Pierre de Poulainville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Poulainville (80260)",
       "lat": 49.94621,
@@ -4735,9 +4959,10 @@
       "titre": "Église Saint-Pierre du Crotoy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Le Crotoy (80550)",
       "lat": 50.21494,
@@ -4756,9 +4981,10 @@
       "titre": "Église Saint-Pierre-et-Saint-Paul de Gamaches",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Gamaches (80220)",
       "lat": 49.98594,
@@ -4777,9 +5003,10 @@
       "titre": "Église Saint-Rémi d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.89194,
@@ -4798,9 +5025,10 @@
       "titre": "Église Saint-Rémy de Devise",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Devise (80200)",
       "lat": 49.85801,
@@ -4819,9 +5047,10 @@
       "titre": "Église Saint-Riquier de Liercourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Liercourt (80580)",
       "lat": 50.03439,
@@ -4840,9 +5069,10 @@
       "titre": "Église Saint-Roch d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.89624,
@@ -4861,9 +5091,10 @@
       "titre": "Église Saint-Samson de Bouillancourt-sous-Miannay",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Miannay (80132)",
       "lat": 50.08369,
@@ -4882,9 +5113,10 @@
       "titre": "Église Saint-Sépulcre de Montdidier",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Montdidier (80500)",
       "lat": 49.6463,
@@ -4904,9 +5136,10 @@
       "titre": "Église Saint-Séverin de Crécy-en-Ponthieu",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Crécy-en-Ponthieu (80150)",
       "lat": 50.25147,
@@ -4925,9 +5158,10 @@
       "titre": "Église Saint-Sulpice d'Huppy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Huppy (80140)",
       "lat": 50.02712,
@@ -4947,9 +5181,10 @@
       "titre": "Église Saint-Vaast de Cardonnette",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Cardonnette (80260)",
       "lat": 49.95169,
@@ -4968,9 +5203,10 @@
       "titre": "Église Saint-Vaast de Proyart",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Proyart (80340)",
       "lat": 49.88658,
@@ -4989,9 +5225,10 @@
       "titre": "Église Saint-Vaast de Wailly",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Conty (80160)",
       "lat": 49.76793,
@@ -5010,9 +5247,10 @@
       "titre": "Église Saint-Valéry de Boismont",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Boismont (80230)",
       "lat": 50.1533,
@@ -5031,9 +5269,10 @@
       "titre": "Église Saint-Valéry de Tœufles",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Tœufles (80870)",
       "lat": 50.06717,
@@ -5052,9 +5291,10 @@
       "titre": "Église Saint-Vast d'Agnières",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Méréaucourt (80290)",
       "lat": 49.71483,
@@ -5073,9 +5313,10 @@
       "titre": "Église Saint-Vincent de Bertangles",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Bertangles (80260)",
       "lat": 49.97184,
@@ -5094,9 +5335,10 @@
       "titre": "Église Sainte-Benoîte-d'Origny de Falvy",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Falvy (80190)",
       "lat": 49.82144,
@@ -5115,9 +5357,10 @@
       "titre": "Église Sainte-Croix de Caix",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Caix (80170)",
       "lat": 49.81577,
@@ -5136,9 +5379,10 @@
       "titre": "Église Sainte-Jeanne-d'Arc d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.88709,
@@ -5157,9 +5401,10 @@
       "titre": "Église Sainte-Marguerite d'Hangest-sur-Somme",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Bourdon (80310)",
       "lat": 49.97983,
@@ -5178,9 +5423,10 @@
       "titre": "Église Sainte-Marie-Madeleine d'Équennes",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Équennes-Éramecourt (80290)",
       "lat": 49.73437,
@@ -5199,9 +5445,10 @@
       "titre": "Église Sainte-Pierre d'Heilly",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Heilly (80800)",
       "lat": 49.95381,
@@ -5220,9 +5467,10 @@
       "titre": "Église Sainte-Radegonde de Driencourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Driencourt (80240)",
       "lat": 49.95779,
@@ -5241,9 +5489,10 @@
       "titre": "Église Sainte-Thérèse-de-l'Enfant-Jésus d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.91092,
@@ -5262,9 +5511,10 @@
       "titre": "Ferme de Valanglart",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Moyenneville (80870)",
       "lat": 50.07068,
@@ -5283,9 +5533,10 @@
       "titre": "Gare d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.89056,
@@ -5304,9 +5555,10 @@
       "titre": "Grenier à sel de Saint-Valery-sur-Somme",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Saint-Valery-sur-Somme (80230)",
       "lat": 50.1823,
@@ -5325,9 +5577,10 @@
       "titre": "Grès de Saint-Martin",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Assevillers (80200)",
       "lat": 49.897,
@@ -5346,9 +5599,10 @@
       "titre": "Herbarium des Remparts",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Saint-Valery-sur-Somme (80230)",
       "lat": 50.1889,
@@ -5367,9 +5621,10 @@
       "titre": "Hospice de Saint-Riquier",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Saint-Riquier (80135)",
       "lat": 50.13548,
@@ -5388,9 +5643,10 @@
       "titre": "Hôtel de ville d'Abbeville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Abbeville (80100)",
       "lat": 50.10583,
@@ -5409,9 +5665,10 @@
       "titre": "Hôtel de ville d'Albert",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Albert (80300)",
       "lat": 50.00278,
@@ -5430,9 +5687,10 @@
       "titre": "Hôtel de ville d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.89429,
@@ -5452,9 +5710,10 @@
       "titre": "Hôtel de ville de Montdidier",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Montdidier (80500)",
       "lat": 49.64692,
@@ -5474,9 +5733,10 @@
       "titre": "Logis du Roi",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.89284,
@@ -5495,9 +5755,10 @@
       "titre": "Lycée Sacré-Cœur",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.89334,
@@ -5516,9 +5777,10 @@
       "titre": "Maison du Bailliage",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.89468,
@@ -5537,9 +5799,10 @@
       "titre": "Maison du Sagittaire",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.89298,
@@ -5558,9 +5821,10 @@
       "titre": "Maison échevinale de Domart-en-Ponthieu",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Domart-en-Ponthieu (80620)",
       "lat": 50.0753,
@@ -5579,9 +5843,10 @@
       "titre": "Manufacture de velours et coton Cosserat",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.90782,
@@ -5600,9 +5865,10 @@
       "titre": "Monument allemand de Flaucourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Flaucourt (80200)",
       "lat": 49.91226,
@@ -5621,9 +5887,10 @@
       "titre": "Motte féodale de Toutencourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Toutencourt (80560)",
       "lat": 50.0335,
@@ -5642,9 +5909,10 @@
       "titre": "Moulin à vent de Frucourt",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Frucourt (80490)",
       "lat": 49.98907,
@@ -5663,9 +5931,10 @@
       "titre": "Moulin à vent de Saint-Maxent",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Saint-Maxent (80140)",
       "lat": 50.01124,
@@ -5685,9 +5954,10 @@
       "titre": "Moulin d'Yonville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Citerne (80490)",
       "lat": 49.97655,
@@ -5706,9 +5976,10 @@
       "titre": "Moulin de Frémontiers",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Frémontiers (80160)",
       "lat": 49.75871,
@@ -5727,9 +5998,10 @@
       "titre": "Moulin du Belcan",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Naours (80260)",
       "lat": 50.03505,
@@ -5748,9 +6020,10 @@
       "titre": "Moulin Passe-Arrière",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.90076,
@@ -5769,9 +6042,10 @@
       "titre": "Moulin Westmolen",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Naours (80260)",
       "lat": 50.0352,
@@ -5790,9 +6064,10 @@
       "titre": "Orgue de tribune de l'abbatiale de Saint-Riquier (Somme, Picardie, France)",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Saint-Riquier (80135)",
       "lat": 50.13417,
@@ -5812,9 +6087,10 @@
       "titre": "Orgue de tribune de l'abbaye de Valloires",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Argoules (80120)",
       "lat": 50.34861,
@@ -5833,9 +6109,10 @@
       "titre": "Orgue de tribune de la cathédrale Notre-Dame d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.89457,
@@ -5854,9 +6131,10 @@
       "titre": "Palais de justice d'Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.89275,
@@ -5875,9 +6153,10 @@
       "titre": "Pierre d'Oblicamp",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Béhencourt (80260)",
       "lat": 49.98992,
@@ -5896,9 +6175,10 @@
       "titre": "Pierre qui pousse",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Eppeville (80400)",
       "lat": 49.7451,
@@ -5917,9 +6197,10 @@
       "titre": "Porte de Nevers",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Saint-Valery-sur-Somme (80230)",
       "lat": 50.18826,
@@ -5939,9 +6220,10 @@
       "titre": "Porte Guillaume",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Saint-Valery-sur-Somme (80230)",
       "lat": 50.18876,
@@ -5960,9 +6242,10 @@
       "titre": "Prieuré d'Airaines",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Airaines (80270)",
       "lat": 49.9658,
@@ -5982,9 +6265,10 @@
       "titre": "Remparts de Roye",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Roye (80700)",
       "lat": 49.69676,
@@ -6003,9 +6287,10 @@
       "titre": "Saint-Roch",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.89316,
@@ -6024,9 +6309,10 @@
       "titre": "Sucrerie d'Eppeville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Eppeville (80400)",
       "lat": 49.74318,
@@ -6045,9 +6331,10 @@
       "titre": "Théâtre municipal d'Abbeville",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Abbeville (80100)",
       "lat": 50.107,
@@ -6066,9 +6353,10 @@
       "titre": "Tour de l'Ulster",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Thiepval (80300)",
       "lat": 50.0612,
@@ -6087,9 +6375,10 @@
       "titre": "Tour Margot",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Saint-Riquier (80135)",
       "lat": 50.1366,
@@ -6108,9 +6397,10 @@
       "titre": "Tribune d'orgue à Saint-Valery-sur-Somme",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Saint-Valery-sur-Somme (80230)",
       "lat": 50.1885,
@@ -6129,9 +6419,10 @@
       "titre": "Vase décoratif (patère) à Amiens",
       "type": "patrimoine",
       "categorie": "Château, abbaye & monument",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.89429,
@@ -6150,9 +6441,10 @@
       "titre": "Historial de la Grande Guerre",
       "type": "patrimoine",
       "categorie": "Musée & lieu culturel",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Péronne (80200)",
       "lat": 49.92917,
@@ -6172,9 +6464,10 @@
       "titre": "Maison de Jules Verne",
       "type": "patrimoine",
       "categorie": "Musée & lieu culturel",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.88794,
@@ -6194,9 +6487,10 @@
       "titre": "Musée de Picardie",
       "type": "patrimoine",
       "categorie": "Musée & lieu culturel",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Amiens (80000)",
       "lat": 49.8905,
@@ -6216,9 +6510,10 @@
       "titre": "Cimetière chinois de Nolette",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Noyelles-sur-Mer (80860)",
       "lat": 50.18624,
@@ -6237,9 +6532,10 @@
       "titre": "Cimetière militaire allemand de Rancourt",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Rancourt (80360)",
       "lat": 49.99675,
@@ -6258,9 +6554,10 @@
       "titre": "Cimetière militaire de Louvencourt",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Louvencourt (80560)",
       "lat": 50.0893,
@@ -6279,9 +6576,10 @@
       "titre": "Cimetière militaire de Rancourt",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Rancourt (80360)",
       "lat": 49.99815,
@@ -6300,9 +6598,10 @@
       "titre": "Cimetière militaire de Villers-Bretonneux",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Fouilloy (80800)",
       "lat": 49.88624,
@@ -6321,9 +6620,10 @@
       "titre": "Mémorial de Pozières",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Pozières (80300)",
       "lat": 50.0345,
@@ -6342,9 +6642,10 @@
       "titre": "Mémorial de Thiepval",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Authuille (80300)",
       "lat": 50.05056,
@@ -6364,9 +6665,10 @@
       "titre": "Mémorial national australien de Villers-Bretonneux",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Fouilloy (80800)",
       "lat": 49.88701,
@@ -6386,9 +6688,10 @@
       "titre": "Mémorial national sud-africain du Bois Delville",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Longueval (80360)",
       "lat": 50.02448,
@@ -6408,9 +6711,10 @@
       "titre": "Mémorial terre-neuvien de Beaumont-Hamel",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Beaumont-Hamel (80300)",
       "lat": 50.07384,
@@ -6430,9 +6734,10 @@
       "titre": "Nécropole nationale de Rancourt",
       "type": "patrimoine",
       "categorie": "Lieu de mémoire & mémorial",
-      "pratique": "pedestre",
+      "pratique": "mixte",
       "modes": [
-        "pedestre"
+        "pedestre",
+        "velo"
       ],
       "commune": "Bouchavesnes-Bergen (80200)",
       "lat": 49.99793,
@@ -6578,15 +6883,15 @@
         "pedestre"
       ],
       "commune": "Rue (80120)",
-      "lat": 50.27393,
-      "lon": 1.66356,
+      "lat": 50.2739,
+      "lon": 1.66457,
       "distanceKm": 1.6,
-      "denivelePositifM": 4,
+      "denivelePositifM": 3,
       "deniveleNegatifM": 0,
       "altitudeMinM": 6,
       "altitudeMaxM": 10,
       "difficulte": "facile",
-      "distanceDepuisRefKm": 61.8,
+      "distanceDepuisRefKm": 61.7,
       "description": "Sentier & randonnée à Rue, environ 2 km.",
       "image": "/maps/au-temps-des-fortifications-41cf74.svg",
       "gpx": "/gpx/au-temps-des-fortifications-41cf74.gpx",
@@ -7011,15 +7316,15 @@
         "pedestre"
       ],
       "commune": "Estrébœuf (80230)",
-      "lat": 50.15403,
-      "lon": 1.63553,
+      "lat": 50.15322,
+      "lon": 1.63274,
       "distanceKm": 6.6,
-      "denivelePositifM": 61,
-      "deniveleNegatifM": 57,
+      "denivelePositifM": 39,
+      "deniveleNegatifM": 42,
       "altitudeMinM": 5,
-      "altitudeMaxM": 57,
+      "altitudeMaxM": 44,
       "difficulte": "modere",
-      "distanceDepuisRefKm": 55.3,
+      "distanceDepuisRefKm": 55.4,
       "description": "Une balade dans la campagne, en descendant les vallées, en grimpant les côtes et en traversant les massifs boisés : la nature au grand complet !",
       "descriptionDetaillee": "Une balade dans la campagne, en descendant les vallées, en grimpant les côtes et en traversant les massifs boisés : la nature au grand complet ! Du camping de Drancourt, descendre vers le carrefour en passant devant l’abri scolaire en briques, face au calvaire en fer forgé. À Drancourt, hameau d’Estréboeuf se trouve un château du 19e siècle. Prendre la route d’Estréboeuf face à la ferme du château. Après avoir passé le ruisseau l’Avalasse, continuer entre la plaine de Cantereine et le marais de Drancourt. Plus loin, s’engouffrer dans le « fond de la voie », lieu dit où règnent martins pêcheurs, foulques et les saules... Passer le petit pont qui enjambe le ruisseau l’Amboise. Aller jusqu’au carrefour du « Fond de la Garenne ». Cette petite vallée était autrefois le royaume des lapins. Mais en 1952, la myxomatose a commencé à décimer leurs rangs. Plus loin, passer sur un petit pont de briques qui voit couler l’Amboise, qui reçoit la Drancourt, son affluent. Monter vers Bruyères en laissant Neuville. Entrer dans le bois du même nom en passant au lieu-dit « la Fontaine Saint-Etienne ». Cent hectares de hêtres, de chênes, de châtaigniers, de bouleaux, de charmes sur fond de fougères et de noisetiers, paradis des oiseaux et des chevreuils. Descendre vers Drancourt pour rejoindre le point de départ.",
       "image": "/maps/circuit-de-drancourt-b3be8e.svg",
@@ -7059,15 +7364,15 @@
         "pedestre"
       ],
       "commune": "Longpré-les-Corps-Saints (80510)",
-      "lat": 50.0209,
-      "lon": 1.98517,
+      "lat": 50.02103,
+      "lon": 1.9834,
       "distanceKm": 1.8,
-      "denivelePositifM": 0,
-      "deniveleNegatifM": 4,
+      "denivelePositifM": 4,
+      "deniveleNegatifM": 0,
       "altitudeMinM": 7,
       "altitudeMaxM": 11,
       "difficulte": "facile",
-      "distanceDepuisRefKm": 26.3,
+      "distanceDepuisRefKm": 26.4,
       "description": "Itinéraire idéal pour une promenade nature au calme, en famille",
       "descriptionDetaillee": "Petite balade au cœur des marais de Longpré-les-Corps-Saints. Cet itinéraire est idéal pour une promenade nature au calme, en famille. Cette petite randonnée est une boucle que vous pouvez démarrer à la maison des marais, bureau d'information touristique de Longpré grâce à son parking et à sa gare située à 2km. Le parcours vous propose un petit tour des étangs, parfait pour observer les oiseaux. Gare de Longpré-les-Corps-Saints à 1,7km du point de départ à la Maison des Marais.",
       "image": "/maps/circuit-de-la-fontinette-8fe20f.svg",
@@ -8367,16 +8672,16 @@
       "modes": [
         "pedestre"
       ],
-      "commune": "La Chaussée-Tirancourt (80310)",
-      "lat": 49.95278,
-      "lon": 2.17981,
+      "commune": "Saint-Sauveur (80470)",
+      "lat": 49.95197,
+      "lon": 2.18698,
       "distanceKm": 3.2,
-      "denivelePositifM": 51,
-      "deniveleNegatifM": 52,
-      "altitudeMinM": 16,
+      "denivelePositifM": 177,
+      "deniveleNegatifM": 184,
+      "altitudeMinM": 15,
       "altitudeMaxM": 61,
-      "difficulte": "facile",
-      "distanceDepuisRefKm": 10.5,
+      "difficulte": "modere",
+      "distanceDepuisRefKm": 10.1,
       "description": "Immersion nature entre marais, larris et panorama grandiose, vous aimerez : le passage par le Camp César et la vue sur la vallée de Somme, une vallée idéale.",
       "descriptionDetaillee": "Situé au cœur de la Vallée de Somme, à proximité immédiate du parc archéologique de Samara, le parcours de la Vallée d’Acon est une véritable invitation à la découverte. Cette balade vous emmène à travers un espace naturel d’une grande richesse, mêlant zones humides, coteaux calcaires et points de vue spectaculaires. Une randonnée au fil de l’eau et de la nature L’Acon, affluent discret de la Somme, serpente paisiblement au cœur d’un paysage façonné par l’eau et le temps. Tout au long du parcours, vous traversez des zones humides riches en biodiversité, bordées de roselières et de marais, habitat naturel de nombreuses espèces végétales et animales. Un coteau calcaire unique : les larris En quittant les zones basses, le sentier vous mène vers les larris, ces pelouses sèches typiques du nord de la France, perchées sur les coteaux calcaires. Ce milieu, sensible et rare, abrite une flore exceptionnelle. Un panorama à couper le souffle au Camp César La randonnée prend ensuite de la hauteur. Après une montée progressive, vous atteignez le belvédère du Camp César. Là, une vue imprenable sur la Vallée de la Somme s’offre à vous. Une escapade nature et culture avec Samara À quelques pas du parcours, le parc archéologique de Samara prolonge l’expérience. Ce site unique mêle histoire, archéologie expérimentale et nature. On y découvre une mosaïque de milieux : marais, arboretum, sentiers pédagogiques…",
       "image": "/maps/la-vallee-d-acon-3ddaf0.svg",
@@ -10051,16 +10356,16 @@
         "pedestre",
         "velo"
       ],
-      "commune": "Sailly-le-Sec (80800)",
-      "lat": 49.93225,
-      "lon": 2.57555,
+      "commune": "Vaux-sur-Somme (80800)",
+      "lat": 49.93371,
+      "lon": 2.57209,
       "distanceKm": 8.7,
-      "denivelePositifM": 79,
-      "deniveleNegatifM": 69,
+      "denivelePositifM": 156,
+      "deniveleNegatifM": 168,
       "altitudeMinM": 31,
       "altitudeMaxM": 106,
       "difficulte": "facile",
-      "distanceDepuisRefKm": 20.5,
+      "distanceDepuisRefKm": 20.3,
       "description": "Une balade très agréable en vallée de Somme qui alterne chemin de halage, marais, larris, plaine et qui réserve en supplément de beaux points de vues",
       "descriptionDetaillee": "Une balade très agréable en vallée de Somme qui alterne chemin de halage, marais, larris, plaine et qui réserve en supplément de beaux points de vues. Du camping de Sailly-le-Sec, prendre chemin de halage. Plus loin, quitter le chemin de halage pour faire le tour des Marais de Vaux, qui sont d’anciennes tourbières. Traverser la route avec prudence. Emprunter un chemin de terre et pénétrer dans la superbe et verdoyante vallée Danivalle. Longer le bois de Saint-Martin et contempler un horizon qui va d’Amiens à l’ouest jusque Péronne à l’est. Entre village, plaine et marais, le paysage est saisissant. Entrer dans Sailly-le-Sec, passer devant l’église reconstruite après la Première Guerre Mondiale. Reprendre l chemin de halage pour retourner au point de départ.",
       "image": "/maps/autour-de-sailly-le-sec-bd461d.svg",
@@ -10732,20 +11037,19 @@
       "modes": [
         "velo"
       ],
-      "commune": "Saint-Valery-sur-Somme (80230)",
-      "lat": 50.17929,
-      "lon": 1.64471,
-      "distanceKm": 36.9,
-      "denivelePositifM": 84,
-      "deniveleNegatifM": 84,
-      "altitudeMinM": 4,
-      "altitudeMaxM": 31,
-      "difficulte": "modere",
-      "distanceDepuisRefKm": 56.3,
+      "commune": "Cayeux-sur-Mer (80410)",
+      "lat": 50.1772,
+      "lon": 1.5201,
+      "distanceKm": null,
+      "denivelePositifM": null,
+      "deniveleNegatifM": null,
+      "difficulte": "facile",
+      "distanceDepuisRefKm": 63.7,
       "description": "Le parcours sillonne entre mer, dunes, galets et Bas-Champs. Peut-être aurez-vous la chance d'apercevoir des phoques ou de monter à bord d'un train à vapeur.",
       "descriptionDetaillee": "Le parcours sillonne entre mer, dunes, galets et Bas-Champs. Peut-être aurez-vous la chance d'apercevoir des phoques ou de monter à bord d'un train à vapeur. C'est l'un des plus beaux circuits au sud de la Baie de Somme. Cheminez entre terre et mer, vous découvrirez les dunes de Brighton, les cordons de galets du littoral picard, le hâble d'Ault et les bas-champs de Cayeux-sur-Mer. Le circuit se décompose en 2 boucles, ce qui vous permet de réduire le trajet en fonction de la forme et de la météo et pourquoi pas, en fonction des horaires pour un retour en petit train puisque selon les périodes, il circule entre Cayeux-sur-Mer et Saint-Valery-sur-Somme.",
       "image": "/maps/circuit-du-gravelot-d6d89d.svg",
       "gpx": "/gpx/circuit-du-gravelot-d6d89d.gpx",
+      "traceApproximatif": true,
       "source": "DATAtourisme / Offices de Tourisme"
     },
     {
@@ -11231,11 +11535,11 @@
         "velo"
       ],
       "commune": "Dury (80480)",
-      "lat": 49.84139,
-      "lon": 2.27813,
+      "lat": 49.84287,
+      "lon": 2.27041,
       "distanceKm": 10.2,
-      "denivelePositifM": 78,
-      "deniveleNegatifM": 94,
+      "denivelePositifM": 103,
+      "deniveleNegatifM": 88,
       "altitudeMinM": 59,
       "altitudeMaxM": 116,
       "difficulte": "facile",
@@ -11370,7 +11674,7 @@
       "descriptionDetaillee": "En route sur les traces des trains qui, durant plus d'un siècle, quittèrent la capitale du Ponthieu pour traverser la campagne. Au départ d'Abbeville ou de n'importe quelle commune traversée par la voie verte, partez dans un sens ou dans l'autre pour profiter d'un itinéraire aujourd'hui parfaitement sécurisé jusqu'à Auxi-le-Chateau. Ne manquez pas l'arrêt à Saint-Riquier : pour boire un verre, déjeuner et pourquoi pas visiter l'abbaye et le beffroi ! Point de départ à 1,6km de la gare d'Abbeville",
       "image": "/maps/la-traverse-du-ponthieu-bb6e8c.svg",
       "gpx": "/gpx/la-traverse-du-ponthieu-bb6e8c.gpx",
-      "source": "DATAtourisme / Offices de Tourisme"
+      "source": "DATAtourisme / Offices de Tourisme + OpenStreetMap"
     },
     {
       "id": "la-trie-enchantee-5b5ca8",
@@ -11407,16 +11711,16 @@
         "pedestre",
         "velo"
       ],
-      "commune": "Monsures (80160)",
-      "lat": 49.71021,
-      "lon": 2.17122,
+      "commune": "Belleuse (80160)",
+      "lat": 49.70693,
+      "lon": 2.1171,
       "distanceKm": 12.4,
-      "denivelePositifM": 154,
-      "deniveleNegatifM": 154,
+      "denivelePositifM": 114,
+      "deniveleNegatifM": 182,
       "altitudeMinM": 61,
-      "altitudeMaxM": 186,
+      "altitudeMaxM": 187,
       "difficulte": "facile",
-      "distanceDepuisRefKm": 22.3,
+      "distanceDepuisRefKm": 24.5,
       "description": "Malgré son nom, ce circuit n'a rien d'infernal. Au contraire, on raconte que le village au départ de ce circuit : Belleuse, était autrefois appelé \"Bellevue\". Depuis la place de l'église Saint-Pierre datant du 11e…",
       "descriptionDetaillee": "Malgré son nom, ce circuit n'a rien d'infernal. Au contraire, on raconte que le village au départ de ce circuit : Belleuse, était autrefois appelé \"Bellevue\". Depuis la place de l'église Saint-Pierre datant du 11e siècle reconstruite au 19e siècle, emprunter le GR125. Ce chemin de grande randonnée relie en 250 km l’Île de France à la Baie de Somme. Traverser le bois dans la Vallée d’Enfer pour vous diriger vers Monsures. Au 15e siècle, une forteresse protégeait les Monsurois qui, de nos jours, ne voient plus que sa porte flanquée de deux tours assez délabrées. À l’entrée du château actuel de 1650 et restauré au 19e siècle, veille une statue de Notre Dame. Poursuivez sur la Coulée Verte, un chemin de randonnée aménagé sur l’ancienne ligne de chemin de fer qui autrefois reliait Amiens à Beauvais, jusqu'à Luzières avant de rejoindre le point de départ.",
       "image": "/maps/la-vallee-d-enfer-04e707.svg",
@@ -11787,15 +12091,15 @@
         "velo"
       ],
       "commune": "Remiencourt (80250)",
-      "lat": 49.79471,
-      "lon": 2.37284,
+      "lat": 49.78475,
+      "lon": 2.38594,
       "distanceKm": 12.4,
-      "denivelePositifM": 177,
-      "deniveleNegatifM": 180,
-      "altitudeMinM": 38,
+      "denivelePositifM": 165,
+      "deniveleNegatifM": 181,
+      "altitudeMinM": 39,
       "altitudeMaxM": 116,
       "difficulte": "facile",
-      "distanceDepuisRefKm": 12.4,
+      "distanceDepuisRefKm": 13.8,
       "description": "Une rivière discrète, de paisibles étangs, des bois tranquilles, de jolis panoramas, un élégant château... tout le charme du Val de Noye",
       "descriptionDetaillee": "Une rivière discrète, de paisibles étangs, des bois tranquilles, de jolis panoramas, un élégant château... tout le charme du Val de Noye ! Du parking près de l’église, le parcours débute sur le place avec les équipements de fitness. Suivre la rivière par les étangs, avant de prendre de la hauteur et longer le parc du château de Guyencourt. Passer par le sous-bois ensuite. Sur le chemin, un totem repère et explique ce qu’est la méridienne verte tracée pour le passage à l’an 2000. Poursuivre entre le bois du Roi et le bois de Quiry, puis longer le bois Monsieur. Continuer jusqu’au bois du Preux. Le parcours offre de beaux points de vue autour du bois du Preux. Passer dans Remiencourt et franchir le pont sur la Noye avant de rejoindre le point de départ.",
       "image": "/maps/le-bois-du-roi-ef69ec.svg",
@@ -12673,9 +12977,9 @@
       "commune": "La Neuville-lès-Bray (80340)",
       "lat": 49.92149,
       "lon": 2.72603,
-      "distanceKm": 100.9,
-      "denivelePositifM": 838,
-      "deniveleNegatifM": 843,
+      "distanceKm": 130.1,
+      "denivelePositifM": 1037,
+      "deniveleNegatifM": 1017,
       "altitudeMinM": 35,
       "altitudeMaxM": 136,
       "difficulte": "soutenu",
