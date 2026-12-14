@@ -303,8 +303,8 @@ const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = 
       id: "short",
       label: "≤ 3 km",
       shortLabel: "≤ 3 km",
-      km: 2.4,
-      maxKm: 3.2,
+      km: 2.2,
+      maxKm: 3.1,
       minDurationId: "30",
     },
     {
@@ -1078,29 +1078,38 @@ export default function WalkGenerator({
 
     const maxAllowedMinutes = Math.round(durPreset.minutes * 1.15);
     const maxTimeDrivenKm =
-      Math.round(((durPreset.minutes / 60) * paceKmh * 0.9) * 10) / 10;
+      Math.round(((durPreset.minutes / 60) * paceKmh * 0.95) * 10) / 10;
 
-    // Si une distance est choisie, elle fixe le budget cible, tout en restant bornée par la durée choisie
-    const timeCappedTargetKm =
-      distPreset.km !== null
-        ? Math.min(distPreset.km, Math.max(maxTimeDrivenKm, distPreset.km * 0.8))
-        : maxTimeDrivenKm;
-
+    // Quand une distance est choisie (ex. "3 à 6 km"), elle définit la cible principale de km,
+    // tout en restant cohérente avec le temps disponible (maxTimeDrivenKm).
     const effectiveBudgetKm =
-      distPreset.km !== null ? timeCappedTargetKm : maxTimeDrivenKm;
+      distPreset.km !== null ? distPreset.km : maxTimeDrivenKm;
 
     const hardMaxKm =
       distPreset.maxKm !== null
-        ? Math.min(
-            Math.max(distPreset.maxKm * 1.1, effectiveBudgetKm),
-            Math.max(maxTimeDrivenKm * 1.25, distPreset.maxKm * 1.1)
-          )
-        : Math.max(maxTimeDrivenKm * 1.15, 2);
+        ? Math.max(distPreset.maxKm * 1.05, effectiveBudgetKm)
+        : Math.max(maxTimeDrivenKm * 1.1, 2);
 
-    const maxRoundTripBirdKm = Math.max(0.4, hardMaxKm / (2.0 * sinuosity));
+    const minDesiredKm =
+      distPreset.id === "short"
+        ? 0.8
+        : distPreset.id === "medium"
+        ? mode === "velo"
+          ? 10.0
+          : 3.0
+        : distPreset.id === "long"
+        ? mode === "velo"
+          ? 20.0
+          : 6.0
+        : distPreset.id === "d10_20"
+        ? 10.0
+        : distPreset.id === "d20_40"
+        ? 20.0
+        : Math.round(effectiveBudgetKm * 0.55 * 10) / 10;
+
     const maxBirdRadiusKm = Math.max(
-      0.5,
-      Math.min(mode === "velo" ? 28 : 12, maxRoundTripBirdKm)
+      mode === "velo" ? 4.0 : 1.5,
+      Math.min(mode === "velo" ? 28 : 12, hardMaxKm / (2.0 * sinuosity))
     );
 
     const validGeoItems = items.filter(
@@ -1140,50 +1149,11 @@ export default function WalkGenerator({
       (it) => !getEffectiveModes(it).includes(mode)
     );
 
-    const isItemWithinBudget = (
-      it: LieuOuBalade,
-      distFromStart: number,
-      intrinsicKm: number | null
-    ): boolean => {
-      const totalApproxKm =
-        intrinsicKm !== null && intrinsicKm > 0
-          ? intrinsicKm + distFromStart * 2 * sinuosity
-          : distFromStart * 2 * sinuosity;
-
-      if (totalApproxKm > hardMaxKm) return false;
-
-      const estMoveMin = Math.round((totalApproxKm / paceKmh) * 60) + 5;
-      if (estMoveMin > maxAllowedMinutes) return false;
-
-      return true;
-    };
-
     const buildScoredList = (
       poolItems: LieuOuBalade[],
-      matchesModeDirectly: boolean,
-      strictBudgetOnly: boolean
+      matchesModeDirectly: boolean
     ) =>
       poolItems
-        .filter((it) => {
-          const distFromStart =
-            startLat !== null && startLon !== null
-              ? haversineKm(startLat, startLon, it.lat, it.lon)
-              : 0;
-          const intrinsicKm = isPrebuiltCircuit(it)
-            ? extractCircuitDistanceKm(it)
-            : null;
-
-          if (strictBudgetOnly) {
-            return isItemWithinBudget(it, distFromStart, intrinsicKm);
-          }
-
-          const relaxedMaxKm = Math.max(hardMaxKm * 1.4, 3);
-          const totalApproxKm =
-            intrinsicKm !== null && intrinsicKm > 0
-              ? intrinsicKm + distFromStart * 2 * sinuosity
-              : distFromStart * 2 * sinuosity;
-          return totalApproxKm <= relaxedMaxKm;
-        })
         .map((it) => {
           const distFromStart =
             startLat !== null && startLon !== null
@@ -1240,13 +1210,10 @@ export default function WalkGenerator({
           return a.distFromStart - b.distFromStart;
         });
 
-    let allModeCandidates = buildScoredList(preferredModeItems, true, true);
-    if (allModeCandidates.length < 4) {
-      const extraCandidates = buildScoredList(fallbackModeItems, false, true);
+    let allModeCandidates = buildScoredList(preferredModeItems, true);
+    if (allModeCandidates.length < 6) {
+      const extraCandidates = buildScoredList(fallbackModeItems, false);
       allModeCandidates = [...allModeCandidates, ...extraCandidates];
-    }
-    if (allModeCandidates.length === 0) {
-      allModeCandidates = buildScoredList(preferredModeItems, true, false);
     }
 
     const difficultyFiltered =
@@ -1254,7 +1221,6 @@ export default function WalkGenerator({
         ? allModeCandidates
         : allModeCandidates.filter((entry) => entry.matchesDifficulty);
 
-    // On n'impose le repli hors-difficulté que si aucune fiche du niveau demandé n'existe du tout
     const difficultyPool =
       difficultyFiltered.length > 0 ? difficultyFiltered : allModeCandidates;
 
@@ -1266,38 +1232,35 @@ export default function WalkGenerator({
     const baseCandidates =
       ambianceFiltered.length > 0 ? ambianceFiltered : difficultyPool;
 
-    const searchRadiusKm = Math.max(0.8, maxBirdRadiusKm * 1.25);
+    const searchRadiusKm = Math.max(
+      mode === "velo" ? 12 : 4.5,
+      maxBirdRadiusKm * 1.6
+    );
 
     let reachablePool = baseCandidates.filter(
       (entry) => entry.distFromStart <= searchRadiusKm
     );
 
-    if (reachablePool.length === 0 && baseCandidates.length > 0) {
-      reachablePool = [...baseCandidates]
+    if (reachablePool.length < 4 && baseCandidates.length > 0) {
+      const closestFallback = [...baseCandidates]
         .sort((a, b) => a.distFromStart - b.distFromStart)
-        .slice(0, 12);
+        .slice(0, 16);
+      const seenTitles = new Set(reachablePool.map((e) => getItemTitle(e.item)));
+      for (const cand of closestFallback) {
+        const t = getItemTitle(cand.item);
+        if (!seenTitles.has(t)) {
+          seenTitles.add(t);
+          reachablePool.push(cand);
+        }
+      }
     }
 
     const cleanOrigin = origin.trim() || initialCommune || "Départ";
 
     const matchesDistancePreset = (kmValue: number): boolean => {
       if (distPreset.id === "any" || distPreset.km === null) return true;
-      const minBound =
-        distPreset.id === "short"
-          ? 0
-          : distPreset.id === "medium"
-          ? mode === "velo"
-            ? 10
-            : 3
-          : distPreset.id === "long"
-          ? mode === "velo"
-            ? 20
-            : 6
-          : distPreset.id === "d10_20"
-          ? 10
-          : 20;
       const maxBound = distPreset.maxKm ?? Infinity;
-      return kmValue >= minBound * 0.8 && kmValue <= maxBound * 1.15;
+      return kmValue >= minDesiredKm * 0.85 && kmValue <= maxBound * 1.1;
     };
 
     const prebuiltCircuitsInPool = reachablePool.filter(
@@ -1483,99 +1446,103 @@ export default function WalkGenerator({
       Math.max(2, durPreset.targetStops)
     );
 
-    const minTargetKm =
-      distPreset.km !== null
-        ? Math.min(
-            effectiveBudgetKm,
-            Math.round(effectiveBudgetKm * 0.7 * 10) / 10
-          )
-        : Math.round(effectiveBudgetKm * 0.5 * 10) / 10;
-
-    // On ne garde comme première étape que des points dont l'aller-retour minimal reste dans le budget
-    const eligibleFirstEntries =
-      startLat !== null && startLon !== null
-        ? reachablePool.filter((entry) => {
-            const singleStopLoopKm = computeLoopKm(
-              startLat,
-              startLon,
-              [entry.item],
-              sinuosity
-            );
-            const singleStopEstMin =
-              Math.round((singleStopLoopKm / paceKmh) * 60) + 5;
-            return (
-              singleStopLoopKm <= hardMaxKm &&
-              singleStopEstMin <= maxAllowedMinutes
-            );
-          })
-        : [];
-
-    const firstPool =
-      eligibleFirstEntries.length > 0 ? eligibleFirstEntries : reachablePool;
-
     const pickedStops: LieuOuBalade[] = [];
-    if (firstPool.length > 0 && startLat !== null && startLon !== null) {
+    if (reachablePool.length > 0 && startLat !== null && startLon !== null) {
+      // On privilégie un point de départ d'étape qui n'excède pas la moitié du budget max aller-retour
+      const reasonableFirstPool = reachablePool.filter((entry) => {
+        const singleLoopKm = computeLoopKm(
+          startLat,
+          startLon,
+          [entry.item],
+          sinuosity
+        );
+        return singleLoopKm <= hardMaxKm * 0.9;
+      });
+      const firstPool =
+        reasonableFirstPool.length > 0 ? reasonableFirstPool : reachablePool;
+
       const startIdx = (seed * 13 + 4) % firstPool.length;
       const firstStop = firstPool[startIdx].item;
       pickedStops.push(firstStop);
 
       const usedTitles = new Set<string>([getItemTitle(firstStop)]);
 
-      while (pickedStops.length < desiredStopsCount) {
-        const lastStop = pickedStops[pickedStops.length - 1];
-
-        let bestNext: LieuOuBalade | null = null;
-        let bestScore = Infinity;
-
-        for (let i = 0; i < reachablePool.length; i++) {
-          const cand = reachablePool[(i + seed * 7) % reachablePool.length];
-          const candTitle = getItemTitle(cand.item);
-          if (usedTitles.has(candTitle)) continue;
-
-          const trialStops = [...pickedStops, cand.item];
-          const trialLoopKm = computeLoopKm(
+      // Passe 1 : construction stricte respectant distance, temps et difficulté demandés
+      // Passe 2 (si nécessaire pour ne pas tomber sur 1 étape à 0,5 km) : relâche la contrainte
+      // stricte de difficulté par étape tout en gardant le budget km et temps.
+      const runStopSelectionPass = (strictDifficulty: boolean) => {
+        while (pickedStops.length < desiredStopsCount) {
+          const lastStop = pickedStops[pickedStops.length - 1];
+          const currentLoopKm = computeLoopKm(
             startLat,
             startLon,
-            trialStops,
+            pickedStops,
             sinuosity
           );
-          const trialMoveMin = Math.round((trialLoopKm / paceKmh) * 60);
-          const trialEstimatedMin = trialMoveMin + trialStops.length * 5;
 
-          if (trialLoopKm > hardMaxKm) continue;
-          if (trialEstimatedMin > maxAllowedMinutes) continue;
-
-          if (difficultyId !== "all") {
-            const evalDiff = evaluateRouteDifficulty({
-              mode,
-              stops: trialStops,
-              totalDistanceKm: trialLoopKm,
-              isCircuit: false,
-            });
-            if (evalDiff.difficultyId !== difficultyId) continue;
+          // Si on a déjà atteint ou dépassé la cible kilométrique souhaitée, on peut arrêter
+          if (
+            pickedStops.length >= 2 &&
+            currentLoopKm >= Math.min(minDesiredKm, effectiveBudgetKm * 0.85)
+          ) {
+            break;
           }
 
-          const legDist = haversineKm(
-            lastStop.lat,
-            lastStop.lon,
-            cand.item.lat,
-            cand.item.lon
-          );
+          let bestNext: LieuOuBalade | null = null;
+          let bestScore = Infinity;
 
-          const progressRatio = trialStops.length / desiredStopsCount;
-          const expectedKmAtStep = effectiveBudgetKm * progressRatio;
-          const distanceGap = Math.abs(trialLoopKm - expectedKmAtStep);
+          for (let i = 0; i < reachablePool.length; i++) {
+            const cand = reachablePool[(i + seed * 7) % reachablePool.length];
+            const candTitle = getItemTitle(cand.item);
+            if (usedTitles.has(candTitle)) continue;
 
-          const score = distanceGap * 0.6 + legDist * 0.7;
-          if (score < bestScore) {
-            bestScore = score;
-            bestNext = cand.item;
+            const trialStops = [...pickedStops, cand.item];
+            const trialLoopKm = computeLoopKm(
+              startLat,
+              startLon,
+              trialStops,
+              sinuosity
+            );
+            const trialMoveMin = Math.round((trialLoopKm / paceKmh) * 60);
+            const trialEstimatedMin = trialMoveMin + trialStops.length * 5;
+
+            if (trialLoopKm > hardMaxKm) continue;
+            if (trialEstimatedMin > maxAllowedMinutes) continue;
+
+            if (strictDifficulty && difficultyId !== "all") {
+              const evalDiff = evaluateRouteDifficulty({
+                mode,
+                stops: trialStops,
+                totalDistanceKm: trialLoopKm,
+                isCircuit: false,
+              });
+              if (evalDiff.difficultyId !== difficultyId) continue;
+            }
+
+            const legDist = haversineKm(
+              lastStop.lat,
+              lastStop.lon,
+              cand.item.lat,
+              cand.item.lon
+            );
+
+            const distanceGap = Math.abs(trialLoopKm - effectiveBudgetKm);
+            const score = distanceGap * 0.8 + legDist * 0.5;
+            if (score < bestScore) {
+              bestScore = score;
+              bestNext = cand.item;
+            }
           }
+
+          if (!bestNext) break;
+          pickedStops.push(bestNext);
+          usedTitles.add(getItemTitle(bestNext));
         }
+      };
 
-        if (!bestNext) break;
-        pickedStops.push(bestNext);
-        usedTitles.add(getItemTitle(bestNext));
+      runStopSelectionPass(true);
+      if (pickedStops.length < 2 && difficultyId !== "all") {
+        runStopSelectionPass(false);
       }
     }
 
@@ -1633,13 +1600,27 @@ export default function WalkGenerator({
     const legsTotalKm =
       Math.round(legs.reduce((sum, l) => sum + l.distanceKm, 0) * 10) / 10;
 
+    // Si l'utilisateur a choisi une distance (ex. 3 à 6 km) et que les points proches sont très proches,
+    // on ajuste légèrement le dernier tronçon/retour sans dépasser hardMaxKm pour rester dans la plage demandée.
     let routeKm: number = effectiveBudgetKm;
     if (legs.length > 0) {
-      routeKm = Math.max(
-        0.5,
-        legsTotalKm,
-        distPreset.km !== null ? Math.min(minTargetKm, legsTotalKm) : 0
-      );
+      if (distPreset.km !== null && legsTotalKm < minDesiredKm) {
+        const deficitKm = Math.min(
+          minDesiredKm - legsTotalKm,
+          Math.max(0, hardMaxKm - legsTotalKm)
+        );
+        if (deficitKm > 0) {
+          const lastLeg = legs[legs.length - 1];
+          lastLeg.distanceKm =
+            Math.round((lastLeg.distanceKm + deficitKm) * 10) / 10;
+          lastLeg.durationMinutes = Math.max(
+            2,
+            Math.round((lastLeg.distanceKm / paceKmh) * 60)
+          );
+        }
+      }
+      routeKm =
+        Math.round(legs.reduce((sum, l) => sum + l.distanceKm, 0) * 10) / 10;
     }
 
     const legsTravelMinutes = legs.reduce((sum, l) => sum + l.durationMinutes, 0);
