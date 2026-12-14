@@ -19,24 +19,44 @@ function latToWorldY(lat: number, z: number): number {
   );
 }
 
-function parseGpxCoords(xmlText: string): [number, number][] {
+/**
+ * Extrait les segments GPX (<trkseg> ou <rte>) afin de ne pas relier deux segments
+ * disjoints par une ligne droite artificielle.
+ */
+function parseGpxSegments(xmlText: string): [number, number][][] {
   const parser = new DOMParser();
   const doc = parser.parseFromString(xmlText, "application/xml");
-  const pts = Array.from(doc.querySelectorAll("trkpt, rtept, wpt"));
-  const coords: [number, number][] = [];
-  for (const pt of pts) {
-    const lat = Number.parseFloat(pt.getAttribute("lat") || "");
-    const lon = Number.parseFloat(pt.getAttribute("lon") || "");
-    if (Number.isFinite(lat) && Number.isFinite(lon)) {
-      coords.push([lat, lon]);
+  const segments: [number, number][][] = [];
+
+  const trksegs = Array.from(doc.querySelectorAll("trkseg"));
+  for (const seg of trksegs) {
+    const pts: [number, number][] = [];
+    for (const pt of Array.from(seg.querySelectorAll("trkpt"))) {
+      const lat = Number.parseFloat(pt.getAttribute("lat") || "");
+      const lon = Number.parseFloat(pt.getAttribute("lon") || "");
+      if (Number.isFinite(lat) && Number.isFinite(lon)) {
+        pts.push([lat, lon]);
+      }
     }
+    if (pts.length >= 2) segments.push(pts);
   }
-  return coords;
+
+  if (segments.length === 0) {
+    const rtepts = Array.from(doc.querySelectorAll("rtept"));
+    const pts: [number, number][] = [];
+    for (const pt of rtepts) {
+      const lat = Number.parseFloat(pt.getAttribute("lat") || "");
+      const lon = Number.parseFloat(pt.getAttribute("lon") || "");
+      if (Number.isFinite(lat) && Number.isFinite(lon)) {
+        pts.push([lat, lon]);
+      }
+    }
+    if (pts.length >= 2) segments.push(pts);
+  }
+
+  return segments;
 }
 
-/**
- * Évite d'afficher d'anciens tracés circulaires géométriques tant qu'ils n'ont pas été régénérés.
- */
 function isArtificialCircle(pts: [number, number][]): boolean {
   if (pts.length < 6) return true;
   if (pts.length > 60) return false;
@@ -65,7 +85,9 @@ export default function VignetteSatellite({
   className?: string;
   showBadge?: boolean;
 }) {
-  const [traceCoords, setTraceCoords] = useState<[number, number][] | null>(null);
+  const [traceSegments, setTraceSegments] = useState<[number, number][][] | null>(
+    null
+  );
   const [tileError, setTileError] = useState(false);
   const [fallbackError, setFallbackError] = useState(false);
 
@@ -76,7 +98,7 @@ export default function VignetteSatellite({
 
   useEffect(() => {
     let cancelled = false;
-    setTraceCoords(null);
+    setTraceSegments(null);
 
     if (!item.gpx) return;
 
@@ -88,9 +110,10 @@ export default function VignetteSatellite({
       .then((res) => (res.ok ? res.text() : null))
       .then((xml) => {
         if (cancelled || !xml) return;
-        const parsed = parseGpxCoords(xml);
-        if (parsed.length >= 2 && !isArtificialCircle(parsed)) {
-          setTraceCoords(parsed);
+        const parsed = parseGpxSegments(xml);
+        const flat = parsed.flat();
+        if (flat.length >= 2 && !isArtificialCircle(flat)) {
+          setTraceSegments(parsed);
         }
       })
       .catch(() => {});
@@ -106,9 +129,10 @@ export default function VignetteSatellite({
     const PAD_X = 48;
     const PAD_Y = 38;
 
-    const hasPolyline = Boolean(traceCoords && traceCoords.length >= 2);
+    const flatPoints = traceSegments?.flat() ?? [];
+    const hasPolyline = flatPoints.length >= 2;
     const sourcePoints: [number, number][] = hasPolyline
-      ? traceCoords!
+      ? flatPoints
       : [[item.lat, item.lon]];
 
     let bestZoom = hasPolyline ? 13 : 14;
@@ -144,15 +168,14 @@ export default function VignetteSatellite({
     let minWy = Infinity;
     let maxWy = -Infinity;
 
-    const worldPoints = sourcePoints.map(([lat, lon]) => {
+    for (const [lat, lon] of sourcePoints) {
       const wx = lonToWorldX(lon, bestZoom);
       const wy = latToWorldY(lat, bestZoom);
       if (wx < minWx) minWx = wx;
       if (wx > maxWx) maxWx = wx;
       if (wy < minWy) minWy = wy;
       if (wy > maxWy) maxWy = wy;
-      return [wx, wy] as const;
-    });
+    }
 
     const centerWx = (minWx + maxWx) / 2;
     const centerWy = (minWy + maxWy) / 2;
@@ -186,14 +209,34 @@ export default function VignetteSatellite({
       }
     }
 
-    const svgPoints = worldPoints.map(([wx, wy]) => [wx - topLeftWx, wy - topLeftWy] as const);
-    const pointsStr = hasPolyline
-      ? svgPoints.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ")
-      : null;
-    const startPt = svgPoints[0] ?? [VIEW_W / 2, VIEW_H / 2];
+    const segmentStrings: string[] = [];
+    let startPt: readonly [number, number] = [VIEW_W / 2, VIEW_H / 2];
 
-    return { viewW: VIEW_W, viewH: VIEW_H, tiles, pointsStr, startPt };
-  }, [traceCoords, item.lat, item.lon]);
+    if (hasPolyline && traceSegments) {
+      for (const seg of traceSegments) {
+        if (seg.length < 2) continue;
+        const pts = seg.map(([lat, lon]) => [
+          (lonToWorldX(lon, bestZoom) - topLeftWx).toFixed(1),
+          (latToWorldY(lat, bestZoom) - topLeftWy).toFixed(1),
+        ]);
+        segmentStrings.push(pts.map((p) => p.join(",")).join(" "));
+      }
+      const firstPt = traceSegments[0]?.[0];
+      if (firstPt) {
+        startPt = [
+          lonToWorldX(firstPt[1], bestZoom) - topLeftWx,
+          latToWorldY(firstPt[0], bestZoom) - topLeftWy,
+        ];
+      }
+    } else {
+      startPt = [
+        lonToWorldX(item.lon, bestZoom) - topLeftWx,
+        latToWorldY(item.lat, bestZoom) - topLeftWy,
+      ];
+    }
+
+    return { viewW: VIEW_W, viewH: VIEW_H, tiles, segmentStrings, startPt };
+  }, [traceSegments, item.lat, item.lon]);
 
   const canShowSatellite = !tileError;
   const canShowFallbackImage = Boolean(item.image && !fallbackError);
@@ -239,31 +282,37 @@ export default function VignetteSatellite({
 
       <svg
         viewBox={`0 0 ${scene.viewW} ${scene.viewH}`}
-        preserveAspectRatio="none"
+        preserveAspectRatio="xMidYMid slice"
         className="pointer-events-none absolute inset-0 h-full w-full"
         aria-hidden
       >
-        {scene.pointsStr ? (
+        {scene.segmentStrings.length > 0 ? (
           <>
-            <polyline
-              fill="none"
-              stroke="#FFFFFF"
-              strokeWidth="8.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeDasharray={item.traceApproximatif ? "12 10" : undefined}
-              points={scene.pointsStr}
-              opacity="0.88"
-            />
-            <polyline
-              fill="none"
-              stroke={item.type === "balade" ? "#10B981" : "#A78BFA"}
-              strokeWidth="4.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeDasharray={item.traceApproximatif ? "12 10" : undefined}
-              points={scene.pointsStr}
-            />
+            {scene.segmentStrings.map((pts, i) => (
+              <polyline
+                key={`halo-${i}`}
+                fill="none"
+                stroke="#FFFFFF"
+                strokeWidth="8.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeDasharray={item.traceApproximatif ? "12 10" : undefined}
+                points={pts}
+                opacity="0.88"
+              />
+            ))}
+            {scene.segmentStrings.map((pts, i) => (
+              <polyline
+                key={`line-${i}`}
+                fill="none"
+                stroke={item.type === "balade" ? "#10B981" : "#A78BFA"}
+                strokeWidth="4.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeDasharray={item.traceApproximatif ? "12 10" : undefined}
+                points={pts}
+              />
+            ))}
             <circle
               cx={scene.startPt[0]}
               cy={scene.startPt[1]}
@@ -294,7 +343,9 @@ export default function VignetteSatellite({
           {(item.gpx || item.type === "balade") && (
             <span className="inline-flex items-center gap-1 rounded-full bg-[#0B6B5D]/90 px-2.5 py-0.5 text-[11px] font-bold text-white shadow-sm">
               <Route size={12} aria-hidden />
-              {item.distanceKm ? `${item.distanceKm.toString().replace(".", ",")} km` : "Point de départ"}
+              {item.distanceKm
+                ? `${item.distanceKm.toString().replace(".", ",")} km`
+                : "Point de départ"}
             </span>
           )}
         </div>
