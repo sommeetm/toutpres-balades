@@ -15,6 +15,7 @@ import {
   RefreshCw,
   Navigation,
   Share2,
+  Waves,
 } from "lucide-react";
 import type { LieuOuBalade, ModePratique } from "@/types/balade";
 
@@ -133,6 +134,7 @@ const MODE_CFG: Record<
 > = {
   pedestre: { paceKmh: 4.0, sinuosity: 1.25, maxKm: 40 },
   velo: { paceKmh: 20.0, sinuosity: 1.2, maxKm: 100 },
+  eau: { paceKmh: 4.5, sinuosity: 1.25, maxKm: 30 },
 };
 
 const MIN_STOP_SPACING_KM = 0.15;
@@ -192,6 +194,14 @@ const DISTANCE_PRESETS: Record<ModePratique, readonly DistancePresetOption[]> = 
     { id: "d3", label: "20 à 35 km", shortLabel: "20-35 km", minKm: 20, maxKm: 35 },
     { id: "d4", label: "35 à 60 km", shortLabel: "35-60 km", minKm: 35, maxKm: 60 },
     { id: "d5", label: "60 à 100 km", shortLabel: "60-100 km", minKm: 60, maxKm: 100 },
+  ],
+  eau: [
+    { id: "any", label: "Peu importe", shortLabel: "Libre", minKm: 0, maxKm: Infinity },
+    { id: "d1", label: "≤ 3 km", shortLabel: "≤ 3 km", minKm: 0, maxKm: 3 },
+    { id: "d2", label: "3 à 6 km", shortLabel: "3-6 km", minKm: 3, maxKm: 6 },
+    { id: "d3", label: "6 à 12 km", shortLabel: "6-12 km", minKm: 6, maxKm: 12 },
+    { id: "d4", label: "12 à 20 km", shortLabel: "12-20 km", minKm: 12, maxKm: 20 },
+    { id: "d5", label: "20 à 30 km", shortLabel: "20-30 km", minKm: 20, maxKm: 30 },
   ],
 };
 
@@ -460,23 +470,32 @@ function isPrebuiltCircuit(item: LieuOuBalade): boolean {
 }
 
 /**
- * Tout lieu de patrimoine ou de nature est accessible à pied comme à vélo,
- * sauf exclusion explicite ("autre" ou activité nautique/eau).
- * Les circuits balisés respectent leurs modes déclarés.
+- Tout lieu patrimonial est accessible à pied comme à vélo.
+- Les activités nautiques / sur l'eau sont associées à "eau".
+- Les circuits balisés respectent leurs modes déclarés.
  */
 function getEffectiveModes(item: LieuOuBalade): ModePratique[] {
+  const ext = item as BaladeJsonExtension;
+  if (ext.type === "patrimoine") {
+    return ["pedestre", "velo"];
+  }
+  const cat = normalizeStr(item.categorie || "");
+  if (
+    item.pratique === "autre" ||
+    cat.includes("nautique") ||
+    cat.includes("sur l'eau") ||
+    cat.includes("canoë") ||
+    cat.includes("canoe") ||
+    cat.includes("kayak")
+  ) {
+    return ["eau"];
+  }
   if (Array.isArray(item.modes) && item.modes.length > 0) {
     return item.modes;
   }
-  if (item.pratique === "pedestre") return ["pedestre", "velo"];
-  if (item.pratique === "velo") return ["velo", "pedestre"];
   if (item.pratique === "mixte") return ["pedestre", "velo"];
-  if (item.pratique === "autre") return [];
-  const cat = normalizeStr(item.categorie || "");
-  if (cat.includes("nautique") || cat.includes("eau")) {
-    return [];
-  }
-  return ["pedestre", "velo"];
+  if (item.pratique === "velo") return ["velo"];
+  return ["pedestre"];
 }
 
 interface Candidate {
@@ -562,6 +581,7 @@ const levelLabel = (id: LevelId) =>
 
 function rankByKm(km: number, mode: ModePratique): number {
   if (mode === "velo") return km >= 40 ? 2 : km >= 18 ? 1 : 0;
+  if (mode === "eau") return km >= 18 ? 2 : km >= 8 ? 1 : 0;
   return km >= 15 ? 2 : km >= 6 ? 1 : 0;
 }
 
@@ -734,8 +754,8 @@ function assembleLegs(
 }
 
 /**
- * Mélange équitablement balades/nature et patrimoine/sites pour maximiser
- * le choix d'idées proposées à pied comme à vélo.
+- Mélange équitablement balades/nature et patrimoine/sites pour maximiser
+- le choix d'idées proposées à pied comme à vélo.
  */
 function buildStops(params: {
   start: StartPoint;
@@ -904,7 +924,7 @@ function generateIdea(p: GenerateParams): WalkIdea {
   const dur = DURATION_PRESETS.find((d) => d.id === p.durationId) ?? DURATION_PRESETS[1];
   const bracket =
     DISTANCE_PRESETS[mode].find((d) => d.id === p.distanceId) ?? DISTANCE_PRESETS[mode][0];
-  const modeText = mode === "velo" ? "à vélo" : "à pied";
+  const modeText = mode === "velo" ? "à vélo" : mode === "eau" ? "sur l'eau" : "à pied";
   const notes: string[] = [];
 
   const start = resolveStart({
@@ -1089,6 +1109,10 @@ function generateIdea(p: GenerateParams): WalkIdea {
       ? loopType === "Boucle"
         ? "Boucle vélo"
         : "Sortie vélo"
+      : mode === "eau"
+      ? loopType === "Boucle"
+        ? "Boucle nautique"
+        : "Sortie sur l'eau"
       : loopType === "Boucle"
       ? "Boucle pédestre"
       : "Balade pédestre";
@@ -1181,7 +1205,7 @@ function buildGpxXml(idea: WalkIdea): string {
 ${wpts}
   <rte>
     <name>${escapeXml(idea.title)}</name>
-    <type>${idea.mode === "velo" ? "cycling" : "walking"}</type>
+    <type>${idea.mode === "velo" ? "cycling" : idea.mode === "eau" ? "paddling" : "walking"}</type>
 ${rtepts}
   </rte>
 </gpx>`;
@@ -1564,6 +1588,23 @@ export default function WalkGenerator({
                   <Bike className="w-4 h-4 shrink-0" aria-hidden />
                   <span>À vélo</span>
                 </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode("eau");
+                    setDistanceId("any");
+                  }}
+                  aria-pressed={mode === "eau"}
+                  className={`min-h-12 inline-flex items-center gap-2 px-4 py-2.5 rounded-control text-small font-display font-bold transition cursor-pointer ${
+                    mode === "eau"
+                      ? "bg-[#0E7490] text-white shadow-card"
+                      : "bg-sable text-ink border border-line hover:bg-[#E6F4F8]"
+                  }`}
+                >
+                  <Waves className="w-4 h-4 shrink-0" aria-hidden />
+                  <span>Sur l&apos;eau</span>
+                </button>
               </div>
             </div>
 
@@ -1668,6 +1709,8 @@ export default function WalkGenerator({
                 >
                   {mode === "velo" ? (
                     <Bike className="w-4 h-4 text-amber-ink shrink-0" aria-hidden />
+                  ) : mode === "eau" ? (
+                    <Waves className="w-4 h-4 text-[#0E7490] shrink-0" aria-hidden />
                   ) : (
                     <Footprints className="w-4 h-4 text-primary shrink-0" aria-hidden />
                   )}
@@ -1826,6 +1869,8 @@ export default function WalkGenerator({
                   <h3 className="font-display text-card font-extrabold text-ink flex items-center gap-2 break-words">
                     {currentIdea.mode === "velo" ? (
                       <Bike className="w-5 h-5 text-amber-ink shrink-0" aria-hidden />
+                    ) : currentIdea.mode === "eau" ? (
+                      <Waves className="w-5 h-5 text-[#0E7490] shrink-0" aria-hidden />
                     ) : (
                       <Footprints className="w-5 h-5 text-primary shrink-0" aria-hidden />
                     )}
@@ -1930,6 +1975,8 @@ export default function WalkGenerator({
                     <span>
                       {currentIdea.mode === "velo"
                         ? "Ouvrir l'itinéraire vélo"
+                        : currentIdea.mode === "eau"
+                        ? "Ouvrir l'itinéraire"
                         : "Ouvrir l'itinéraire piéton"}
                     </span>
                   </a>
