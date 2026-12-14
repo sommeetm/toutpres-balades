@@ -136,8 +136,8 @@ const MODE_CFG: Record<
 };
 
 const MIN_STOP_SPACING_KM = 0.15;
-const ATTEMPTS = 40;
-const SAMPLE_SIZE = 60;
+const ATTEMPTS = 70;
+const SAMPLE_SIZE = 140;
 
 const DIFFICULTY_PRESETS: readonly DifficultyPresetOption[] = [
   {
@@ -201,7 +201,7 @@ const AMBIANCES = [
     label: "Tout mélanger",
     keywords: [] as string[],
     excludeCategoryKeywords: [] as string[],
-    hint: "Un condensé des plus beaux spots du secteur.",
+    hint: "Un condensé équilibré entre balades, nature et patrimoine.",
   },
   {
     id: "nature",
@@ -459,21 +459,24 @@ function isPrebuiltCircuit(item: LieuOuBalade): boolean {
   );
 }
 
+/**
+ * Tout lieu de patrimoine ou de nature est accessible à pied comme à vélo,
+ * sauf exclusion explicite ("autre" ou activité nautique/eau).
+ * Les circuits balisés respectent leurs modes déclarés.
+ */
 function getEffectiveModes(item: LieuOuBalade): ModePratique[] {
   if (Array.isArray(item.modes) && item.modes.length > 0) {
     return item.modes;
   }
+  if (item.pratique === "pedestre") return ["pedestre", "velo"];
+  if (item.pratique === "velo") return ["velo", "pedestre"];
   if (item.pratique === "mixte") return ["pedestre", "velo"];
-  if (item.pratique === "velo") return ["velo"];
   if (item.pratique === "autre") return [];
   const cat = normalizeStr(item.categorie || "");
-  if (cat.includes("velo") || cat.includes("vtt") || cat.includes("voie verte")) {
-    return ["velo"];
-  }
   if (cat.includes("nautique") || cat.includes("eau")) {
     return [];
   }
-  return ["pedestre"];
+  return ["pedestre", "velo"];
 }
 
 interface Candidate {
@@ -486,6 +489,7 @@ interface Candidate {
   dplus: number | null;
   ficheLevel: LevelId | null;
   isCircuit: boolean;
+  isPatrimoine: boolean;
   modes: ModePratique[];
   normCat: string;
   normTitleAndCat: string;
@@ -521,6 +525,7 @@ function buildCandidates(items: LieuOuBalade[]): Candidate[] {
           ? rawDiff
           : null,
       isCircuit,
+      isPatrimoine: ext.type === "patrimoine",
       modes: getEffectiveModes(it),
       normCat: normalizeStr(it.categorie || ""),
       normTitleAndCat: normalizeStr(`${it.categorie || ""} ${title}`),
@@ -534,7 +539,7 @@ function buildCandidates(items: LieuOuBalade[]): Candidate[] {
 
 function modeAllows(c: Candidate, mode: ModePratique): boolean {
   if (c.isCircuit && c.loopKm > 0) return c.modes.includes(mode);
-  return c.modes.length > 0;
+  return c.modes.includes(mode);
 }
 
 function matchesAmbiance(c: Candidate, amb: Ambiance): boolean {
@@ -729,8 +734,8 @@ function assembleLegs(
 }
 
 /**
- * Priorise légèrement les sentiers/boucles balisés compatibles avec le mode choisi
- * afin de suggérer de vrais itinéraires de randonnée pédestre ou de vélo en priorité.
+ * Mélange équitablement balades/nature et patrimoine/sites pour maximiser
+ * le choix d'idées proposées à pied comme à vélo.
  */
 function buildStops(params: {
   start: StartPoint;
@@ -743,9 +748,6 @@ function buildStops(params: {
 }): Candidate[] | null {
   const { start, pool, mode, maxKm, targetKm, maxStops, rng } = params;
 
-  const preferredCircuits = pool.filter((c) => c.loopKm > 0 && c.modes.includes(mode));
-  const otherSpots = pool.filter((c) => !(c.loopKm > 0 && c.modes.includes(mode)));
-
   const shuffleWithRng = (list: Candidate[]) => {
     const copy = [...list];
     for (let i = copy.length - 1; i > 0; i--) {
@@ -755,19 +757,33 @@ function buildStops(params: {
     return copy;
   };
 
-  const sample = [
-    ...shuffleWithRng(preferredCircuits).slice(0, Math.min(SAMPLE_SIZE, 36)),
-    ...shuffleWithRng(otherSpots).slice(0, SAMPLE_SIZE),
-  ].slice(0, SAMPLE_SIZE);
+  const circuits = shuffleWithRng(pool.filter((c) => c.loopKm > 0));
+  const patrimoineSpots = shuffleWithRng(
+    pool.filter((c) => c.loopKm === 0 && c.isPatrimoine)
+  );
+  const natureOrOtherSpots = shuffleWithRng(
+    pool.filter((c) => c.loopKm === 0 && !c.isPatrimoine)
+  );
+
+  const sample: Candidate[] = [];
+  const bucketQueues = [circuits, patrimoineSpots, natureOrOtherSpots];
+  let idx = 0;
+  while (sample.length < SAMPLE_SIZE) {
+    let added = false;
+    for (const q of bucketQueues) {
+      if (idx < q.length && sample.length < SAMPLE_SIZE) {
+        sample.push(q[idx]);
+        added = true;
+      }
+    }
+    if (!added) break;
+    idx += 1;
+  }
 
   const seeds = sample.filter((c) => tourKm(start, [c], mode) <= maxKm);
   if (seeds.length === 0) return null;
 
-  const circuitSeeds = seeds.filter((c) => c.loopKm > 0 && c.modes.includes(mode));
-  const seedPool =
-    circuitSeeds.length > 0 && rng() < 0.75 ? circuitSeeds : seeds;
-
-  const stops: Candidate[] = [seedPool[Math.floor(rng() * seedPool.length)]];
+  const stops: Candidate[] = [seeds[Math.floor(rng() * seeds.length)]];
 
   while (stops.length < maxStops && tourKm(start, stops, mode) < targetKm) {
     const options: { c: Candidate; pos: number; km: number }[] = [];
@@ -790,7 +806,7 @@ function buildStops(params: {
     }
     if (options.length === 0) break;
     options.sort((a, b) => a.km - b.km);
-    const top = options.slice(0, 3);
+    const top = options.slice(0, 5);
     const chosen = top[Math.floor(rng() * top.length)];
     stops.splice(chosen.pos, 0, chosen.c);
   }
@@ -924,19 +940,16 @@ function generateIdea(p: GenerateParams): WalkIdea {
   const win = { min: lo, max: hi };
   const gap = (km: number) => (km < win.min ? win.min - km : km > win.max ? km - win.max : 0);
 
-  const basePool = candidates.filter(
-    (c) => modeAllows(c, mode) && tourKm(start, [c], mode) <= win.max
-  );
+  const modePool = candidates.filter((c) => modeAllows(c, mode));
+  const basePool = modePool.filter((c) => tourKm(start, [c], mode) <= win.max);
   const radiusKm = Math.max(1, Math.round(win.max / (2 * cfg.sinuosity)));
-  if (basePool.length === 0) {
+
+  if (modePool.length === 0) {
     return emptyIdea({
       mode,
       start,
       ambianceLabel: amb.label,
-      notes: [
-        `Aucun lieu atteignable ${modeText} dans un rayon d'environ ${radiusKm} km autour de ${start.label}. Essaie une durée plus longue ou un autre départ.`,
-        ...notes,
-      ],
+      notes: [`Aucun lieu compatible ${modeText} dans le catalogue.`, ...notes],
     });
   }
 
@@ -946,8 +959,16 @@ function generateIdea(p: GenerateParams): WalkIdea {
     ) ^ Math.imul(seed + 1, 0x9e3779b1)
   );
 
-  const attempt = (useLevel: boolean, useAmbiance: boolean, strictWindow: boolean) => {
-    const pool = useAmbiance ? basePool.filter((c) => matchesAmbiance(c, amb)) : basePool;
+  const attempt = (
+    sourcePool: Candidate[],
+    useLevel: boolean,
+    useAmbiance: boolean,
+    strictWindow: boolean,
+    capMaxKm: number
+  ) => {
+    const pool = useAmbiance
+      ? sourcePool.filter((c) => matchesAmbiance(c, amb))
+      : sourcePool;
     if (pool.length === 0) return null;
     const target = strictWindow ? (win.min + win.max) / 2 : win.min;
 
@@ -957,7 +978,7 @@ function generateIdea(p: GenerateParams): WalkIdea {
         start,
         pool,
         mode,
-        maxKm: win.max,
+        maxKm: capMaxKm,
         targetKm: target,
         maxStops: dur.maxStops,
         rng,
@@ -975,36 +996,56 @@ function generateIdea(p: GenerateParams): WalkIdea {
     }
     if (found.length === 0) return null;
     found.sort((a, b) => a.score - b.score);
-    const top = found.slice(0, 3);
+    const top = found.slice(0, 5);
     return top[Math.floor(rng() * top.length)];
   };
 
   const levelText = DIFFICULTY_PRESETS.find((d) => d.id === difficultyId)?.label ?? "";
-  const steps: { level: boolean; amb: boolean; strict: boolean; note: string | null }[] = [
-    { level: true, amb: true, strict: true, note: null },
+  const steps: {
+    pool: Candidate[];
+    level: boolean;
+    amb: boolean;
+    strict: boolean;
+    maxCap: number;
+    note: string | null;
+  }[] = [
+    { pool: basePool, level: true, amb: true, strict: true, maxCap: win.max, note: null },
   ];
+
   if (difficultyId !== "all") {
     steps.push({
+      pool: basePool,
       level: false,
       amb: true,
       strict: true,
+      maxCap: win.max,
       note: `Aucun parcours « ${levelText} » dans ce secteur avec ces critères : le niveau n'a pas pu être respecté.`,
     });
   }
   if (p.ambianceId !== "all") {
     steps.push({
+      pool: basePool,
       level: false,
       amb: false,
       strict: true,
+      maxCap: win.max,
       note: `Pas assez de lieux « ${amb.label} » à proximité : l'ambiance n'a pas pu être respectée.`,
     });
   }
-  steps.push({ level: false, amb: false, strict: false, note: null });
+  steps.push({
+    pool: basePool.length > 0 ? basePool : modePool,
+    level: false,
+    amb: false,
+    strict: false,
+    maxCap: basePool.length > 0 ? win.max : cfg.maxKm,
+    note: null,
+  });
 
   let chosen: ReturnType<typeof attempt> = null;
   for (const s of steps) {
+    if (s.pool.length === 0) continue;
     if (s.note) notes.push(s.note);
-    chosen = attempt(s.level, s.amb, s.strict);
+    chosen = attempt(s.pool, s.level, s.amb, s.strict, s.maxCap);
     if (chosen) {
       if (!s.strict) {
         if (chosen.km < win.min) {
@@ -1024,7 +1065,10 @@ function generateIdea(p: GenerateParams): WalkIdea {
       mode,
       start,
       ambianceLabel: amb.label,
-      notes: [...notes, "Aucun parcours cohérent n'a pu être construit. Essaie un autre départ ou d'autres critères."],
+      notes: [
+        ...notes,
+        "Aucun parcours cohérent n'a pu être construit. Essaie un autre départ ou d'autres critères.",
+      ],
     });
   }
 
