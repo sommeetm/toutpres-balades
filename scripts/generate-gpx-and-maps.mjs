@@ -28,6 +28,17 @@ function hashSeed(str = "") {
   return (h % 360) * (Math.PI / 180);
 }
 
+function isPedestrianItem(item) {
+  const cat = String(item.categorie || "").toLowerCase();
+  const pratique = String(item.pratique || "").toLowerCase();
+  return (
+    pratique === "pedestre" ||
+    cat.includes("sentier") ||
+    cat.includes("randonnée") ||
+    cat.includes("randonnee")
+  );
+}
+
 /**
  * Détecte si un fichier GPX existant est un faux cercle géométrique
  * (peu de points + distance quasi constante autour du centre).
@@ -37,7 +48,7 @@ function isArtificialCircleGpx(gpxAbsPath) {
   const xml = fs.readFileSync(gpxAbsPath, "utf8");
   const matches = [...xml.matchAll(/lat="([^"]+)"\s+lon="([^"]+)"/g)];
   if (matches.length < 6) return true;
-  if (matches.length > 60) return false; // Un vrai tracé OSRM a généralement > 60 points
+  if (matches.length > 60) return false;
 
   const pts = matches.map((m) => [Number.parseFloat(m[1]), Number.parseFloat(m[2])]);
   const avgLat = pts.reduce((s, p) => s + p[0], 0) / pts.length;
@@ -54,12 +65,12 @@ function isArtificialCircleGpx(gpxAbsPath) {
     radii.reduce((s, r) => s + Math.pow((r - meanR) / meanR, 2), 0) / radii.length;
   const stdRatio = Math.sqrt(variance);
 
-  // Un cercle géométrique (même légèrement ondulé) a un écart-type relatif < 0.18
   return stdRatio < 0.18;
 }
 
-async function fetchOsrmLoop(lat, lon, distanceKm = 8, seedAngle = 0) {
-  const radiusKm = Math.max(0.7, Math.min(distanceKm / 4.2, 11));
+async function fetchOsrmLoop(lat, lon, distanceKm = 8, seedAngle = 0, profile = "foot") {
+  const maxRadius = profile === "foot" ? 4.5 : 11;
+  const radiusKm = Math.max(0.5, Math.min(distanceKm / 4.2, maxRadius));
   const dLat = radiusKm / 111.32;
   const dLon = radiusKm / (111.32 * Math.cos((lat * Math.PI) / 180));
 
@@ -76,29 +87,33 @@ async function fetchOsrmLoop(lat, lon, distanceKm = 8, seedAngle = 0) {
   waypoints.push(wp0);
 
   const coordsParam = waypoints.map((p) => `${p[0].toFixed(5)},${p[1].toFixed(5)}`).join(";");
-  const url = `https://router.project-osrm.org/route/v1/driving/${coordsParam}?overview=full&geometries=geojson`;
+  const profilesToTry = profile === "foot" ? ["foot", "driving"] : ["driving"];
 
-  for (let attempt = 0; attempt < 3; attempt++) {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 9000);
-    try {
-      const res = await fetch(url, {
-        signal: controller.signal,
-        headers: { "User-Agent": "ToutPresDansLaSomme/1.0" },
-      });
-      clearTimeout(timeout);
-      if (res.status === 429) {
-        await sleep(2000 * (attempt + 1));
-        continue;
+  for (const prof of profilesToTry) {
+    const url = `https://router.project-osrm.org/route/v1/${prof}/${coordsParam}?overview=full&geometries=geojson`;
+
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 9000);
+      try {
+        const res = await fetch(url, {
+          signal: controller.signal,
+          headers: { "User-Agent": "ToutPresDansLaSomme/1.0" },
+        });
+        clearTimeout(timeout);
+        if (res.status === 429) {
+          await sleep(2000 * (attempt + 1));
+          continue;
+        }
+        if (!res.ok) break;
+        const data = await res.json();
+        const geom = data?.routes?.[0]?.geometry?.coordinates;
+        if (!Array.isArray(geom) || geom.length < 6) break;
+        return geom.map(([gLon, gLat]) => [Number(gLat.toFixed(6)), Number(gLon.toFixed(6))]);
+      } catch {
+        clearTimeout(timeout);
+        await sleep(1000 * (attempt + 1));
       }
-      if (!res.ok) return null;
-      const data = await res.json();
-      const geom = data?.routes?.[0]?.geometry?.coordinates;
-      if (!Array.isArray(geom) || geom.length < 6) return null;
-      return geom.map(([gLon, gLat]) => [Number(gLat.toFixed(6)), Number(gLon.toFixed(6))]);
-    } catch {
-      clearTimeout(timeout);
-      await sleep(1000 * (attempt + 1));
     }
   }
   return null;
@@ -193,11 +208,13 @@ async function main() {
     const isNautique = cat.includes("nautique") || cat.includes("eau");
     if (isNautique) continue;
 
+    const profile = isPedestrianItem(item) ? "foot" : "driving";
     const coords = await fetchOsrmLoop(
       item.lat,
       item.lon,
-      item.distanceKm || 8,
-      hashSeed(item.id || item.titre)
+      item.distanceKm || (profile === "foot" ? 5 : 8),
+      hashSeed(item.id || item.titre),
+      profile
     );
 
     await sleep(400);
@@ -221,7 +238,7 @@ async function main() {
   fs.writeFileSync(JSON_PATH, JSON.stringify(data, null, 2), "utf8");
 
   console.log(
-    `Terminé : ${updatedCount} tracés routiers/chemins régénérés (${skippedReal} tracés réels conservés).`
+    `Terminé : ${updatedCount} tracés régénérés (${skippedReal} tracés réels conservés).`
   );
 }
 
