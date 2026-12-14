@@ -365,6 +365,12 @@ function inferPratique(item) {
     return { pratique: 'autre', modes: [] };
   }
 
+  // Tous les lieux patrimoniaux (sites UNESCO, châteaux, musées, mémoire, belvédères)
+  // sont accessibles à pied comme à vélo.
+  if (!BALADE.has(cat)) {
+    return { pratique: 'mixte', modes: ['pedestre', 'velo'] };
+  }
+
   const hasVelo =
     cat === CAT.velo ||
     item.theme === 'cycling' ||
@@ -811,7 +817,7 @@ function stitch(segments) {
       if (near(line.at(-1), s[0])) line = line.concat(s.slice(1));
       else if (near(line.at(-1), s.at(-1))) line = line.concat(s.reverse().slice(1));
       else if (near(line[0], s.at(-1))) line = s.concat(line.slice(1));
-      else if (near(line[0], s[0])) line = s.reverse().concat(line.slice(1));
+      else if (near(line[0], s[0])) line = line.reverse().concat(line.slice(1));
       else continue;
       rest.splice(i, 1);
       i = -1;
