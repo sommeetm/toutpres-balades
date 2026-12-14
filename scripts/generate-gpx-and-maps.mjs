@@ -39,6 +39,23 @@ function isPedestrianItem(item) {
   );
 }
 
+function isNautiqueItem(item) {
+  const cat = String(item.categorie || "").toLowerCase();
+  const pratique = String(item.pratique || "").toLowerCase();
+  const modes = Array.isArray(item.modes) ? item.modes : [];
+  return (
+    pratique === "autre" ||
+    modes.includes("eau") ||
+    cat.includes("nautique") ||
+    cat.includes("sur l'eau") ||
+    cat.includes("canoë") ||
+    cat.includes("canoe") ||
+    cat.includes("kayak") ||
+    cat.includes("aviron") ||
+    cat.includes("voile")
+  );
+}
+
 /**
  * Détecte si un fichier GPX existant est un faux cercle géométrique
  * (peu de points + distance quasi constante autour du centre).
@@ -66,6 +83,70 @@ function isArtificialCircleGpx(gpxAbsPath) {
   const stdRatio = Math.sqrt(variance);
 
   return stdRatio < 0.18;
+}
+
+async function fetchWaterwayTrack(lat, lon, distanceKm = 6) {
+  const radiusM = Math.max(1500, Math.min(Math.round((distanceKm || 6) * 600), 6000));
+  const query = `
+[out:json][timeout:12];
+(
+  way["waterway"~"river|canal|stream"](around:${radiusM},${lat},${lon});
+  way["natural"="water"](around:${radiusM},${lat},${lon});
+);
+out geom;
+`.trim();
+
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
+    try {
+      const res = await fetch("https://overpass-api.de/api/interpreter", {
+        method: "POST",
+        signal: controller.signal,
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "User-Agent": "ToutPresDansLaSomme/1.0",
+        },
+        body: `data=${encodeURIComponent(query)}`,
+      });
+      clearTimeout(timeout);
+      if (res.status === 429 || res.status >= 500) {
+        await sleep(2000 * (attempt + 1));
+        continue;
+      }
+      if (!res.ok) break;
+
+      const json = await res.json();
+      const elements = Array.isArray(json?.elements) ? json.elements : [];
+      const waysWithGeom = elements
+        .filter((el) => Array.isArray(el.geometry) && el.geometry.length >= 2)
+        .sort((a, b) => {
+          const dA = Math.hypot(a.geometry[0].lat - lat, a.geometry[0].lon - lon);
+          const dB = Math.hypot(b.geometry[0].lat - lat, b.geometry[0].lon - lon);
+          return dA - dB;
+        });
+
+      if (waysWithGeom.length === 0) return null;
+
+      const coords = [];
+      for (const w of waysWithGeom.slice(0, 6)) {
+        for (const pt of w.geometry) {
+          if (typeof pt.lat === "number" && typeof pt.lon === "number") {
+            coords.push([Number(pt.lat.toFixed(6)), Number(pt.lon.toFixed(6))]);
+          }
+        }
+      }
+
+      if (coords.length >= 6) {
+        return coords;
+      }
+      return null;
+    } catch {
+      clearTimeout(timeout);
+      await sleep(1200 * (attempt + 1));
+    }
+  }
+  return null;
 }
 
 async function fetchOsrmLoop(lat, lon, distanceKm = 8, seedAngle = 0, profile = "foot") {
@@ -187,6 +268,7 @@ async function main() {
 
   let updatedCount = 0;
   let skippedReal = 0;
+  let cleanedMissingGpx = 0;
 
   for (const item of data.items) {
     if (item.type !== "balade") continue;
@@ -204,22 +286,27 @@ async function main() {
       continue;
     }
 
-    const cat = (item.categorie || "").toLowerCase();
-    const isNautique = cat.includes("nautique") || cat.includes("eau");
-    if (isNautique) continue;
+    const nautique = isNautiqueItem(item);
+    const coords = nautique
+      ? await fetchWaterwayTrack(item.lat, item.lon, item.distanceKm || 6)
+      : await fetchOsrmLoop(
+          item.lat,
+          item.lon,
+          item.distanceKm || (isPedestrianItem(item) ? 5 : 8),
+          hashSeed(item.id || item.titre),
+          isPedestrianItem(item) ? "foot" : "driving"
+        );
 
-    const profile = isPedestrianItem(item) ? "foot" : "driving";
-    const coords = await fetchOsrmLoop(
-      item.lat,
-      item.lon,
-      item.distanceKm || (profile === "foot" ? 5 : 8),
-      hashSeed(item.id || item.titre),
-      profile
-    );
+    await sleep(nautique ? 1200 : 400);
 
-    await sleep(400);
-
-    if (!coords) continue;
+    if (!coords) {
+      if (item.gpx && !fs.existsSync(gpxAbs)) {
+        delete item.gpx;
+        item.traceApproximatif = false;
+        cleanedMissingGpx += 1;
+      }
+      continue;
+    }
 
     fs.writeFileSync(gpxAbs, buildGpxXml(item, coords), "utf8");
     item.gpx = gpxRel;
@@ -238,7 +325,7 @@ async function main() {
   fs.writeFileSync(JSON_PATH, JSON.stringify(data, null, 2), "utf8");
 
   console.log(
-    `Terminé : ${updatedCount} tracés régénérés (${skippedReal} tracés réels conservés).`
+    `Terminé : ${updatedCount} tracés générés/régénérés (${skippedReal} tracés réels conservés, ${cleanedMissingGpx} références GPX manquantes nettoyées).`
   );
 }
 
