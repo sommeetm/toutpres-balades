@@ -1,0 +1,40 @@
+name: Actualiser Balades & Patrimoine Somme
+
+on:
+  schedule:
+    - cron: "0 4 * * 1" # Tous les lundis à 04:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-balades:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout du dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 1. Collecter les données Balades & Patrimoine
+        run: node scripts/fetch-balades-somme.mjs
+
+      - name: 2. Générer les tracés GPX et cartes SVG manquants
+        run: node scripts/generate-gpx-and-maps.mjs
+
+      - name: Publier les mises à jour si des fichiers ont changé
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --staged --quiet; then
+            echo "Aucun changement détecté."
+          else
+            git commit -m "chore(balades): mise à jour hebdomadaire des itinéraires et GPX"
+            git push
+          fi
