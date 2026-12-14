@@ -56,13 +56,29 @@ function getEffectiveModes(item: LieuOuBalade): ModePratique[] {
   if (item.pratique === "mixte") return ["pedestre", "velo"];
   if (item.pratique === "velo") return ["velo"];
   if (item.pratique === "autre") return [];
-  const cat = item.categorie.toLowerCase();
-  if (cat.includes("vélo") || cat.includes("velo") || cat.includes("vtt") || cat.includes("voie verte")) {
-    return ["velo"];
-  }
+
+  const cat = (item.categorie || "").toLowerCase();
   if (cat.includes("nautique") || cat.includes("eau")) {
     return [];
   }
+
+  // Tous les lieux patrimoniaux (et lieux non restreints à un sentier pédestre)
+  // sont accessibles à pied comme à vélo.
+  if (item.type === "patrimoine") {
+    return ["pedestre", "velo"];
+  }
+
+  if (
+    cat.includes("vélo") ||
+    cat.includes("velo") ||
+    cat.includes("vtt") ||
+    cat.includes("voie verte") ||
+    cat.includes("véloroute") ||
+    cat.includes("veloroute")
+  ) {
+    return ["velo"];
+  }
+
   return ["pedestre"];
 }
 
@@ -207,20 +223,23 @@ export default function BaladesExplorer({
       .then(({ data }) => {
         if (!Array.isArray(data)) return;
         setCommunityItems(
-          data.map((row) => ({
-            id: `sb-${row.id}`,
-            titre: capFirst(row.titre),
-            type: (row.type === "balade" ? "balade" : "patrimoine") as TypeEntite,
-            categorie: row.categorie,
-            pratique: "pedestre",
-            modes: ["pedestre"],
-            commune: row.commune,
-            lat: row.lat,
-            lon: row.lon,
-            ...(typeof row.distance_km === "number" ? { distanceKm: row.distance_km } : {}),
-            ...(row.description ? { description: row.description } : {}),
-            source: "Contribution locale",
-          }))
+          data.map((row) => {
+            const isBaladeRow = row.type === "balade";
+            return {
+              id: `sb-${row.id}`,
+              titre: capFirst(row.titre),
+              type: (isBaladeRow ? "balade" : "patrimoine") as TypeEntite,
+              categorie: row.categorie,
+              pratique: isBaladeRow ? "pedestre" : "mixte",
+              modes: isBaladeRow ? ["pedestre"] : ["pedestre", "velo"],
+              commune: row.commune,
+              lat: row.lat,
+              lon: row.lon,
+              ...(typeof row.distance_km === "number" ? { distanceKm: row.distance_km } : {}),
+              ...(row.description ? { description: row.description } : {}),
+              source: "Contribution locale",
+            };
+          })
         );
       });
   }, []);
