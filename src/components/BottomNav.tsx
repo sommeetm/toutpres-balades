@@ -33,7 +33,7 @@ const ITEMS: {
   {
     key: "balades",
     label: "Balades",
-    href: "https://balades.toutpres.org",
+    href: "https://balades.toutpres.org/somme/",
     icon: Footprints,
     actif: "bg-balades text-white shadow-xs",
   },
